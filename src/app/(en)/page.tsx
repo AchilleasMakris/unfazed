@@ -1,0 +1,9 @@
+import { getDict } from '@/content';
+import { Home } from '@/views/Home';
+import { pageMetadata } from '../RootShell';
+
+export const metadata = pageMetadata('en', '/', getDict('en').meta.home, true);
+
+export default function Page() {
+  return <Home lang="en" />;
+}

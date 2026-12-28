@@ -29,6 +29,7 @@ export function Engine({ setup }: { setup?: () => void }) {
       mode.current = 'push';
       const href = url.pathname + url.search + url.hash;
       router.prefetch(href);
+      document.dispatchEvent(new Event('unfazed:navigate'));
       await leave();
       cleanup();
       router.push(href, { scroll: false });

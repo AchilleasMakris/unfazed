@@ -1,0 +1,69 @@
+/* Registered so they can be animated and read as real numbers. */
+@property --frame-open { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --media-open { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --frame-c { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:root {
+  --night: #111318;
+  --night-2: #1e222b;
+  --light: #f1f2f5;
+  --white: #ffffff;
+  --blue: #8aa4ff;
+  --blue-hover: #a9bcff;
+  --blue-deep: #3452c7;
+
+  /* The corner: ours until a client is in it. */
+  --corner: var(--blue);
+  --corner-ink: var(--night);
+
+  --f-display: var(--font-display), 'Arial Black', system-ui, sans-serif;
+  --f-text: var(--font-text), system-ui, sans-serif;
+
+  /* Fluid type: 375 to 1440 px wide. The hero also respects short windows. */
+  --t-hero: clamp(2.75rem, min(7.5vw, 13.6svh), 9.5rem);
+  --t-xl: clamp(2.375rem, 0.95rem + 4.9vw, 6.5rem);
+  --t-l: clamp(1.75rem, 1.1rem + 2.3vw, 3.5rem);
+  --t-m: clamp(1.25rem, 1.08rem + 0.72vw, 1.75rem);
+  --t-body: clamp(1rem, 0.955rem + 0.19vw, 1.125rem);
+  --t-s: 0.9375rem;
+  --t-xs: 0.8125rem;
+
+  --margin: clamp(1rem, 0.45rem + 2.35vw, 2.75rem);
+  --gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
+  --space: clamp(5.5rem, 3rem + 10vw, 12rem);
+
+  --bend-ease: cubic-bezier(0.7, 0, 0.15, 1);
+  --soft-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --out-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-header: 50;
+  --z-menu: 60;
+  --z-curtain: 90;
+  --z-skip: 100;
+  --header-h: 4.5rem;
+}
+
+[data-theme='night'] {
+  --bg: var(--night);
+  --fg: var(--light);
+  --surface: var(--night-2);
+  --muted: #a3a7b3;
+  --line: #2c313c;
+  --link: var(--blue);
+  --field: #6b7180;
+  --error: #ff8a8a;
+  --ok: #6fd3a0;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: var(--light);
+  --fg: var(--night);
+  --surface: var(--white);
+  --muted: #5a5f6c;
+  --line: #dadce1;
+  --link: var(--blue-deep);
+  --field: #7c8291;
+  --error: #b3282d;
+  --ok: #1b7347;
+  color-scheme: light;
+}

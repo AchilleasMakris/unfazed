@@ -1,11 +1,16 @@
+import { gsap } from 'gsap';
+import { CustomEase } from 'gsap/CustomEase';
+
+gsap.registerPlugin(CustomEase);
+CustomEase.create('bend', 'M0,0 C0.7,0 0.15,1 1,1');
+
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const isTouch = () => matchMedia('(hover: none), (pointer: coarse)').matches;
 export const isMobile = () => matchMedia('(max-width: 767px)').matches;
 
-// Shared easing vocabulary. Use these names everywhere; never invent per-component curves.
+/** The easing vocabulary. Use these names, never a one-off curve. */
 export const ease = {
-  out: 'expo.out', // default entrance
-  inOut: 'expo.inOut', // curtains, page transitions
-  soft: 'power3.out', // small UI
-  spring: 'back.out(1.6)', // playful pops, use rarely
+  bend: 'bend', // big moves: frames, transitions, the corner repainting
+  out: 'expo.out', // entrances
+  soft: 'power3.out', // small interface feedback
 } as const;
