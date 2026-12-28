@@ -52,6 +52,13 @@ export function resetScroll() {
   state.y = 0;
   state.velocity = 0;
 }
+/** After a page change, an address like /services#motion lands on its section. */
+export function jumpToHash() {
+  const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -88 });
+  else el.scrollIntoView();
+}
 export function scrollToTarget(target: string | HTMLElement | number) {
   if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4) });
   else if (typeof target === 'number') scrollTo({ top: target });

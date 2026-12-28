@@ -9,7 +9,7 @@ export const el: Dict = {
   },
   meta: {
     home: { title: 'Unfazed | Στούντιο web design και development στη Λάρισα', description: 'Το Unfazed είναι ένα μικρό στούντιο web design και development στη Λάρισα. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή, για ένα brand τη φορά.' },
-    work: { title: 'Δουλειές', description: 'Πέντε live sites από το Unfazed: ένα ρομποτικό πλυντήριο, ένα αρχιτεκτονικό στούντιο, ένα γραφείο οίνου, ένα ιταλικό εστιατόριο και μια εφαρμογή για διάβασμα.' },
+    work: { title: 'Δουλειές', description: 'Live sites από το Unfazed: ένα ρομποτικό πλυντήριο, ένα αρχιτεκτονικό στούντιο, ένα γραφείο οίνου, ένα ιταλικό εστιατόριο και μια εφαρμογή για διάβασμα.' },
     services: { title: 'Υπηρεσίες', description: 'Web design και development, οπτική ταυτότητα, στρατηγική brand και motion, από μία μικρή ομάδα στη Λάρισα.' },
     studio: { title: 'Στούντιο', description: 'Το Unfazed είναι μια μικρή ομάδα από designers και developers στη Λάρισα. Όποιους γνωρίσεις, αυτοί κάνουν τη δουλειά.' },
     contact: { title: 'Επικοινωνία', description: 'Πες μας για το project σου. Απαντάμε μέσα σε μία εργάσιμη με τα επόμενα βήματα, τους χρόνους και μια πρώτη εκτίμηση.' },
@@ -110,7 +110,7 @@ export const el: Dict = {
   },
   footer: { place: 'Λάρισα, Ελλάδα', legal: 'Νομικά', nav: 'Υποσέλιδο', top: 'Πίσω στην κορυφή' },
   work: {
-    title: ['Πέντε brands,', 'πέντε γωνίες.'],
+    title: ['Κάθε brand', 'έχει τη γωνία του.'],
     intro: 'Όλα είναι live. Άνοιξε ένα project για να δεις τι κάνει το site και μετά επισκέψου το πραγματικό.',
   },
   project: { business: 'Η επιχείρηση', does: 'Τι κάνει το site', visit: 'Επισκέψου το', scope: 'Τι φτιάξαμε', sector: 'Κλάδος', next: 'Επόμενη γωνία', newTab: 'ανοίγει σε νέα καρτέλα' },

@@ -35,7 +35,7 @@ export function SiteVideo({ cover, video: film, alt, sizes, focus, eager, play =
   const style = focus ? { objectPosition: focus } : undefined;
   return (
     <div className="sitevideo">
-      <Image src={cover} alt={alt} fill sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} style={style} />
+      <Image src={cover} alt={alt} fill sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} style={style} />
       {film && <video ref={ref} src={film} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} style={style} />}
     </div>
   );

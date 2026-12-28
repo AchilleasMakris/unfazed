@@ -71,7 +71,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Headlines broken by hand. On the first screen they rise with CSS alone, so text never waits for JS. */
 .lines { display: block; }
 .lines > span { display: block; }
-.lines--intro > span { overflow: clip; overflow-clip-margin: 0.02em; padding-block: 0.12em 0.16em; margin-block: -0.12em -0.16em; }
+.lines--intro > span { overflow: clip; overflow-clip-margin: 0.02em; padding: 0.12em 0.12em 0.16em; margin: -0.12em -0.12em -0.16em; }
 .lines--intro > span > span { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .lines--intro > span > span { animation: rise 1.1s var(--out-ease) both; animation-delay: calc(var(--i, 0) * 80ms + 60ms); }

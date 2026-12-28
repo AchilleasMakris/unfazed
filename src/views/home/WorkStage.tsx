@@ -165,9 +165,9 @@ export function WorkStage({ dict, projects }: { dict: Pick<Dict, 'lang' | 'stage
                   <h3 className="display t-xl stage__name" data-part>{p.client}</h3>
                   <p className="stage__sector" data-part>{p.sector}</p>
                   <p className="stage__summary muted" data-part>{p.summary}</p>
-                  <div data-part><TextLink href={url}>{stage.view}<span className="sr-only">: {p.client}</span></TextLink></div>
+                  <div data-part><TextLink href={url} corner={p.corner}>{stage.view}<span className="sr-only">: {p.client}</span></TextLink></div>
                 </div>
-                <Link className="stage__screen" href={url} tabIndex={-1} aria-hidden="true">
+                <Link className="stage__screen" href={url} data-corner={p.corner} tabIndex={-1} aria-hidden="true">
                   <CornerFrame corner={p.corner} reveal={false} className="stage__frame">
                     <SiteVideo cover={p.cover} video={p.video} focus={p.focus} alt="" sizes="(max-width: 767px) 88vw, 54vw" play="manual" />
                   </CornerFrame>

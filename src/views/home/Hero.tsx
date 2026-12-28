@@ -90,7 +90,7 @@ export function Hero({ dict, projects }: { dict: Pick<Dict, 'lang' | 'hero' | 'n
             <span className="hero__names" data-on="0">
               <span data-corner-name className="is-on">{site.name}</span>
               {projects.map((p) => (
-                <Link key={p.slug} data-corner-name href={href(lang, `/work/${p.slug}`)}>{p.client}</Link>
+                <Link key={p.slug} data-corner={p.corner} data-corner-name href={href(lang, `/work/${p.slug}`)}>{p.client}</Link>
               ))}
             </span>
           </div>

@@ -25,8 +25,11 @@ export function rootMetadata(lang: Lang): Metadata {
   };
 }
 
+type Extra = { absolute?: boolean; image?: { url: string; alt: string; width?: number; height?: number } };
+
 /** Per-page metadata with the canonical address and its twin in the other language. */
-export function pageMetadata(lang: Lang, path: string, meta: Meta, absolute = false): Metadata {
+export function pageMetadata(lang: Lang, path: string, meta: Meta, { absolute = false, image }: Extra = {}): Metadata {
+  const share = image ?? { url: `/og-${lang}.png`, width: 1200, height: 630, alt: baseDict(lang).hero.title.join(' ') };
   return {
     title: absolute ? { absolute: meta.title } : meta.title,
     description: meta.description,
@@ -34,7 +37,8 @@ export function pageMetadata(lang: Lang, path: string, meta: Meta, absolute = fa
       canonical: href(lang, path),
       languages: { en: href('en', path), el: href('el', path), 'x-default': href('en', path) },
     },
-    openGraph: { type: 'website', siteName: site.name, locale: lang === 'el' ? 'el_GR' : 'en_GB', url: href(lang, path), title: meta.title, description: meta.description },
+    openGraph: { type: 'website', siteName: site.name, locale: lang === 'el' ? 'el_GR' : 'en_GB', url: href(lang, path), title: meta.title, description: meta.description, images: [share] },
+    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description, images: [share] },
   };
 }
 
@@ -65,7 +69,7 @@ export async function RootShell({ lang, children }: { lang: Lang; children: Reac
         <Footer dict={dict} />
         <div id="curtain" aria-hidden="true">
           <svg>
-            <path fill="var(--blue)" fillRule="evenodd" />
+            <path fill="var(--corner)" fillRule="evenodd" />
             <path fill="var(--night-2)" fillRule="evenodd" />
             <path fill="var(--night)" fillRule="evenodd" />
           </svg>

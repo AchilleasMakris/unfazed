@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // hidden <Activity>, and the motion engine queries the live document for the current page only.
   cacheComponents: false,
   poweredByHeader: false,
+  // Two root layouts, so unknown addresses need a page of their own to be sent as ready HTML.
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85],

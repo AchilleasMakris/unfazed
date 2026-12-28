@@ -10,7 +10,7 @@ export function BendArrow({ className = '' }: { className?: string }) {
   );
 }
 
-type Props = { href: string; children: React.ReactNode; tone?: 'corner' | 'solid' | 'line'; className?: string };
+type Props = { href: string; children: React.ReactNode; tone?: 'corner' | 'solid' | 'line'; className?: string; corner?: string };
 
 export function ButtonLink({ href, children, tone = 'corner', className = '' }: Props) {
   return (
@@ -21,9 +21,10 @@ export function ButtonLink({ href, children, tone = 'corner', className = '' }: 
   );
 }
 
-export function TextLink({ href, children, className = '' }: Omit<Props, 'tone'>) {
+/** `corner` is the colour the page transition wears on the way there. */
+export function TextLink({ href, children, className = '', corner }: Omit<Props, 'tone'>) {
   return (
-    <Link href={href} className={`textlink ${className}`}>
+    <Link href={href} className={`textlink ${className}`} data-corner={corner}>
       <span>{children}</span>
       <BendArrow />
     </Link>

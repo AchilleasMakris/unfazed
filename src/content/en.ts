@@ -9,7 +9,7 @@ export const en: Dict = {
   },
   meta: {
     home: { title: 'Unfazed | Web design and development studio, Larissa', description: 'Unfazed is a small web design and development studio in Larissa, Greece. We design and build every site from scratch, for one brand at a time.' },
-    work: { title: 'Work', description: 'Five live sites by Unfazed: a robotic car wash, an architecture studio, a wine office, an Italian restaurant and a study app.' },
+    work: { title: 'Work', description: 'Live sites by Unfazed: a robotic car wash, an architecture studio, a wine office, an Italian restaurant and a study app.' },
     services: { title: 'Services', description: 'Web design and development, visual identity, brand strategy and motion, by one small team in Larissa, Greece.' },
     studio: { title: 'Studio', description: 'Unfazed is a small team of designers and developers in Larissa, Greece. The people you meet are the people who do the work.' },
     contact: { title: 'Contact', description: 'Tell us about your project. We reply within one working day with next steps, timing and a first estimate.' },
@@ -110,7 +110,7 @@ export const en: Dict = {
   },
   footer: { place: 'Larissa, Greece', legal: 'Legal', nav: 'Footer', top: 'Back to top' },
   work: {
-    title: ['Five brands,', 'five corners.'],
+    title: ['Every brand', 'has its corner.'],
     intro: 'All of them are live. Open any project to see what the site does, then visit the real thing.',
   },
   project: { business: 'The business', does: 'What the site does', visit: 'Visit', scope: 'What we made', sector: 'Sector', next: 'Next corner', newTab: 'opens in a new tab' },

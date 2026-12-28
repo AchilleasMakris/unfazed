@@ -8,7 +8,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
-import { initScroll, resetScroll, startScroll, stopScroll } from './scroll';
+import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
 import { playEnter, playLeave } from './transition';
 
 export { onScroll, scrollState, scrollToTarget, stopScroll, startScroll } from './scroll';
@@ -82,6 +82,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   cleanup();
   if (scrollTop) resetScroll();
   initPage();
+  if (scrollTop) jumpToHash();
   const opening = transition ? playEnter() : Promise.resolve();
   document.documentElement.classList.remove('is-covered');
   await opening;
