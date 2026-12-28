@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { getDict, href, site, type Lang, type Meta } from '@/content';
+import { href, site, type Lang, type Meta } from '@/content';
+import { baseDict, getDict } from '@/content/load';
 import { Motion } from '@/motion/Motion';
 import { display, text } from './fonts';
 import '@/styles/index.css';
@@ -12,7 +13,7 @@ const flags = `(function(h){h.add('js');if(!matchMedia('(prefers-reduced-motion:
 export const viewport: Viewport = { themeColor: '#111318', colorScheme: 'dark light' };
 
 export function rootMetadata(lang: Lang): Metadata {
-  const { meta } = getDict(lang);
+  const { meta } = baseDict(lang);
   return {
     metadataBase: new URL(site.url),
     title: { default: meta.home.title, template: `%s | ${site.name}` },
@@ -37,8 +38,8 @@ export function pageMetadata(lang: Lang, path: string, meta: Meta, absolute = fa
   };
 }
 
-export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
-  const dict = getDict(lang);
+export async function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const dict = await getDict(lang);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',

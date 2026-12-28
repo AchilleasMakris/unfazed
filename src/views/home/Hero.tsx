@@ -7,7 +7,7 @@ import { Bend } from '@/bend/Bend';
 import type { Sculpture } from '@/bend/sculpture';
 import { ButtonLink } from '@/components/Button';
 import { Lines } from '@/components/Lines';
-import { href, projects, site, type Dict } from '@/content';
+import { href, inkOn, site, type Dict, type Project } from '@/content';
 import { prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
 
@@ -15,7 +15,7 @@ const HOLD = 5200; // how long each client keeps the corner, in ms
 const BLUE = '#8AA4FF';
 
 /** The window is the symbol. While nobody touches anything, the corner passes from client to client. */
-export function Hero({ dict }: { dict: Pick<Dict, 'lang' | 'hero' | 'nav'> }) {
+export function Hero({ dict, projects }: { dict: Pick<Dict, 'lang' | 'hero' | 'nav'>; projects: Pick<Project, 'slug' | 'client' | 'corner'>[] }) {
   const { lang, hero } = dict;
   const root = useRef<HTMLElement>(null);
 
@@ -31,9 +31,9 @@ export function Hero({ dict }: { dict: Pick<Dict, 'lang' | 'hero' | 'nav'> }) {
     let visible = true;
 
     const show = (i: number) => {
-      const p = i === 0 ? null : projects[i - 1];
-      sculpture?.repaint(p?.corner ?? BLUE);
-      const ink = p?.ink === 'light' ? 'var(--light)' : 'var(--night)';
+      const colour = i === 0 ? BLUE : projects[i - 1].corner;
+      sculpture?.repaint(colour);
+      const ink = inkOn(colour);
       gsap.delayedCall(0.55, () => {
         stage.style.setProperty('--corner-ink', ink);
         names.forEach((n, j) => n.classList.toggle('is-on', j === i));

@@ -8,26 +8,28 @@ import { pointOnBend, RADII } from '@/bend/geometry';
 import { TextLink } from '@/components/Button';
 import { CornerFrame } from '@/components/CornerFrame';
 import { SiteVideo } from '@/components/SiteVideo';
-import { href, projects, type Dict } from '@/content';
+import { href, inkOn, type Dict, type Project } from '@/content';
 import { ease, prefersReducedMotion, scrollToTarget } from '@/engine';
 import { usePage } from '@/engine/next';
 
-const LAST = projects.length - 1;
 const SMALL = 0.56; // size of a site that is not at the turn
 
-/** Each site rests at the turn for a while, then moves on. `x` runs from 0 to LAST. */
-const rest = (x: number) => {
-  const i = Math.min(Math.floor(x), LAST);
+type Site = Pick<Project, 'slug' | 'client' | 'corner' | 'focus' | 'cover' | 'video'> & { sector: string; summary: string };
+
+/** Each site rests at the turn for a while, then moves on. `x` runs from 0 to the last one. */
+const rest = (x: number, last: number) => {
+  const i = Math.min(Math.floor(x), last);
   const f = gsap.utils.clamp(0, 1, (x - i - 0.24) / 0.52);
-  return Math.min(LAST, i + f * f * (3 - 2 * f));
+  return Math.min(last, i + f * f * (3 - 2 * f));
 };
 
 /**
- * The signature. Five live sites ride the bend: in from the left, round the turn, out of the top,
+ * The signature. The live sites ride the bend: in from the left, round the turn, out of the top,
  * always upright, while the corner repaints for each client. Without motion it is a plain list.
  */
-export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
+export function WorkStage({ dict, projects }: { dict: Pick<Dict, 'lang' | 'stage'>; projects: Site[] }) {
   const { lang, stage } = dict;
+  const LAST = projects.length - 1;
   const root = useRef<HTMLElement>(null);
   const api = useRef<{ go: (i: number) => void; setPlaying: (on: boolean) => void } | null>(null);
   const [active, setActive] = useState(0);
@@ -39,7 +41,7 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
     const sticky = el.querySelector<HTMLElement>('.stage__sticky')!;
     const screens = [...el.querySelectorAll<HTMLElement>('.stage__screen')];
     const texts = [...el.querySelectorAll<HTMLElement>('.stage__text')];
-    const videos = screens.map((s) => s.querySelector('video')!);
+    const videos = screens.map((s) => s.querySelector('video'));
     const paint = el.querySelector<HTMLElement>('[data-bend-paint]')!;
     const outer = el.querySelector<HTMLElement>('.bend i:nth-of-type(1)')!;
     const inner = el.querySelector<HTMLElement>('.bend i:nth-of-type(5)')!;
@@ -65,7 +67,7 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
     };
 
     const place = () => {
-      const x = rest(state.x);
+      const x = rest(state.x, LAST);
       screens.forEach((s, i) => {
         const t = x - i; // below 0 it is still coming, above 0 it is leaving
         const p = pointOnBend(t * (t > 0 ? path.leave : path.come), path.cx, path.cy, path.r);
@@ -100,7 +102,7 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
           onComplete: () => { sticky.style.setProperty('--corner', p.corner); gsap.set(paint, { clipPath: 'inset(0% 100% 0% 0%)' }); },
         });
       }
-      sticky.style.setProperty('--corner-ink', p.ink === 'light' ? 'var(--light)' : 'var(--night)');
+      sticky.style.setProperty('--corner-ink', inkOn(p.corner));
       film();
     };
 
@@ -118,7 +120,7 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
       });
     };
 
-    const film = () => videos.forEach((v, j) => { if (j === current && inView && wantsVideo) v.play().catch(() => {}); else v.pause(); });
+    const film = () => videos.forEach((v, j) => { if (j === current && inView && wantsVideo) v?.play().catch(() => {}); else v?.pause(); });
 
     measure();
     place();
@@ -144,7 +146,7 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
     return () => {
       ro.disconnect(); view.kill(); sweep?.kill();
       el.removeEventListener('focusin', onFocus);
-      videos.forEach((v) => v.pause());
+      videos.forEach((v) => v?.pause());
       api.current = null;
     };
   });
@@ -156,19 +158,18 @@ export function WorkStage({ dict }: { dict: Pick<Dict, 'lang' | 'stage'> }) {
         <h2 className="stage__title display t-m">{stage.title}</h2>
         <ul className="stage__list">
           {projects.map((p) => {
-            const c = p.copy[lang];
             const url = href(lang, `/work/${p.slug}`);
             return (
               <li key={p.slug} className="stage__item">
                 <div className="stage__text">
                   <h3 className="display t-xl stage__name" data-part>{p.client}</h3>
-                  <p className="stage__sector" data-part>{c.sector}</p>
-                  <p className="stage__summary muted" data-part>{c.summary}</p>
+                  <p className="stage__sector" data-part>{p.sector}</p>
+                  <p className="stage__summary muted" data-part>{p.summary}</p>
                   <div data-part><TextLink href={url}>{stage.view}<span className="sr-only">: {p.client}</span></TextLink></div>
                 </div>
                 <Link className="stage__screen" href={url} tabIndex={-1} aria-hidden="true">
                   <CornerFrame corner={p.corner} reveal={false} className="stage__frame">
-                    <SiteVideo slug={p.slug} alt="" sizes="(max-width: 767px) 88vw, 54vw" play="manual" />
+                    <SiteVideo cover={p.cover} video={p.video} focus={p.focus} alt="" sizes="(max-width: 767px) 88vw, 54vw" play="manual" />
                   </CornerFrame>
                 </Link>
               </li>

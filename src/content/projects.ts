@@ -1,13 +1,18 @@
-import type { Project } from './types';
+// The projects that ship with the code. They are used until a Sanity project is connected, and
+// `npm run cms:seed` copies them into it.
+import type { Lang, Project, ProjectCopy } from './types';
 
-export const projects: readonly Project[] = [
+type Entry = Omit<Project, 'cover' | 'video' | 'gallery' | 'copy'> & {
+  copy: Record<Lang, ProjectCopy & { images: readonly [string, string, string] }>;
+};
+
+const entries: readonly Entry[] = [
   {
     slug: 'swish',
     client: 'Swish',
     url: 'https://www.swishwash.gr',
     domain: 'swishwash.gr',
     corner: '#23D5E8',
-    ink: 'night',
     focus: '30% 50%',
     copy: {
       en: {
@@ -56,7 +61,6 @@ export const projects: readonly Project[] = [
     url: 'https://marioschadoulos.gr',
     domain: 'marioschadoulos.gr',
     corner: '#C9A27B',
-    ink: 'night',
     copy: {
       en: {
         sector: 'Architecture and interiors',
@@ -102,7 +106,6 @@ export const projects: readonly Project[] = [
     url: 'https://alliewine.com',
     domain: 'alliewine.com',
     corner: '#8C1C3A',
-    ink: 'light',
     copy: {
       en: {
         sector: 'Wine purchasing and oenology',
@@ -150,7 +153,6 @@ export const projects: readonly Project[] = [
     url: 'https://nona.organizationzed.com',
     domain: 'nona.organizationzed.com',
     corner: '#EE4338',
-    ink: 'night',
     focus: '25% 50%',
     copy: {
       en: {
@@ -197,7 +199,6 @@ export const projects: readonly Project[] = [
     url: 'https://www.study-saga.com',
     domain: 'study-saga.com',
     corner: '#8B6CFF',
-    ink: 'night',
     copy: {
       en: {
         sector: 'Study app',
@@ -241,5 +242,17 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
-export const nextProject = (slug: string) => projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];
+// Every picture is a 2400 by 1550 capture, apart from one tall detail.
+const sizeOf = (slug: string, i: number) => (slug === 'nonna-rossa' && i === 2 ? { width: 1160, height: 1500 } : { width: 2400, height: 1550 });
+
+export const localProjects: readonly Project[] = entries.map(({ copy, ...p }) => ({
+  ...p,
+  cover: `/work/${p.slug}/cover.jpg`,
+  video: `/work/${p.slug}/loop.mp4`,
+  gallery: copy.en.images.map((en, i) => ({ src: `/work/${p.slug}/${i + 1}.jpg`, alt: { en, el: copy.el.images[i] }, ...sizeOf(p.slug, i) })),
+  copy: { en: withoutImages(copy.en), el: withoutImages(copy.el) },
+}));
+
+function withoutImages({ sector, title, summary, scope, business, does }: ProjectCopy): ProjectCopy {
+  return { sector, title, summary, scope, business, does };
+}

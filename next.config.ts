@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85],
+    // Pictures that were uploaded in the CMS.
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
     deviceSizes: [390, 640, 828, 1080, 1440, 1920, 2560],
   },
 };

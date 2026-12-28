@@ -5,7 +5,8 @@ import { usePage } from '@/engine/next';
 import { prefersReducedMotion } from '@/engine';
 
 type Props = {
-  slug: string;
+  cover: string;
+  video?: string;
   alt: string;
   sizes: string;
   focus?: string;
@@ -15,7 +16,7 @@ type Props = {
 };
 
 /** A recording of the live site over its first frame. The picture is always there, the film is extra. */
-export function SiteVideo({ slug, alt, sizes, focus, eager, play = 'view' }: Props) {
+export function SiteVideo({ cover, video: film, alt, sizes, focus, eager, play = 'view' }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
   usePage(() => {
@@ -34,8 +35,8 @@ export function SiteVideo({ slug, alt, sizes, focus, eager, play = 'view' }: Pro
   const style = focus ? { objectPosition: focus } : undefined;
   return (
     <div className="sitevideo">
-      <Image src={`/work/${slug}/cover.jpg`} alt={alt} fill sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} style={style} />
-      <video ref={ref} src={`/work/${slug}/loop.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} style={style} />
+      <Image src={cover} alt={alt} fill sizes={sizes} quality={85} loading={eager ? 'eager' : 'lazy'} style={style} />
+      {film && <video ref={ref} src={film} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} style={style} />}
     </div>
   );
 }

@@ -26,16 +26,21 @@ export type Stage = {
   open?: boolean;
 };
 
+export type Picture = { src: string; alt: Record<Lang, string>; width: number; height: number };
+
 export type Project = {
   slug: string;
   client: string;
   url: string;
   domain: string;
-  /** What fills the corner, and the text colour that is readable on it. */
+  /** What fills the corner. The text colour on it is worked out from this. */
   corner: string;
-  ink: 'night' | 'light';
-  /** Position in the picture that must stay visible when it is cropped. */
+  /** Position in the cover that must stay visible when it is cropped, e.g. "30% 50%". */
   focus?: string;
+  cover: string;
+  /** A short silent recording of the live site. */
+  video?: string;
+  gallery: readonly Picture[];
   copy: Record<Lang, ProjectCopy>;
 };
 
@@ -46,7 +51,6 @@ export type ProjectCopy = {
   scope: string;
   business: string;
   does: readonly string[];
-  images: readonly [string, string, string];
 };
 
 export type Dict = {
