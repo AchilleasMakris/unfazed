@@ -26,7 +26,7 @@ export function NextProject({ project }: { project: Project }) {
       const way = smooth(clamp(progress / 0.86)), scale = small + (1 - small) * way;
       site.style.transform = way < 1 ? `translate3d(0, ${(from * (1 - way)).toFixed(1)}px, 0) scale(${scale.toFixed(4)})` : '';
       site.style.borderRadius = way < 1 ? `${((round * (1 - way)) / scale).toFixed(1)}px` : '';
-      words.style.transform = `translate3d(0, ${(-from * 0.3 * way).toFixed(1)}px, 0)`;
+      words.style.transform = `translate3d(0, ${(-from * way).toFixed(1)}px, 0)`; // the website pushes them out
       el.classList.toggle('is-open', way > 0.9);
     };
     const scroll = ScrollTrigger.create({

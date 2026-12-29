@@ -11,7 +11,7 @@ export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsP
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; centred?: boolean | null; glass?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; colour?: string | null;
+  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; arrange?: string | null; colour?: string | null;
 };
 
 export type CmsSettings = {
@@ -47,7 +47,7 @@ const toPictures = (pictures: CmsPicture[] | null | undefined, alt: string) => l
 export function toLook(spot?: Hotspot | null): Look | undefined {
   const { x, y, width, height } = spot ?? {};
   if (![x, y, width, height].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) return;
-  const zoom = Math.min(1.6, 1 / Math.max(width!, height!, 0.1));
+  const zoom = Math.min(2.2, 1 / Math.max(width!, height!, 0.1));
   return zoom > 1.01 ? [Math.round(x! * 1000) / 10, Math.round(y! * 1000) / 10, Math.round(zoom * 100) / 100] : undefined;
 }
 
@@ -57,7 +57,7 @@ const toParts = (parts: CmsPart[] | null | undefined, alt: string) => list(parts
   return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined, look: toLook(p.picture?.hotspot) }] : [];
 });
 
-const toColour = (value: unknown) => (/^#[0-9a-f]{6}$/i.test(text(value) ?? '') ? text(value) : undefined);
+const toColour = (value: unknown) => (/^#[0-9a-f]{6}$/i.test(text(value) ?? '') ? text(value)!.toLowerCase() : undefined);
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
@@ -106,6 +106,7 @@ export function toProject(p: CmsProject | null): Project | null {
     colours: (Array.isArray(p.colours) ? p.colours : []).flatMap((c) => toColour(c) ?? []).slice(0, 3),
     typefaces: text(p.typefaces),
     gallery: toPictures(p.gallery, client),
+    arrange: p.arrange === 'row' || p.arrange === 'full' ? p.arrange : undefined,
     colour: toColour(p.colour),
   };
 }

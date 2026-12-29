@@ -7,7 +7,7 @@ import { pageMetadata } from '../../RootShell';
 
 export async function generateMetadata(): Promise<Metadata> {
   const clients = [...new Set((await getProjects()).map((p) => p.client))].slice(0, 5);
-  return pageMetadata('/work', { title: 'Work', description: `Live sites by Unfazed, a web design studio in Larissa: ${clients.join(', ')}.` });
+  return pageMetadata('/work', { title: 'Website projects', description: `Websites by Unfazed, a web design studio in Larissa: ${clients.join(', ')}.` });
 }
 
 export default async function Work() {

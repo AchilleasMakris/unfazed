@@ -5,7 +5,7 @@ import { site } from '@/content';
 import { getSettings } from '@/content/load';
 import { pageMetadata } from '../../RootShell';
 
-export const metadata = pageMetadata('/contact', { title: 'Contact', description: 'Tell us about your project. We reply within one working day with next steps, timing and a first estimate.' });
+export const metadata = pageMetadata('/contact', { title: 'Contact us in Larissa, Greece', description: 'Tell us about your project. We reply within one working day with next steps, timing and a first estimate.' });
 
 export default async function Contact() {
   const { slots } = await getSettings();
@@ -18,7 +18,7 @@ export default async function Contact() {
         <Drawing />
       </div>
       <dl className="contact__facts t-body-l mount-block">
-        {([['Email', email], ['Studio', site.place], ['Availability', slots]] as const).map(([name, value]) => (
+        {([['Email', email], ['Studio', site.place], ['Languages', <><span lang="el">Ελληνικά</span>, English</>], ['Availability', slots]] as const).map(([name, value]) => (
           <div key={name}><dt className="c-muted">{name}</dt><dd>{value}</dd></div>
         ))}
       </dl>

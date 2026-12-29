@@ -17,6 +17,7 @@ test('every picture and film that the code names is there', () => {
 test('every picture and film of the projects is there, and every file belongs to one', () => {
   const used = new Set(JSON.stringify(localProjects).match(/\/work\/[\w/-]+\.\w+/g));
   assert.ok(used.size > 50, 'the search finds them');
+  localProjects.forEach(({ slug }) => used.add(`/work/${slug}/share.jpg`)); // for shared links
   used.forEach(there);
   assert.deepEqual(files('public/work').map((f) => f.replace(/^public/, '')).filter((f) => !f.includes('/.') && !used.has(f)), []);
 });

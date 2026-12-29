@@ -2,7 +2,7 @@ import type { PortableTextBlock } from 'next-sanity';
 
 export type Picture = { src: string; alt: string; width: number; height: number };
 
-/** What the camera moves to in a picture: a point in percent from the left and the top, and how much closer it comes. */
+/** What the camera moves to in a picture: a point in percent from the left and the top, and how much closer it comes. No word may be cut where it stops. */
 export type Look = readonly [x: number, y: number, zoom: number];
 
 /** One sentence about a website, and the part of the website that it is about. */
@@ -43,8 +43,10 @@ export type Project = {
   colours: readonly string[];
   /** The names of its typefaces, like "Commissioner". */
   typefaces?: string;
-  /** Details of the design, enlarged. */
+  /** Details of the design, enlarged, or photos of the client. */
   gallery: readonly Picture[];
+  /** How they stand: upright side by side, or the first one across the whole window. Otherwise a wide one above two others. */
+  arrange?: 'row' | 'full';
   /** The colour that leads the page transition into this project. */
   colour?: string;
 };

@@ -15,7 +15,8 @@ export function Name({ text }: { text: string }) {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
     const letters = [...el.children] as HTMLElement[];
-    if (!document.querySelector('.finale')) gsap.from(letters, { yPercent: 110, duration: 1.3, stagger: 0.06, ease: 'spring', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
+    const back = document.documentElement.classList.contains('is-back'); // it is there already
+    if (!back && !document.querySelector('.finale')) gsap.from(letters, { yPercent: 110, duration: 1.3, stagger: 0.06, ease: 'spring', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
 
     if (!canHover()) return;
     const glyphs = letters.map((l) => l.firstElementChild as HTMLElement);

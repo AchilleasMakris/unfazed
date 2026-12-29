@@ -1,5 +1,6 @@
 'use client';
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ButtonFace } from '@/components/Button';
 import { Drawing } from '@/components/Drawing';
@@ -90,6 +91,13 @@ export function Form() {
         if (seconds.current) seconds.current.value = String(Math.round((performance.now() - opened.current) / 1000));
       }}
     >
+      {way && (
+        <div className="form__pace t-label">
+          <span><span className="c-muted">Your pace:</span> {way.name}, {way.time.toLowerCase()}</span>
+          {!sent && <button type="button" onClick={() => { setDropped(true); form.current?.querySelector<HTMLElement>('[name="name"]')?.focus(); }}>Remove<span className="sr-only"> this pace</span></button>}
+          <input type="hidden" name="pace" value={`${way.name}, ${way.time.toLowerCase()}`} />
+        </div>
+      )}
       <div className="form__pair">
         <label className="field"><span className="t-label c-muted">Your name *</span><input {...props('name')} type="text" autoComplete="name" maxLength={120} placeholder="Jane Doe" />{error('name')}</label>
         <label className="field"><span className="t-label c-muted">Email *</span><input {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="jane@brand.com" />{error('email')}</label>
@@ -101,13 +109,6 @@ export function Form() {
           {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
         </div>
       </fieldset>
-      {way && (
-        <div className="form__pace t-label">
-          <span><span className="c-muted">Your pace:</span> {way.name}, {way.time.toLowerCase()}</span>
-          {!sent && <button type="button" onClick={() => { setDropped(true); form.current?.querySelector<HTMLElement>('[name="message"]')?.focus(); }}>Remove<span className="sr-only"> this pace</span></button>}
-          <input type="hidden" name="pace" value={`${way.name}, ${way.time.toLowerCase()}`} />
-        </div>
-      )}
       <label className="field"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
       <div className="form__trap" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <input ref={seconds} type="hidden" name="seconds" />
@@ -116,7 +117,7 @@ export function Form() {
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : 'Send brief'}</ButtonFace>
         </button>
-        {!sent && <p className="t-label c-muted">We reply within one working day</p>}
+        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="ink-link" href="/legal#privacy">Privacy policy</Link></p>}
         <Drawing />
       </div>
       <div role="status">

@@ -2,7 +2,7 @@ import type { Settings } from './types';
 
 /** What shows until a Sanity project is connected. */
 export const localSettings: Settings = {
-  availability: 'Open for new work in Q1 2027',
+  availability: 'Q1 2027',
   slots: '2 slots open, Q1 2027',
   launched: '5+',
   questions: [

@@ -77,7 +77,7 @@ export function Method() {
     });
 
     media.add('(max-width: 1199.98px) and (min-height: 520.02px), (max-aspect-ratio: 1/1)', () => {
-      follow(drawing().pause(), { trigger: '.method__steps', start: 'top 80%', endTrigger: items[DRAWN - 1] ?? el, end: 'bottom 88%' });
+      follow(drawing().pause(), { trigger: '.method__figure', start: 'top 85%', endTrigger: items[DRAWN - 1] ?? el, end: 'bottom 88%' });
     });
     // On a phone on its side there is no room for both, so the drawing is ready when it is in the middle.
     media.add('(max-width: 1199.98px) and (max-height: 520px) and (min-aspect-ratio: 1/1)', () => {

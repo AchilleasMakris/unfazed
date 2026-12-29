@@ -24,10 +24,23 @@ export function Pace() {
         way.style.setProperty('--run', clamp(progress * 1.7).toFixed(4));
         way.style.setProperty('--turn', clamp((progress - 0.5) * 2).toFixed(4)); // only the blue lane has a corner
       };
-      const [start, end] = way.matches('.way--on') ? ['top 92%', 'top 64%'] : ['top 88%', 'top 46%'];
+      const [start, end] = way.matches('.way--on') ? ['top 100%', 'top 74%'] : ['top 88%', 'top 46%']; // the corner is ready while the title is still there
       ScrollTrigger.create({ trigger: way, start, end, onUpdate: draw, onRefresh: draw });
     });
-    return () => items.forEach((way) => { way.style.removeProperty('--run'); way.style.removeProperty('--turn'); });
+    // The others step back when someone points at one, not when one passes under the pointer.
+    const list = el.querySelector('.pace__ways')!;
+    const point = (e: Event) => { if ((e as PointerEvent).pointerType === 'mouse' && !ScrollTrigger.isScrolling()) list.classList.add('is-pointed'); };
+    const leave = () => list.classList.remove('is-pointed');
+    list.addEventListener('pointermove', point);
+    list.addEventListener('pointerleave', leave);
+    ScrollTrigger.addEventListener('scrollStart', leave);
+    return () => {
+      list.removeEventListener('pointermove', point);
+      list.removeEventListener('pointerleave', leave);
+      ScrollTrigger.removeEventListener('scrollStart', leave);
+      leave();
+      items.forEach((way) => { way.style.removeProperty('--run'); way.style.removeProperty('--turn'); });
+    };
   });
 
   return (
@@ -45,7 +58,7 @@ export function Pace() {
             <span className="way__rails" aria-hidden="true"><i /><i /><i /></span>
             <p className="way__name t-h5">{name}</p>
             <div className="way__text"><h3 className="t-h5">{title}</h3><p className="t-body">{text}</p></div>
-            <div className="way__bar"><p className="t-body-l">{time}</p><Button href={`/contact?pace=${id}`} tone={weeks ? 'light' : 'dark'}>Enquire</Button></div>
+            <div className="way__bar"><p className="t-body-l">{time}</p><Button href={`/contact?pace=${id}`} tone={weeks ? 'light' : 'dark'}>Enquire<span className="sr-only"> about {name}</span></Button></div>
           </li>
         ))}
       </ul>

@@ -9,7 +9,7 @@ export const projectsQuery = defineQuery(`[
 ]{
   "slug": slug.current, title, client, url, tags, year, "cover": cover{ ${picture} }, "screen": screen{ ${picture} }, "phone": phone{ ${picture} }, centred, glass, "film": film.asset->url, summary, services, duration, body,
   "parts": parts[]{ text, "picture": picture{ ${picture}, hotspot }, "phone": phone{ ${picture} } }, colours, typefaces,
-  "gallery": gallery[]{ ${picture} }, colour
+  "gallery": gallery[]{ ${picture} }, arrange, colour
 }`);
 
 export const settingsQuery = defineQuery(`*[_id == "settings"][0]{ availability, slots, launched, questions[]{ question, answer } }`);

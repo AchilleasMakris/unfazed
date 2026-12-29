@@ -14,6 +14,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const leaving = useRef(false);
   const popped = useRef(false);
   const to = useRef('');
+  const below = useRef(false); // the link stood in the footer, below the page
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { boot(setup); }, []);
@@ -39,6 +40,7 @@ export function Engine({ setup }: { setup?: () => void }) {
       to.current = href; // someone who changes their mind while the page leaves gets the last one
       if (leaving.current) { router.prefetch(href); return; }
       leaving.current = true;
+      below.current = !!a.closest('.footer');
       router.prefetch(href);
       document.getElementById('curtain')?.style.setProperty('--corner', a.dataset.corner || 'var(--blue)');
       document.dispatchEvent(new Event('unfazed:navigate'));
@@ -71,6 +73,8 @@ export function Engine({ setup }: { setup?: () => void }) {
     popped.current = false;
     leaving.current = false;
     enter({ transition: !back, scrollTop: !back });
+    if (below.current && !back) document.getElementById('main')?.focus({ preventScroll: true }); // the keyboard starts at the top too
+    below.current = false;
   }, [pathname]);
 
   return null;

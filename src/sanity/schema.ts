@@ -52,7 +52,7 @@ const project = defineType({
         type: 'object', name: 'part',
         fields: [
           defineField({ name: 'text', title: 'Sentence', type: 'text', rows: 2, description: 'One or two short sentences, up to about 150 letters.', validation: (r) => [r.required(), r.max(190).warning('A long text may not fit on small phones.')] }),
-          defineField({ name: 'picture', title: 'That part on a computer', type: 'image', options: { ...photos, hotspot: true }, fields: [alt], description: 'A screenshot of 2400 by 1550 pixels. Press the crop button and put the circle on the place the sentence is about: the camera moves there. The smaller the circle, the closer it gets.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
+          defineField({ name: 'picture', title: 'That part on a computer', type: 'image', options: { ...photos, hotspot: true }, fields: [alt], description: 'A screenshot of 2400 by 1550 pixels. Press the crop button and put the circle on the place the sentence is about: the camera moves there. The smaller the circle, the closer it gets. Make sure the circle cuts no words. Only the circle counts, the crop frame is not used.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
           defineField({ name: 'phone', title: 'The same part on a phone', type: 'image', options: photos, fields: [alt], description: 'Optional. A screenshot of 1080 by 2337 pixels, standing up. Visitors on a phone see this one.' }),
         ],
         preview: { select: { title: 'text', media: 'picture' } },
@@ -64,7 +64,16 @@ const project = defineType({
     defineField({ name: 'centred', title: 'The first view is built around its middle', type: 'boolean', group: 'media', description: 'Switch it on when the headline of the website stands in the middle. A narrow window then cuts both sides, otherwise mostly the right one.', initialValue: false }),
     defineField({ name: 'glass', title: 'The laptop screen in the cover', type: 'string', group: 'media', description: 'Optional, for a cover that shows this website on a laptop. The project page then opens with the website and pulls back until it stands on that laptop. Eight numbers: the corners of the laptop screen from the top left, clockwise, each as left and top in percent of the photo. Example: 28.3, 27.4, 71.2, 27.4, 71, 63.5, 28.6, 63.3. Leave it empty and the website stands on the colour of the project.', validation: (r) => r.custom((value) => !value || !!toGlass(value) || 'Eight numbers from 0 to 100 with commas between them. Start at the top left corner and go clockwise.') }),
     defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, 1280 by 800, under 3 MB. It plays on the project page and in the list of projects.' }),
-    defineField({ name: 'gallery', title: 'Details', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'Optional. Small places of the website, enlarged: its headline, a drawing, a button. The first one is large, the others stand two by two. Three look best. Use 2400 by 1550 pixels.' }),
+    defineField({ name: 'gallery', title: 'Details and photos', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'Optional. Small places of the website, enlarged, or photos of the client. Choose below how they stand.' }),
+    defineField({
+      name: 'arrange', title: 'How they stand', type: 'string', group: 'media', initialValue: 'wide',
+      description: 'Take another one than the projects next to this one, so that no two after each other look the same.',
+      options: { layout: 'radio', list: [
+        { title: 'A wide one above two others. The first 2400 by 1170, the others 1600 by 1033', value: 'wide' },
+        { title: 'Upright, side by side. Three or four of 1080 by 1440', value: 'row' },
+        { title: 'The first one across the whole window, two others below. The first 2400 by 1350', value: 'full' },
+      ] },
+    }),
     defineField({ name: 'colours', title: 'Colours of the website', type: 'array', group: 'media', of: [defineArrayMember({ type: 'string', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, colourCode) })], description: 'Optional. Three colour codes like #081B26: the ground first, then two others. Our symbol is drawn with them, and its corner takes the transition colour.', validation: (r) => r.max(3) }),
     defineField({ name: 'typefaces', title: 'Typefaces of the website', type: 'string', group: 'media', description: 'Optional. Their names, like “Noto Serif Display, Commissioner”.' }),
   ],

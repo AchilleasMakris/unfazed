@@ -9,7 +9,7 @@ import { ServiceArt } from '@/sections/ServiceArt';
 import { Sheets } from '@/sections/Sheets';
 import { pageMetadata } from '../../RootShell';
 
-export const metadata = pageMetadata('/services', { title: 'Services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
+export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
 
 const GROUNDS = ['on-blue', 'on-light', 'service--surface', 'service--night'];
 

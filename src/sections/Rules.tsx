@@ -42,7 +42,9 @@ export function Rules() {
     const flow = (scroll: number) => {
       if (still) return run?.(Infinity);
       const above = Math.max(0, top - scroll) + end; // of the lanes, between the top of the window and the symbol
-      run?.(scroll + innerHeight * 0.62 - top, parts.slice(0, 2).map(({ scrollTrigger }) => (scrollTrigger!.progress > 0 ? (1 - scrollTrigger!.progress) * above : undefined)));
+      // Counted here, because on a jump upwards the triggers of the rules still have their old progress.
+      const read = parts.slice(0, 2).map(({ scrollTrigger: { start, end: ready } = { start: 0, end: 1 } }) => gsap.utils.clamp(0, 1, (scroll - start) / (ready - start)));
+      run?.(scroll + innerHeight * 0.62 - top, read.map((done) => (done > 0 ? (1 - done) * above : undefined)));
     };
     ScrollTrigger.create({
       trigger: photo, start: 'top bottom', endTrigger: el, end: 'bottom top', onUpdate: (self) => flow(self.scroll()),

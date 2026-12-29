@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getProject((await params).slug);
   if (!found) return { title: 'Page not found' };
   const { slug, client, title, summary, cover } = found.project;
-  // Pictures from the CMS are cut to the size that shared links use.
+  // Shared links use a small piece of the cover: Sanity cuts it, and the projects in the code have one ready.
   const image = cover.src.startsWith('http')
     ? { url: `${cover.src.split('?')[0]}?w=1200&h=630&fit=crop&fm=jpg&q=80`, width: 1200, height: 630, alt: cover.alt }
-    : { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt };
+    : { url: `/work/${slug}/share.jpg`, width: 1200, height: 630, alt: cover.alt };
   return pageMetadata(`/work/${slug}`, { title: `${client}: ${title}`, description: summary }, image);
 }
 

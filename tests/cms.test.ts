@@ -143,14 +143,19 @@ test('optional fields can be empty', () => {
   });
 });
 
+test('the way the pictures stand is one that the page knows', () => {
+  assert.equal(toProject({ ...good, arrange: 'row' })?.arrange, 'row');
+  for (const arrange of ['wide', 'circle', '', null, undefined]) assert.equal(toProject({ ...good, arrange })?.arrange, undefined);
+});
+
 test('a colour that is not a colour code is ignored', () => {
-  assert.equal(toProject({ ...good, colour: '#23D5E8' })?.colour, '#23D5E8');
+  assert.equal(toProject({ ...good, colour: '#23D5E8' })?.colour, '#23d5e8');
   for (const colour of ['red', '#fff', '#23D5E8;', 'url(x)', '', null]) assert.equal(toProject({ ...good, colour })?.colour, undefined, String(colour));
 });
 
 test('the circle on a picture becomes the place the camera moves to', () => {
   assert.deepEqual(toLook({ x: 0.22, y: 0.455, width: 0.625, height: 0.4 }), [22, 45.5, 1.6]);
-  assert.deepEqual(toLook({ x: 0.5, y: 0.5, width: 0.01, height: 0.01 }), [50, 50, 1.6], 'never closer than that');
+  assert.deepEqual(toLook({ x: 0.5, y: 0.5, width: 0.01, height: 0.01 }), [50, 50, 2.2], 'never closer than that');
   for (const still of [null, undefined, {}, { x: 0.5, y: 0.5, width: 1, height: 1 }, { x: 2, y: 0, width: 0.5, height: 0.5 }]) assert.equal(toLook(still), undefined);
 });
 

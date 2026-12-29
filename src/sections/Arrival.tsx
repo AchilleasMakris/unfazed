@@ -42,10 +42,12 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       W = stage.clientWidth;
       H = stage.clientHeight;
       // At the start the website fills the window. Its size and place come from the styles. Only its
-      // first view arrives on the laptop, so what goes on below that is cut off on the way.
-      site.style.transform = site.style.height = '';
+      // first view arrives on the laptop, so what goes on below that is cut off on the way. The styles
+      // lift it by a part of its own height, which changes then, so from here on the lift is in pixels.
+      site.style.transform = site.style.height = site.style.translate = '';
       const box = site.getBoundingClientRect(), edge = stage.getBoundingClientRect();
       [bw, bh, bx, by] = [box.width, (box.height * parseFloat(getComputedStyle(site).getPropertyValue('--view'))) / 100, box.left - edge.left, box.top - edge.top];
+      site.style.translate = `${bx - site.offsetLeft}px ${by - site.offsetTop}px`;
       open = Math.max(bh, H - by);
       more = Math.min(box.height - bh, bh * 0.7);
       const tall = upright.matches && !!phone, ratio = bw / bh;
@@ -91,7 +93,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
     ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: (self) => place(self.progress), onRefresh: (self) => { measure(); place(self.progress); } });
     if (!upright.matches) curlAway(stage, el, 'left'); // the text is on the right, and on a phone it fills the width
     return () => {
-      site.style.transform = site.style.height = image.style.transform = '';
+      site.style.transform = site.style.height = site.style.translate = image.style.transform = '';
       site.style.removeProperty('--off');
       photo?.removeAttribute('style');
     };

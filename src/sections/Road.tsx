@@ -19,7 +19,20 @@ import { usePage } from '@/engine/next';
 const FIRST = { box: '0 0 640 416', lanes: ['M640 58H420A150 150 0 0 0 270 208V640', 'M640 104H420A104 104 0 0 0 316 208V640'] };
 const BEND = { box: '0 0 400 416', lanes: ['M328 0V232A150 150 0 0 1 178 382H-60', 'M282 0V232A104 104 0 0 1 178 336H-60'] };
 
+// On a phone the windows are as wide as the page, so the lanes leave one at the right, turn twice
+// below its words and come into the next one at the left.
+const TURNS = { box: '0 0 358 130', lanes: ['M331-360V-15A62 62 0 0 1 269 47H89A42 42 0 0 0 47 89V130', 'M311-360V-15A42 42 0 0 1 269 27H89A62 62 0 0 0 27 89V130'] };
+
 const PHONE = '(max-width: 809.98px)';
+
+function Lanes({ className, box, lanes, colour }: { className: string; box: string; lanes: string[]; colour?: string }) {
+  return (
+    <svg className={className} viewBox={box} preserveAspectRatio="xMinYMin slice" style={{ '--colour': colour } as CSSProperties} aria-hidden="true" focusable="false">
+      {lanes.map((d) => <path key={d} className="road__lane" d={d} />)}
+      {lanes.map((d) => <path key={d} className="road__drawn" d={d} pathLength={1} strokeDasharray="1.01 2" />)}
+    </svg>
+  );
+}
 
 function Site({ project: { screen, phone, cover }, eager }: { project: Project; eager: boolean }) {
   const sized = ({ src, alt, width, height }: Picture, sizes: string) => getImageProps({ src, alt, width, height, quality: 85, sizes, loading: eager ? 'eager' : 'lazy', fetchPriority: eager ? 'high' : undefined }).props;
@@ -43,14 +56,11 @@ export function Road({ projects }: { projects: readonly Project[] }) {
     if (!el || prefersReducedMotion()) return;
     const stops = [...el.querySelectorAll<HTMLElement>('.stop')], phone = matchMedia(PHONE);
 
-    stops.forEach((stop, i) => {
-      const lanes = stop.querySelectorAll('.road__drawn');
-      if (i) gsap.fromTo(lanes, UNDRAWN, { ...DRAWN, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: lanes[0].closest('svg')!, start: 'top 82%', end: 'bottom 62%', scrub: true } });
-      else gsap.fromTo(lanes, UNDRAWN, { ...DRAWN, duration: 1.5, ease: 'soft', stagger: 0.12, delay: 0.35 });
-      const down = stop.querySelectorAll('.road__down i');
-      if (down.length) gsap.fromTo(down, { scaleY: 0 }, { scaleY: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: down[0].parentElement, start: 'top 82%', end: 'bottom 62%', scrub: true } });
+    // The first stretch draws itself when the page opens, see pages.css. The others follow the scroll.
+    el.querySelectorAll('.stop:not(:first-child) .road__lanes, .road__down').forEach((svg) => {
+      gsap.fromTo(svg.querySelectorAll('.road__drawn'), UNDRAWN, { ...DRAWN, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: svg, start: svg.matches('.road__down') ? 'top 125%' : 'top 82%', end: 'bottom 62%', scrub: true } });
     });
-    if (isCalm()) return;
+    if (isCalm()) { el.dataset.calm = ''; return () => { delete el.dataset.calm; }; } // no films, so nothing to stop
 
     const alive = stops.map((stop) => {
       const film = stop.querySelector('video'), site = stop.querySelector('img')!, view = stop.querySelector<HTMLElement>('.stop__view')!;
@@ -59,7 +69,7 @@ export function Road({ projects }: { projects: readonly Project[] }) {
         if (!on || stopped.current) return;
         if (phone.matches || !film) {
           const rest = site.offsetHeight - view.offsetHeight;
-          if (rest > 40) gsap.to(site, { y: -rest, duration: 4.5, ease: 'sine.inOut', overwrite: true });
+          if (rest > 40) gsap.to(site, { y: -rest, duration: 4.5, delay: 1.2, ease: 'sine.inOut', repeat: 1, yoyo: true, repeatDelay: 1, overwrite: true }); // down the page, and back to its headline
           return;
         }
         film.currentTime = 0;
@@ -94,15 +104,12 @@ export function Road({ projects }: { projects: readonly Project[] }) {
   return (
     <ul ref={root} className={`road${still ? ' is-still' : ''}`}>
       {projects.map((project, i) => {
-        const { slug, client, title, tags, year, colour, film, centred, screen } = project, { box, lanes } = i ? BEND : FIRST;
+        const { slug, client, title, tags, year, colour, film, centred, screen } = project;
         return (
           <li key={slug} className="stop" style={{ '--colour': colour } as CSSProperties}>
-            <svg className="road__lanes" viewBox={box} aria-hidden="true" focusable="false">
-              {lanes.map((d) => <path key={d} className="road__lane" d={d} />)}
-              {lanes.map((d) => <path key={d} className="road__drawn" d={d} pathLength={1} strokeDasharray="1.01 2" />)}
-            </svg>
+            <Lanes className="road__lanes" {...(i ? BEND : FIRST)} />
             <Link className="stop__link" href={`/work/${slug}`} data-corner={colour} data-site={screen && JSON.stringify(screenSources(project))}>
-              <div className="stop__view" data-open={i ? '' : undefined}>
+              <div className="stop__view" data-open={i ? '' : undefined} data-at="0.04">
                 <Site project={project} eager={i === 0} />
                 {film && <video className="stop__film" style={centred ? { objectPosition: '50% 0' } : undefined} src={film} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />}
               </div>
@@ -117,7 +124,7 @@ export function Road({ projects }: { projects: readonly Project[] }) {
                 <svg viewBox="0 0 12 12" width="14" height="14" fill="currentColor" aria-hidden="true"><path d={still ? 'M3 1.2l7.2 4.8L3 10.8z' : 'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z'} /></svg>
               </button>
             )}
-            {i < projects.length - 1 && <span className="road__down" style={{ '--colour': projects[i + 1].colour } as CSSProperties} aria-hidden="true"><i /><i /></span>}
+            {i < projects.length - 1 && <Lanes className="road__down" {...TURNS} colour={projects[i + 1].colour} />}
           </li>
         );
       })}
