@@ -6,7 +6,7 @@ import { CORNER, INNER, OUTER } from '@/components/symbol';
 
 const INPUTS = [90, 190, 290, 390, 490, 590, 690];
 const BENDS = [40, 95, 150, 205, 260, 315, 370, 425, 480];
-const SCREENS = ['/work/allie-wine-office/2.jpg', '/work/nonna-rossa/1.jpg', '/work/swish/1.jpg'];
+const SCREENS = ['/work/allie-wine-office/part-2.jpg', '/work/nonna-rossa/part-2.jpg', '/work/swish/part-3.jpg'];
 
 const canvas = { viewBox: '0 0 800 800', preserveAspectRatio: 'xMidYMid slice', focusable: false } as const;
 const order = (i: number) => ({ '--i': i }) as CSSProperties;

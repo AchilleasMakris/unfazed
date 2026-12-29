@@ -269,6 +269,8 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .motion .contact__side { position: static; }
   .form__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; }
   .form__end .drawing { display: block; grid-area: 1 / 2 / span 2; }
+  .form__end--sent { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .form__end--sent .drawing { grid-area: auto; width: 9rem; margin: 0; }
   .contact h1 { width: auto; }
   .contact__side .drawing { display: none; }
   .contact__facts { justify-self: stretch; width: auto; padding: 0; }
