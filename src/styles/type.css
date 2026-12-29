@@ -1,8 +1,13 @@
+/* Until the title font is there, a font of the device stands in with the same widths and heights, so
+   that no title breaks into other lines when it arrives. */
+@font-face { font-family: 'Wide stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 900; size-adjust: 138%; ascent-override: 72.5%; descent-override: 21.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Wide stand-in Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 900; size-adjust: 150%; ascent-override: 66.7%; descent-override: 20%; line-gap-override: 0%; }
+
 /* Titles are TikTok Sans wide, everything else is Inter Tight. Titles grow with the window. */
 :is([class^='t-'], [class*=' t-']) { font-family: var(--font-sans), sans-serif; font-weight: 600; }
 
 :is(.t-display, .t-hero, .t-h1, .t-h2, .t-h3, .t-h4, .t-name) {
-  font-family: var(--font-wide), 'Arial Black', sans-serif;
+  font-family: var(--font-wide), 'Wide stand-in', 'Wide stand-in Android', 'Arial Black', sans-serif;
   font-weight: 900;
   letter-spacing: -0.02em;
 }
