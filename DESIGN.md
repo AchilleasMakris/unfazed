@@ -28,20 +28,40 @@ Large section titles end in a coloured full stop or question mark.
 
 ## Sizes
 
-Content is at most 1440 wide with 40, 24 or 16 pixels at the sides. Panels run up to 12 pixels from the
-edge and have corners of 24. Layouts change at 1200 and 810 pixels. Titles grow with the window.
+Everything is in rem. Up to a window of 1440 the content is 1440 wide with 40, 24 or 16 pixels at the
+sides, and on larger windows the whole layout grows with it. Layouts change at 1200 and 810 pixels, on
+windows that stand up, and on phones that lie on their side.
+
+## Scenes
+
+Four scenes hold the page while the visitor scrolls. All are `position: sticky`, so the browser does the
+holding, and each has a plain version for "reduce motion" and for no JavaScript.
+
+| Scene | What happens | File |
+|---|---|---|
+| The opening | The window moves into the blue corner of the symbol, and the promise lights up on it | `src/sections/Opening.tsx` |
+| The work | The window becomes one client website after another. A change that stops halfway finishes by itself | `src/sections/Windows.tsx` |
+| The method | The symbol is drawn on paper, one part for each stage | `src/sections/Method.tsx` |
+| A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
 
 ## Motion
 
-- On arrival: the letters of the title rise and the symbol draws itself.
-- While scrolling: titles rise word by word, panels come up, the corner of the blue closing panel
-  straightens from a wide bend. Set with data attributes, listed in `src/engine/reveal.ts`.
-- At rest: light runs through the lanes, client names move by, the service pictures and the stage cards
-  keep moving, the clock shows the time in Larissa.
-- Under the pointer: the lanes light up, the letters of the name in the footer jump, the founder's photo
-  leans and flips.
+- On arrival: the words of the title rise and the symbol draws itself.
+- While scrolling: titles rise word by word, pictures open from behind the bend, panels come in with a
+  wide round corner that straightens. Set with data attributes, listed in `src/engine/reveal.ts`.
+- At rest: light runs through the lanes, client names move by, the service pictures keep moving.
+- Under the pointer: the lanes light up, a project card plays a film of the website, the letters of the
+  name in the footer jump, the founder's photo gets its colours.
 - The menu moves away on the way down and comes back on the way up.
-- Between pages: the bend sweeps over the window. It takes the client's colour on the way to a project.
+- Between pages: the bend sweeps over the window. On the way to a project it takes the client's colour,
+  and the client's website comes in behind it and stays on the screen.
+- At the end the page lifts off the footer.
 
-Large things move with a soft curve or a spring without bounce, some small parts bounce lightly. With
-"reduce motion" switched on, nothing moves and everything is readable at once.
+Large things move with a soft curve, some small parts bounce lightly. With "reduce motion" switched on,
+nothing moves and everything is readable at once. Going back shows a page as it was, without replaying.
+
+## Browsers
+
+Chrome and Edge 109, Firefox 115 and Safari 15.4, which covers Windows 7 and iPhones from 2015. Newer CSS
+has a plain line before it. A line that contains `var()` is never skipped by an old browser, so those
+need `@supports`.

@@ -2,6 +2,8 @@ import type { PortableTextBlock } from 'next-sanity';
 
 export type Picture = { src: string; alt: string; width: number; height: number };
 
+export type Glass = readonly [number, number, number, number, number, number, number, number];
+
 /** The same fields as the Projects collection in Framer. */
 export type Project = {
   slug: string;
@@ -16,6 +18,8 @@ export type Project = {
   /** The first view of the website itself, on a computer and on a phone. The homepage fills the window with it. */
   screen?: Picture;
   phone?: Picture;
+  /** Where the screen of the laptop is in the cover: its four corners from the top left, clockwise, as x and y in percent of the photo. */
+  glass?: Glass;
   /** A short silent recording of the website (mp4). */
   film?: string;
   /** How many of the 12 columns the card takes. */

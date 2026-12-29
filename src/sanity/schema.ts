@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { toGlass } from './map';
 
 const alt = defineField({ name: 'alt', title: 'What the picture shows', type: 'string', description: 'One short sentence, for people who cannot see it and for Google.', validation: (r) => r.required() });
 const photos = { accept: 'image/jpeg,image/png,image/webp,image/avif' };
@@ -52,6 +53,7 @@ const project = defineType({
     defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: photos, fields: [alt], description: 'At least 2400 pixels wide, lying down, with the subject in the middle: the sides are cut off on phones.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
     defineField({ name: 'screen', title: 'The website on a computer', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional, but the homepage lives from it: a screenshot of the first view, 1440 by 900 at double size (2880 by 1800). It fills the whole window. Without it the cover is used.', validation: (r) => r.custom(wide).warning() }),
     defineField({ name: 'phone', title: 'The website on a phone', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional. A screenshot of the first view on a phone, standing up, at least 1080 pixels wide. Visitors on a phone see this one.' }),
+    defineField({ name: 'glass', title: 'The laptop screen in the cover', type: 'string', group: 'media', description: 'Optional, for a cover that shows this website on a laptop. The project page then opens with the website and pulls back until it stands on that laptop. Eight numbers: the corners of the laptop screen from the top left, clockwise, each as left and top in percent of the photo. Example: 28.3, 27.4, 71.2, 27.4, 71, 63.5, 28.6, 63.3. Leave it empty and the website stands on the colour of the project.', validation: (r) => r.custom((value) => !value || !!toGlass(value) || 'Eight numbers from 0 to 100, with commas between them.') }),
     defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, 1280 by 800, under 3 MB. It plays on the project page and when someone points at the project.' }),
     defineField({ name: 'gallery', title: 'More pictures', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'The first one is large, the others stand two by two. Three look best. Use 2400 by 1550 pixels.' }),
   ],

@@ -6,7 +6,7 @@ import { evaluate, parse } from 'groq-js';
 import { createSchema, validateDocument } from 'sanity';
 import { localProjects } from '../src/content/projects';
 import { localSettings } from '../src/content/settings';
-import { toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
+import { toGlass, toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
 import { fillRows } from '../src/content/rows';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
@@ -150,6 +150,11 @@ test('optional fields can be empty', () => {
 test('a colour that is not a colour code is ignored', () => {
   assert.equal(toProject({ ...good, colour: '#23D5E8' })?.colour, '#23D5E8');
   for (const colour of ['red', '#fff', '#23D5E8;', 'url(x)', '', null]) assert.equal(toProject({ ...good, colour })?.colour, undefined, String(colour));
+});
+
+test('the corners of a laptop screen are read from eight numbers, and anything else is ignored', () => {
+  assert.deepEqual(toGlass('28.3, 27.4 71;27.4,71, 63.5, 28.6, 63.3'), [28.3, 27.4, 71, 27.4, 71, 63.5, 28.6, 63.3]);
+  for (const bad of [null, undefined, '', '1, 2, 3', '1,2,3,4,5,6,7,x', '1,2,3,4,5,6,7,101', '1,2,3,4,5,6,7,8,9']) assert.equal(toGlass(bad), undefined);
 });
 
 test('a card takes between 1 and 12 whole columns', () => {

@@ -16,7 +16,7 @@ export const seedFilms = localProjects.flatMap((p) => p.film ?? []);
 /** `asset` gives the Sanity id of an uploaded file. */
 export function seedDocuments(asset: (path: string) => string): Doc[] {
   const image = ({ src, alt }: Picture) => ({ _type: 'image', asset: reference(asset(src)), alt });
-  const projects = localProjects.map(({ slug, cover, screen, phone, film, gallery, ...fields }): Doc => ({
+  const projects = localProjects.map(({ slug, cover, screen, phone, glass, film, gallery, ...fields }): Doc => ({
     _id: `project-${slug}`,
     _type: 'project',
     ...fields,
@@ -24,6 +24,7 @@ export function seedDocuments(asset: (path: string) => string): Doc[] {
     cover: image(cover),
     ...(screen && { screen: image(screen) }),
     ...(phone && { phone: image(phone) }),
+    ...(glass && { glass: glass.join(', ') }),
     ...(film && { film: { _type: 'file', asset: reference(asset(film)) } }),
     gallery: gallery.map((g, i) => ({ _key: `picture-${i + 1}`, ...image(g) })),
   }));

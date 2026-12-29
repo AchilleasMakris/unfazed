@@ -4,14 +4,16 @@ import Link from 'next/link';
 import type { Project } from '@/content';
 import { fillRows } from '@/content/rows';
 import { CardFilm } from './CardFilm';
+import { screenSources } from './Screen';
 import { coverSizes } from './sizes';
 
 type Options = { eager?: boolean; heading?: 'h2' | 'h3' };
 
-export function ProjectCard({ project: { slug, client, title, tags, year, cover, film, span, colour }, eager, heading: Heading = 'h3' }: { project: Project } & Options) {
+export function ProjectCard({ project, eager, heading: Heading = 'h3' }: { project: Project } & Options) {
+  const { slug, client, title, tags, year, cover, screen, film, span, colour } = project;
   return (
     <li className="card" style={{ '--span': span } as CSSProperties} data-open={eager ? undefined : ''}>
-      <Link className="card__link" href={`/work/${slug}`} data-corner={colour}>
+      <Link className="card__link" href={`/work/${slug}`} data-corner={colour} data-site={screen && JSON.stringify(screenSources(project))}>
         <Image className="card__cover" data-drift src={cover.src} alt={cover.alt} fill quality={85} loading={eager ? 'eager' : 'lazy'} sizes={coverSizes(cover, [620, 480, 440])} />
         {film && <CardFilm src={film} />}
         <span className="card__chips t-label"><span className="card__tags">{tags}</span>{year && <span className="card__year">{year}</span>}</span>

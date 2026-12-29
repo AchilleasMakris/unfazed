@@ -10,6 +10,7 @@ import { CORNER, INNER, OUTER } from '@/components/symbol';
 import { site } from '@/content/site';
 import { prefersReducedMotion, scrollToY } from '@/engine';
 import { usePage } from '@/engine/next';
+import { curlAway } from './curl';
 import { Lanes } from './Lanes';
 
 type View = { scale: number; x: number; y: number };
@@ -77,12 +78,7 @@ export function Opening() {
       .fromTo('.promise__end', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.07 }, 0.85)
       .set({}, {}, 1);
 
-    // The blue curls away as it leaves.
-    gsap.fromTo(stage, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' }, {
-      clipPath: () => `inset(0px 0px 0px 0px round 0px 0px 0px ${Math.round(Math.min(innerWidth, innerHeight) * 0.6)}px)`,
-      ease: 'none',
-      scrollTrigger: { trigger: el, start: 'bottom bottom', end: 'bottom 30%', scrub: true, invalidateOnRefresh: true },
-    });
+    curlAway(stage, el);
 
     const focus = (e: FocusEvent) => { if ((e.target as Element).closest('.promise')) scrollToY(el.offsetTop + el.offsetHeight - innerHeight, true); };
     el.addEventListener('focusin', focus);

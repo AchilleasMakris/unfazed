@@ -7,7 +7,7 @@
 .motion .mount__dot { animation: pop 0.8s var(--spring-30) 0.8s both; }
 .motion .mount-block { animation: settle 1s var(--ease) 0.7s both; }
 /* While the page transition covers the window, the next page holds its opening. */
-.is-covered :is(.mount__part, .mount__dot, .mount-block, .mount-cover, .lanes__draw, .lanes__trail) { animation-play-state: paused; }
+.is-covered :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes__draw, .lanes__trail) { animation-play-state: paused; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(var(--from)); } }
 @keyframes pop { from { opacity: 0; transform: scale(0.2); } }

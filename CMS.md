@@ -35,12 +35,24 @@ Run these in the project folder.
 2. **Basics:** client, title, page address (press Generate), tags and card width.
 3. **Text:** a summary of two sentences, then the text. The headings are already there. A heading with
    nothing under it is not shown.
-4. **Pictures:** a cover and, if you like, more pictures. Use pictures at least 2400 pixels wide, and
-   write one sentence for each about what it shows.
+4. **Pictures:** only the cover is needed. The others make the project look like the first five. Write
+   one sentence for each picture about what it shows.
 5. Press **Publish**.
 
 About a minute later the website has it everywhere: first on the homepage and the Work page, on a page
 of its own, in the row of client names, and in the list that Google reads.
+
+| Picture | What it does | How to make it |
+|---|---|---|
+| Cover | The card on the Work page and shared links | A photo or mockup, 2400 wide or more |
+| The website on a computer | Fills the window on the homepage and opens the project page | Screenshot at 1440 by 900, double size |
+| The website on a phone | The same, for visitors on a phone | Screenshot at 390 by 844, triple size |
+| The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
+| A film of the website | Plays on the project page and when someone points at the card | 6 to 10 seconds, mp4, under 3 MB |
+| More pictures | Parts of the website, on the project page | 2400 by 1550, three look best |
+
+The **colour** of the project leads the way into it and is the ground behind its screens, so pick the
+main colour of the client.
 
 | To do this | Do this |
 |---|---|

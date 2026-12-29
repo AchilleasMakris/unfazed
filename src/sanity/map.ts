@@ -1,13 +1,13 @@
 // Turns what the CMS returns into what the site uses. A project that is missing something essential
 // is left out instead of breaking the page.
 import type { PortableTextBlock } from 'next-sanity';
-import type { Picture, Project, Settings } from '@/content/types';
+import type { Glass, Picture, Project, Settings } from '@/content/types';
 
 type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; glass?: string | null; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; colour?: string | null;
 };
 
@@ -21,6 +21,12 @@ export type CmsSettings = {
 // Data can be wrong as well as missing, for example after an import.
 const text = (v?: unknown) => (typeof v === 'string' && v.trim()) || undefined;
 const list = <T,>(v?: T[] | null): NonNullable<T>[] => (Array.isArray(v) ? v.filter((x) => x !== null && typeof x === 'object') as NonNullable<T>[] : []);
+
+/** "19.5, 26.3, 57.9, …": the corners of the laptop screen in the cover. Anything else counts as empty. */
+export function toGlass(value?: string | null) {
+  const numbers = (text(value)?.split(/[\s,;]+/) ?? []).filter(Boolean).map(Number);
+  return numbers.length === 8 && numbers.every((n) => n >= 0 && n <= 100) ? (numbers as unknown as Glass) : undefined;
+}
 
 // Uploads can be huge, so Sanity makes them smaller before the site makes its own sizes.
 const smaller = (src: string) => (src.startsWith('http') ? `${src}?w=2600&fit=max&q=90` : src);
@@ -63,6 +69,7 @@ export function toProject(p: CmsProject | null): Project | null {
     slug, title, client, cover,
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
+    glass: toGlass(p.glass),
     film: text(p.film),
     url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,
     tags: text(p.tags) ?? '',

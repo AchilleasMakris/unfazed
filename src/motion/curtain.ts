@@ -1,5 +1,7 @@
 // Page transition: the symbol sweeps across the window. Leaving, it closes from the top left with
 // the corner in front. Arriving, the same bend opens a hole and the lanes trail behind it.
+// On the way to a project the client's website comes in behind the bend. The project opens with the
+// same picture in the same place, so the website never leaves the screen.
 import { gsap } from 'gsap';
 import { setTransition } from '@/engine';
 
@@ -8,6 +10,30 @@ function bendPath(x: number, y: number, radius: number) {
   if (x <= 0 || y <= 0) return '';
   const r = Math.max(0, Math.min(radius, x, y));
   return `M0 0H${x}V${y - r}A${r} ${r} 0 0 1 ${x - r} ${y}H0Z`;
+}
+
+type Sources = { image: Record<string, string | undefined>; tall?: Record<string, string | undefined> };
+const ready = new WeakMap<HTMLElement, HTMLPictureElement>();
+
+/** The website behind a link to a project: a copy of the picture inside the link, or one made from `data-site`. */
+function siteOf(link: HTMLElement) {
+  const known = ready.get(link);
+  if (known) return known;
+  let picture = link.querySelector('picture')?.cloneNode(true) as HTMLPictureElement | undefined;
+  if (!picture && link.dataset.site) {
+    const { image, tall } = JSON.parse(link.dataset.site) as Sources;
+    picture = document.createElement('picture');
+    const fill = (el: HTMLElement, { srcSet, sizes, media, src }: Sources['image']) => Object.entries({ sizes, media, srcset: srcSet, src }).forEach(([k, v]) => v && el.setAttribute(k, v));
+    if (tall) fill(picture.appendChild(document.createElement('source')), tall);
+    fill(picture.appendChild(document.createElement('img')), image);
+  }
+  const image = picture?.querySelector('img');
+  if (!picture || !image || image.classList.contains('is-cover')) return;
+  image.removeAttribute('style');
+  image.loading = 'eager';
+  image.alt = '';
+  ready.set(link, picture);
+  return picture;
 }
 
 export function setupCurtain() {
@@ -24,6 +50,7 @@ export function setupCurtain() {
     corner.setAttribute('d', region(k));
     lane.setAttribute('d', region(k - 0.16));
     night.setAttribute('d', region(k - 0.3));
+    if (site) cover(k - 0.3);
   };
   const open = (k: number) => {
     const { w, h } = size();
@@ -33,9 +60,24 @@ export function setupCurtain() {
     night.setAttribute('d', full + region(k));
   };
 
+  // The picture loads as soon as someone points at a project.
+  const prepare = (e: Event) => { const link = (e.target as Element).closest?.<HTMLElement>('a[data-site]'); if (link) siteOf(link); };
+  for (const type of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(type, prepare, { passive: true });
+
+  let site: HTMLPictureElement | undefined;
+  const cover = (k: number) => {
+    const { w, h, r } = size();
+    const x = w * k, y = h * k;
+    site!.style.clipPath = x > 0 ? `inset(0px ${(w - x).toFixed(1)}px calc(100% - ${y.toFixed(1)}px) 0px round 0px 0px ${Math.max(0, Math.min(r, x, y)).toFixed(1)}px 0px)` : 'inset(0px 100% 100% 0px)';
+  };
+  const drop = () => { site?.remove(); site = undefined; };
+
   setTransition({
-    leave: () => {
+    leave: (_, link) => {
       const s = { k: 0 };
+      drop();
+      const picture = link && siteOf(link), image = picture?.querySelector('img');
+      if (picture && image?.complete && image.naturalWidth) { site = picture; root.append(picture); } // never waits for it
       close(0);
       return gsap.timeline().set(root, { autoAlpha: 1 })
         .to(s, { k: END + 0.3, duration: 0.95, ease: 'bend', onUpdate: () => close(s.k) })
@@ -43,6 +85,13 @@ export function setupCurtain() {
     },
     enter: () => {
       const s = { k: 0 };
+      const same = site && document.querySelector<HTMLImageElement>('.arrive__site img');
+      if (same) {
+        const swap = gsap.timeline({ paused: true }).set(root, { autoAlpha: 0 }).call(drop);
+        Promise.race([same.decode().catch(() => {}), new Promise((r) => setTimeout(r, 400))]).then(() => swap.play());
+        return swap;
+      }
+      drop();
       open(0);
       return gsap.timeline()
         .to(s, { k: END + 0.3, duration: 1.1, ease: 'bend', onUpdate: () => open(s.k) })

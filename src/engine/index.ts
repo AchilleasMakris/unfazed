@@ -58,12 +58,12 @@ export async function boot(setup?: () => void) {
 }
 
 /** Plays the leave animation. True when the screen is covered, false when a newer page change took over. */
-export async function leave() {
+export async function leave(link?: HTMLElement) {
   const mine = ++change;
   stopScroll();
   await hurryEnter();
   if (mine !== change) return false;
-  await playLeave();
+  await playLeave(link);
   if (mine !== change) return false;
   document.documentElement.classList.add('is-covered');
   return true;

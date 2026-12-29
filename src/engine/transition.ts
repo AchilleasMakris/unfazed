@@ -3,7 +3,11 @@
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from './env';
 
-export type Transition = Record<'leave' | 'enter', (curtain: HTMLElement) => gsap.core.Animation>;
+export type Transition = {
+  /** `link` is what was clicked. */
+  leave: (curtain: HTMLElement, link?: HTMLElement) => gsap.core.Animation;
+  enter: (curtain: HTMLElement) => gsap.core.Animation;
+};
 
 // Also what plays with reduced motion: a short fade.
 const fade: Transition = {
@@ -17,14 +21,15 @@ let playing: gsap.core.Animation | undefined;
 export const setTransition = (t: Transition) => { look = t; };
 const curtain = () => document.getElementById('curtain') as HTMLElement;
 
-function play(part: keyof Transition) {
+const now = () => (prefersReducedMotion() ? fade : look);
+function play(next: () => gsap.core.Animation) {
   playing?.kill();
-  playing = (prefersReducedMotion() ? fade : look)[part](curtain());
+  playing = next();
   return playing;
 }
 
-export const playLeave = () => play('leave');
-export const playEnter = () => play('enter');
+export const playLeave = (link?: HTMLElement) => play(() => now().leave(curtain(), link));
+export const playEnter = () => play(() => now().enter(curtain()));
 
 /** When someone already clicks on, the page opens the rest of the way quickly. */
 export async function hurryEnter() {

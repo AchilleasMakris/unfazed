@@ -38,7 +38,7 @@ export function Engine({ setup }: { setup?: () => void }) {
       router.prefetch(href);
       document.getElementById('curtain')?.style.setProperty('--corner', a.dataset.corner || 'var(--blue)');
       document.dispatchEvent(new Event('unfazed:navigate'));
-      if (!(await leave())) return; // back or forward was pressed meanwhile
+      if (!(await leave(a))) return; // back or forward was pressed meanwhile
       cleanup();
       router.push(to.current, { scroll: false });
     };

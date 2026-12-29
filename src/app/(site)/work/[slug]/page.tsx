@@ -10,9 +10,9 @@ import { Film } from '@/components/Film';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { Screen } from '@/components/Screen';
-import { coverSizes } from '@/components/sizes';
 import { site } from '@/content';
 import { getProject, getProjects } from '@/content/load';
+import { Arrival } from '@/sections/Arrival';
 import { pageMetadata } from '../../../RootShell';
 
 type Props = PageProps<'/work/[slug]'>;
@@ -43,23 +43,22 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, cover, screen, phone, film, summary, body, gallery, colour }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, screen, phone, film, summary, body, gallery, colour }, next } = found;
   const facts = [['Client', client], ['Services', services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
   return (
     <>
       <article>
-        <header className="case">
-          <div className="case__top">
-            <Link className="deep-link t-label" href="/work">← All work</Link>
-            <p className="t-label c-muted">{tags}</p>
-          </div>
-          <OnMount className="case__title t-h1" text={title} y={60} each={0.06} duration={1} delay={0.15} />
-          <dl className="case__facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}{url && <div className="case__visit"><dt className="sr-only">Website</dt><dd><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></dd></div>}</dl>
-        </header>
-        <div className="case__cover"><div className="mount-cover"><Image src={cover.src} alt={cover.alt} fill preload data-drift quality={85} sizes={coverSizes(cover, [780, 520, 320])} /></div></div>
+        <Arrival project={found.project}>
+          <div className="window__top t-label c-muted"><Link className="deep-link" href="/work">← All work</Link><p>{tags}</p></div>
+          <OnMount className="t-h2" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
+          {url && <p><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></p>}
+        </Arrival>
         <div className="story">
-          <h2 className="story__label t-h5 c-accent">Overview</h2>
+          <div className="story__side">
+            <h2 className="t-h5 c-accent">Overview</h2>
+            <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
+          </div>
           <div className="story__text">
             <p className="t-lead" data-text="fade">{summary}</p>
             <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
