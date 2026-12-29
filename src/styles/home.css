@@ -81,8 +81,15 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 .window__words h3 { min-height: 2.2em; padding-bottom: 0.1em; }
 .window__plate :is(h1, h2, h3) { font-size: clamp(1.375rem, 2.5vw, 2.25rem); line-height: 1.1; text-wrap: balance; } /* the same on the homepage, at the top of a project and at its end, so one becomes the other */
 .window__way { display: none; }
-/* While the websites change under the pointer, the button stays as it is. */
-@media (hover: hover) { :is(html:not(.motion) .window__link, .motion .showcase):hover .btn__tile { rotate: -45deg; } :is(html:not(.motion) .window__link, .motion .showcase):hover .btn { --bg: var(--blue-light); } }
+@media (min-width: 1200px) { .window__plate { width: clamp(20rem, 26vw, 25rem); } .window__plate :is(h1, h2, h3) { font-size: clamp(1.375rem, 2.2vw, 2.25rem); } }
+/* The whole website is the link, but the button only answers on its plate. While the websites change under
+   a pointer that rests there, it stays as it is. Browsers without :has() skip the second rule. */
+@media (hover: hover) {
+  html:not(.motion) .window__link:hover .btn__tile { rotate: -45deg; }
+  html:not(.motion) .window__link:hover .btn { --bg: var(--blue-light); }
+  .motion .showcase:has(.window__plate:hover) .btn__tile { rotate: -45deg; }
+  .motion .showcase:has(.window__plate:hover) .btn { --bg: var(--blue-light); }
+}
 
 .motion .showcase { padding: 0; }
 .motion .showcase__title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -139,6 +146,14 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
   .motion .window__link .window__plate { bottom: calc(100lvh - 100svh + 0.75rem); }
 }
 @media (min-width: 600px) and (max-width: 809.98px) { .window__plate { width: 25rem; } .window__link h3 { min-height: 0; } }
+/* A tablet that stands up: a low strip, so the website above it stays whole */
+@media (min-width: 600px) and (max-width: 1199.98px) and (max-aspect-ratio: 4/5) {
+  .window__plate { left: 1rem; grid-template-columns: minmax(0, 1fr) auto; align-items: center; width: auto; padding: 0.875rem 0.875rem 0.875rem 1.25rem; }
+  .window__plate .window__top { display: none; }
+  .window__link .window__words h3 { min-height: 0; }
+}
+@media (min-width: 600px) and (max-width: 809.98px) and (max-aspect-ratio: 4/5) { .window__plate { left: 0.75rem; } }
+@media (min-width: 810px) and (max-width: 1199.98px) and (max-aspect-ratio: 4/5) { .t-hero { font-size: 9.6vw; } .promise__text { font-size: 6.5vw; } }
 
 /* Services. On a wide window the picture fills the left side, and the text of the name in front stands
    below the list. */

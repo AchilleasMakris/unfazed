@@ -56,6 +56,22 @@ export function glideTo(y: number, seconds: number) {
   return Promise.race([there, new Promise<void>((done) => setTimeout(done, seconds * 1000 + 200))]);
 }
 
+const HANDS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+let endDrift = () => {};
+/** The page moves on by itself, and whoever touches it takes over at once. `done` runs in either case. */
+export function drift(y: number, seconds: number, done: () => void) {
+  if (!lenis) { done(); return; }
+  const take = () => { endDrift(); lenis?.stop(); lenis?.start(); };
+  endDrift = () => {
+    endDrift = () => {};
+    HANDS.forEach((name) => removeEventListener(name, take, true));
+    done();
+  };
+  HANDS.forEach((name) => addEventListener(name, take, { capture: true, passive: true })); // before Lenis hears of it
+  lenis.scrollTo(y, { duration: seconds, easing: gsap.parseEase('sine.inOut'), onComplete: () => endDrift() });
+}
+export const stopDrift = () => endDrift();
+
 /**
  * An address like /services#motion lands on its section, with the room set by scroll-margin. After a
  * page change it is there at once. On the page that is open it glides, and the keyboard goes on from there.

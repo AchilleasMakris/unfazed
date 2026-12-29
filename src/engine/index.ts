@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
-import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
+import { drift, initScroll, jumpToHash, resetScroll, startScroll, stopDrift, stopScroll } from './scroll';
 import { initSheets } from './sheets';
 import { announce, finish, land } from './turn';
 
@@ -88,6 +88,7 @@ export function leave(from: string, link?: HTMLElement) {
 export function cleanup() {
   if (!ready) return;
   ready = false;
+  stopDrift();
   cleanups.splice(0).forEach((c) => c());
   ctx?.revert();
   ctx = null;
@@ -107,7 +108,16 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
     jumpToHash();
     if (scrollY > 0) document.documentElement.classList.add('is-back'); // it opens at a section, so the title above does not play
   }
-  if (transition) await land();
-  else finish();
-  if (mine === change) startScroll();
+  const still = transition ? await land() : finish();
+  if (mine !== change) return;
+  startScroll();
+  if (still) moveOn();
+}
+
+/** A project that opened without the curve looks as if nothing had happened. So the camera pulls back by itself until the website stands on its device. */
+function moveOn() {
+  const opening = document.querySelector<HTMLElement>('.arrive:not(.arrive--still)');
+  const done = () => document.documentElement.classList.remove('is-still');
+  if (opening && scrollY < 2 && !prefersReducedMotion()) drift((opening.offsetHeight - innerHeight) * 0.55, 1.6, done);
+  else done();
 }

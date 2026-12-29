@@ -20,7 +20,7 @@ function Site({ project: { screen, phone, cover }, eager }: { project: Project; 
     <picture>
       {tall && <source media={PHONE} srcSet={tall.srcSet} sizes={tall.sizes} />}
       {/* eslint-disable-next-line jsx-a11y/alt-text -- the text comes from getImageProps */}
-      <img {...sized(screen ?? cover, `${PHONE} 95vw, (max-width: 1440px) 68vw, 980px`)} />
+      <img {...sized(screen ?? cover, `${PHONE} 95vw, 66vw`)} />
     </picture>
   );
 }

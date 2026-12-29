@@ -93,6 +93,7 @@ export function announce(from: string, before: () => void, link?: HTMLElement) {
   const gate = new Promise<void>((done) => { open = done; });
   const stand = standOf(link), still = stand !== undefined;
   now = { from, before, gate, open, opened: false, begun: false, link, stand, there: still ? glideTo(stand, 0.5) : undefined, cover: native() || still ? undefined : coverUp(link) };
+  page().classList.toggle('is-still', still); // until the project has opened, see moveOn() in index.ts
   loading(true);
 }
 
@@ -134,7 +135,6 @@ async function begin(change: Change) {
   plate?.style.setProperty('view-transition-name', 'plate');
   view = document.startViewTransition(() => new Promise<void>((done) => {
     unpin();
-    page().classList.toggle('is-still', still);
     plate?.style.removeProperty('view-transition-name');
     landed = done;
     swap();
@@ -153,8 +153,9 @@ function rise() {
   setTimeout(() => page().classList.remove('is-covered'), TURN * 380);
 }
 
-/** The next page is in place. Ends when it stands there. */
+/** The next page is in place. Ends when it stands there, and tells whether it came without the curve. */
 export async function land() {
+  const still = now?.stand !== undefined;
   now = undefined;
   if (landed) {
     const opening = view!.finished;
@@ -162,14 +163,14 @@ export async function land() {
     landed?.();
     landed = undefined;
     await opening.catch(() => {});
-    if (!now) page().classList.remove('is-still');
-    return;
+    return still;
   }
   if (picture) await ready(400);
   else document.querySelectorAll<HTMLElement>('.mount').forEach((title) => title.style.setProperty('--wait', '0s')); // the sheet was empty for long enough
   page().classList.remove('is-covered');
   if (prefersReducedMotion()) await gsap.to(curtain(), { autoAlpha: 0, duration: 0.25, overwrite: true, onComplete: hide });
   else hide(); // the page starts on the same colour
+  return still;
 }
 
 /** From a page that stands outside the site, the 404 of an unknown address: the sheet comes up and the browser loads the next page. */

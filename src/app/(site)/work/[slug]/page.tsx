@@ -70,7 +70,8 @@ export default async function Case({ params }: Props) {
       </div>
       {parts.length > 0 && <Tour parts={parts} />}
       <Look project={found.project} />
-      {next ? <NextProject project={next} /> : <Finale title="Your brand is next" />}
+      {next && <NextProject project={next} />}
+      <Finale lines={['Your brand', 'is next']} widest={6.8} />
     </>
   );
 }

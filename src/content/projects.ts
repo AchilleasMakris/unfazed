@@ -157,7 +157,6 @@ export const localProjects: readonly Project[] = [
     colours: ['#0a0a0f', '#ffffff', '#c7d2fe'],
     typefaces: 'Inter, Instrument Serif',
     gallery: [
-      picture('study-saga', 'detail-1', 'The headline “Study like it’s a quest”, with the last word in coloured italics'),
       detail('study-saga', 'detail-2', 'The global chat of Study Saga'),
       detail('study-saga', 'levels', 'Two of the levels of Study Saga, each with its own sign'),
     ],

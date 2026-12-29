@@ -62,7 +62,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
   pointer-events: none;
   transition: translate 0.7s var(--ease);
 }
-.nav.is-away { translate: 0 -110%; }
+.nav.is-away, html.is-still:not(.is-loading) .nav:not(:focus-within) { translate: 0 -110%; } /* also while a project opens by itself, see moveOn() in engine/index.ts */
 .nav__bar {
   position: relative;
   max-width: var(--page);
@@ -171,7 +171,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
 .finale__title :is(a, a > span) { display: block; width: fit-content; }
 .finale__side { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .finale__side p { max-width: 28.75rem; }
-@media (max-aspect-ratio: 4/5) { .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / 5.95), calc(62vh / var(--lines))); } }
+@media (max-aspect-ratio: 4/5) { .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / var(--widest)), calc(62vh / var(--lines))); } }
 @media (max-width: 809.98px) { .finale__side { flex-direction: column; align-items: flex-start; } }
 
 /* Footer */

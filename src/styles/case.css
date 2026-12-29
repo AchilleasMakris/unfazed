@@ -53,7 +53,7 @@
 
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .gallery__image, .look__wide { position: relative; aspect-ratio: 2400 / 1550; overflow: var(--clip); border-radius: 1.5rem; }
-.gallery:not([class*='--']) :is(.gallery__image:first-child, .gallery__image:last-child:nth-child(even)), .gallery--full .gallery__image:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.05; }
+.gallery:not([class*='--']) :is(.gallery__image:first-child:not(:nth-last-child(2)), .gallery__image:last-child:nth-child(even):not(:nth-child(2))), .gallery--full .gallery__image:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.05; }
 .gallery__image img { object-fit: cover; object-position: 50% 0; }
 /* Upright pictures side by side */
 .gallery--row { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
@@ -110,10 +110,18 @@
 .look__letters svg { position: absolute; inset: 3.25rem 1.5rem 1.25rem; width: calc(100% - 3rem); height: calc(100% - 4.5rem); overflow: visible; fill: var(--cream); } /* as high as the film beside it */
 .look__letters:nth-child(2) svg { fill: var(--blue); }
 .look__letters .look__lines { fill: none; stroke: #434957; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.look__row .film { overflow: hidden; border-radius: 1.5rem; }
+.look__row .film video { border-radius: 1.5rem; }
+/* The button stands beside the film, in the empty corner of the letters. */
+.look__type + .film .film__button { bottom: 0.25rem; left: -3.5rem; background: none; }
+@media (hover: hover) { .look__type + .film .film__button:hover { background: var(--blue); } }
+
+/* Phones that travel at different speeds, and stand in line in the middle of the window */
+.phones { --tall: calc(min(50vw, 88vh) * 0.84); display: flex; align-items: center; justify-content: center; gap: 4.5vw; height: min(50vw, 88vh); margin-bottom: 0.75rem; overflow: var(--clip); border-radius: 1.5rem; background: var(--blue); }
+.phones li { flex: none; width: calc(var(--tall) * 0.4621); height: var(--tall); overflow: hidden; border-radius: calc(var(--tall) * 0.055); background: var(--ink); box-shadow: 0 0 0 calc(var(--tall) * 0.0135) var(--ink), 0 2rem 5rem rgb(17 19 24 / 0.4); }
+.phones img { display: block; width: 100%; height: auto; }
 
 /* The next project: its name on one sheet, its website on the next, see sections/NextProject.tsx */
-.ending { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: 70vh; padding: clamp(6rem, 18vh, 11rem) var(--side) 3rem; }
+.ending { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: 60vh; padding: clamp(6rem, 18vh, 11rem) var(--side) 3rem; }
 .motion .ending { padding-bottom: calc(100lvh - 100svh + 3rem); }
 .ending__words { display: grid; gap: 1.25rem; }
 .ending__name { --fit: calc((100vw - 2 * var(--side)) / (max(var(--letters), 5) * 0.87)); margin-left: -0.04em; font-size: min(13rem, 10.4vw, var(--fit)); overflow-wrap: anywhere; }
@@ -124,7 +132,7 @@
 .motion .next .window__plate { bottom: calc(100lvh - 100svh + 1rem); }
 .next__site { position: absolute; inset: 0; }
 .next picture { display: block; height: 100%; }
-@media (hover: hover) { .next__link:hover .btn__tile { rotate: -45deg; } .next__link:hover .btn { --bg: var(--blue-light); } } /* the picture holds still, because it is already the first view of the next page */
+@media (hover: hover) { .next__link:has(.window__plate:hover) .btn__tile { rotate: -45deg; } .next__link:has(.window__plate:hover) .btn { --bg: var(--blue-light); } } /* the picture holds still, because it is already the first view of the next page */
 
 @media (max-width: 1199.98px) {
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
@@ -136,6 +144,7 @@
 
 /* A window that stands up: the picture above, the sentence under it. */
 @media (max-aspect-ratio: 4/5) {
+  .phones { display: none; }
   .part { grid-template-columns: minmax(0, 1fr); }
   .tour.has-phones { --shape: 0.4621; }
   .tour.has-phones .part__view { width: min(70%, 20rem); border-radius: 2rem; }
@@ -169,6 +178,7 @@
   .gallery--row .gallery__image:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 1; }
   .look__wide { height: 125vw; }
   .look .film__button { right: 0.875rem; left: auto; } /* the headline of the website is on the left */
+  .look .look__type + .film .film__button { top: -3.75rem; right: 0.5rem; bottom: auto; left: auto; }
 }
 
 /* The letters are as high as the film beside them, never the other way round. */

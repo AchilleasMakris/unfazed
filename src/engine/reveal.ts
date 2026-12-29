@@ -13,7 +13,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { sheet, TRAVEL } from './curve';
+import { corner, sheet, TRAVEL } from './curve';
 import { prefersReducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -32,8 +32,9 @@ const readable = (el: HTMLElement): ScrollTrigger.Vars => {
     trigger: el, once: true,
     start: () => {
       const seen = innerHeight - number(el, 'at', 0.4) * el.offsetHeight;
-      if (!part?.previousElementSibling) return `top ${seen}px`;
-      return `top ${Math.min(seen, innerHeight * 0.55 + el.getBoundingClientRect().top - part.getBoundingClientRect().top)}px`;
+      const box = el.getBoundingClientRect(), high = innerWidth < 810 ? 0.7 : 0.55; // the corner of a phone is small
+      if (!part?.previousElementSibling || box.left > corner(innerWidth, innerHeight)) return `top ${seen}px`;
+      return `top ${Math.min(seen, innerHeight * high + box.top - part.getBoundingClientRect().top)}px`;
     },
   };
 };
@@ -60,6 +61,8 @@ const effects: Record<string, (el: HTMLElement) => void | (() => void)> = {
       if (picture) picture.style.translate = at.way < 1 ? `0 ${((1 - at.way) * TRAVEL * 100).toFixed(2)}%` : '';
     };
     draw();
+    // The browser takes a picture behind a closed curve for one that nobody can see, and would only fetch it when it opens.
+    if (picture) ScrollTrigger.create({ trigger: el, start: 'top 300%', once: true, onEnter: () => { picture.loading = 'eager'; } });
     gsap.to(at, { way: 1, duration: 1.3, delay: number(el, 'delay', 0), ease: 'soft', onUpdate: draw, scrollTrigger: seen(el, 0.12) });
     return () => { at.way = 1; draw(); };
   },

@@ -42,7 +42,7 @@
 
 /* Everything is measured in rem, so on large screens the whole layout grows with the window, half as fast. */
 @media (min-width: 1441px) {
-  :root { font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); }
+  :root { --page: min(100vw, 116rem); font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); } /* the columns open up to the edges, as on a smaller window */
 }
 
 @supports (transition-timing-function: linear(0, 1)) {

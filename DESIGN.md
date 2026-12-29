@@ -57,6 +57,8 @@ page comes out of it.
 One case goes without the curve. When a client's website already fills the window and its project opens, the
 website stays where it is and only the plate with the title changes, because the same picture would otherwise
 come up over itself. The plate is the same one in all three places: homepage, project and next project.
+So that the click leads somewhere, the camera then pulls back to the laptop by itself (`moveOn()` in
+`src/engine/index.ts`). Any wheel, touch, key or click takes over at once.
 
 ## Scenes
 
@@ -72,9 +74,9 @@ come up over itself. The plate is the same one in all three places: homepage, pr
 | The rules | Three rules. The line above each one is drawn as it comes in | `src/sections/Rules.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
 | What a website does | With each sentence the next part of the website comes up in the window, and the camera moves to the place the sentence is about | `src/sections/Tour.tsx` |
-| How a website looks | Its typefaces, large, next to a film. Below stand details or photos, in one of three arrangements | `src/sections/Look.tsx` |
+| How a website looks | Its typefaces, large, next to a film. On a wide window three phones travel at different speeds and stand in line in the middle. Below stand details or photos, in one of three arrangements | `src/sections/Look.tsx` |
 | The next project | The name of its client, then its website over the whole window | `src/sections/NextProject.tsx` |
-| The end | "Let's work together" on blue, then the footer as the last sheet | `src/sections/Finale.tsx` |
+| The end | "Let's work together" on blue, after a project "Your brand is next", then the footer as the last sheet | `src/sections/Finale.tsx` |
 
 ## Motion
 

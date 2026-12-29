@@ -55,10 +55,10 @@ of its own, and in the list that Google reads. What you leave out is not shown.
 | The website on a tablet | The same, for a tablet that stands up. Without it a tablet shows the phone picture | In a window of 820 by 1180, double size: 1640 wide and up to 4120 high |
 | The first view is built around its middle | A switch, for a website with its headline in the middle | Then a narrow window cuts both sides |
 | The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
-| A film of the website | Plays on the Work page and the project page | 6 to 10 seconds, mp4, 1280 by 800, under 3 MB |
+| A film of the website | Plays on the Work page and the project page | 6 to 10 seconds, mp4, under 3 MB. Recorded in a window of 1280 by 800 from the top of the page, so it begins exactly where the picture stands |
 | A longer film | Takes the place of the first one on the project page | 10 to 15 seconds that visit other pages of the website, same size |
 | Details and photos | Small places of the website, enlarged, or photos of the client | See "How they stand" |
-| How they stand | **A wide one above two others** | The first 2400 by 1170, the others 1600 by 1033 |
+| How they stand | **A wide one above two others** | The first 2400 by 1170, the others 1600 by 1033. Two alone stand side by side |
 | | **Upright, side by side**, best for photos | Three or four, 1080 by 1440 |
 | | **The first one across the whole window** | The first 2400 by 1350, the two below it 1600 by 1033 |
 | Colours, typefaces | Small samples of the colours, and the names of the typefaces | Three colour codes, the ground first |
