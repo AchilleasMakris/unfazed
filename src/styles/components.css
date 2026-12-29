@@ -176,7 +176,7 @@
 }
 
 /* Closing invitation */
-.cta { max-width: var(--page); margin-inline: auto; background: var(--surface); }
+.cta { background: var(--surface); }
 .cta__inner {
   display: flex;
   flex-direction: column;

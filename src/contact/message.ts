@@ -7,15 +7,17 @@ export const empty: FormState = { status: 'idle', invalid: [], values: { name: '
 
 const LIMITS = { name: 120, email: 254, company: 160, message: 5000 } as const;
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
+/** Cuts long text, but never through the middle of an emoji: half of one cannot go in a link. */
+const cut = (s: string, max: number) => s.slice(0, max).replace(/[\uD800-\uDBFF]$/, '');
 
 export function readValues(data: FormData): Values {
-  const get = (key: keyof typeof LIMITS) => String(data.get(key) ?? '').slice(0, LIMITS[key]);
+  const get = (key: keyof typeof LIMITS) => cut(String(data.get(key) ?? ''), LIMITS[key]);
   return {
     name: oneLine(get('name')),
     email: oneLine(get('email')),
     company: oneLine(get('company')),
     message: get('message').trim(),
-    needs: data.getAll('need').slice(0, 10).map((n) => oneLine(String(n).slice(0, 60))).filter(Boolean),
+    needs: data.getAll('need').slice(0, 10).map((n) => oneLine(cut(String(n), 60))).filter(Boolean),
   };
 }
 
@@ -37,4 +39,4 @@ export const toText = (v: Values) => [
 
 /** The way out when sending fails: the same message, ready in the visitor's own email app. */
 export const toMailto = (to: string, subject: string, v: Values) =>
-  `mailto:${to}?subject=${encodeURIComponent(v.company ? `${subject}: ${v.company}` : subject)}&body=${encodeURIComponent([v.needs.join(', '), v.message, [v.name, v.company].filter(Boolean).join(', ')].filter(Boolean).join('\n\n').slice(0, 1800))}`;
+  `mailto:${to}?subject=${encodeURIComponent(v.company ? `${subject}: ${v.company}` : subject)}&body=${encodeURIComponent(cut([v.needs.join(', '), v.message, [v.name, v.company].filter(Boolean).join(', ')].filter(Boolean).join('\n\n'), 1800))}`;

@@ -60,17 +60,20 @@ export function Polaroid() {
   };
 
   return (
-    <button ref={root} type="button" className="polaroid" onClick={onClick} aria-pressed={flipped} aria-label={`Photo of ${site.founder}. Flip it to read the note on the back.`}>
-      <span className="polaroid__tilt">
-        <span ref={flip} className="polaroid__flip">
-          <span className="polaroid__face">
-            <span className="polaroid__photo"><Image src="/founder.jpg" alt="" fill sizes="340px" quality={85} draggable={false} /></span>
-            <span className="polaroid__caption">{site.founder}</span>
+    <>
+      <button ref={root} type="button" className="polaroid" onClick={onClick} aria-pressed={flipped}>
+        <span className="sr-only">Photo of {site.founder}. Flip it to read the note on the back.</span>
+        <span className="polaroid__tilt" aria-hidden="true">
+          <span ref={flip} className="polaroid__flip">
+            <span className="polaroid__face">
+              <span className="polaroid__photo"><Image src="/founder.jpg" alt="" fill sizes="340px" quality={85} draggable={false} /></span>
+              <span className="polaroid__caption">{site.founder}</span>
+            </span>
+            <span className="polaroid__face polaroid__face--back"><span className="polaroid__note">{NOTE}</span></span>
           </span>
-          <span className="polaroid__face polaroid__face--back"><span className="polaroid__note">{NOTE}</span></span>
         </span>
-      </span>
-      <span className="sr-only" aria-live="polite">{flipped ? NOTE : ''}</span>
-    </button>
+      </button>
+      <p className="sr-only" aria-live="polite">{flipped ? NOTE : ''}</p>
+    </>
   );
 }

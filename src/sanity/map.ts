@@ -22,6 +22,20 @@ const text = (v?: string | null) => v?.trim() || undefined;
 const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null =>
   (p?.src ? { src: p.src, alt: text(p.alt) ?? alt, width: p.width ?? 2400, height: p.height ?? 1550 } : null);
 
+const SAFE_LINK = /^(https?|mailto):/i;
+
+/** A link that does not go to a web page or an email address becomes plain text. */
+function safeLinks(block: PortableTextBlock): PortableTextBlock {
+  const bad = (block.markDefs ?? []).filter((m) => m._type === 'link' && !SAFE_LINK.test(String(m.href))).map((m) => m._key);
+  if (!bad.length) return block;
+  const keep = (key: string) => !bad.includes(key);
+  return {
+    ...block,
+    markDefs: block.markDefs?.filter((m) => keep(m._key)),
+    children: block.children.map((c) => (Array.isArray(c.marks) ? { ...c, marks: c.marks.filter(keep) } : c)),
+  };
+}
+
 export function toProject(p: CmsProject | null): Project | null {
   const slug = text(p?.slug), title = text(p?.title), client = text(p?.client);
   const cover = toPicture(p?.cover, client ?? '');
@@ -34,7 +48,7 @@ export function toProject(p: CmsProject | null): Project | null {
     summary: text(p.summary) ?? '',
     services: text(p.services),
     duration: text(p.duration),
-    body: p.body ?? [],
+    body: (p.body ?? []).map(safeLinks),
     gallery: (p.gallery ?? []).map((g) => toPicture(g, client)).filter((g) => g !== null),
     colour: /^#[0-9a-f]{6}$/i.test(p.colour ?? '') ? p.colour! : undefined,
   };

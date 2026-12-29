@@ -1,5 +1,5 @@
 'use client';
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ButtonFace } from '@/components/Button';
 import { site } from '@/content/site';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
@@ -21,8 +21,12 @@ async function safeSend(state: FormState, data: FormData): Promise<FormState> {
   }
 }
 
+const never = () => () => {};
+
 export function Form() {
-  const [state, action, sending] = useActionState(safeSend, empty, '/contact');
+  // The page is sent with the server action itself, so the form also works without scripts.
+  const ready = useSyncExternalStore(never, () => true, () => false);
+  const [state, action, sending] = useActionState(ready ? safeSend : sendMessage, empty, '/contact');
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
   const seconds = useRef<HTMLInputElement>(null);

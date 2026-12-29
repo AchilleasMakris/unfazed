@@ -7,7 +7,7 @@
 .work { max-width: var(--page); margin-inline: auto; padding: 0 12px 40px; }
 
 /* Services: index */
-.jump { display: grid; gap: 20px; padding: 72px var(--gutter) 32px; }
+.jump { display: grid; gap: 20px; max-width: var(--page); margin-inline: auto; padding: 72px var(--gutter) 32px; }
 .jump__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1360px; box-shadow: inset 0 1px var(--line-ink), inset 0 -1px var(--line-ink); }
 .jump__grid li:not(:last-child) { border-right: 1px solid var(--line-ink); }
 .jump__grid a { display: grid; gap: 28px; align-content: start; height: 100%; padding: 24px 20px; transition: background-color 0.3s var(--ease); }
