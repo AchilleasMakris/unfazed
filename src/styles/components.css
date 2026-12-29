@@ -193,9 +193,8 @@
 .footer .lanes__draw { animation: none; }
 .footer__top { position: relative; display: flex; gap: 64px; }
 .footer__studio { display: grid; gap: 28px; align-content: start; }
-.footer__column { display: grid; gap: 14px; align-content: start; }
-.footer__column ul { display: grid; gap: 6px; }
-.footer__link { transition: color 0.25s var(--ease); }
+.footer__column { display: grid; gap: 11px; align-content: start; }
+.footer__link { display: inline-block; padding-block: 3px; transition: color 0.25s var(--ease); }
 .footer__mail { font-size: min(6.2vw, clamp(1.75rem, 3.3vw, 3rem)); background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 3px no-repeat; transition: background-size 0.6s var(--ease), color 0.25s var(--ease); }
 @media (hover: hover) {
   .footer__link:hover, .footer__mail:hover { color: var(--blue); }
@@ -217,5 +216,6 @@
   .footer { padding-top: 220px; }
   .footer .lanes { width: 70%; height: 180px; }
   .footer__top { gap: 40px 56px; }
+  .footer__link { padding-block: 7px; }
   .name { margin-top: 72px; }
 }
