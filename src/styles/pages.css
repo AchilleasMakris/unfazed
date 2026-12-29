@@ -119,7 +119,7 @@ html:not(.motion) .stop .film__button { display: none; }
 /* The founder on the studio page, in the columns of the rules below: the photo stands above the blue
    corner of the symbol, and the lanes run down between it and the facts. See sections/Portrait.tsx */
 .portrait { --u: calc((100vw - 2 * var(--side) - 5.5rem) * 6 / 13 / 119); --r: calc(var(--u) * 59); position: relative; display: grid; grid-template-columns: calc((100% - 5.5rem) * 6 / 13 * 97 / 119) minmax(0, 1fr); padding: calc(var(--u) * 46 + 1rem) var(--side) 0; }
-.portrait__photo { grid-area: 1 / 2; position: relative; aspect-ratio: 9 / 10; min-height: 112vh; max-height: 150vh; margin-right: calc(-1 * var(--side)); overflow: hidden; border-top-left-radius: var(--r); background: var(--surface); }
+.portrait__photo { grid-area: 1 / 2; position: relative; height: clamp(112vh, (100vw - var(--side) - var(--u) * 97) / 0.9, 150vh); margin-right: calc(-1 * var(--side)); overflow: hidden; border-top-left-radius: var(--r); background: var(--surface); }
 .portrait__photo > div { position: absolute; inset: 0; }
 .portrait__photo img { object-fit: cover; object-position: 50% 12%; }
 .portrait__ours img { filter: grayscale(1) contrast(1.08); }
@@ -157,7 +157,7 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .rules__lanes { display: none; }
   .portrait { --r: 26vw; --u: calc(var(--r) / 80); grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: calc(var(--u) * 46) var(--gutter) 0; }
   .portrait > :not(svg) { grid-area: auto; width: auto; margin-left: calc(var(--u) * 46); padding: 0; }
-  .portrait__photo { aspect-ratio: 4 / 5; min-height: 0; max-height: none; }
+  .portrait__photo { aspect-ratio: 4 / 5; height: auto; }
   .portrait__photo::after { content: none; }
   .portrait__lanes { display: block; }
   .portrait__facts { gap: 1.25rem; }
@@ -269,6 +269,7 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .motion .contact__side { position: static; }
   .form__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; }
   .form__end .drawing { display: block; grid-area: 1 / 2 / span 2; }
+  .contact h1 { width: auto; }
   .contact__side .drawing { display: none; }
   .contact__facts { justify-self: stretch; width: auto; padding: 0; }
   .contact__facts > div { padding-block: 1.125rem; }
