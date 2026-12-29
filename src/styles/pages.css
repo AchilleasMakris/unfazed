@@ -53,7 +53,7 @@
 
 /* Studio */
 .manifesto { max-width: var(--page); margin-inline: auto; padding: 160px var(--gutter); text-align: center; }
-.manifesto strong { color: var(--blue-deep); font-weight: 700; }
+.manifesto strong { color: var(--blue-deep); font-weight: inherit; }
 .rules { display: grid; gap: 48px; max-width: var(--page); margin-inline: auto; padding: 160px var(--gutter) 120px; }
 .rules__head { display: grid; gap: 16px; }
 .rules__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -229,7 +229,7 @@
   .way { height: 380px; }
   .process--tall { padding-block: 80px; }
   .faq--even { padding-block: 100px 96px; }
-  .manifesto { padding-block: 96px; }
+  .manifesto { padding: 96px 18px; }
   .about--short .about__photo { padding: 8px 0; }
   .about--short .about__head > p { display: block; }
   .about--short .polaroid { width: 300px; }

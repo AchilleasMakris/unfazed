@@ -31,11 +31,11 @@ export function findInvalid({ name, email, message }: Pick<Values, Field>): Fiel
 
 export const toText = (v: Values) => [
   `${v.name} <${v.email}>`,
-  v.company && `Company: ${v.company}`,
-  v.needs.length > 0 && `Needs: ${v.needs.join(', ')}`,
+  v.company ? `Company: ${v.company}` : null,
+  v.needs.length ? `Needs: ${v.needs.join(', ')}` : null,
   '',
   v.message,
-].filter((l) => typeof l === 'string').join('\n');
+].filter((l) => l !== null).join('\n');
 
 /** The way out when sending fails: the same message, ready in the visitor's own email app. */
 export const toMailto = (to: string, subject: string, v: Values) =>
