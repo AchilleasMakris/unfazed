@@ -11,11 +11,11 @@ import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, stay, startScroll, stopScroll } from './scroll';
-import { announce, finish, land, nearly } from './turn';
+import { announce, finish, land, nearly, thaw } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
-export { goAway, hold } from './turn';
+export { finish, goAway, hold, menuGoes } from './turn';
 export { canHover, prefersReducedMotion } from './env';
 
 export type PageFn = () => void | (() => void);
@@ -102,6 +102,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
   const mine = ++change;
   cleanup();
+  if (!transition) thaw();
   if (scrollTop) await nearly();
   else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
   if (mine !== change) return;
@@ -113,7 +114,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   }
   initPage(true);
   if (scrollTop) ScrollTrigger.refresh(); // measured before it can be seen
-  const leaveIt = scrollTop ? stay(scrollY) : undefined;
+  const leaveIt = scrollTop ? stay(scrollY, () => mine === change && !waiting) : undefined; // not when "back" already brings the old page to its place
   if (transition) await land();
   else finish();
   leaveIt?.();

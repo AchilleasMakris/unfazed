@@ -1,7 +1,7 @@
 // What moves while the page scrolls, as data attributes. There are two reveals, and both play once:
 //
-//   data-text     the words of a title fade in and rise a little, one after another, `data-delay` in
-//                 seconds. The headline of the first page moves in the same way.
+//   data-text     a title fades in and rises a little, as one piece and at once, so that nobody reads
+//                 the text below it first.
 //   data-show     the pictures inside a frame settle into it. They are there from the start, so nobody
 //                 ever scrolls past an empty frame.
 //
@@ -9,18 +9,12 @@
 // Plain text does not move. The opening of the first page is CSS (components/OnMount.tsx) and does not wait for this.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
 import { prefersReducedMotion } from './env';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
-const delay = (el: HTMLElement) => parseFloat(el.dataset.delay ?? '') || 0;
+gsap.registerPlugin(ScrollTrigger);
 
 function text(el: HTMLElement) {
-  const split = SplitText.create(el, { type: 'words', wordsClass: 'word', aria: 'none' }); // whole words still read normally
-  gsap.set(el, { opacity: 1 });
-  // It starts with the first line of the title at the edge of the window, because the text beside it is there already.
-  gsap.from(split.words, { opacity: 0, yPercent: 40, duration: 0.7, stagger: 0.04, delay: delay(el), ease: 'soft', onComplete: () => split.revert(), scrollTrigger: { trigger: el, start: 'top bottom', once: true } }); // back to plain text
+  gsap.fromTo(el, { opacity: 0, y: '0.75rem' }, { opacity: 1, y: 0, duration: 0.5, ease: 'soft', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top bottom', once: true } });
 }
 
 function show(el: HTMLElement) {

@@ -1,9 +1,9 @@
-// A picture for each service. They fill any shape: what matters stays in the middle, and the lines run
-// on to every edge.
+// A picture for each service. They fill any shape: a drawing is always as high as its card, so nothing is
+// cut above or below, and its lines run on to the sides.
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
-const canvas = { viewBox: '0 0 800 800', preserveAspectRatio: 'xMidYMid slice', focusable: false } as const;
+const canvas = { viewBox: '0 0 800 800', focusable: false } as const;
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /** The website of a client, so large that it can be read. */

@@ -1,13 +1,16 @@
 import type { CSSProperties } from 'react';
+import { Gate } from '@/engine/next';
 
 /**
  * The title of a page. On the first page of a visit its words rise, once. They are in the HTML and move
  * with CSS, so the largest text on the screen never waits for a script.
+ * Every page has one, and the gate in it holds the page change until the page itself has arrived.
  */
 export function OnMount({ text, dot = false, className, lang }: { text: string; dot?: boolean; className: string; lang?: string }) {
   const words = text.split(' ');
   return (
     <h1 className={className} lang={lang}>
+      <Gate />
       {words.map((word, i) => (
         <span key={i}>
           {i > 0 && ' '}

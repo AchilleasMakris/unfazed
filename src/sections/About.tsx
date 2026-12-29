@@ -13,7 +13,7 @@ export function About() {
       </figure>
       <div className="person__text">
         <Title id="about-title" className="t-h2">{'Small team. Big\u00a0footprint'}</Title>
-        <p className="t-lead">An independent studio building brands that move. We turn sharp strategy into identities, websites and motion that people remember.</p>
+        <p className="t-lead">{'An independent studio building brands that\u00a0move. We turn sharp strategy into identities, websites and motion that people remember.'}</p>
         <p className="t-body-l c-muted">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>
         <More href="/studio">About the studio</More>
       </div>

@@ -3,7 +3,7 @@
 .case h1 { max-width: 13em; margin: 1.5rem 0 0 -0.04em; }
 .case__line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem var(--gap); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .case__line > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 1.25rem; }
-.case__view { position: relative; aspect-ratio: 16 / 10; margin-top: clamp(1.5rem, 2.2vw, 2rem); overflow: hidden; border-radius: var(--curve) var(--radius) var(--radius); background: var(--surface); }
+.case__view { position: relative; aspect-ratio: 16 / 10; margin-top: clamp(1.5rem, 2.2vw, 2rem); overflow: hidden; border-radius: var(--radius); background: var(--surface); } /* without the large corner, where websites have their logo */
 .case__view :is(picture, img) { display: block; width: 100%; height: 100%; }
 .case__view img { object-fit: cover; object-position: 50% 0; }
 @media (max-width: 809.98px) and (min-height: 520.02px) { .case__view { aspect-ratio: 1080 / 1753; } }
@@ -29,7 +29,7 @@
 .tour__parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4.6vw, 4.5rem) var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .part { display: grid; gap: 1.25rem; align-content: start; }
 .part--wide { grid-column: 1 / -1; }
-.part__text { max-width: 32rem; text-wrap: pretty; }
+.part__text { max-width: 32rem; text-wrap: balance; }
 .part__view { overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .part__view :is(picture, img) { display: block; width: 100%; }
 .part__view img { height: auto; aspect-ratio: 2400 / 1550; object-fit: cover; }
@@ -53,7 +53,6 @@
 .look__type { display: grid; grid-auto-rows: minmax(0, 1fr); gap: var(--gap); }
 .look__letters { position: relative; min-height: 11rem; overflow: hidden; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--surface); }
 .look__letters svg { position: absolute; inset: 3.25rem 1.5rem 1.25rem; width: calc(100% - 3rem); height: calc(100% - 4.5rem); overflow: visible; fill: var(--cream); } /* as high as the film beside it */
-.look__letters:nth-child(2) svg { fill: var(--blue); }
 .look__letters .look__lines { fill: none; stroke: #434957; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 
 /* A recording of a website */
@@ -88,6 +87,12 @@
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 }
 @media (min-width: 810px) and (max-width: 1199.98px) { .look__letters { min-height: 0; } }
+@media (min-width: 810px) and (max-width: 1023.98px) { /* an upright tablet: the typefaces side by side, and room for the phones */
+  .look__row > *, .look__row > .look__type { grid-column: 1 / -1; }
+  .look__type { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .look__letters { min-height: 14rem; }
+  .look__row > .phones { --tall: 47vw; gap: 6vw; padding-block: 6vw; }
+}
 @media (max-width: 809.98px) {
   .case__line { flex-direction: column; }
   .story { gap: 2rem; }

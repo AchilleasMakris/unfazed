@@ -8,8 +8,8 @@ export function Finale({ lines = ['Let’s work', 'together'], long = 12.4 }: { 
   return (
     <section className="finale on-blue" style={{ '--long': long } as CSSProperties}>
       <h2 className="finale__title t-display">
-        <Link href="/contact" tabIndex={-1}>
-          <span data-text="">{lines[0]}</span> <span data-text="" data-delay={0.08}>{lines[1]}<span className="c-accent">.</span></span>
+        <Link href="/contact" tabIndex={-1} data-text="">
+          <span>{lines[0]}</span> <span>{lines[1]}<span className="c-accent">.</span></span>
         </Link>
       </h2>
       <p className="finale__text t-body-l">Tell us what you are building. We reply within one working day with next steps, timing and a first estimate.</p>

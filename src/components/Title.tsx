@@ -1,6 +1,6 @@
 import { Fragment, type ElementType } from 'react';
 
-/** A title that rises word by word as it comes into view. The coloured mark never leaves the last word. */
+/** A title that rises as it comes into view. The coloured mark never leaves the last word. */
 export function Title({ as: Tag = 'h2', id, className, children: text, mark = '.' }: { as?: ElementType; id?: string; className: string; children: string; mark?: string }) {
   const words = text.split(' ');
   return (

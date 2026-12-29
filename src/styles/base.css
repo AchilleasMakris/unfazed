@@ -96,10 +96,13 @@ main > .on-light + * { --above: var(--cream); }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
 /* The menu itself, not two pictures of it that fade: an open one rolls up over its own words. */
 ::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-::view-transition-old(nav) { animation: none; opacity: 0; }
+::view-transition-old(nav) { animation: none; opacity: 0; } /* its ground leaves slowly, see rise() */
 ::view-transition-new(nav) { height: auto; animation: none; opacity: 1; }
 #curtain { position: fixed; inset: 0; z-index: 9; visibility: hidden; opacity: 0; } /* a tap on it goes nowhere */
 #curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
+.over-menu .nav { view-transition-name: none; } /* the open menu belongs to the old page, and the bar of the next one comes with it */
+.over-menu #curtain { z-index: 11; }
+.over-menu.is-turning #curtain { pointer-events: none; }
 #curtain > div { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
 .is-loading { cursor: progress; }
 .is-loading .nav.is-away { translate: none; }
@@ -118,3 +121,9 @@ html.lenis, html.lenis body { height: auto; }
 /* Stacks never grow wider than their place. */
 .form { grid-template-columns: minmax(0, 1fr); }
 
+/* On paper every title is there, all text is dark, and what only helps on a screen is not printed. */
+@media print {
+  * { color: #111318 !important; }
+  .motion [data-text] { opacity: 1 !important; transform: none !important; }
+  .nav, .skip-link { display: none; }
+}

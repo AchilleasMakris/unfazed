@@ -22,7 +22,7 @@
 .service__list li { padding-block: 0.75rem; border-top: 1px solid var(--line); }
 .service__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); width: 100%; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .service__meta > div { display: grid; gap: 4px; align-content: start; }
-.art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art svg { position: absolute; top: 0; left: 50%; width: auto; height: 100%; aspect-ratio: 1; max-width: none; overflow: visible; translate: -50% 0; }
 .art--deep { background: var(--blue-deep); }
 .art--night { background: var(--surface); }
 .art__run { stroke-dasharray: 6 194; stroke-dashoffset: 6; }
@@ -58,6 +58,7 @@
 .contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem var(--gap); padding: clamp(8.5rem, 21vh, 12.5rem) var(--side) var(--space); }
 .contact h1 { grid-column: 1 / -1; margin-left: -0.04em; }
 .contact__side { grid-column: 1 / span 4; align-self: start; display: grid; gap: 2.5rem; }
+.contact__side > p { max-width: 34rem; }
 .motion .contact__side { position: sticky; top: 7rem; }
 .contact__card { grid-column: 7 / -1; padding: 2.75rem; border-radius: var(--radius); background: var(--surface); }
 
@@ -127,7 +128,10 @@
 .legal__text { grid-column: 5 / -1; max-width: 48rem; display: grid; gap: 1rem; }
 .legal__text h3 { margin-top: 1.5rem; }
 
-@media (min-width: 1920px) { .service .art { grid-column: 1 / span 4; } } /* the picture grows faster than the text beside it */
+@media (min-width: 1920px) { /* the picture grows faster than the text beside it */
+  .service .art { aspect-ratio: 1; }
+  .art__screen img { width: 101%; }
+}
 
 @media (max-width: 1199.98px) {
   .service .art { grid-column: 1 / span 4; }
@@ -138,6 +142,14 @@
   .legal__title, .legal__text { grid-column: 1 / -1; }
   .legal { padding-block: 4rem; }
   .legal__title { position: static; }
+}
+
+@media (min-width: 810px) and (max-width: 1023.98px) { /* an upright tablet: the picture beside the introduction, the details under both */
+  .service { row-gap: 1.25rem; grid-template-rows: auto auto 1fr; }
+  .service__text { display: contents; }
+  .service__text > * { grid-column: 1 / -1; justify-self: start; }
+  .service__text > :is(.t-h2, p) { grid-column: 6 / -1; }
+  .service .art { grid-column: 1 / span 5; grid-row: 1 / span 3; align-self: start; aspect-ratio: 1.07; }
 }
 
 @media (max-width: 1099.98px) {

@@ -4,13 +4,14 @@
 // The next page loads while the old one is still there. React has it ready and waits at the gate
 // (`hold`, see next.tsx), then the browser takes a picture of the old page and the two change places.
 // In browsers without view transitions a sheet in the colour of the night comes up instead, and the next
-// page comes out of it. With reduced motion it is a fade.
+// page comes out of it. With reduced motion it is a fade. On a phone the open menu is a part of the old
+// page: it stays while the next one loads, and that one comes up over it.
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from './env';
 import { holdHeight } from './scroll';
 
 const SECONDS = 0.9;
-const EASE = 'cubic-bezier(0.7, 0, 0.15, 1)'; // in GSAP the same curve is called `turn`, see env.ts
+const EASE = 'cubic-bezier(0.5, 0.05, 0.1, 1)'; // in GSAP the same curve is called `turn`, see env.ts
 const TRAVEL = 0.3; // the next page travels this part of the way, so it does not rush through the window
 const WASH = 0.75; // how blue the old page gets, or the edge of a dark page could not be seen on a dark one
 
@@ -19,6 +20,7 @@ interface Change { from: string; before: (seen: boolean) => void; gate: Promise<
 let now: Change | undefined;
 let landed: (() => void) | undefined; // tells the browser that the next page is in place
 let view: ViewTransition | undefined;
+let rising: Animation | undefined;
 let slow = 0;
 
 const page = () => document.documentElement;
@@ -26,9 +28,13 @@ const curtain = () => document.getElementById('curtain')!; // washes the old pag
 const cloth = () => curtain().firstElementChild as HTMLElement;
 const native = () => 'startViewTransition' in document && !prefersReducedMotion();
 const corner = () => Math.min(innerWidth, innerHeight) * 0.6;
+const menuOpen = () => !!document.querySelector('.nav__bar.is-open');
+const covers = () => page().classList.toggle('over-menu', menuOpen());
+const turned = () => page().classList.remove('is-turning', 'over-menu');
 const loading = (on: boolean) => { clearTimeout(slow); if (on) slow = window.setTimeout(() => page().classList.add('is-loading'), 300); else page().classList.remove('is-loading'); };
 
 function hide() {
+  if (!curtain()) return; // the site broke, and only the page that says so is left
   gsap.killTweensOf(curtain());
   gsap.set(curtain(), { autoAlpha: 0 });
   curtain().style.removeProperty('--wash');
@@ -49,6 +55,7 @@ function pin() {
 
 function coverUp() {
   hide();
+  covers();
   if (prefersReducedMotion()) return gsap.to(curtain(), { autoAlpha: 1, duration: 0.2 });
   const at = { way: 0 }, h = innerHeight, r = corner();
   const draw = () => {
@@ -66,7 +73,7 @@ export function announce(from: string, before: (seen: boolean) => void) {
   finish();
   let open = () => {};
   const gate = new Promise<void>((done) => { open = done; });
-  now = { from, before, gate, open, opened: false, begun: false, cover: native() ? undefined : coverUp() };
+  now = { from, before, gate, open, opened: false, begun: false, cover: native() || menuOpen() ? undefined : coverUp() };
   loading(true);
 }
 
@@ -91,31 +98,38 @@ async function begin(change: Change) {
     change.open();
   };
   if (!native()) {
-    await change.cover;
+    if (change === now) await (change.cover ?? coverUp());
+    if (change === now) page().classList.add('is-turning');
     swap();
     return;
   }
   const unpin = pin();
-  page().classList.add('is-turning'); // the menu stands where it will be when the next page is measured
+  rising = undefined;
+  covers();
+  page().classList.add('is-turning'); // nothing on the menu fades: it is at once as the next page needs it
+  const bar = document.querySelector('.nav')!.getBoundingClientRect().bottom > 0;
   view = document.startViewTransition(() => new Promise<void>((done) => {
     unpin();
     landed = done;
     swap();
   }));
-  const measured = () => page().classList.remove('is-turning');
-  view.ready.then(measured, measured);
-  view.ready.then(rise).catch(() => {}); // a window that is hidden has no transition
+  view.ready.then(() => rise(bar)).catch(() => {}); // a window that is hidden has no transition
 }
 
-/** The next page comes up over the picture of the old one. */
-function rise() {
+/** The next page comes up over the picture of the old one. `bar`: the menu had a ground there. It goes as the page below turns blue. */
+function rise(bar: boolean) {
   const h = innerHeight, r = corner(), timing = { duration: SECONDS * 1000, easing: EASE, fill: 'both' } as const;
-  page().animate({
+  rising = page().animate({
     transform: [`translateY(${TRAVEL * h}px)`, 'translateY(0px)'],
     clipPath: [`inset(${(1 - TRAVEL) * h}px 0px ${-r}px 0px round ${r}px 0px 0px 0px)`, 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'],
   }, { ...timing, pseudoElement: '::view-transition-new(root)' });
-  page().animate({ opacity: [1, 1 - WASH] }, { ...timing, duration: SECONDS * 700, pseudoElement: '::view-transition-old(root)' });
+  const wash = { ...timing, duration: SECONDS * 700 };
+  page().animate({ opacity: [1, 1 - WASH] }, { ...wash, pseudoElement: '::view-transition-old(root)' });
+  if (bar) page().animate({ opacity: [1, 0] }, { ...wash, pseudoElement: '::view-transition-old(nav)' });
 }
+
+/** An open menu goes with the old page and answers nobody. The bar of the next page does, from the moment it practically stands. */
+export const menuGoes = () => page().classList.contains('over-menu') && !((rising?.effect?.getComputedTiming().progress ?? 0) > 0.9);
 
 /** The pictures that the next page opens with get a moment to be there when it comes up. */
 export async function nearly() {
@@ -126,23 +140,28 @@ export async function nearly() {
 /** The next page is in place. Ends when it stands there. */
 export async function land() {
   now = undefined;
+  loading(false);
   if (landed) {
     const mine = view!;
     landed();
     landed = undefined;
     await mine.finished.catch(() => {});
+    if (!now) turned();
     return;
   }
   await new Promise<void>((done) => { gsap.to(curtain(), { autoAlpha: 0, duration: 0.3, overwrite: true, onComplete: () => { hide(); done(); }, onInterrupt: done }); });
+  if (!now) turned();
 }
 
 /** From a page that stands outside the site, the 404 of an unknown address: the sheet comes up and the browser loads the next page. */
 export async function goAway(href: string) {
-  addEventListener('pageshow', () => { loading(false); hide(); }, { once: true }); // someone who comes back finds it open
   loading(true);
-  await coverUp();
+  if (!menuOpen()) await coverUp();
   location.href = href;
 }
+
+/** "Back" came before the next page stood. The browser draws nothing until a change is over, so this one ends before anybody waits for a frame. */
+export const thaw = () => view?.skipTransition();
 
 /** Someone already goes on, or back: whatever still moves is at its end now. */
 export function finish() {
@@ -154,6 +173,6 @@ export function finish() {
   landed = undefined;
   view?.skipTransition();
   view = undefined;
-  page().classList.remove('is-turning');
+  turned();
   hide();
 }

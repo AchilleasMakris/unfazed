@@ -42,8 +42,8 @@ export function resetScroll() {
 }
 
 /** Safari on an iPhone may report the place of the page before once more, and then the page stands there. Until the returned function is called, this puts it back. */
-export function stay(y: number) {
-  const look = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
+export function stay(y: number, on: () => boolean) {
+  const look = () => { if (on() && Math.abs(scrollY - y) > 1) scrollTo(0, y); };
   gsap.ticker.add(look);
   return () => { look(); gsap.ticker.remove(look); };
 }

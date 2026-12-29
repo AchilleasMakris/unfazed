@@ -19,6 +19,7 @@ function View({ part: { picture, phone }, phones, wide }: { part: Part; phones: 
 }
 
 export function Tour({ parts }: { parts: readonly Part[] }) {
+  // The invisible sign after a hyphen keeps "two-by-two" on one line.
   const phones = parts.every((p) => p.phone); // or a phone shows the computer in all of them
   return (
     <section className={`section tour${phones ? ' has-phones' : ''}`} aria-labelledby="tour-title">
@@ -26,7 +27,7 @@ export function Tour({ parts }: { parts: readonly Part[] }) {
       <ol className="tour__parts">
         {parts.map((part, i) => {
           const wide = parts.length !== 2 && (i === 0 || (i === parts.length - 1 && i % 2 === 1)); // alone in its row
-          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`}><View part={part} phones={phones} wide={wide} /><p className="part__text t-h4">{part.text}</p></li>;
+          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`}><View part={part} phones={phones} wide={wide} /><p className="part__text t-h4">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></li>;
         })}
       </ol>
     </section>

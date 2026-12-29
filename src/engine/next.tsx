@@ -4,10 +4,11 @@
 // Internal links, plain <a> or next/link, get the page change by themselves. Back and forward have none.
 import { use, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { awaitPage, boot, endGlide, enter, goAway, hold, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
+import { awaitPage, boot, endGlide, enter, finish, goAway, hold, jumpToHash, leave, menuGoes, onPage, scrollToY, type PageFn } from './index';
 
 /** Next changes pages in a React transition: it prepares the new one while the old one stays. Here it
- *  waits until the old page may go, see turn.ts. So nothing is torn down before the next page is there. */
+ *  waits until the old page may go, see turn.ts. So nothing is torn down before the next page is there.
+ *  It stands in the page (OnMount.tsx): outside of it, it would only know that the address changes. */
 export function Gate() {
   const waiting = hold(usePathname());
   if (waiting) use(waiting);
@@ -15,7 +16,7 @@ export function Gate() {
 }
 
 /** During a page change a picture of the page lies over the window, so a click arrives nowhere. The menu stays in its place meanwhile and has to answer. */
-const menuAt = ({ clientX: x, clientY: y }: MouseEvent) => [...document.querySelectorAll<HTMLElement>('.nav a, #menu-button')].find((el) => {
+const menuAt = ({ clientX: x, clientY: y }: MouseEvent) => menuGoes() ? undefined : [...document.querySelectorAll<HTMLElement>('.nav a, #menu-button')].find((el) => {
   const box = el.getBoundingClientRect();
   return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom && getComputedStyle(el).visibility === 'visible';
 });
@@ -28,7 +29,7 @@ export function Engine() {
   const popped = useRef(false);
   const below = useRef(false); // the link stood in the footer, below the page
 
-  useEffect(() => { boot(); }, []);
+  useEffect(() => { boot(); return finish; }, []); // the page that says the site broke has no engine, and a change must not wait for it
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -57,7 +58,6 @@ export function Engine() {
       popped.current = false; // also after "back", when that page has not arrived yet
       awaitPage(false);
       below.current = !!a.closest('.footer');
-      document.dispatchEvent(new Event('unfazed:navigate'));
       leave(shown.current);
       router.push(url.pathname + url.search + url.hash, { scroll: false });
     };
@@ -71,11 +71,19 @@ export function Engine() {
       leaving.current = false;
       enter({ transition: false, scrollTop: false });
     };
+    // The browser kept this page in the middle of its change, and the visitor comes back to it.
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      leaving.current = false;
+      finish();
+    };
     document.addEventListener('click', onClick, true);
     addEventListener('popstate', onPop);
+    addEventListener('pageshow', onShow);
     return () => {
       document.removeEventListener('click', onClick, true);
       removeEventListener('popstate', onPop);
+      removeEventListener('pageshow', onShow);
     };
   }, [router]);
 

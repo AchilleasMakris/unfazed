@@ -1,6 +1,6 @@
 'use client';
-import { Engine, Gate } from '@/engine/next';
+import { Engine } from '@/engine/next';
 
 export function Motion() {
-  return <><Gate /><Engine /></>;
+  return <Engine />;
 }
