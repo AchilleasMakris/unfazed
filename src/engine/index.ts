@@ -87,6 +87,8 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   const mine = ++change;
   cleanup();
   if (scrollTop) resetScroll();
+  else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
+  if (mine !== change) return;
   initPage(!scrollTop);
   if (scrollTop) jumpToHash();
   const opening = transition ? playEnter() : hideCurtain();

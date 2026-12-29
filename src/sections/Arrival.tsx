@@ -35,7 +35,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
     if (!el || !screen || prefersReducedMotion()) return;
     const stage = el.querySelector<HTMLElement>('.arrive__stage')!, site = el.querySelector<HTMLElement>('.arrive__site')!, photo = el.querySelector<HTMLElement>('.arrive__photo');
     const upright = matchMedia('(max-aspect-ratio: 4/5)');
-    let W = 0, H = 0, bw = 0, bh = 0, landing: Four, room: { zoom: number; x: number; y: number } | null;
+    let W = 0, H = 0, bw = 0, bh = 0, landing: Four | undefined, room: { zoom: number; x: number; y: number } | null;
 
     const measure = () => {
       W = stage.clientWidth;
@@ -63,6 +63,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       }
     };
     const place = (progress: number) => {
+      if (!landing) return;
       const e = 1 - (1 - clamp(progress / 0.9)) ** 2; // quick at first, then it slows down
       let scale = 1, x = 0, y = 0;
       if (room && photo) {
@@ -79,7 +80,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       site.style.setProperty('--off', lean.toFixed(3)); // how far it has come off the window
     };
     ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: (self) => place(self.progress), onRefresh: (self) => { measure(); place(self.progress); } });
-    if (!upright.matches) curlAway(stage, el); // on a phone the text reaches into that corner
+    if (!upright.matches) curlAway(stage, el, 'left'); // the text is on the right, and on a phone it fills the width
     return () => { site.removeAttribute('style'); photo?.removeAttribute('style'); };
   });
 

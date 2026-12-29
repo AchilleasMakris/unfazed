@@ -60,7 +60,7 @@ export default async function Case({ params }: Props) {
             <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
           </div>
           <div className="story__text">
-            <p className="t-lead" data-text="fade">{summary}</p>
+            <p className="t-lead">{summary}</p>
             <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
           </div>
         </div>

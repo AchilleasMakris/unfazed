@@ -43,7 +43,7 @@ export default function Services() {
         </div>
         <ul className="ways__cards">
           {ways.map(({ name, title, text, time }, i) => (
-            <li key={name} className={`way${i === 1 ? ' on-blue' : ''}`} data-appear data-y="40" data-for="0.9" data-delay={i * 0.1} data-at="0.3">
+            <li key={name} className={`way${i === 1 ? ' on-blue' : ''}`}>
               <div className="way__top"><p className="t-label c-muted">{name}</p><h3 className="t-h4">{title}</h3></div>
               <div className="way__bottom"><p className="t-body c-muted">{text}</p><div className="way__bar"><p className="t-body-l">{time}</p><Button href="/contact" tone={i === 1 ? 'dark' : 'light'}>Enquire</Button></div></div>
             </li>

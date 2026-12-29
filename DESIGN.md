@@ -34,23 +34,26 @@ windows that stand up, and on phones that lie on their side.
 
 ## Scenes
 
-Five scenes hold the page while the visitor scrolls. All are `position: sticky`, so the browser does the
+The scenes follow the scroll. Where one holds the page it is `position: sticky`, so the browser does the
 holding, and each has a plain version for "reduce motion" and for no JavaScript.
 
 | Scene | What happens | File |
 |---|---|---|
-| The opening | The window moves into the blue corner of the symbol, and the promise lights up on it | `src/sections/Opening.tsx` |
-| The work | The window becomes one client website after another. A change that stops halfway finishes by itself | `src/sections/Windows.tsx` |
-| The method | The symbol is drawn on paper, one part for each stage | `src/sections/Method.tsx` |
+| The opening | The window moves into the blue corner of the symbol. The corner opens, and behind it is a client's website. More websites follow, each behind the bend. At the end the symbol itself comes in and its blue stays, with what the studio stands for | `src/sections/Opening.tsx` |
+| The founder | The two lanes of the symbol run around the photo as the page scrolls | `src/sections/Founder.tsx` |
+| The method | All five stages on one sheet of paper, while the symbol is drawn. On a phone the drawing follows the scroll | `src/sections/Method.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
 | The end | The blue panel moves back and turns out to be the corner of the symbol, with the footer behind it | `src/sections/Finale.tsx` |
+
+A change that stops halfway finishes by itself. A page holds still for two scenes at most, and a new
+colour always arrives behind a round top left corner.
 
 ## Motion
 
 - On arrival: the words of the title rise and the symbol draws itself.
 - While scrolling: titles rise word by word, pictures open from behind the bend, panels come in with a
   wide round corner that straightens. Set with data attributes, listed in `src/engine/reveal.ts`.
-- At rest: light runs through the lanes, client names move by, the service pictures keep moving.
+- At rest: light runs through the lanes, the service pictures keep moving.
 - Under the pointer: the lanes light up, a project card plays a film of the website, the letters of the
   name in the footer jump, the founder's photo gets its colours.
 - The menu moves away on the way down and comes back on the way up.

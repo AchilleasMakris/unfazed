@@ -13,7 +13,7 @@ const drive = (time: number) => lenis?.raf(time * 1000);
 export function initScroll() {
   if (lenis || prefersReducedMotion()) return;
   // Links to a section keep the room set with scroll-margin in base.css.
-  lenis = new Lenis({ duration: 1.2, anchors: true });
+  lenis = new Lenis({ lerp: 0.1, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(drive);
   gsap.ticker.lagSmoothing(0);

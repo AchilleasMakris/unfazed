@@ -46,7 +46,7 @@ npm run build
 | `src/content` | All copy that is not on a page itself, and the project data |
 | `src/sanity`, `sanity.config.ts` | The CMS: schema, queries and the seed |
 | `src/app/(site)` | The pages |
-| `src/sections` | Larger blocks and the scroll scenes: `Opening`, `Windows`, `Method`, `Arrival`, `Finale` |
+| `src/sections` | Larger blocks and the scroll scenes: `Opening`, `Founder`, `Method`, `Arrival`, `Finale` |
 | `src/components` | Menu, footer, buttons, cards, page openings |
 | `src/contact` | The contact form and how it is sent |
 | `src/engine`, `src/motion` | Smooth scroll, reveals and page transitions |

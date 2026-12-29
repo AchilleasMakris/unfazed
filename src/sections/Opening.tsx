@@ -1,61 +1,188 @@
 'use client';
-// The start of the homepage. Scrolling moves into the blue corner of the symbol until it fills the
-// window, and what the studio stands for lights up on it.
-import { useRef } from 'react';
+// The homepage opens with one long movement. The window moves into the blue corner of the symbol,
+// the corner opens, and behind it is a client's website. More websites follow, each behind the bend
+// of the symbol with the client's colour in front. At the end the symbol itself comes in, and its
+// blue corner stays, with what the studio stands for.
+//
+// Everything stands in one stage that holds the page. Without motion these are four plain sections.
+import { useRef, type CSSProperties } from 'react';
+import Link from 'next/link';
 import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
-import { Button } from '@/components/Button';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Button, ButtonFace } from '@/components/Button';
 import { OnMount } from '@/components/OnMount';
+import { Screen, screenSources } from '@/components/Screen';
+import { CORNER, INNER, OUTER } from '@/components/symbol';
+import type { Project } from '@/content';
 import { site } from '@/content/site';
-import { prefersReducedMotion, scrollToY } from '@/engine';
+import { isCalm, prefersReducedMotion, scrollToY } from '@/engine';
 import { usePage } from '@/engine/next';
-import { between, insideCorner, symbolSheet, viewOf, type View } from './camera';
+import { between, CLOSED, EDGE, insideCorner, symbolSheet, viewOf, type View } from './camera';
 import { curlAway } from './curl';
 import { Lanes } from './Lanes';
 
-export function Opening() {
+const LEAD = 0.14; // how far the colour runs ahead of the website
+const HOLD = 0.5; // the part of each turn in which nothing moves
+
+const clamp = (v: number, most = 1) => Math.max(0, Math.min(most, v));
+const both = gsap.parseEase('power1.inOut'), out = gsap.parseEase('power1.out');
+
+export function Opening({ projects }: { projects: readonly Project[] }) {
   const root = useRef<HTMLElement>(null);
+  const count = projects.length;
 
   usePage(() => {
-    const el = root.current, canvas = el?.querySelector('canvas');
-    if (!el || !canvas || prefersReducedMotion()) return;
-    const stage = canvas.parentElement!, svg = stage.querySelector<SVGSVGElement>('.lanes svg')!;
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+    const find = <T extends Element = HTMLElement>(selector: string) => el.querySelector<T & (HTMLElement | SVGElement)>(selector)!;
+    const all = (selector: string) => [...el.querySelectorAll<HTMLElement>(selector)];
+    const stage = find('.opening__stage') as HTMLElement, canvas = find<HTMLCanvasElement>('canvas'), lanes = find('.hero .lanes'), svg = find<SVGSVGElement>('.lanes svg');
+    const title = find('.hero__title'), sign = find('.hero__sign'), work = find('.work'), ours = find('.ours');
+    const bands = [...ours.children] as HTMLElement[]; // cream, ink, and the blue with the text
+    const windows = all('.window').map((item) => ({ colour: item.children[0] as HTMLElement, view: item.children[1] as HTMLElement, image: item.querySelector('img')! }));
+    const links = all('.window__link');
     const sheet = symbolSheet(canvas, '#f1f2f5');
-    const at = { zoom: 0, cover: 0 };
+    let w = 0, h = 0, r = 0, dive = 80, step = 66, total = 0;
     let from: View | undefined, to: View;
 
-    const measure = () => {
-      const box = stage.getBoundingClientRect();
-      from = viewOf(svg, box);
-      to = insideCorner(box.width, box.height);
-      sheet.size(box.width, box.height);
-      draw();
+    // Pictures are fetched one ahead, so the page itself is not slowed down by them.
+    const near = new Set<number>();
+    const bring = (i: number) => {
+      const image = windows[i]?.image;
+      if (!image || near.has(i)) return;
+      near.add(i);
+      image.closest('.window')!.classList.add('is-near');
+      image.loading = 'eager';
+      return image.decode().catch(() => {});
     };
-    // The flat shapes fade in over the living symbol first, then the camera moves in.
-    const draw = () => { if (from) sheet.paint(between(from, to, at.zoom), at.cover); };
+    // The corner stays blue until there is something behind it.
+    const first = { open: count && !windows[0].image.complete ? 0 : 1 };
+    bring(0)?.then(() => { if (el.isConnected) gsap.to(first, { open: 1, duration: scroll.progress > 0 ? 0.5 : 0, onUpdate: () => place() }); });
 
-    const words = SplitText.create(el.querySelector('.promise__text'), { type: 'words', aria: 'none' }).words;
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: true, onRefresh: measure } })
-      .to(at, { cover: 1, duration: 0.03, onUpdate: draw }, 0)
-      .set(svg, { autoAlpha: 0 }, 0.03)
-      .to(at, { zoom: 1, duration: 0.5, ease: 'power1.inOut', onUpdate: draw }, 0.03)
-      .to('.hero__title', { y: '-16vh', opacity: 0, duration: 0.24, ease: 'power1.in' }, 0.02)
-      .to('.hero__sign', { y: '-9vh', opacity: 0, duration: 0.16, ease: 'power1.in' }, 0.02)
-      .to('.promise', { opacity: 1, duration: 0.05 }, 0.48)
-      .set('.promise', { pointerEvents: 'auto' }, 0.85)
-      .fromTo(words, { opacity: 0.16 }, { opacity: 1, duration: 0.05, stagger: { amount: 0.3 } }, 0.52)
-      .fromTo('.promise__end', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.07 }, 0.85)
-      .set({}, {}, 1);
+    // Everything below and to the right of a bend that travels from the bottom right to the top left.
+    const bend = (k: number) => {
+      const past = 1 - clamp(k, 1.3); // goes on until the round corner has left the window
+      return `inset(${(past * h).toFixed(1)}px 0px 0px ${(past * w).toFixed(1)}px round ${r}px 0px 0px 0px)`;
+    };
+    const show = (part: HTMLElement | SVGElement, on: boolean) => { part.style.visibility = on ? 'visible' : 'hidden'; };
 
+    // A change always finishes. It follows the scroll, and when the page comes to rest halfway, it plays
+    // the rest by itself. From then on the scroll carries on from there: `scrolled` is the place at
+    // which the page rested, `shown` how far the change is there.
+    const rest = { scrolled: 0.5, shown: 0.5 };
+    let p = 0, raw = 0, before = 0, down = true, front = -1, finishing: gsap.core.Tween | undefined;
+    const part = (x: number) => (x <= rest.scrolled ? (x / rest.scrolled) * rest.shown : rest.shown + ((x - rest.scrolled) / (1 - rest.scrolled)) * (1 - rest.shown));
+    const within = (x: number) => clamp((x - HOLD / 2) / (1 - HOLD));
+    const read = (progress: number) => {
+      p = clamp((progress * total) / dive);
+      raw = clamp((progress * total - dive) / step, count);
+    };
+    const follow = (progress: number) => {
+      finishing?.kill();
+      read(progress);
+      down = raw >= before;
+      if (Math.floor(raw) !== Math.floor(before) || !(within(raw % 1) % 1)) rest.scrolled = rest.shown = 0.5;
+      before = raw;
+      place();
+    };
+    const finish = () => {
+      const turn = within(raw % 1);
+      if (turn < 0.01 || turn > 0.99) return;
+      const shown = part(turn);
+      Object.assign(rest, { scrolled: turn, shown });
+      const goal = down ? (shown > 0.12 ? 1 : 0) : (shown < 0.88 ? 0 : 1);
+      finishing = gsap.to(rest, { shown: goal, duration: 0.35 + 0.5 * Math.abs(goal - shown), ease: 'soft', onUpdate: place });
+    };
+
+    const place = () => {
+      if (!from) return;
+      const way = both(clamp((p - 0.04) / 0.88));
+      const at = Math.floor(raw) + part(within(raw % 1));
+
+      // 1. Into the corner.
+      const covered = p > 0 && (p < 0.93 || (count > 0 && first.open < 1));
+      const cover = clamp(p / 0.03); // the living symbol gives way to a flat one in the same place
+      show(canvas, covered);
+      show(lanes, cover < 1);
+      show(work, cover === 1 && count > 0 && at < count);
+      if (covered) sheet.paintWindow(between(from, to, way), count ? CLOSED - (CLOSED - EDGE) * both(clamp((p - 0.04) / 0.48)) * first.open : CLOSED, cover);
+      const a = clamp(p / 0.3) ** 2, b = clamp(p / 0.2) ** 2;
+      title.style.transform = a ? `translate3d(0, ${(-16 * a).toFixed(2)}vh, 0)` : '';
+      sign.style.transform = b ? `translate3d(0, ${(-9 * b).toFixed(2)}vh, 0)` : '';
+      title.style.opacity = a ? (1 - a).toFixed(3) : '';
+      sign.style.opacity = b ? (1 - b).toFixed(3) : '';
+      sign.style.pointerEvents = b > 0.5 ? 'none' : '';
+
+      // 2. One website after another.
+      windows.forEach(({ colour, view, image }, i) => {
+        const turn = i ? clamp(at - (i - 1)) : 1; // how far this one has come in
+        const next = clamp(at - i); // how far the next one covers it
+        const on = cover === 1 && turn > 0 && next < 1;
+        show(view, on);
+        show(colour, on && i > 0);
+        if (!on) return;
+        if (i) {
+          colour.style.clipPath = bend(turn * (1.3 + LEAD));
+          view.style.clipPath = bend(turn * (1.3 + LEAD) - LEAD);
+        }
+        if (isCalm()) { image.style.transform = ''; return; }
+        // It settles as it comes in. As it leaves, it grows a little more than it moves, so no edge shows.
+        const drift = (-5 * next).toFixed(3);
+        image.style.transform = `translate3d(${drift}%, ${drift}%, 0) scale(${(1 + 0.07 * next + (i ? 0.12 * (1 - turn) : 0.15 * (1 - way))).toFixed(4)})`;
+      });
+
+      // 3. The symbol comes in: a cream band, a dark one, and the blue that stays.
+      const last = count ? clamp(at - (count - 1)) : p >= 0.93 ? 1 : 0;
+      ours.style.opacity = last > 0 ? '1' : '';
+      ours.style.pointerEvents = last === 1 ? 'auto' : '';
+      if (last > 0) bands.forEach((band, i) => { band.style.clipPath = last < 1 ? bend(last * (1.3 + LEAD) - [0, 0.09, LEAD][i]) : ''; });
+
+      // The plate stands still. Only its words change, in the middle of a turn.
+      const up = out(clamp((p - 0.8) / 0.15)), gone = both(clamp(last / 0.35));
+      work.style.setProperty('--plate', `${(100 * (1 - up * (1 - gone))).toFixed(1)}%`);
+      work.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
+      const now = p < 0.8 || !count ? -1 : Math.min(count - 1, Math.round(at));
+      if (now === front) return;
+      front = now;
+      links.forEach((link, i) => link.classList.toggle('is-on', i === now));
+      bring(now + 1);
+    };
+    const measure = () => {
+      const box = stage.getBoundingClientRect(), style = getComputedStyle(el);
+      w = box.width; h = box.height; r = Math.round(Math.min(w, h) * 0.62);
+      [dive, step, total] = ['--dive', '--step', '--end'].map((name) => parseFloat(style.getPropertyValue(name)));
+      total += dive + step * count;
+      from = viewOf(svg, box);
+      to = insideCorner(w, h);
+      sheet.size(w, h);
+    };
+
+    const scroll = ScrollTrigger.create({
+      trigger: el, start: 'top top', end: 'bottom bottom',
+      onUpdate: (self) => follow(self.progress),
+      onRefresh: (self) => { measure(); read(self.progress); before = raw; place(); },
+    });
+    ScrollTrigger.addEventListener('scrollEnd', finish);
     curlAway(stage, el);
 
-    const focus = (e: FocusEvent) => { if ((e.target as Element).closest('.promise')) scrollToY(el.offsetTop + el.offsetHeight - innerHeight, true); };
+    // With the keyboard, the part that has the focus comes to the front.
+    const focus = (e: FocusEvent) => {
+      const target = e.target as HTMLElement, i = links.indexOf(target);
+      if (!target.matches(':focus-visible')) return;
+      const share = i >= 0 ? (dive + step * (i + 0.1)) / total : ours.contains(target) ? 1 : 0;
+      scrollToY(scroll.start + (scroll.end - scroll.start) * share, true);
+    };
     el.addEventListener('focusin', focus);
-    return () => el.removeEventListener('focusin', focus);
+    return () => {
+      finishing?.kill();
+      ScrollTrigger.removeEventListener('scrollEnd', finish);
+      el.removeEventListener('focusin', focus);
+      [stage, canvas, lanes, title, sign, work, ours, ...bands, ...windows.flatMap((x) => Object.values(x))].forEach((x) => x.removeAttribute('style'));
+    };
   });
 
   return (
-    <section ref={root} className="opening">
+    <section ref={root} className="opening" style={{ '--count': count } as CSSProperties}>
       <div className="opening__stage">
         <div className="hero">
           <Lanes />
@@ -70,10 +197,41 @@ export function Opening() {
           </div>
         </div>
         <canvas aria-hidden="true" />
-        <div className="promise on-blue">
-          <h2 className="sr-only">The studio</h2>
-          <p className="promise__text t-h1">An independent studio building brands that move. We turn sharp strategy into identities, websites and motion that people remember.</p>
-          <div className="promise__end"><Button href="/contact" tone="dark">Get in touch</Button></div>
+
+        <div className="work">
+          <h2 className="work__title t-h1">Featured work<span className="c-accent">.</span></h2>
+          <ul>
+            {projects.map((project, i) => (
+              <li key={project.slug} className="window" style={{ '--colour': project.colour } as CSSProperties}>
+                <div className="window__colour" />
+                <div className="window__view"><Screen project={project} /></div>
+                <Link className="window__link" href={`/work/${project.slug}`} data-corner={project.colour} data-site={project.screen && JSON.stringify(screenSources(project))}>
+                  <div className="window__plate">
+                    <p className="window__top t-label c-muted" aria-hidden="true">
+                      <svg viewBox="-96 -100 117 100" focusable="false"><path d={INNER} /><path d={OUTER} /><path d={CORNER} /></svg>
+                      <span>Featured work&ensp;{i + 1} / {count}</span>
+                    </p>
+                    <div className="window__words">
+                      <p className="t-label c-muted"><span>{project.client}</span></p>
+                      <h3 className="t-h4"><span>{project.title}</span></h3>
+                    </div>
+                    <p className="btn btn--blue"><ButtonFace>View project</ButtonFace></p>
+                    <i className="window__way" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="ours">
+          <div className="ours__cream" />
+          <div className="ours__ink" />
+          <div className="promise on-blue">
+            <h2 className="sr-only">The studio</h2>
+            <p className="promise__text t-h1">An independent studio building brands that move. We turn sharp strategy into identities, websites and motion that people remember.</p>
+            <div className="promise__end"><Button href="/contact" tone="dark">Get in touch</Button><Button href="/work" tone="light">All work</Button></div>
+          </div>
         </div>
       </div>
     </section>

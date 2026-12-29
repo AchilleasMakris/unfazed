@@ -30,6 +30,10 @@ export function between(from: View, to: View, way: number): View {
   return { scale, x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part };
 }
 
+/** The inner edge of the corner is an arc with this radius around (-59, -78). An arc of 112 or more is outside the corner. */
+export const EDGE = 59;
+export const CLOSED = 118;
+
 /** A canvas that paints the symbol in flat colours. */
 export function symbolSheet(canvas: HTMLCanvasElement, laneColour: string) {
   const pen = canvas.getContext('2d')!;
@@ -52,6 +56,27 @@ export function symbolSheet(canvas: HTMLCanvasElement, laneColour: string) {
       pen.fill(lanes);
       pen.fillStyle = '#8aa4ff';
       pen.fill(corner);
+    },
+    /** The symbol on the night, which covers everything. The corner is a window: it is cut out from
+     *  the outside up to an arc with this radius. */
+    paintWindow({ scale, x, y }: View, radius: number, opacity = 1) {
+      pen.setTransform(1, 0, 0, 1, 0, 0);
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      pen.globalAlpha = opacity;
+      pen.fillStyle = '#111318';
+      pen.fillRect(0, 0, canvas.width, canvas.height);
+      pen.setTransform(scale * ratio, 0, 0, scale * ratio, x * ratio, y * ratio);
+      pen.fillStyle = '#8aa4ff';
+      pen.fill(corner);
+      if (radius < 112) {
+        pen.save();
+        pen.clip(corner);
+        pen.globalCompositeOperation = 'destination-out';
+        pen.fill(new Path2D(`M-400-400H400V400H-400ZM-400-400V${-78 + radius}H-59A${radius} ${radius} 0 0 0 ${-59 + radius}-78V-400Z`), 'evenodd');
+        pen.restore();
+      }
+      pen.fillStyle = laneColour;
+      pen.fill(lanes);
     },
   };
 }

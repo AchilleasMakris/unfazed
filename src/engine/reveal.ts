@@ -2,14 +2,13 @@
 //
 //   data-text="rise"    words come up from behind an edge, one after another
 //   data-text="fade"    words go from faint to full while they scroll through the window
-//   data-appear         a block comes in
 //   data-open           a picture opens from the bottom right, behind the bend of the symbol
 //   data-drift          a picture moves a little inside its frame
 //   data-move="80"      a block travels this many pixels against the page
 //   data-bend           sets --bend, a large round corner that straightens while the block comes in
 //
-// Optional numbers: data-y, data-for (seconds), data-each (seconds between words), data-delay
-// (seconds), data-at (how much must be visible, 0 to 1).
+// Optional numbers: data-each (seconds between words), data-delay (seconds), data-at (how much must
+// be visible, 0 to 1). Plain text and small things do not move at all.
 //
 // Effects that play on arrival are plain CSS (components/OnMount.tsx), so they do not wait for this.
 import { gsap } from 'gsap';
@@ -36,14 +35,10 @@ const effects: Record<string, (el: HTMLElement) => void> = {
       return;
     }
     gsap.from(split.words, {
-      yPercent: 115, rotation: 3, transformOrigin: '0% 100%',
-      duration: 1.1, stagger: number(el, 'each', 0.07), delay: number(el, 'delay', 0), ease: 'soft',
+      yPercent: 125, duration: 0.9, stagger: number(el, 'each', 0.05), delay: number(el, 'delay', 0), ease: 'soft',
       onComplete: () => split.revert(), // back to plain text
       scrollTrigger: seen(el, 0.4),
     });
-  },
-  appear(el) {
-    gsap.fromTo(el, { opacity: 0, y: number(el, 'y', 0) }, { opacity: 1, y: 0, duration: number(el, 'for', 1), delay: number(el, 'delay', 0), ease: 'soft', scrollTrigger: seen(el, 0.15) });
   },
   open(el) {
     gsap.fromTo(el, { clipPath: 'inset(70% 0% 0% 55% round 1200px 0px 0px 0px)' }, {
@@ -69,7 +64,7 @@ const effects: Record<string, (el: HTMLElement) => void> = {
 export function initReveals(arrived = false) {
   if (prefersReducedMotion()) return;
   for (const [name, effect] of Object.entries(effects)) {
-    const once = name === 'appear' || name === 'open' || name === 'text';
+    const once = name === 'open' || name === 'text';
     document.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((el) => {
       if (arrived && once && el.dataset.text !== 'fade' && el.getBoundingClientRect().top < innerHeight) gsap.set(el, { opacity: 1 });
       else effect(el);
