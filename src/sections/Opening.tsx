@@ -45,7 +45,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     let w = 0, h = 0, r = 0, dive = 80, step = 66, total = 0;
     let from: View | undefined, to: View;
 
-    // Pictures are fetched one ahead, so the page itself is not slowed down by them.
+    // Only the pictures next to the one on show are fetched, so the page itself is not slowed down by them.
     const near = new Set<number>();
     const bring = (i: number) => {
       const image = windows[i]?.image;
@@ -145,7 +145,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       if (now === front) return;
       front = now;
       links.forEach((link, i) => link.classList.toggle('is-on', i === now));
-      bring(now + 1);
+      [now, now + 1, now - 1].forEach(bring); // the page may also start or jump into the middle
     };
     const measure = () => {
       const box = stage.getBoundingClientRect(), style = getComputedStyle(el);

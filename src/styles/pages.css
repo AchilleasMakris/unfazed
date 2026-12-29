@@ -118,7 +118,10 @@
 .arrive__site img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .arrive__plate { gap: 1rem; width: min(28rem, 100% - 2rem); }
 .arrive__plate h1 { padding-bottom: 0.15em; font-size: clamp(1.625rem, 2.5vw, 2.25rem); }
-.arrive--still .arrive__front { height: auto; min-height: 20rem; }
+/* Without a picture of the website, the photo fills the window instead */
+.arrive--still .arrive__stage { position: relative; height: 100vh; height: 100svh; }
+.arrive--still .arrive__stage > div { position: absolute; inset: 0; height: auto; }
+.arrive--still .arrive__photo img { height: 100%; object-fit: cover; }
 
 .motion .arrive:not(.arrive--still) { height: 210vh; height: calc(100lvh + 110vh); }
 .motion .arrive:not(.arrive--still) .arrive__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--colour, var(--blue)); }
@@ -126,11 +129,12 @@
 .motion .arrive:not(.arrive--still) .arrive__photo { position: absolute; max-width: none; }
 .motion .arrive__site { transform-origin: 0 0; }
 .motion .arrive:not(.arrive--room) .arrive__site { overflow: hidden; border-radius: calc(var(--off, 0) * 1.75rem); box-shadow: 0 2rem 6rem rgb(17 19 24 / calc(var(--off, 0) * 0.45)); }
-.motion .arrive__plate { bottom: calc(100lvh - 100svh + 1rem); animation: plate 0.7s var(--ease) 0.05s both; }
+.motion .arrive__plate { animation: plate 0.7s var(--ease) 0.05s both; }
+.motion .arrive:not(.arrive--still) .arrive__plate { bottom: calc(100lvh - 100svh + 1rem); }
 @keyframes plate { from { opacity: 0; transform: translateY(1.75rem); } }
 @media (max-aspect-ratio: 4/5) {
   .motion .arrive:not(.arrive--still) { height: 170vh; height: calc(100lvh + 70vh); }
-  .motion .arrive__photo { display: none; }
+  .motion .arrive--room .arrive__photo { display: none; }
   .motion .arrive__site { overflow: hidden; border-radius: calc(var(--off, 0) * 4rem); box-shadow: 0 0 0 calc(var(--off, 0) * 0.75rem) var(--ink), 0 2rem 6rem rgb(17 19 24 / calc(var(--off, 0) * 0.45)); }
   .motion .screens__phone { display: none; } /* the page opened with it */
   .motion .screens__wide { width: 100%; }
