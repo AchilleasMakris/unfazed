@@ -17,7 +17,7 @@ const delay = (el: HTMLElement) => parseFloat(el.dataset.delay ?? '') || 0;
 function text(el: HTMLElement) {
   const split = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'word', aria: 'none' }); // whole words still read normally
   gsap.set(el, { opacity: 1 });
-  gsap.from(split.words, { yPercent: 125, duration: 0.8, stagger: 0.04, delay: delay(el), ease: 'soft', onComplete: () => split.revert(), scrollTrigger: { trigger: el, start: 'top 88%', once: true } }); // back to plain text
+  gsap.from(split.words, { yPercent: 125, duration: 0.8, stagger: 0.04, delay: delay(el), ease: 'soft', onComplete: () => split.revert(), scrollTrigger: { trigger: el, start: 'top 97%', once: true } }); // back to plain text. It starts early, because the text beside it is there already
 }
 
 function show(el: HTMLElement) {

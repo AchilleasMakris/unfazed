@@ -93,7 +93,7 @@ test('projects show without any settings', async () => {
 });
 
 test('two projects with the same address do not clash', async () => {
-  assert.deepEqual(await slugs([...documents(), added('swish', '2027-01-01T00:00:00Z')]), localProjects.map((p) => p.slug));
+  assert.deepEqual(await slugs([...documents(), added('swish', '2027-01-01T00:00:00Z')]), ['swish', ...localProjects.map((p) => p.slug).filter((s) => s !== 'swish')]); // the newest one stays
 });
 
 test('headings with nothing under them and empty lines are not shown', () => {
@@ -162,7 +162,7 @@ test('only links to web pages and email addresses reach the page', async () => {
   const link = withLink(find(docs, 'project-swish'));
   const through = async (href: string) => {
     link.href = href;
-    const last = (await load(docs))[0].body.at(-1)!;
+    const last = (await load(docs)).find((p) => p.slug === 'swish')!.body.at(-1)!;
     assert.equal(last.children[0].text, 'a.gr', 'the text always stays');
     return { links: last.markDefs?.length, marks: last.children[0].marks };
   };
