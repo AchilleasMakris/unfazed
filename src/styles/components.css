@@ -86,6 +86,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
 
 @media (max-width: 809.98px) {
   .nav { padding: 0.625rem 0.625rem 0; }
+  .nav__bar:not(.is-open) { transition: background-color 0.01s 0.5s; } /* solid until it is closed, or two texts lie on each other */
   .nav__row { height: 3.5rem; }
   .nav__links, .nav__row .btn { display: none; }
   .nav__toggle { position: relative; display: block; width: 2.5rem; height: 2.25rem; border-radius: 0.5rem; background: var(--cream); }
@@ -111,6 +112,11 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
   .nav__list li:last-child { padding-block: 1.125rem 1.125rem; }
   .nav__list .btn { display: flex; justify-content: space-between; width: 100%; font-size: 1rem; }
 }
+@media (max-width: 809.98px) and (max-height: 400px) { /* a low window: two columns, or the button would be out of reach */
+  .nav__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav__list li:nth-child(2) { padding-top: 1.375rem; }
+  .nav__list li:last-child { grid-column: 1 / -1; }
+}
 
 /* The large symbol */
 .lanes { --lane: var(--cream); --turn: var(--blue); position: absolute; pointer-events: none; }
@@ -133,6 +139,13 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
 .lost .page-hero { align-content: end; min-height: 100vh; min-height: 100svh; }
 .lost h1 { font-size: min(27vw, 58vh); line-height: 0.8; white-space: nowrap; }
 .lost--word h1 { font-size: min(17vw, 40vh); line-height: 1; }
+@media (max-height: 520px) { /* a phone on its side */
+  .lost .page-hero { gap: 1rem; padding-top: 5.75rem; padding-bottom: 1.25rem; }
+  .lost h1 { font-size: min(27vw, 34vh); }
+  .lost--word h1 { font-size: min(17vw, 30vh); }
+  .lost .page-hero__foot { padding-top: 1rem; }
+  .lost .page-hero__intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; width: 100%; max-width: none; }
+}
 .lost__mail { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 @media (max-width: 809.98px) {
   .page-hero { padding-top: 8.75rem; padding-bottom: 1.75rem; }
@@ -175,9 +188,9 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
 }
 .footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 1.5rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
-/* The logo fills the width: at a font size of 1 the symbol, the room after it and the word are 6.36 wide. */
+/* The logo fills the width: at a font size of 1 the symbol, the room after it and the word are 6.4 wide. */
 .name { margin-top: auto; padding-top: clamp(3rem, 12vh, 9rem); container-type: inline-size; }
-.name p { display: flex; align-items: flex-end; font: 900 1em / 0.76 var(--font-wide), sans-serif; font-size: calc((100vw - 2 * var(--side)) / 6.5); font-size: calc(100cqw / 6.36); letter-spacing: -0.02em; clip-path: inset(-40% -5% -3% -5%); }
+.name p { display: flex; align-items: flex-end; font: 900 1em / 0.76 var(--font-wide), sans-serif; font-size: calc((100vw - 2 * var(--side)) / 6.5); font-size: calc(100cqw / 6.4); letter-spacing: -0.02em; clip-path: inset(-40% -5% -3% -5%); }
 .name span { display: block; }
 .name__symbol { flex: none; margin-right: 0.26em; }
 .name__symbol svg { width: 0.825em; height: 0.705em; max-width: none; }

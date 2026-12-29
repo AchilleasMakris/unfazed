@@ -10,7 +10,8 @@ import { letters } from '@/content/letters';
 
 const sizes = (arrange: Project['arrange'], i: number, count: number) => {
   if (arrange === 'row') return `(max-width: 809px) ${i === 0 && count % 2 ? 96 : 48}vw, ${Math.ceil(98 / count)}vw`;
-  return !arrange && i === 0 ? '(max-width: 1440px) 98vw, 1416px' : '(max-width: 809px) 96vw, (max-width: 1440px) 49vw, 702px';
+  const alone = arrange === 'full' ? i === count - 1 && i % 2 === 0 : i === 0 || (i === count - 1 && i % 2 === 1); // a row of its own, see case.css
+  return alone ? '(max-width: 1440px) 98vw, 1416px' : '(max-width: 809px) 96vw, (max-width: 1440px) 49vw, 702px';
 };
 
 /** Two letters of a typeface on their lines, as in a type specimen. */
@@ -42,7 +43,7 @@ export function Look({ project: { slug, client, colours, typefaces, film, tour =
       {(type.length > 0 || tour) && (
         <div className="look__row">
           {type.length > 0 && <div className="look__type">{type.map((t) => <Letters key={t.name} {...t} />)}</div>}
-          {tour && <Film src={tour} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 1280, height: 800, quality: 85 }).props.src} label={`${client} website in use`} />}
+          {tour && <Film src={tour} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 540, height: 338, quality: 85 }).props.src} label={`${client} website in use`} />}
         </div>
       )}
       {wide && <div className="look__wide" data-open><Image src={wide.src} alt={wide.alt} fill quality={85} sizes="max(100vw, 178vh)" /></div>}

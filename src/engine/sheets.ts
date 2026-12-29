@@ -2,9 +2,11 @@
 // end is reached, and the next one comes up over it behind the curve. The places are plain CSS
 // (`position: sticky`, see base.css), so the browser scrolls them. This file only measures how tall
 // the parts are, draws the corner, and helps the keyboard: a part that is covered counts as visible.
+// What stands at the left edge (`data-held`) waits until the corner no longer cuts it.
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { isCalm } from './calm';
 import { corner, TRAVEL } from './curve';
+import { watchHeight } from './grow';
 import { scrollToY } from './scroll';
 
 const tall = (part: HTMLElement) => part.style.setProperty('--height', `${part.offsetHeight}px`);
@@ -32,13 +34,16 @@ export function initSheets() {
   const measure = () => parts.forEach(tall);
   measure();
   ScrollTrigger.addEventListener('refreshInit', measure);
+  const stop = watchHeight(parts);
 
   let r = 0;
   sheets.forEach((el, i) => {
     const under = parts[i], slow = el.querySelector<HTMLElement>('[data-travel]'); // a picture that fills the sheet travels less than the sheet, see curve.ts
+    const held = el.querySelectorAll<HTMLElement>('[data-held]');
     const draw = ({ progress }: { progress: number }) => {
       el.style.clipPath = progress < 1 ? `inset(0px round ${(r * (1 - progress)).toFixed(1)}px 0px 0px 0px)` : 'none';
       if (slow) slow.style.transform = progress < 1 ? `translate3d(0, ${((progress - 1) * (1 - TRAVEL) * innerHeight).toFixed(1)}px, 0)` : '';
+      held.forEach((e) => { e.style.opacity = progress < 0.55 ? Math.max(0, (progress - 0.4) / 0.15).toFixed(3) : ''; });
       if (!isCalm()) under.style.setProperty('--shade', progress.toFixed(3));
     };
     ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'top top', onUpdate: draw, onRefresh: (self) => { r = corner(innerWidth, innerHeight); draw(self); } });
@@ -54,9 +59,10 @@ export function initSheets() {
   main.addEventListener('focusin', focus);
 
   return () => {
+    stop();
     ScrollTrigger.removeEventListener('refreshInit', measure);
     main.removeEventListener('focusin', focus);
     parts.forEach((part) => { part.style.removeProperty('--height'); part.style.removeProperty('--shade'); });
-    sheets.forEach((el) => { el.style.clipPath = ''; el.querySelector<HTMLElement>('[data-travel]')?.style.removeProperty('transform'); });
+    sheets.forEach((el) => { el.style.clipPath = ''; el.querySelector<HTMLElement>('[data-travel]')?.style.removeProperty('transform'); el.querySelectorAll<HTMLElement>('[data-held]').forEach((e) => { e.style.opacity = ''; }); });
   };
 }

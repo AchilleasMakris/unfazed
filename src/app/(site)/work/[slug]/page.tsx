@@ -49,12 +49,15 @@ export default async function Case({ params }: Props) {
     <>
       <Arrival project={found.project}>
         <div className="window__top t-label c-muted"><Link className="deep-link" href="/work">← All work</Link><p>{tags}</p></div>
-        <OnMount className="t-h2" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
+        <div className="plate__words">
+          <p className="t-label c-muted">{client}</p>
+          <OnMount className="t-h4" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
+        </div>
         {url && <p><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></p>}
       </Arrival>
       <div>
         <div className="story">
-          <div className="story__side">
+          <div className="story__side" data-held>
             <h2 className="t-h5 c-accent">Overview</h2>
             <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
           </div>

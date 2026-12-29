@@ -13,15 +13,15 @@ export function NextProject({ project }: { project: Project }) {
   return (
     <>
       <div className="ending on-light">
-        <p className="t-h5">Next project</p>
+        <p className="t-h5" data-held>Next project</p>
         <div className="ending__words"><p className="ending__name t-display" style={{ '--letters': longest(client) } as React.CSSProperties} data-text="rise">{client}</p><p className="t-body-l c-muted">{tags}</p></div>
       </div>
       <section className="next" aria-label="Next project">
-        <Link className="next__link" href={`/work/${slug}`} data-site={screen && JSON.stringify(screenSources(project))}>
+        <Link className="next__link" href={`/work/${slug}`} data-stand="" data-site={screen && JSON.stringify(screenSources(project))}>
           <div className="next__site" data-travel><Screen project={project} /></div>
           <div className="window__plate">
-            <p className="window__top t-label c-muted"><span>Next project</span><span>{client}</span></p>
-            <h2 className="t-h4">{title}</h2>
+            <p className="window__top t-label c-muted"><span>Next project</span><span>{tags}</span></p>
+            <div className="plate__words"><p className="t-label c-muted">{client}</p><h2 className="t-h4">{title}</h2></div>
             <p className="btn btn--blue"><ButtonFace>View project</ButtonFace></p>
           </div>
         </Link>

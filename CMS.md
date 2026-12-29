@@ -49,7 +49,7 @@ of its own, and in the list that Google reads. What you leave out is not shown.
 
 | Picture | What it does | How to make it |
 |---|---|---|
-| Cover | Shared links, and the photo the project page pulls back to | A photo or mockup, 2400 wide or more |
+| Cover | Shared links, and the photo the project page pulls back to | A photo or mockup, 2400 wide or more. The room dark and blue like the first five, only the website keeps its own colours |
 | The website on a computer | Fills the window on the homepage, the Work page and the project page, and scrolls | From the top of the page, in a window of 1280 wide, double size: 2560 wide and up to 3600 high |
 | The website on a phone | The same, for visitors on a phone | 1080 wide and up to 3738 high |
 | The website on a tablet | The same, for a tablet that stands up. Without it a tablet shows the phone picture | In a window of 820 by 1180, double size: 1640 wide and up to 4120 high |

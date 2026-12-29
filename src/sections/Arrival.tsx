@@ -27,7 +27,8 @@ function onto([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Four, w: number, h: numb
 
 export function Arrival({ project, children }: { project: Project; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const { cover, screen, phone, glass } = project;
+  const { cover, screen, phone } = project;
+  const glass = screen && project.glass; // without a website there is nothing to put on the laptop
   const view = screenSources(project);
 
   usePage(() => {

@@ -69,16 +69,17 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  width: min(25rem, 100% - 2rem);
+  width: min(27rem, 100% - 2rem);
   padding: 1.25rem 1.25rem 1.25rem 1.5rem;
   border-radius: 1.25rem;
   background: var(--ink);
 }
 .window__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.25rem; }
-.window__words { display: grid; gap: 0.25rem; }
+:is(.window__words, .plate__words) { display: grid; gap: 0.25rem; }
 .window__words > * { overflow: hidden; }
 .window__words span { display: block; overflow-wrap: anywhere; }
-.window__words h3 { min-height: 2.36em; padding-bottom: 0.04em; }
+.window__words h3 { min-height: 2.2em; padding-bottom: 0.1em; }
+.window__plate :is(h1, h2, h3) { font-size: clamp(1.375rem, 2.5vw, 2.25rem); line-height: 1.1; text-wrap: balance; } /* the same on the homepage, at the top of a project and at its end, so one becomes the other */
 .window__way { display: none; }
 /* While the websites change under the pointer, the button stays as it is. */
 @media (hover: hover) { :is(html:not(.motion) .window__link, .motion .showcase):hover .btn__tile { rotate: -45deg; } :is(html:not(.motion) .window__link, .motion .showcase):hover .btn { --bg: var(--blue-light); } }
@@ -88,7 +89,6 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 .motion .showcase :is(ul, .window__view) { position: absolute; inset: 0; display: block; }
 .motion .window { position: static; }
 .motion .window__view { border-radius: 0; visibility: hidden; }
-.motion .window__view::after { content: ''; position: absolute; inset: 0; background: #0b0c10; opacity: calc(var(--shade, 0) * 0.6); }
 .motion .window:not(.is-near) picture { display: none; } /* not fetched yet */
 .motion .window img { transform-origin: 0 0; will-change: transform; }
 /* The links lie on top of all websites, one over the other. Clear, not hidden, so the keyboard finds them.
@@ -100,6 +100,7 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 .motion .window__words span { transform: translateY(110%); }
 .motion .is-on .window__words span { transform: none; transition: transform 0.6s var(--ease) 0.16s; } /* after the old ones have left */
 .motion .is-on .window__words h3 span { transition-delay: 0.2s; }
+.motion .is-still .is-on .window__words span { transition: none; }
 .motion .is-off .window__words span { transform: translateY(-115%); transition: transform 0.3s cubic-bezier(0.5, 0, 0.9, 0.6); }
 :is(.window__link, .next__link):focus-visible { outline: none; }
 :is(.window__link, .next__link):focus-visible .btn { outline: 2px solid var(--cream); outline-offset: 3px; }
@@ -123,14 +124,14 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
   .promise { padding-block: 1.5rem; }
   .promise__in { gap: 1.5rem; }
   .window__plate { gap: 6px; width: 17rem; padding: 0.875rem; }
-  .window__words h3 { font-size: 1.0625rem; }
+  .window__plate :is(h1, h2, h3) { font-size: 1.0625rem; }
 }
 @media (max-height: 340px) {
   .hero { gap: 0.5rem; padding-top: 5.25rem; }
   .hero__sign { gap: 0.5rem; }
 }
 
-@media (min-width: 810px) and (max-width: 1199.98px) and (min-aspect-ratio: 1/1) { .window__plate { width: 20rem; } }
+@media (min-width: 810px) and (max-width: 1199.98px) and (min-aspect-ratio: 1/1) and (min-height: 520.02px) { .window__plate { width: 20rem; } .window__plate :is(h1, h2, h3) { font-size: 1.375rem; } }
 @media (max-width: 809.98px) {
   .showcase { padding-block: 4rem 6.5rem; }
   .showcase__title { margin-bottom: 2.25rem; }
@@ -147,7 +148,7 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 @media (min-width: 1200px) {
   .services { --picture: calc((100% - 5.5rem) * 6 / 13); display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: 3rem; padding: clamp(5rem, 13vh, 8.5rem) var(--side) clamp(3rem, 8vh, 5rem) calc(var(--picture) + 5.5rem); }
   .services__list { align-self: center; width: 100%; }
-  .services__tab { padding-block: 0.32em; color: rgb(241 242 245 / 0.46); transition: color 0.5s var(--ease), padding-left 0.5s var(--ease); }
+  .services__tab { padding-block: 0.32em; font-size: clamp(1.625rem, 3.7vw, 3.5rem); white-space: nowrap; color: rgb(241 242 245 / 0.46); transition: color 0.5s var(--ease), padding-left 0.5s var(--ease); }
   .services__tab .faq__icon { display: none; }
   .is-front .services__tab { padding-left: 0.35em; color: var(--blue); }
   .services__words { position: absolute; bottom: clamp(3rem, 8vh, 5rem); left: calc(var(--picture) + 5.5rem); width: 26.25rem; visibility: hidden; opacity: 0; }
@@ -219,9 +220,9 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
 .about__facts > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
 .about__facts dt { white-space: nowrap; }
 .about__facts dd { text-align: right; text-wrap: balance; }
-.about__dot { display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; border-radius: 50%; background: #2fa36b; }
+.about__dot { display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; border-radius: 50%; background: var(--blue); }
 .motion .about__dot { animation: pulse 2.4s ease-out infinite; }
-@keyframes pulse { from { box-shadow: 0 0 0 0 rgb(47 163 107 / 0.5); } 70%, to { box-shadow: 0 0 0 0.6em rgb(47 163 107 / 0); } }
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgb(138 164 255 / 0.5); } 70%, to { box-shadow: 0 0 0 0.6em rgb(138 164 255 / 0); } }
 
 .founder { position: relative; min-height: 40rem; margin: 0; overflow: hidden; border-top-left-radius: min(24vw, 26.25rem); background: var(--ink); }
 .founder__photo { position: absolute; inset: 0; }
@@ -282,7 +283,8 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
 .method__step p { max-width: 34rem; }
 .method__bars span { height: 3px; background: var(--line); }
 .method__bars i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
-@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+/* Lying down: the picture beside the title, the five steps in a row below. Standing up, or on a phone on its side: one below the other. */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1), (min-width: 810px) and (min-aspect-ratio: 1/1) and (min-height: 520.02px) {
   .method__stage { --high: min((100vw - 2 * var(--side)) * 0.56 / 1.6, 100vh - 27rem); grid-template-columns: minmax(0, 1fr) auto; }
   .method__window { height: var(--high); }
   .method__bars, .method__steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--stages), minmax(0, 1fr)); gap: 1.5rem; }
@@ -290,17 +292,24 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
   .method__step .c-muted { color: inherit; }
   .motion .method__step { opacity: calc(0.6 + 0.4 * var(--on, 1)); }
 }
-@media (min-width: 1200px) and (max-width: 1399.98px) and (min-aspect-ratio: 1/1) { .method__step h3 { min-height: 2.5em; } } /* one of the names takes two lines */
-@media (max-width: 1199.98px), (max-aspect-ratio: 1/1) { .method__bars { display: grid; grid-template-columns: repeat(var(--stages), minmax(0, 1fr)); gap: 0.375rem; } }
+@media (min-width: 810px) and (max-width: 1399.98px) and (min-aspect-ratio: 1/1) { .method__step h3 { min-height: 2.5em; } } /* one of the names takes two lines */
+@media (min-width: 810px) and (max-width: 1199.98px) and (min-aspect-ratio: 1/1) { .method__bars, .method__steps { gap: 1rem; } .method__steps { margin-top: -0.75rem; } }
+@media (max-width: 809.98px), (max-aspect-ratio: 999/1000), (max-width: 1199.98px) and (max-height: 520px) { .method__bars { display: grid; grid-template-columns: repeat(var(--stages), minmax(0, 1fr)); gap: 0.375rem; } }
 @media (min-height: 520.02px) {
   .motion .method { height: calc(100lvh + (var(--stages) - 0.55) * 62vh); }
   .motion .method__stage { position: sticky; top: 0; min-height: 100vh; min-height: 100lvh; }
 }
-@media (max-width: 1199.98px) and (min-height: 520.02px), (max-aspect-ratio: 1/1) and (min-height: 520.02px) {
+@media (max-width: 809.98px) and (min-height: 520.02px), (max-aspect-ratio: 999/1000) and (min-height: 520.02px) {
   .motion .method__stage { gap: 1.75rem; padding-bottom: calc(100lvh - 100svh + 2rem); }
   .motion .method__step { grid-area: 1 / 1; opacity: var(--on, 1); }
 }
 @media (max-width: 809.98px) { .method__stage { gap: 1.5rem; padding-top: 4.5rem; } .method__head { gap: 0.875rem; } .method__window { border-radius: 0.75rem; } }
+@media (max-width: 809.98px) and (min-height: 520.02px) and (max-height: 700px) { /* a small phone */
+  .motion .method__stage { gap: 1rem; padding-top: 2.5rem; padding-bottom: calc(100lvh - 100svh + 1.25rem); }
+  .method__head { gap: 0.5rem; }
+  .method__head p { font-size: 1rem; line-height: 1.35; }
+  .motion .method__window { width: min(100%, (100svh - 25rem) * 1.6); }
+}
 
 /* Questions */
 .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding: clamp(6rem, 16vh, 9rem) var(--side) 7.5rem; }

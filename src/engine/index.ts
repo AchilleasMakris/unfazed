@@ -15,7 +15,7 @@ import { announce, finish, land } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
-export { hold, setStandIn } from './turn';
+export { goAway, hold, setStandIn } from './turn';
 export { canHover, follower, prefersReducedMotion } from './env';
 
 export type PageFn = () => void | (() => void);
@@ -105,6 +105,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (scrollTop) {
     ScrollTrigger.refresh(); // measured before it can be seen
     jumpToHash();
+    if (scrollY > 0) document.documentElement.classList.add('is-back'); // it opens at a section, so the title above does not play
   }
   if (transition) await land();
   else finish();

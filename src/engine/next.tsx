@@ -5,7 +5,7 @@
 // next/link, get the page change by themselves. Back and forward have none.
 import { use, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { awaitPage, boot, endGlide, enter, hold, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
+import { awaitPage, boot, endGlide, enter, goAway, hold, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
 
 /** Next changes pages in a React transition: it prepares the new one while the old one stays. Here it
  *  waits until the old page may go, see turn.ts. So nothing is torn down before the next page is there. */
@@ -14,6 +14,12 @@ export function Gate() {
   if (waiting) use(waiting);
   return null;
 }
+
+/** During a page change a picture of the page lies over the window, so a click arrives nowhere. The menu stays in its place meanwhile and has to answer. */
+const menuAt = ({ clientX: x, clientY: y }: MouseEvent) => [...document.querySelectorAll<HTMLElement>('.nav a, #menu-button')].find((el) => {
+  const box = el.getBoundingClientRect();
+  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom && getComputedStyle(el).visibility === 'visible';
+});
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -29,6 +35,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.target === document.documentElement && e.isTrusted) { menuAt(e)?.click(); return; }
       const a = (e.target as Element).closest('a');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
@@ -37,14 +44,20 @@ export function Engine({ setup }: { setup?: () => void }) {
         // A link to the page that is open goes back to its start, or to a section of it. Next learns the
         // new address through pushState. A step that the browser makes by itself would be lost on "back".
         e.preventDefault();
-        if (url.href !== location.href) history[url.hash ? 'pushState' : 'replaceState'](null, '', url);
-        if (url.hash) jumpToHash(true);
-        else scrollToY(0);
+        const turning = leaving.current, same = url.href === location.href;
+        if (turning || !same) history[url.hash && !same ? 'pushState' : 'replaceState'](null, '', url); // this also makes Next drop a page that is still loading
+        const go = () => { if (url.hash) jumpToHash(true); else scrollToY(0); };
+        if (!turning) { go(); return; }
+        leaving.current = below.current = false;
+        enter({ transition: false, scrollTop: false }).then(go); // once the page stands again and may scroll
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
+      if ('alone' in document.documentElement.dataset) { goAway(url.href, a); return; }
       // Someone who changes their mind while the next page loads gets the last one.
       leaving.current = true;
+      popped.current = false; // also after "back", when that page has not arrived yet
+      awaitPage(false);
       below.current = !!a.closest('.footer');
       document.dispatchEvent(new Event('unfazed:navigate'));
       leave(shown.current, a);

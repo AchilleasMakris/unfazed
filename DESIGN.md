@@ -13,7 +13,7 @@ The content comes from the Framer site. The look follows the Night brand board.
 2. **One curve.** Same shape, same rule for its size, same speed, everywhere. It is described once, in
    `src/engine/curve.ts`. Nothing on the site draws a curve of its own.
 3. **Our colours only.** A client's colours live inside the pictures of their website. Every page, panel and
-   change around them is ours.
+   change around them is ours, and so are the rooms the laptops stand in: all of them are the same blue night.
 
 ## Colours (`src/styles/tokens.css`)
 
@@ -46,12 +46,17 @@ windows that stand up, and on phones that lie on their side.
 
 Every child of `<main>` is a sheet, and so is the footer. A sheet is `position: sticky` and stops when its
 lower end is reached, so the browser does the moving. `src/engine/sheets.ts` measures the heights, draws the
-corner and darkens the sheet below. A new section on a page needs no work: put it in `<main>` with a ground
-of its own. Nothing else may be a direct child of `<main>`.
+corner and washes the sheet below in deep blue. Without that blue the curve would be lost between two dark
+sheets. A new section on a page needs no work: put it in `<main>` with a ground of its own. Nothing else may
+be a direct child of `<main>`.
 
 A change of page takes a picture of the old page, washes it blue and brings the next page up over it
 (`src/engine/turn.ts`). Browsers without view transitions get a dark sheet in the same shape, and the next
 page comes out of it.
+
+One case goes without the curve. When a client's website already fills the window and its project opens, the
+website stays where it is and only the plate with the title changes, because the same picture would otherwise
+come up over itself. The plate is the same one in all three places: homepage, project and next project.
 
 ## Scenes
 

@@ -44,6 +44,18 @@ export function scrollToY(y: number, now = false) {
   lenis.scrollTo(y, { immediate: now });
 }
 
+/** Glides there in this many seconds, and is done when it stands there. Nobody can scroll away meanwhile. */
+export function glideTo(y: number, seconds: number) {
+  if (Math.abs(scrollY - y) < 2) return;
+  const at = { y: scrollY };
+  const there = new Promise<void>((done) => {
+    if (lenis) lenis.scrollTo(y, { duration: seconds, easing: gsap.parseEase('power2.inOut'), lock: true, force: true, onComplete: () => done() });
+    else gsap.to(at, { y, duration: seconds, ease: 'power2.inOut', onUpdate: () => scrollTo(0, at.y), onComplete: done });
+  });
+  // A finger that is still moving the page wins over the glide, and then nobody says that it is over.
+  return Promise.race([there, new Promise<void>((done) => setTimeout(done, seconds * 1000 + 200))]);
+}
+
 /**
  * An address like /services#motion lands on its section, with the room set by scroll-margin. After a
  * page change it is there at once. On the page that is open it glides, and the keyboard goes on from there.

@@ -11,7 +11,7 @@ import type { Picture, Project } from '@/content';
 import { isCalm, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
 
-const PHONE = '(max-width: 809.98px)';
+const PHONE = '(max-width: 809.98px) and (min-height: 520.02px)'; // on its side it shows the website of a computer, and the film
 
 function Site({ project: { screen, phone, cover }, eager }: { project: Project; eager: boolean }) {
   const sized = ({ src, alt, width, height }: Picture, sizes: string) => getImageProps({ src, alt, width, height, quality: 85, sizes, loading: eager ? 'eager' : 'lazy', fetchPriority: eager ? 'high' : undefined }).props;

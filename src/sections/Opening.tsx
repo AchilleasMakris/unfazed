@@ -41,7 +41,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const links = all('.window__link');
     const symbol = symbolSheet(canvas, '#f1f2f5');
     let w = 0, h = 0, wide = innerWidth, dive = 80, step = 110, total = 0, kept = -1, front = -1;
-    let from: View | undefined, to: View, rooms: number[] = [];
+    let from: View | undefined, to: View, rooms: number[] = [], arrived = false;
 
     // Only the pictures next to the one on show are fetched, so the page itself is not slowed down by them.
     const near = new Set<number>();
@@ -111,11 +111,13 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       showcase.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
       const now = p < 0.8 || !count ? -1 : windows.reduce((shown, _, i) => (turnOf(i) >= 0.5 ? i : shown), 0);
       if (now === front) return;
+      showcase.classList.toggle('is-still', now >= 0 && !arrived); // someone who comes back finds the words there
       links.forEach((link, i) => {
         link.classList.toggle('is-off', i === front && now >= 0); // its words leave on top of the new ones
         link.classList.toggle('is-on', i === now);
       });
       front = now;
+      arrived = true;
       [now, now + 1, now - 1].forEach(bring); // the page may also start or jump into the middle
     };
     // GSAP tells where the page is only after it measured, so the place before that is kept here.
@@ -149,6 +151,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       onRefresh: (self) => {
         measure();
         read(kept < 0 ? self.progress : kept);
+        links.forEach((link, i) => { link.dataset.stand = String(self.start + ((self.end - self.start) * (dive + step * i)) / total); }); // here its website stands alone, see engine/turn.ts
         place();
       },
     });
@@ -173,6 +176,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       ScrollTrigger.removeEventListener('refresh', stay);
       el.removeEventListener('focusin', focus);
       [stage, canvas, lanes, title, sign, showcase, promise, text, ...windows.map(({ view }) => view)].forEach((x) => x.removeAttribute('style'));
+      links.forEach((link) => { delete link.dataset.stand; });
       windows.forEach(({ image }) => { image.style.transform = ''; }); // its size comes from the page itself
     };
   });

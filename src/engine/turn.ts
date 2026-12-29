@@ -5,13 +5,18 @@
 // (`hold`, see next.tsx), then the browser takes a picture of the old page and the two change places.
 // In browsers without view transitions a sheet in the colour of the night comes up instead. The next
 // page starts on the same colour, so it only has to come out of it. With reduced motion it is a fade.
+//
+// A website that already fills the window opens without the curve, or the same picture would come up
+// over itself. The page glides to where that website stands alone, and then only the plate changes.
 import { gsap } from 'gsap';
 import { corner, sheet, TRAVEL, TURN, TURN_EASE } from './curve';
 import { prefersReducedMotion } from './env';
+import { glideTo } from './scroll';
+import { reach } from './sheets';
 
 const WASH = 0.75; // how blue the old page gets while it is covered
 
-interface Change { from: string; before: () => void; gate: Promise<void>; open: () => void; opened: boolean; begun: boolean; cover?: gsap.core.Animation }
+interface Change { from: string; before: () => void; gate: Promise<void>; open: () => void; opened: boolean; begun: boolean; cover?: gsap.core.Animation; link?: HTMLElement; stand?: number; there?: Promise<void> }
 
 /** A picture of what the next page opens with, for the sheet in older browsers. */
 export type StandIn = (link: HTMLElement) => HTMLElement | undefined;
@@ -39,6 +44,32 @@ function hide() {
   picture = undefined;
 }
 
+/** Where the page has to stand so that the website of this link fills the window. Only links that show one have `data-stand`. */
+function standOf(link?: HTMLElement) {
+  if (link?.dataset.stand === undefined || prefersReducedMotion()) return;
+  return Math.ceil(Number(link.dataset.stand) || reach(link, 0));
+}
+
+/** The same website lies still on top while the pages change places below it. */
+function coverStill(link: HTMLElement) {
+  picture = standIn(link);
+  if (!picture) return;
+  cloth().append(picture);
+  return gsap.to(curtain(), { autoAlpha: 1, duration: 0.25 });
+}
+
+/** Firefox takes the picture of a page as if nothing on it was held by `position: sticky`. So what is held is put there for real, until the picture is taken. */
+function pin() {
+  if (!CSS.supports('-moz-appearance', 'none')) return () => {};
+  const held = [...document.querySelectorAll<HTMLElement>('#main *')].filter((el) => getComputedStyle(el).position === 'sticky').map((el) => [el, el.getBoundingClientRect().top] as const);
+  for (const [el, top] of held) { // from the outside in, because a held part can have another one inside
+    el.style.position = 'relative';
+    el.style.top = '0px';
+    el.style.top = `${top - el.getBoundingClientRect().top}px`;
+  }
+  return () => held.forEach(([el]) => { el.style.position = el.style.top = ''; });
+}
+
 function coverUp(link?: HTMLElement) {
   hide();
   if (prefersReducedMotion()) return gsap.to(curtain(), { autoAlpha: 1, duration: 0.2 });
@@ -60,7 +91,8 @@ export function announce(from: string, before: () => void, link?: HTMLElement) {
   finish();
   let open = () => {};
   const gate = new Promise<void>((done) => { open = done; });
-  now = { from, before, gate, open, opened: false, begun: false, cover: native() ? undefined : coverUp(link) };
+  const stand = standOf(link), still = stand !== undefined;
+  now = { from, before, gate, open, opened: false, begun: false, link, stand, there: still ? glideTo(stand, 0.5) : undefined, cover: native() || still ? undefined : coverUp(link) };
   loading(true);
 }
 
@@ -76,21 +108,38 @@ export function hold(pathname: string) {
 }
 
 async function begin(change: Change) {
+  const still = change.stand !== undefined, quiet = still && native();
+  if (still) {
+    loading(false); // the next page is there
+    await change.there;
+    await glideTo(change.stand!, 0.3); // someone went on scrolling while the page was loading
+    if (change !== now) return;
+    if (!quiet) change.cover = coverStill(change.link!);
+  }
   const swap = () => {
     if (change !== now) { landed?.(); return; } // "back" was faster
     loading(false);
-    page().classList.add('is-covered'); // the next page holds its opening
+    if (!quiet) page().classList.add('is-covered'); // the next page holds its opening
     change.before();
+    if (quiet) page().classList.add('is-back'); // what it opens with is already there
     change.opened = true;
     change.open();
   };
-  if (change.cover) {
+  if (!native()) {
     await change.cover;
     swap();
     return;
   }
-  view = document.startViewTransition(() => new Promise<void>((done) => { landed = done; swap(); }));
-  view.ready.then(rise).catch(() => page().classList.remove('is-covered')); // a window that is hidden has no transition
+  const plate = still ? change.link!.querySelector<HTMLElement>('.window__plate') : null, unpin = pin();
+  plate?.style.setProperty('view-transition-name', 'plate');
+  view = document.startViewTransition(() => new Promise<void>((done) => {
+    unpin();
+    page().classList.toggle('is-still', still);
+    plate?.style.removeProperty('view-transition-name');
+    landed = done;
+    swap();
+  }));
+  view.ready.then(still ? undefined : rise).catch(() => page().classList.remove('is-covered')); // a window that is hidden has no transition
 }
 
 /** The next page comes up over the picture of the old one. */
@@ -113,13 +162,22 @@ export async function land() {
     landed?.();
     landed = undefined;
     await opening.catch(() => {});
+    if (!now) page().classList.remove('is-still');
     return;
   }
-  const same = !!picture;
-  if (same) await ready(400);
+  if (picture) await ready(400);
+  else document.querySelectorAll<HTMLElement>('.mount').forEach((title) => title.style.setProperty('--wait', '0s')); // the sheet was empty for long enough
   page().classList.remove('is-covered');
-  if (same) hide();
-  else await gsap.to(curtain(), { autoAlpha: 0, duration: 0.25, overwrite: true, onComplete: hide });
+  if (prefersReducedMotion()) await gsap.to(curtain(), { autoAlpha: 0, duration: 0.25, overwrite: true, onComplete: hide });
+  else hide(); // the page starts on the same colour
+}
+
+/** From a page that stands outside the site, the 404 of an unknown address: the sheet comes up and the browser loads the next page. */
+export async function goAway(href: string, link?: HTMLElement) {
+  addEventListener('pageshow', () => { loading(false); hide(); }, { once: true }); // someone who comes back finds it open
+  loading(true);
+  await coverUp(link);
+  location.href = href;
 }
 
 /** The website that a project opens with, when it is nearly there. */
@@ -137,6 +195,6 @@ export function finish() {
   landed = undefined;
   view?.skipTransition();
   view = undefined;
-  page().classList.remove('is-covered');
+  page().classList.remove('is-covered', 'is-still');
   hide();
 }

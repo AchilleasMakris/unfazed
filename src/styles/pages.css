@@ -42,7 +42,7 @@ html:not(.motion) .stop .film__button, .stops[data-calm] .film__button { display
 .service { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 5.5rem; min-height: 100vh; min-height: 100svh; padding-right: var(--side); }
 .service .art { border-radius: 0; background: none; box-shadow: none; }
 .service .art svg { position: absolute; inset: 0; }
-@media (min-width: 1200px) and (min-aspect-ratio: 1/1) { .service .art, .service .art svg { overflow: visible; } } /* the lines run on under the words */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) { .service { overflow: var(--clip); } .service .art, .service .art svg { overflow: visible; } } /* the lines run on under the words, up to the edge of their own sheet */
 .service__text { display: grid; align-content: center; justify-items: start; gap: 1.75rem; padding-block: clamp(6rem, 13vh, 8.5rem) clamp(3rem, 7vh, 5rem); }
 .service__text > p { max-width: 38rem; }
 .service__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.75rem; width: 100%; margin-top: 0.5rem; }
@@ -158,6 +158,7 @@ html:not(.motion) .stop .film__button, .stops[data-calm] .film__button { display
 .btn--send.is-failed { --bg: var(--wrong); }
 
 /* Legal */
+.legal[id] { scroll-margin-top: 0; } /* it has room of its own above the title */
 .legal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4rem; max-width: var(--page); margin-inline: auto; padding: 5.5rem var(--gutter); }
 .legal + .legal { border-top: 1px solid var(--line); }
 .legal__title { position: sticky; top: 7.5rem; align-self: start; }
@@ -220,6 +221,24 @@ html:not(.motion) .stop .film__button, .stops[data-calm] .film__button { display
   .form__pair { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .form__end { flex-direction: column; align-items: flex-start; }
   .legal { padding-block: 3.5rem; }
+}
+
+/* A phone on its side */
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 1199.98px) {
+  .service { grid-template: auto / minmax(0, 5fr) minmax(0, 8fr); gap: 1.5rem; padding-right: var(--gutter); }
+  .service .art { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; -webkit-mask-image: linear-gradient(90deg, #000 95%, transparent); mask-image: linear-gradient(90deg, #000 95%, transparent); }
+  .service .art__screen { left: calc(4% + var(--i) * 9%); }
+  .service__text { align-content: start; gap: 1rem; padding: 2.5rem 0; }
+}
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 809.98px) {
+  .stops { --high: 0px; }
+  .stop__link { grid-template-columns: minmax(0, 58fr) minmax(0, 38fr); gap: 4%; }
+  .stop:nth-child(even) .stop__link { grid-template-columns: minmax(0, 38fr) minmax(0, 58fr); gap: 4%; }
+  .stop:nth-child(even) .stop__text { order: -1; }
+  .stop__view { aspect-ratio: 16 / 10; }
+  .stop__film { display: block; }
+  .motion .stops:not([data-calm]) .stop .film__button { display: grid; }
+  .stop:nth-child(even) .film__button { left: calc(42% + 0.875rem); }
 }
 
 @media (max-width: 339.98px) { .page-hero .t-display { font-size: 15.2vw; } }

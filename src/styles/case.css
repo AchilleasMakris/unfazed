@@ -7,16 +7,12 @@
 .arrive__site picture { display: block; }
 .arrive__site { overflow: hidden; }
 .arrive__site img { width: 100%; height: auto; }
-.arrive__plate { gap: 1rem; width: min(28rem, 100% - 2rem); }
-.arrive__plate h1 { padding-bottom: 0.15em; font-size: clamp(1.625rem, 2.5vw, 2.25rem); text-wrap: balance; }
+.plate__words > * { padding-bottom: 0.1em; }
+.plate__words > p { padding: 0; }
 .arrive__plate .mount__word { white-space: normal; overflow-wrap: anywhere; }
 @media (max-height: 520px) {
-  .arrive__plate { gap: 6px; width: 17rem; }
   .arrive__plate .window__top { display: none; } /* the menu leads to the work as well */
-  .arrive__plate h1 { font-size: 1.0625rem; }
 }
-@media (min-width: 810px) and (max-width: 1199.98px) and (min-aspect-ratio: 1/1) and (min-height: 520.02px) { .arrive__plate { width: 20rem; } }
-@media (max-width: 809.98px) { .arrive__plate { width: min(28rem, 100% - 1.5rem); } }
 /* Without a picture of the website, the photo fills the window instead */
 .arrive--still .arrive__stage { position: relative; height: 100vh; height: 100svh; }
 .arrive--still .arrive__stage > div { position: absolute; inset: 0; height: auto; }
@@ -80,7 +76,6 @@
 .part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem 4rem; align-items: center; }
 .part__text { font-size: clamp(1.375rem, 2.15vw, 2.25rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
 .part__view { position: relative; aspect-ratio: var(--shape); overflow: hidden; border-radius: 1rem; background: var(--ink); }
-.motion .part__view::after { content: ''; position: absolute; inset: 0; background: #0b0c10; opacity: calc(var(--shade, 0) * 0.6); }
 .part__view picture { display: block; height: 100%; }
 .part__view img { width: 100%; height: 100%; object-fit: cover; }
 .tour__bars { display: none; }
@@ -129,8 +124,7 @@
 .motion .next .window__plate { bottom: calc(100lvh - 100svh + 1rem); }
 .next__site { position: absolute; inset: 0; }
 .next picture { display: block; height: 100%; }
-.next img { transform-origin: 50% 0; transition: transform 1.2s var(--ease); }
-@media (hover: hover) { .next__link:hover img { transform: scale(1.03); } .next__link:hover .btn__tile { rotate: -45deg; } }
+@media (hover: hover) { .next__link:hover .btn__tile { rotate: -45deg; } .next__link:hover .btn { --bg: var(--blue-light); } } /* the picture holds still, because it is already the first view of the next page */
 
 @media (max-width: 1199.98px) {
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
@@ -161,6 +155,7 @@
 }
 
 @media (max-width: 809.98px) {
+  .motion :is(.arrive:not(.arrive--still) .arrive__plate, .next .window__plate) { bottom: calc(100lvh - 100svh + 0.75rem); }
   .story { padding-block: 5rem; }
   .story__text { gap: 3rem; }
   .tour { padding-block: 5rem; }
@@ -174,4 +169,13 @@
   .gallery--row .gallery__image:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 1; }
   .look__wide { height: 125vw; }
   .look .film__button { right: 0.875rem; left: auto; } /* the headline of the website is on the left */
+}
+
+/* The letters are as high as the film beside them, never the other way round. */
+@media (min-width: 810px) and (max-width: 1199.98px) { .look__letters { min-height: 0; } }
+/* A phone on its side */
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 809.98px) {
+  .look__wide { height: 100vh; height: 100svh; }
+  .look__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .look__letters { min-height: 0; }
 }

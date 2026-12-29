@@ -25,6 +25,19 @@ const number = (el: HTMLElement, key: string, fallback: number) => {
 const seen = (el: HTMLElement, at: number): ScrollTrigger.Vars => ({ trigger: el, start: `${number(el, 'at', at) * 100}% bottom`, once: true });
 const across = (trigger: Element): ScrollTrigger.Vars => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: true });
 
+/** For words: on a sheet that is still coming up they wait until its corner no longer cuts them. */
+const readable = (el: HTMLElement): ScrollTrigger.Vars => {
+  const part = el.closest('main > *');
+  return {
+    trigger: el, once: true,
+    start: () => {
+      const seen = innerHeight - number(el, 'at', 0.4) * el.offsetHeight;
+      if (!part?.previousElementSibling) return `top ${seen}px`;
+      return `top ${Math.min(seen, innerHeight * 0.55 + el.getBoundingClientRect().top - part.getBoundingClientRect().top)}px`;
+    },
+  };
+};
+
 const effects: Record<string, (el: HTMLElement) => void | (() => void)> = {
   text(el) {
     const fade = el.dataset.text === 'fade';
@@ -37,7 +50,7 @@ const effects: Record<string, (el: HTMLElement) => void | (() => void)> = {
     gsap.from(split.words, {
       yPercent: 125, duration: 0.9, stagger: number(el, 'each', 0.05), delay: number(el, 'delay', 0), ease: 'soft',
       onComplete: () => split.revert(), // back to plain text
-      scrollTrigger: seen(el, 0.4),
+      scrollTrigger: readable(el),
     });
   },
   open(el) {
