@@ -11,24 +11,25 @@ import { usePage } from '@/engine/next';
 import { between, insideCorner, symbolSheet, viewOf, type View } from './camera';
 
 const ease = gsap.parseEase('power1.inOut');
-const STILL = 0.28; // the first part of the way, in which the invitation stands still
-
-export function Finale({ first = 'Let’s work', second = 'together' }: { first?: string; second?: string }) {
+/** `short`: the invitation does not stand still first. For pages that are not the start of a visit. */
+export function Finale({ first = 'Let’s work', second = 'together', short = false }: { first?: string; second?: string; short?: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   usePage(() => {
     const el = root.current, page = document.documentElement;
+    const still = short ? 0.06 : 0.28; // the first part of the way, in which the invitation stands still
     if (!el || prefersReducedMotion()) return;
     const find = <T extends Element>(selector: string) => el.querySelector<T & HTMLElement>(selector)!;
     const stage = find('.finale__stage'), title = find('.finale__title'), side = find('.finale__side');
     const footer = document.querySelector<HTMLElement>('.footer')!, mark = footer.querySelector<SVGSVGElement>('.footer__mark')!;
     const sheet = symbolSheet(find<HTMLCanvasElement>('canvas'), '#1e222b');
     page.classList.add('has-finale'); // puts the footer behind this panel
+    page.classList.toggle('has-short', short);
     let near: View | undefined, far: View, tiny = false;
 
     const place = (scrolled: number) => {
       if (!near) return; // not measured yet: the page can open at its end
-      const progress = Math.max(0, (scrolled - STILL) / (1 - STILL));
+      const progress = Math.max(0, (scrolled - still) / (1 - still));
       const view = between(near, far, ease(progress)), size = view.scale / near.scale;
       el.classList.toggle('is-moving', progress > 0);
       el.classList.toggle('is-over', progress > 0.2);
@@ -56,14 +57,14 @@ export function Finale({ first = 'Let’s work', second = 'together' }: { first?
     return () => {
       el.removeEventListener('focusin', focus);
       el.classList.remove('is-moving', 'is-over');
-      page.classList.remove('has-finale');
+      page.classList.remove('has-finale', 'has-short');
       title.removeAttribute('style');
       side.removeAttribute('style');
     };
   });
 
   return (
-    <section ref={root} className="finale">
+    <section ref={root} className={`finale${short ? ' finale--short' : ''}`}>
       <div className="finale__stage">
         <div className="finale__panel on-blue">
           <canvas aria-hidden="true" />

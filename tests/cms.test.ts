@@ -7,7 +7,6 @@ import { createSchema, validateDocument } from 'sanity';
 import { localProjects } from '../src/content/projects';
 import { localSettings } from '../src/content/settings';
 import { toGlass, toLook, toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
-import { fillRows } from '../src/content/rows';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
 import { picturesOf, seedDocuments, seedFilms, seedPictures } from '../src/sanity/seed';
@@ -97,16 +96,6 @@ test('two projects with the same address do not clash', async () => {
   assert.deepEqual(await slugs([...documents(), added('swish', '2027-01-01T00:00:00Z')]), localProjects.map((p) => p.slug));
 });
 
-test('any mix of card widths fills every row', () => {
-  assert.deepEqual(fillRows(localProjects.map((p) => p.span)), localProjects.map((p) => p.span), 'the rows from Framer stay as they are');
-  assert.deepEqual(fillRows([6, 7, 5, 5, 7]), [12, 7, 5, 5, 7]);
-  for (const spans of [[], [5], [5, 5], [7, 7, 7], [6, 6, 6], [12, 5, 12], [5, 6, 7, 5, 6, 7, 12, 5]]) {
-    let used = 0;
-    for (const span of fillRows(spans)) { used += span; assert.ok(used <= 12, String(spans)); if (used === 12) used = 0; }
-    assert.equal(used, 0, String(spans));
-  }
-});
-
 test('headings with nothing under them and empty lines are not shown', () => {
   const block = (style: string, text: string) => ({ _type: 'block', _key: text || style, style, markDefs: [], children: [{ _type: 'span', _key: 'a', text }] });
   const body = [block('h2', 'Kept'), block('normal', 'Text'), block('normal', ' '), block('h2', 'Empty'), block('h2', 'Last'), block('normal', '')];
@@ -150,7 +139,7 @@ test('a project without its essentials is left out, and a deleted one does not b
 test('optional fields can be empty', () => {
   assert.deepEqual(plain(toProject(good)), {
     slug: 'x', title: 'X', client: 'X', cover: { src: '/x.jpg', alt: 'X', width: 2400, height: 1550 },
-    tags: '', span: 6, summary: '', body: [], parts: [], colours: [], gallery: [],
+    tags: '', summary: '', body: [], parts: [], colours: [], gallery: [],
   });
 });
 
@@ -173,10 +162,6 @@ test('a sentence needs its picture and a picture its sentence', () => {
 test('the corners of a laptop screen are read from eight numbers, and anything else is ignored', () => {
   assert.deepEqual(toGlass('28.3, 27.4 71;27.4,71, 63.5, 28.6, 63.3'), [28.3, 27.4, 71, 27.4, 71, 63.5, 28.6, 63.3]);
   for (const bad of [null, undefined, '', '1, 2, 3', '0,0,0,0,0,0,0,0', '28.3,27.4,28.6,63.3,71,63.5,71,27.4', '1,2,3,4,5,6,7,x', '1,2,3,4,5,6,7,101', '1,2,3,4,5,6,7,8,9']) assert.equal(toGlass(bad), undefined);
-});
-
-test('a card takes between 1 and 12 whole columns', () => {
-  for (const [span, columns] of [[-3, 1], [0, 1], [1, 1], [6.6, 7], [12, 12], [40, 12]]) assert.equal(toProject({ ...good, span })?.span, columns);
 });
 
 test('only links to web pages and email addresses reach the page', async () => {

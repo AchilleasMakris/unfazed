@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Finale } from '@/sections/Finale';
 import { PageHero } from '@/components/PageHero';
-import { ProjectGrid } from '@/components/ProjectCard';
 import { getProjects } from '@/content/load';
+import { Road } from '@/sections/Road';
 import { pageMetadata } from '../../RootShell';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,9 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Work() {
   return (
     <>
-      <PageHero title="Work" lanes="none"><p className="t-body-l">Websites and web apps, each designed and built from scratch.</p></PageHero>
-      <section className="work" aria-label="Projects"><ProjectGrid projects={await getProjects()} eager={2} heading="h2" /></section>
-      <Finale />
+      <PageHero title="Work" lanes="road"><p className="t-body-l">Websites and web apps, each designed and built from scratch.</p></PageHero>
+      <section aria-label="Projects"><Road projects={await getProjects()} /></section>
+      <Finale short />
     </>
   );
 }

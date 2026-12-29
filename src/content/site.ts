@@ -9,4 +9,10 @@ export const site = {
   founded: '2026',
   founder: 'Achilleas Makris',
   role: 'Founder & Creative Director',
+  /** The founder's own words: a greeting, then who we are. */
+  note: [
+    'Hi there, nice to meet you.',
+    'I’m the founder of Unfazed. We’re a brand design agency helping ambitious businesses build brands that stand out and mean something.',
+    'We turn complex ideas into clear positioning, distinctive identities, and cohesive brand experiences.',
+  ],
 } as const;

@@ -139,7 +139,7 @@
 .page-hero .lanes { width: 48%; height: 60%; }
 .page-hero--down .lanes { top: auto; bottom: 0; height: 74%; transform: scaleY(-1); }
 .page-hero--left .lanes { right: auto; left: 0; width: 62%; height: 62%; transform: scaleX(-1); }
-.page-hero--none { gap: 1.75rem; min-height: 0; padding-top: clamp(8.5rem, 19vh, 13.75rem); }
+:is(.page-hero--none, .page-hero--road) { gap: 1.75rem; min-height: 0; padding-top: clamp(8.5rem, 19vh, 13.75rem); }
 .page-hero h1 { position: relative; margin-left: -0.04em; }
 .page-hero__foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .page-hero__intro { display: grid; gap: 1.5rem; max-width: 35rem; }
@@ -159,40 +159,9 @@
   .page-hero .lanes { width: 86%; height: 18.75rem; }
   .page-hero--down .lanes { top: 0; bottom: auto; transform: none; }
   .page-hero--left .lanes { width: 86%; height: 18.75rem; }
-  .page-hero--none { padding-top: 8.75rem; }
+  :is(.page-hero--none, .page-hero--road) { padding-top: 8.75rem; }
+  .page-hero--road .page-hero__foot { width: 13.5rem; }
   .page-hero__foot { flex-direction: column; align-items: flex-start; }
-}
-
-/* Project cards */
-@property --closed { syntax: '<number>'; inherits: false; initial-value: 1; } /* a clip-path that changes by itself loses its round corner in Chrome */
-.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.75rem; }
-.card { grid-column: span var(--span); height: 40rem; }
-.card__link { position: relative; display: block; height: 100%; overflow: var(--clip); border-radius: 1.5rem; background: var(--ink); }
-.card__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(17 19 24 / 0.3) 0%, transparent 30%, transparent 50%, rgb(17 19 24 / 0.78) 100%);
-}
-.card__cover { object-fit: cover; transition: opacity 0.4s var(--ease), scale 1.1s var(--ease); }
-@media (hover: hover) { .card__link:hover .card__cover { scale: 1.05; } }
-/* The film opens behind the bend and ends above the name, on the night. */
-.card__film { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 6.75rem); object-fit: cover; object-position: var(--film, 0 0); }
-.card__film, .founder__note { --closed: 1; clip-path: inset(calc(var(--closed) * 100%) 0 0 calc(var(--closed) * 100%) round calc(var(--closed) * 100rem) 0 0 0); transition: --closed 0.8s var(--ease); }
-.is-playing .card__film { --closed: 0; }
-.is-playing .card__cover { opacity: 0; transition: opacity 0.5s var(--ease) 0.3s, scale 1.1s var(--ease); }
-.is-playing .card__chips { opacity: 0; }
-.card__chips { transition: opacity 0.3s var(--ease); position: absolute; inset: 1rem 1rem auto; z-index: 1; display: flex; justify-content: space-between; }
-.card__tags, .card__year { padding: 7px 0.75rem; border-radius: 0.5rem; }
-.card__tags { background: rgb(17 19 24 / 0.6); backdrop-filter: blur(0.625rem); }
-.card__year { background: var(--cream); color: var(--ink); }
-.card__text { position: absolute; inset: auto 1.5rem 1.5rem; z-index: 1; display: grid; gap: 0.5rem; }
-
-@media (max-width: 1199.98px) { .card { height: 30rem; } }
-@media (max-width: 809.98px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .card { grid-column: auto; height: 27.5rem; }
-  .card__cover { object-position: var(--middle, 50%) 50%; }
 }
 
 /* A client's website from the top of the page, as wide as the window. A picture that would end above
@@ -225,6 +194,7 @@
 .finale__title a, .motion .finale:not(.is-over) .finale__panel { pointer-events: auto; } /* until then nobody reaches the footer behind it */
 .finale.is-moving .finale__stage, .finale.is-moving .finale__panel { background: none; }
 @media (max-width: 809.98px) { .motion .finale { --hold: 118vh; } }
+.motion .finale--short { --hold: 72vh; }
 @media (max-height: 520px) {
   .motion .finale__panel { gap: 1rem; padding-top: 3.5rem; }
   .motion .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / 7.3), 19vh); }
@@ -263,6 +233,7 @@
   .has-finale .under { margin-top: calc(-100lvh - var(--hold)); }
 }
 @media (max-width: 809.98px) { .has-finale .under { --hold: 118vh; } }
+.has-short .under { --hold: 72vh; }
 
 /* On the other pages the page lifts off the footer, where the footer fits into the window. */
 @media (min-width: 1200px) and (min-height: 720px) {

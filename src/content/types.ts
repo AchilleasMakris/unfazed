@@ -33,8 +33,6 @@ export type Project = {
   glass?: Glass;
   /** A short silent recording of the website (mp4). */
   film?: string;
-  /** How many of the 12 columns the card takes. */
-  span: number;
   summary: string;
   services?: string;
   duration?: string;

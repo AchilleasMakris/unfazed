@@ -3,7 +3,6 @@
 //   data-text="rise"    words come up from behind an edge, one after another
 //   data-text="fade"    words go from faint to full while they scroll through the window
 //   data-open           a picture opens from the bottom right, behind the bend of the symbol
-//   data-drift          a picture moves a little inside its frame
 //   data-move="80"      a block travels this many pixels against the page
 //   data-bend           sets --bend, a large round corner that straightens while the block comes in
 //
@@ -45,9 +44,6 @@ const effects: Record<string, (el: HTMLElement) => void> = {
       clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', duration: 1.4, delay: number(el, 'delay', 0), ease: 'soft', clearProps: 'clipPath',
       scrollTrigger: seen(el, 0.12),
     });
-  },
-  drift(el) {
-    gsap.fromTo(el, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: across(el.parentElement!) });
   },
   move(el) {
     const by = number(el, 'move', 60);

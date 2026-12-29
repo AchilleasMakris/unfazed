@@ -26,7 +26,6 @@ export const localProjects: readonly Project[] = [
     cover: picture('swish', 'cover', 'Swish website on a laptop in a blue-grey concrete room', 2600, 1733),
     ...screens('swish', 'Swish'),
     glass: [19.5, 26.3, 57.9, 26.6, 59.5, 64.5, 21.7, 70.2],
-    span: 7,
     summary: 'Swish is a robotic, brushless car wash in Larissa that never closes. The site tells drivers how it works, what each wash costs and how to get there.',
     services: 'Website',
     body: body(
@@ -55,7 +54,6 @@ export const localProjects: readonly Project[] = [
     ...screens('marios-chadoulos', 'Marios Chadoulos', 1600, 2337),
     centred: true,
     glass: [28.34, 27.37, 71.24, 27.44, 71.03, 63.5, 28.58, 63.33],
-    span: 5,
     summary: 'Marios Chadoulos runs an architecture and design studio in Larissa. The site opens on the interiors themselves and keeps everything else out of the way.',
     services: 'Website',
     body: body(
@@ -81,7 +79,6 @@ export const localProjects: readonly Project[] = [
     cover: picture('allie-wine-office', 'cover', 'ALLIÉ Wine Office website on a laptop resting on a cream bouclé chair', 2600, 2000),
     ...screens('allie-wine-office', 'ALLIÉ Wine Office', 3200),
     glass: [29.49, 23.23, 71.54, 23.39, 71.67, 59.21, 29.43, 58.66],
-    span: 5,
     summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, from the vine to the bottle.',
     services: 'Website',
     body: body(
@@ -108,7 +105,6 @@ export const localProjects: readonly Project[] = [
     cover: picture('nonna-rossa', 'cover', 'Nonna Rossa website on a laptop resting on an orange armchair', 2600, 1950),
     ...screens('nonna-rossa', 'Nonna Rossa', 1600),
     glass: [34.03, 14.42, 82.97, 18.7, 79.93, 66.55, 31.58, 60.35],
-    span: 7,
     summary: 'Nonna Rossa is an Italian restaurant in Larissa, known for wood-fired pizza and meat cooked over charcoal. The site gets people from the kitchen to the menu to a table.',
     services: 'Website',
     body: body(
@@ -135,7 +131,6 @@ export const localProjects: readonly Project[] = [
     ...screens('study-saga', 'Study Saga'),
     centred: true,
     glass: [21.53, 28.5, 61.09, 26.49, 67.42, 62.81, 28.02, 67.59],
-    span: 12,
     summary: 'Study Saga is a free study app with lofi music, a Pomodoro timer and shared study rooms. It turns the hours people put in into levels they can see.',
     services: 'Website, Web app',
     body: body(

@@ -16,12 +16,12 @@ type Attributes = Record<string, string | undefined>;
 type Sources = { image: Attributes; tall?: Attributes; className: string; style: Record<string, string | number> };
 const ready = new WeakMap<HTMLElement, HTMLPictureElement>();
 
-/** The website behind a link to a project: a copy of the picture inside the link, or one made from `data-site`. */
+/** The website behind a link to a project: made from `data-site`, or a copy of the picture inside the link. */
 function siteOf(link: HTMLElement) {
   const known = ready.get(link);
   if (known) return known;
-  let picture = link.querySelector('picture')?.cloneNode(true) as HTMLPictureElement | undefined;
-  if (!picture && link.dataset.site) {
+  let picture = link.dataset.site ? undefined : (link.querySelector('picture')?.cloneNode(true) as HTMLPictureElement | undefined);
+  if (link.dataset.site) {
     const { image, tall, className, style } = JSON.parse(link.dataset.site) as Sources;
     picture = document.createElement('picture');
     const fill = (el: HTMLElement, { srcSet, sizes, media, src }: Attributes) => Object.entries({ sizes, media, srcset: srcSet, src }).forEach(([k, v]) => v && el.setAttribute(k, v));

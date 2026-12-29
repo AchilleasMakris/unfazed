@@ -6,12 +6,6 @@ import { site } from '@/content/site';
 import { isCalm, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
 
-const NOTE = [
-  'Hi there, nice to meet you.',
-  'I’m the founder of Unfazed. We’re a brand design agency helping ambitious businesses build brands that stand out and mean something.',
-  'We turn complex ideas into clear positioning, distinctive identities, and cohesive brand experiences.',
-];
-
 const FAR = 4000;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -51,7 +45,7 @@ export function Founder() {
     <figure className={`founder${open ? ' is-open' : ''}`}>
       <div className="founder__photo"><Image src="/founder.jpg" alt={`${site.founder}, ${site.role}`} fill sizes="(max-width: 1199px) 100vw, 46vw" quality={85} /></div>
       <div id="founder-note" className="founder__note on-blue" aria-hidden={!open}>
-        {NOTE.map((line, i) => <p key={line} className={i ? 't-body-l' : 't-h4'}>{line}</p>)}
+        {site.note.map((line, i) => <p key={line} className={i ? 't-body-l' : 't-h4'}>{line}</p>)}
       </div>
       <figcaption className="founder__plate">
         <span><span className="t-h5">{site.founder}</span><span className="t-label c-muted">{site.role}</span></span>
