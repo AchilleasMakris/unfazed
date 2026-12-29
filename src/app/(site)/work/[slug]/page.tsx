@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { Back, More } from '@/components/Button';
+import { Film } from '@/components/Film';
 import { Finale } from '@/sections/Finale';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
@@ -42,7 +43,7 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts, film }, next } = found;
   // The client and the kind of project stand under the title already.
   const facts = [['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
@@ -56,7 +57,10 @@ export default async function Case({ params }: Props) {
             <p><span className="t-h4">{client}</span><span className="t-body-l c-muted">{tags}</span></p>
             {url && <More href={url} away>Visit site</More>}
           </div>
-          <div className="case__view mount-block"><ProjectPicture project={found.project} sizes="96vw" first /></div>
+          <div className="case__view mount-block">
+            <ProjectPicture project={found.project} sizes="96vw" first />
+            {film && <Film src={film} label={`${client} website in use`} over />}
+          </div>
         </header>
         <div className="section grid">
           <div className="side story__side">

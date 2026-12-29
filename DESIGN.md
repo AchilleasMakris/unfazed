@@ -88,13 +88,17 @@ A project looks the same wherever it is linked: `src/components/ProjectCard.tsx`
 - **A page change** (`src/engine/turn.ts`): the old page stands still and turns blue, and the next one comes
   up over it behind the round corner. It is complete when it comes, so nothing on it plays afterwards.
   Browsers without view transitions get a dark sheet of the same shape, and the page comes out of it.
-- **Reveals** (`src/engine/reveal.ts`): the words of a title rise, a picture fades in and settles. Once each.
+- **Reveals** (`src/engine/reveal.ts`): the words of a title fade in and rise a little as it enters the window, and
+  a picture settles into its frame. Once each. A picture is never hidden, so a fast scroll meets no empty places.
 - **The first page of a visit** opens once: the words of its title rise, and what belongs to it follows.
   Later pages do not, they have the page change.
 - **Under the pointer** arrows turn, and a project plays a film of its website.
+- **A project page** opens on the picture of the website, and its film takes over from it after a moment
+  (`src/components/Film.tsx`). Every film begins on that picture. A phone shows the film further down.
 - The drawings on the services page keep moving slowly while they can be seen.
 - **The menu** has no ground at the top of a page. It moves away on the way down, and comes back with a ground
-  on the way up.
+  on the way up. Only a visitor who scrolls moves it, not an answer that opens or a page that is measured again.
+  On a phone the open menu fills the window.
 
 With "reduce motion" switched on nothing moves, a change of page is a short fade, and everything is readable
 at once. Going back shows a page as it was, without replaying.

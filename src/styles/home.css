@@ -1,5 +1,5 @@
 /* The homepage opens with the headline, what we do, and the first project, see sections/Hero.tsx */
-.hero { padding: clamp(7.5rem, 17vh, 10rem) var(--side) var(--space); }
+.hero { padding: clamp(7rem, 14vh, 9rem) var(--side) var(--space); }
 .hero h1 { max-width: 11.3em; margin: 0 -0.2em 0 -0.04em; } /* two lines, on a phone four, and the longest ends with the page */
 .hero__foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem var(--gap); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .hero__intro { grid-column: 1 / span 5; display: grid; justify-items: start; gap: 1.25rem; }
@@ -8,6 +8,11 @@
 .hero__work { margin-top: clamp(2.5rem, 4.4vw, 4rem); }
 /* The first picture has the bend of the symbol, like the light and the blue sections. */
 .hero__work .card__view { border-top-left-radius: var(--curve); }
+@media (min-width: 1100px) and (min-aspect-ratio: 5/4) { /* lower, so that the name of the client is on the first screen */
+  .hero__work { margin-top: clamp(2rem, 3.4vw, 3.25rem); }
+  .hero__work .card__view { aspect-ratio: 2; }
+  .hero__work .card__view :is(img, video) { object-position: 50% 60%; }
+}
 @media (max-width: 809.98px) {
   .hero { padding-top: 6.25rem; }
   .hero__intro, .hero__place { grid-column: 1 / -1; }

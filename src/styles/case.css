@@ -49,7 +49,7 @@
 .look__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .look__row > * { grid-column: span 8; }
 .look__row > .look__type { grid-column: span 4; }
-.look__row > :only-child { grid-column: 1 / -1; }
+.look__row--alone > * { grid-column: 1 / -1; }
 .look__type { display: grid; grid-auto-rows: minmax(0, 1fr); gap: var(--gap); }
 .look__letters { position: relative; min-height: 11rem; overflow: hidden; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--surface); }
 .look__letters svg { position: absolute; inset: 3.25rem 1.5rem 1.25rem; width: calc(100% - 3rem); height: calc(100% - 4.5rem); overflow: visible; fill: var(--cream); } /* as high as the film beside it */
@@ -60,11 +60,19 @@
 .film { position: relative; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-radius: var(--radius); }
 .film__button { position: absolute; right: 0.875rem; bottom: 0.875rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: var(--ink); color: var(--cream); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+/* On the picture that a project opens with, not on a phone, where that picture is the website for phones */
+.film--over, .film--over video { position: absolute; inset: 0; height: 100%; }
+.film--over video { border-radius: 0; opacity: 0; transition: opacity 0.35s linear; }
+.film--over video.is-on { opacity: 1; }
+.film--phone { display: none; }
+@media (max-width: 809.98px) { .film--over { display: none; } .film--phone { display: block; } }
+.film__button svg { width: 0.875rem; height: 0.875rem; }
 @media (hover: hover) { .film__button:hover { background: var(--blue); color: var(--ink); } }
 
 .phones { --tall: min(37rem, 40vw); display: flex; align-items: center; justify-content: center; gap: 4.5vw; padding-block: min(6rem, 6vw); overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .phones li { flex: none; width: calc(var(--tall) * 0.4621); height: var(--tall); overflow: hidden; border-radius: calc(var(--tall) * 0.055); background: var(--ink); box-shadow: 0 0 0 calc(var(--tall) * 0.0135) var(--ink); }
 .phones img { display: block; width: 100%; height: auto; }
+.look__row > .phones { --tall: min(33rem, 28vw); gap: 3.5vw; padding-block: min(5rem, 3.5vw); }
 
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .gallery__image, .look__wide { position: relative; aspect-ratio: 2400 / 1550; overflow: hidden; border-radius: var(--radius); }

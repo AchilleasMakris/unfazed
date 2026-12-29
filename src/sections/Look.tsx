@@ -1,5 +1,5 @@
-// The design of a website: its colours, its typefaces drawn large in ours, a film of the website, and
-// pictures that are worth a closer look. They stand in one of three ways.
+// The design of a website: its colours, its typefaces drawn large in ours, the website on a phone, and
+// pictures that are worth a closer look. They stand in one of three ways. A longer film stands here too.
 import type { CSSProperties } from 'react';
 import Image, { getImageProps } from 'next/image';
 import { Film } from '@/components/Film';
@@ -26,20 +26,27 @@ function Letters({ name, path, box: [left, , right] }: (typeof letters)[string][
   );
 }
 
-/** Three screens of the website on a phone. On a phone they are in the tour already.
- *  With more than three the first is left out, because it is mostly what the page opens with. */
+/** Screens of the website on a phone. On a phone they are in the tour already. With more than three the
+ *  first is left out, because it is mostly what the page opens with, and of a small website two say enough. */
 function phonesOf({ parts, phone }: Project) {
   const all = parts.flatMap((part) => part.phone ?? []);
-  if (all.length > 3) return all.slice(1, 4);
-  return all.length === 3 || !phone ? all : [phone, ...all];
+  if (all.length > 2) return all.length > 3 ? all.slice(1, 4) : all.slice(0, 2);
+  return phone ? [phone, ...all] : all;
 }
 
 export function Look({ project }: { project: Project }) {
-  const { slug, client, colours, typefaces, film, tour = film, screen, cover, gallery, arrange } = project;
+  const { slug, client, colours, typefaces, film, tour, screen, cover, gallery, arrange } = project;
   const phones = phonesOf(project);
   const type = letters[slug] ?? [];
   const wide = arrange === 'full' ? gallery[0] : undefined, others = wide ? gallery.slice(1) : gallery;
-  if (!colours.length && !typefaces && !tour && !gallery.length) return null;
+  if (!colours.length && !typefaces && !tour && !film && !gallery.length) return null;
+  // The short film plays at the top of the page. A phone shows the website for phones there, and the film here.
+  const moving = tour ?? film;
+  const screens = phones.length > 1 && (
+    <ul className="phones" data-show>
+      {phones.map((p) => <li key={p.src}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}
+    </ul>
+  );
   return (
     <section className="section look" aria-labelledby="look-title">
       <div className="head">
@@ -49,22 +56,19 @@ export function Look({ project }: { project: Project }) {
           {typefaces && !type.length && <div><dt className="t-label c-muted">Typefaces</dt><dd className="t-body-l">{typefaces}</dd></div>}
         </dl>
       </div>
-      {(type.length > 0 || tour) && (
-        <div className="look__row">
+      {(type.length > 0 || moving || screens) && (
+        <div className={`look__row${type.length ? '' : ' look__row--alone'}`}>
           {type.length > 0 && <div className="look__type">{type.map((t) => <Letters key={t.name} {...t} />)}</div>}
-          {tour && <Film src={tour} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 540, height: 338, quality: 85 }).props.src} label={`${client} website in use`} />}
+          {moving && <Film className={tour ? '' : 'film--phone'} src={moving} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 540, height: 338, quality: 85 }).props.src} label={`${client} website in use`} />}
+          {!tour && screens}
         </div>
       )}
-      {phones.length > 1 && (
-        <ul className="phones" data-show>
-          {phones.map((p) => <li key={p.src}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}
-        </ul>
-      )}
+      {tour && screens}
       {wide && <div className="look__wide" data-show><Image src={wide.src} alt={wide.alt} fill quality={85} sizes="98vw" /></div>}
       {others.length > 0 && (
         <div className={`gallery${arrange ? ` gallery--${arrange}` : ''}`} style={{ '--count': others.length } as CSSProperties}>
           {others.map((g, i) => (
-            <div key={g.src} className="gallery__image" data-show data-delay={arrange === 'row' ? i * 0.1 : undefined}>
+            <div key={g.src} className="gallery__image" data-show>
               <Image src={g.src} alt={g.alt} fill quality={85} sizes={sizes(arrange, i, others.length)} />
             </div>
           ))}

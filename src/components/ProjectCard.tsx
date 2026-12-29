@@ -3,13 +3,14 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import type { Project } from '@/content/types';
 import { canHover, isCalm, prefersReducedMotion } from '@/engine';
+import { FILM_START } from './Film';
 import { ProjectPicture } from './ProjectPicture';
 
 /**
  * A project: its website, and its name below. `row`: the name and a summary stand beside it. `first`: it
  * is on the first screen of the page. Under a mouse the website plays its film, and it stops when the mouse leaves.
  */
-export function ProjectCard({ project, as: Name = 'h3', row = false, first = false, sizes, delay }: { project: Project; as?: 'h2' | 'h3'; row?: boolean; first?: boolean; sizes: string; delay?: number }) {
+export function ProjectCard({ project, as: Name = 'h3', row = false, first = false, sizes }: { project: Project; as?: 'h2' | 'h3'; row?: boolean; first?: boolean; sizes: string }) {
   const { slug, client, title, tags, year, summary, film } = project;
   const video = useRef<HTMLVideoElement>(null);
   const over = useRef(false);
@@ -18,7 +19,7 @@ export function ProjectCard({ project, as: Name = 'h3', row = false, first = fal
     const el = video.current;
     if (!el || e.pointerType !== 'mouse' || !canHover() || prefersReducedMotion() || isCalm()) return;
     over.current = true;
-    el.currentTime = 0;
+    el.currentTime = FILM_START;
     await el.play().catch(() => {}); // a browser that saves power may refuse
     if (over.current && !el.paused) el.classList.add('is-on'); // only once there is something to see
   };
@@ -30,7 +31,7 @@ export function ProjectCard({ project, as: Name = 'h3', row = false, first = fal
 
   return (
     <Link className={`card${row ? ' card--row' : ''}`} href={`/work/${slug}`} onPointerEnter={enter} onPointerLeave={leave}>
-      <div className="card__view" data-show={first ? undefined : ''} data-delay={delay}>
+      <div className="card__view" data-show={first ? undefined : ''}>
         <ProjectPicture project={project} sizes={sizes} first={first} />
         {film && <video ref={video} src={film} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />}
       </div>

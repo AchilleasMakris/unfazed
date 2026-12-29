@@ -21,6 +21,7 @@ export function Nav() {
 
   // It moves out of the way while someone reads on, and comes back when they scroll up. It stays for
   // someone who moves through it with the keyboard. At the top of a page it has no ground of its own.
+  // Only a visitor who scrolls moves it, not a page that is measured again or an answer that opens.
   usePage(() => {
     const el = root.current;
     if (!el) return;
@@ -31,13 +32,20 @@ export function Nav() {
     };
     const show = () => hide(false);
     const rest = (y: number) => el.classList.toggle('is-top', y < 8);
-    let turned = scrollY, last = scrollY, direction = 0;
+    let turned = scrollY, last = scrollY, direction = 0, height = 0, measuring = false;
+    const from = (y: number) => { turned = last = y; };
+    const measure = () => { measuring = true; }; // GSAP scrolls to 0 and back while it measures
+    const measured = () => { measuring = false; from(scrollY); };
+    ScrollTrigger.addEventListener('refreshInit', measure);
+    ScrollTrigger.addEventListener('refresh', measured);
     rest(scrollY);
     ScrollTrigger.create({
       start: 0,
       end: 'max',
       onUpdate: (self) => {
-        const y = self.scroll();
+        if (measuring) return;
+        const y = self.scroll(), tall = document.documentElement.scrollHeight;
+        if (tall !== height) { height = tall; from(y); } // the page grew or shrank around the visitor
         if (self.direction !== direction) { direction = self.direction; turned = last; }
         last = y;
         rest(y);
@@ -46,7 +54,12 @@ export function Nav() {
       },
     });
     el.addEventListener('focusin', show);
-    return () => { show(); el.removeEventListener('focusin', show); };
+    return () => {
+      show();
+      el.removeEventListener('focusin', show);
+      ScrollTrigger.removeEventListener('refreshInit', measure);
+      ScrollTrigger.removeEventListener('refresh', measured);
+    };
   });
 
   useEffect(() => {
@@ -95,7 +108,7 @@ export function Nav() {
           {/* a link to the page that is open only closes the menu */}
           <ul className="nav__list t-h3" onClick={(e) => { if ((e.target as Element).closest('a')?.pathname === path) setOpenOn(''); }}>
             {links.map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
-            <li><Button href="/contact">Start a project</Button></li>
+            <li className="nav__last"><a className="nav__mail text-link t-body-l" href={`mailto:${site.email}`}>{site.email}</a><Button href="/contact">Start a project</Button></li>
           </ul>
         </div>
       </nav>

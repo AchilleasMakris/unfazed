@@ -9,7 +9,6 @@
 .jump { padding: 0 var(--side) clamp(3rem, 5.6vw, 5rem); }
 .jump ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap); }
 .jump a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); transition: color 0.4s var(--ease), border-color 0.4s var(--ease); }
-.jump svg { flex: none; }
 @media (hover: hover) { .jump a:hover { color: var(--blue); border-color: currentColor; } }
 
 /* Services: the picture on the left, everything about it on the right */
@@ -128,17 +127,23 @@
 .legal__text { grid-column: 5 / -1; max-width: 48rem; display: grid; gap: 1rem; }
 .legal__text h3 { margin-top: 1.5rem; }
 
+@media (min-width: 1920px) { .service .art { grid-column: 1 / span 4; } } /* the picture grows faster than the text beside it */
+
 @media (max-width: 1199.98px) {
   .service .art { grid-column: 1 / span 4; }
   .service__text { grid-column: 5 / -1; }
   .way__name { grid-column: 1 / span 3; }
   .way__text { grid-column: 4 / span 5; }
-  .contact { gap: 3rem var(--gap); }
-  .contact__side, .contact__card { grid-column: 1 / -1; }
-  .motion .contact__side { position: static; }
+  .contact__card { grid-column: 6 / -1; }
   .legal__title, .legal__text { grid-column: 1 / -1; }
   .legal { padding-block: 4rem; }
   .legal__title { position: static; }
+}
+
+@media (max-width: 1099.98px) {
+  .contact { gap: 3rem var(--gap); }
+  .contact__side, .contact__card { grid-column: 1 / -1; }
+  .motion .contact__side { position: static; }
 }
 
 @media (max-width: 809.98px) {

@@ -35,7 +35,7 @@ export const localProjects: readonly Project[] = [
       p('The studio works on architecture, interior design and 3D visualisation. For a studio like this the work is the pitch, so the photography fills the screen before a word of copy appears.'),
     ),
     parts: parts('marios-chadoulos',
-      ['Tall panels show the interiors edge to edge, and the one under the pointer lights up. On a phone they become a two-by-two grid.', 'Marios Chadoulos home page with four full-height interior photos, one of them lit up', 'Marios Chadoulos home page on a phone, with four photos in a grid'],
+      ['Tall panels show the interiors edge to edge, and the one under the pointer lights up. On a phone they become a two-by-two grid.', 'A closer look at the Marios Chadoulos home page: the photo of the waiting room is lit up, the ones beside it are dimmed', 'Marios Chadoulos home page on a phone, with four photos in a grid'],
       ['The contact form asks for the subject first, and sits next to a map and the studio’s details.', 'Marios Chadoulos contact page in Greek, with a form and a map', 'Marios Chadoulos contact form in Greek, on a phone'],
       ['The site is available in Greek and English.', 'The same contact page in English', 'Marios Chadoulos contact form in English, on a phone'],
     ),

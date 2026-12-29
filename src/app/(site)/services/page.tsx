@@ -16,7 +16,7 @@ export default function Services() {
       <div>
         <PageHero title="Services"><p className="t-body-l">Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
         <nav className="jump mount-block" aria-label="Jump to a service">
-          <ul>{services.map(({ id, name }) => <li key={id}><a className="t-body-l" href={`#${id}`}>{name}<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 1v9.4M2 6.6l4 4 4-4" /></svg></a></li>)}</ul>
+          <ul>{services.map(({ id, name }) => <li key={id}><a className="t-body-l" href={`#${id}`}>{name}<svg className="arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 1v9.4M2 6.6l4 4 4-4" /></svg></a></li>)}</ul>
         </nav>
       </div>
 
