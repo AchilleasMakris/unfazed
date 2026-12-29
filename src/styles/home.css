@@ -97,8 +97,8 @@
 .services__details { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 124px; }
 .services__swap { display: grid; gap: 10px; max-width: 420px; animation: fade 0.55s var(--ease); }
 .services__pictures { position: relative; }
-.services__pictures .art { position: absolute; inset: 0; clip-path: inset(100% 0 0 0 round 24px); transition: clip-path 0.8s var(--ease), z-index 0s 0.8s; }
-.services__pictures .art.is-on { z-index: 1; clip-path: inset(0 round 24px); transition-delay: 0s; }
+.services__pictures .art { position: absolute; inset: 0; clip-path: inset(100% 0 0 0 round 24px); transition: clip-path 0s 0.8s; } /* the old one stays until the new one covers it */
+.services__pictures .art.is-on { z-index: 1; clip-path: inset(0 round 24px); transition: clip-path 0.8s var(--ease); }
 @media (max-width: 1199.98px) {
   .services { grid-template-columns: minmax(0, 1fr); }
   .services__text { min-height: 0; padding: 32px; }

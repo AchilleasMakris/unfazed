@@ -50,14 +50,20 @@ export function Nav() {
     if (!open) return;
     const close = () => setOpenOn('');
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); document.getElementById('menu-button')?.focus(); } };
-    const onTap = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) close(); };
+    // The first tap outside only closes the menu. On window, because it has to come before the page transition.
+    const onTap = (e: MouseEvent) => {
+      if (root.current?.contains(e.target as Node)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    };
     document.addEventListener('unfazed:navigate', close);
     document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onTap);
+    addEventListener('click', onTap, true);
     return () => {
       document.removeEventListener('unfazed:navigate', close);
       document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onTap);
+      removeEventListener('click', onTap, true);
     };
   }, [open]);
 

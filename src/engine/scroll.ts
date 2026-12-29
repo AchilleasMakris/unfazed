@@ -11,8 +11,8 @@ let lenis: Lenis | null = null;
 
 export function initScroll() {
   if (lenis || prefersReducedMotion()) return;
-  // The smoothing set in Framer. Links to a section keep the room set with scroll-margin in base.css.
-  lenis = new Lenis({ duration: 2, anchors: true });
+  // Links to a section keep the room set with scroll-margin in base.css.
+  lenis = new Lenis({ duration: 1.4, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -20,6 +20,9 @@ export function initScroll() {
 
 export const stopScroll = () => lenis?.stop();
 export const startScroll = () => lenis?.start();
+
+/** Stops a glide that is under way, and leaves the page free to scroll. */
+export const endGlide = () => { lenis?.stop(); lenis?.start(); };
 
 export function resetScroll() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });

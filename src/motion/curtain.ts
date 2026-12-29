@@ -38,14 +38,16 @@ export function setupCurtain() {
       const s = { k: 0 };
       close(0);
       return gsap.timeline().set(root, { autoAlpha: 1 })
-        .to(s, { k: END + 0.3, duration: 0.95, ease: 'bend', onUpdate: () => close(s.k) });
+        .to(s, { k: END + 0.3, duration: 0.95, ease: 'bend', onUpdate: () => close(s.k) })
+        .tweenTo(0.5); // the window is covered here, the rest would only be waiting
     },
     enter: () => {
       const s = { k: 0 };
       open(0);
       return gsap.timeline()
         .to(s, { k: END + 0.3, duration: 1.1, ease: 'bend', onUpdate: () => open(s.k) })
-        .set(root, { autoAlpha: 0 });
+        .set(root, { autoAlpha: 0 })
+        .time(0.2); // the hole is still tiny until here
     },
   });
 }

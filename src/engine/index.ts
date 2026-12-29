@@ -11,7 +11,7 @@ import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
 import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
 
-export { scrollToY } from './scroll';
+export { endGlide, scrollToY } from './scroll';
 export { setTransition } from './transition';
 export { canHover, follower, prefersReducedMotion } from './env';
 

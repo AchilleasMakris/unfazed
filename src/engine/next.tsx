@@ -5,7 +5,7 @@
 // next/link, get the leave → push → enter transition by themselves. Back and forward have none.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { boot, cleanup, enter, leave, onPage, scrollToY, type PageFn } from './index';
+import { boot, cleanup, endGlide, enter, leave, onPage, scrollToY, type PageFn } from './index';
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -13,6 +13,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const shown = useRef(pathname); // the page on the screen: the address can already be a step ahead
   const leaving = useRef(false);
   const popped = useRef(false);
+  const to = useRef('');
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { boot(setup); }, []);
@@ -30,19 +31,21 @@ export function Engine({ setup }: { setup?: () => void }) {
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
-      if (leaving.current) return;
-      leaving.current = true;
       const href = url.pathname + url.search + url.hash;
+      to.current = href; // someone who changes their mind while the page leaves gets the last one
+      if (leaving.current) { router.prefetch(href); return; }
+      leaving.current = true;
       router.prefetch(href);
       document.getElementById('curtain')?.style.setProperty('--corner', a.dataset.corner || 'var(--blue)');
       document.dispatchEvent(new Event('unfazed:navigate'));
       if (!(await leave())) return; // back or forward was pressed meanwhile
       cleanup();
-      router.push(href, { scroll: false });
+      router.push(to.current, { scroll: false });
     };
     // Also fires for links to a section of the same page. Those need nothing here.
     const onPop = () => {
       popped.current = location.pathname !== shown.current;
+      if (popped.current) endGlide(); // or it carries on into the page that comes back
       if (!leaving.current) return;
       // Going back cancels a page change that is under way.
       leaving.current = false;
