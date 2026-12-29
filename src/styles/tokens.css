@@ -22,14 +22,16 @@
   --spring-0: cubic-bezier(0.22, 1, 0.36, 1);
   --spring-10: cubic-bezier(0.22, 1, 0.36, 1);
   --spring-15: cubic-bezier(0.22, 1.05, 0.36, 1);
-  --spring-30: cubic-bezier(0.3, 1.3, 0.5, 1);
 
-  --lvh: 1vh; /* 1lvh where it exists: the window of a phone without its address bar */
   --clip: hidden; /* `clip` where it exists: then nothing can scroll such a box from inside, the keyboard for example */
 
   --page: 90rem; /* 1440, and wider on large screens */
   --gutter: 2.5rem;
   --side: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); /* for sections that run to the edges of the window */
+  --gap: 1.5rem; /* between the columns of the grid */
+  --space: clamp(4rem, 7.6vw, 7rem); /* above and below every section */
+  --radius: 1rem; /* pictures and panels */
+  --curve: clamp(3rem, 8.4vw, 9rem); /* the round corner of a light or a blue section */
 }
 
 @media (max-width: 1199.98px) {
@@ -37,7 +39,7 @@
 }
 
 @media (max-width: 809.98px) {
-  :root { --gutter: 1rem; }
+  :root { --gutter: 1rem; --gap: 1rem; --radius: 0.75rem; }
 }
 
 /* Everything is measured in rem, so on large screens the whole layout grows with the window, half as fast. */
@@ -50,12 +52,7 @@
     --spring-0: linear(0, 0.058, 0.18, 0.321, 0.455, 0.573, 0.671, 0.75, 0.812, 0.86, 0.897, 0.924, 0.944, 0.96, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
     --spring-10: linear(0, 0.051, 0.164, 0.301, 0.437, 0.561, 0.666, 0.753, 0.821, 0.874, 0.913, 0.942, 0.962, 0.977, 0.986, 0.993, 0.997, 0.999, 1.001, 1.001, 1.002, 1.001, 1.001, 1.001, 1);
     --spring-15: linear(0, 0.053, 0.174, 0.319, 0.463, 0.593, 0.703, 0.791, 0.859, 0.909, 0.945, 0.97, 0.986, 0.996, 1.002, 1.005, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.002, 1);
-    --spring-30: linear(0, 0.046, 0.157, 0.299, 0.448, 0.59, 0.715, 0.818, 0.898, 0.958, 0.999, 1.026, 1.04, 1.046, 1.045, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 1);
   }
-}
-
-@supports (height: 100lvh) {
-  :root { --lvh: 1lvh; }
 }
 
 @supports (overflow: clip) {

@@ -6,7 +6,7 @@ import { evaluate, parse } from 'groq-js';
 import { createSchema, validateDocument } from 'sanity';
 import { localProjects } from '../src/content/projects';
 import { localSettings } from '../src/content/settings';
-import { toGlass, toLook, toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
+import { toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
 import { picturesOf, seedDocuments, seedFilms, seedPictures } from '../src/sanity/seed';
@@ -39,7 +39,7 @@ const load = async (docs: Doc[]) => toProjects(await run<(CmsProject | null)[]>(
 const slugs = async (docs: Doc[]) => (await load(docs)).map((p) => p.slug);
 const plain = (value: unknown) => JSON.parse(JSON.stringify(value)); // leaves out what is undefined
 
-const fieldsOf = (type: 'project' | 'settings') => schemaTypes.find((t) => t.name === type)!.fields.map((f) => f.name).sort();
+const fieldsOf = (type: 'project' | 'settings') => schemaTypes.find((t) => t.name === type)!.fields.filter((f) => !('hidden' in f && f.hidden)).map((f) => f.name).sort();
 const schema = createSchema({ name: 'test', types: schemaTypes });
 const client = { withConfig: () => client, fetch: async () => true }; // answers "is this slug free?"
 const problems = (document: Doc) => {
@@ -152,20 +152,9 @@ test('a colour that is not a colour code is ignored', () => {
   assert.deepEqual(toProject({ ...good, colours: ['#23D5E8', 'red', '#fff', '#23D5E8;', 'url(x)', '', null] })?.colours, ['#23d5e8']);
 });
 
-test('the circle on a picture becomes the place the camera moves to', () => {
-  assert.deepEqual(toLook({ x: 0.22, y: 0.455, width: 0.625, height: 0.4 }), [22, 45.5, 1.6]);
-  assert.deepEqual(toLook({ x: 0.5, y: 0.5, width: 0.01, height: 0.01 }), [50, 50, 2.2], 'never closer than that');
-  for (const still of [null, undefined, {}, { x: 0.5, y: 0.5, width: 1, height: 1 }, { x: 2, y: 0, width: 0.5, height: 0.5 }]) assert.equal(toLook(still), undefined);
-});
-
 test('a sentence needs its picture and a picture its sentence', () => {
   const picture = { src: '/a.jpg' };
   assert.deepEqual(toProject({ ...good, parts: [{ text: 'Both', picture }, { text: 'No picture' }, { picture }, null] })?.parts.map((p) => p.text), ['Both']);
-});
-
-test('the corners of a laptop screen are read from eight numbers, and anything else is ignored', () => {
-  assert.deepEqual(toGlass('28.3, 27.4 71;27.4,71, 63.5, 28.6, 63.3'), [28.3, 27.4, 71, 27.4, 71, 63.5, 28.6, 63.3]);
-  for (const bad of [null, undefined, '', '1, 2, 3', '0,0,0,0,0,0,0,0', '28.3,27.4,28.6,63.3,71,63.5,71,27.4', '1,2,3,4,5,6,7,x', '1,2,3,4,5,6,7,101', '1,2,3,4,5,6,7,8,9']) assert.equal(toGlass(bad), undefined);
 });
 
 test('only links to web pages and email addresses reach the page', async () => {

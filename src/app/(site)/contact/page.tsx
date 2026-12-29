@@ -13,7 +13,7 @@ export default async function Contact() {
   return (
     <div>
     <section className="contact">
-      <OnMount className="t-display" text="Let’s talk" by="char" dot="pop" y={160} each={0.04} duration={1.1} delay={0.2} />
+      <OnMount className="t-display" text="Let’s talk" dot />
       <div className="contact__side mount-block">
         <p className="t-h5">Tell us about your project. We’ll reply within one working day with next steps, timing and a first estimate.</p>
         <dl className="contact__facts t-body-l">

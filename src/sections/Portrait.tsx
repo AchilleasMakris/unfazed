@@ -1,46 +1,26 @@
-'use client';
-// The founder says hello, next to the facts about the studio. The photo comes in our blue, and
-// behind the curve it turns into black and white.
-import { useRef } from 'react';
 import Image from 'next/image';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Clock } from '@/components/Clock';
 import { Title } from '@/components/Title';
 import { site } from '@/content/site';
-import { prefersReducedMotion } from '@/engine';
-import { sheet } from '@/engine/curve';
-import { usePage } from '@/engine/next';
 
+/** The founder says hello, next to the facts about the studio. */
 export function Portrait({ launched, availability }: { launched: string; availability: string }) {
-  const root = useRef<HTMLElement>(null);
-
-  usePage(() => {
-    const el = root.current;
-    if (!el || prefersReducedMotion()) return;
-    const photo = el.querySelector<HTMLElement>('.portrait__photo')!, plain = el.querySelector<HTMLElement>('.portrait__plain')!;
-    const open = (self: ScrollTrigger) => { plain.style.clipPath = sheet(self.progress, photo.offsetWidth, photo.offsetHeight); };
-    ScrollTrigger.create({ trigger: photo, start: 'top 45%', end: 'top -15%', onUpdate: open, onRefresh: open });
-    return () => { plain.style.clipPath = ''; };
-  });
-
-  const picture = (alt: string) => <Image src="/founder-portrait.jpg" alt={alt} fill sizes="(max-aspect-ratio: 1/1) 100vw, 66vw" quality={85} />;
   return (
-    <section ref={root} className="portrait on-surface" aria-labelledby="portrait-title">
-      <div className="portrait__photo">
-        <div className="portrait__ours">{picture(`${site.founder}, ${site.role}`)}</div>
-        <div className="portrait__plain">{picture('')}</div>
-      </div>
-      <div className="portrait__words">
+    <section className="section grid person on-surface" aria-labelledby="portrait-title">
+      <figure className="person__photo">
+        <div data-show><Image src="/founder-portrait.jpg" alt={`${site.founder}, ${site.role}`} fill sizes="(max-width: 809px) 96vw, 40vw" quality={85} /></div>
+        <figcaption><span className="t-body-l">{site.founder}</span> <span className="t-label c-muted">{site.role}</span></figcaption>
+      </figure>
+      <div className="person__text">
         <Title id="portrait-title" className="t-h2">{site.note[0].replace(/\.$/, '')}</Title>
-        <div className="portrait__note t-body-l">{site.note.slice(1).map((line) => <p key={line}>{line}</p>)}</div>
-        <p className="portrait__name"><span className="t-h5">{site.founder}</span> <span className="t-label c-muted">{site.role}</span></p>
+        <div className="person__note t-body-l">{site.note.slice(1).map((line) => <p key={line}>{line}</p>)}</div>
+        <dl className="list t-body-l">
+          <div><dt className="c-muted">Studio</dt><dd>{site.place}, since {site.founded}</dd></div>
+          <div><dt className="c-muted">Local time</dt><dd><Clock /></dd></div>
+          <div><dt className="c-muted">Brands launched</dt><dd>{launched}</dd></div>
+          <div><dt className="c-muted">Next free slot</dt><dd>{availability}</dd></div>
+        </dl>
       </div>
-      <dl className="portrait__facts t-body-l">
-        <div><dt className="t-label c-muted">Studio</dt><dd>{site.place}, since {site.founded}</dd></div>
-        <div><dt className="t-label c-muted">Local time</dt><dd><Clock /></dd></div>
-        <div><dt className="t-label c-muted">Brands launched</dt><dd>{launched}</dd></div>
-        <div><dt className="t-label c-muted">Next free slot</dt><dd>{availability}</dd></div>
-      </dl>
     </section>
   );
 }

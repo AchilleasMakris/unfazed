@@ -8,7 +8,7 @@ export function Questions({ items }: { items: readonly Question[] }) {
   const ready = useScripts(); // without them every answer is open
   const toggle = (i: number) => setOpen((all) => { const next = new Set(all); if (!next.delete(i)) next.add(i); return next; });
   return (
-    <ul className="faq__list">
+    <ul className="main faq__list">
       {items.map(({ q, a }, i) => {
         const on = open.has(i);
         return (

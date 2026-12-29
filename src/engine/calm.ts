@@ -1,5 +1,5 @@
 // A safety net for old computers. The first scrolls are measured, and where the browser cannot keep
-// up, the site gets lighter: normal scrolling, no blur, a coarser canvas, pictures that hold still.
+// up, the site gets lighter: normal scrolling, no blur, no films under the pointer.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { endSmoothScroll } from './scroll';

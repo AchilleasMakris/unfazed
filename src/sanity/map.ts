@@ -1,16 +1,14 @@
 // Turns what the CMS returns into what the site uses. A project that is missing something essential
 // is left out instead of breaking the page.
 import type { PortableTextBlock } from 'next-sanity';
-import type { Glass, Look, Part, Picture, Project, Settings } from '@/content/types';
+import type { Part, Picture, Project, Settings } from '@/content/types';
 
-type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null; hotspot?: Hotspot | null } | null;
-/** The circle on a picture in the editor. Its middle and its size count from 0 to 1. */
-export type Hotspot = { x?: number; y?: number; width?: number; height?: number };
+type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
 export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsPicture } | null;
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tablet?: CmsPicture; opening?: string | null; tour?: string | null; centred?: boolean | null; glass?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tour?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; arrange?: string | null;
 };
 
@@ -25,14 +23,6 @@ export type CmsSettings = {
 const text = (v?: unknown) => (typeof v === 'string' && v.trim()) || undefined;
 const list = <T,>(v?: T[] | null): NonNullable<T>[] => (Array.isArray(v) ? v.filter((x) => x !== null && typeof x === 'object') as NonNullable<T>[] : []);
 
-/** "19.5, 26.3, 57.9, …": the corners of the laptop screen in the cover, clockwise from the top left. Anything else counts as empty. */
-export function toGlass(value?: string | null) {
-  const numbers = (text(value)?.split(/[\s,;]+/) ?? []).filter(Boolean).map(Number);
-  if (numbers.length !== 8 || !numbers.every((n) => n >= 0 && n <= 100)) return;
-  const [x0, y0, x1, y1, x2, y2, x3, y3] = numbers;
-  return Math.min(x1, x2) > Math.max(x0, x3) && Math.min(y2, y3) > Math.max(y0, y1) ? (numbers as unknown as Glass) : undefined;
-}
-
 // Uploads can be huge, so Sanity makes them smaller before the site makes its own sizes.
 const smaller = (src: string) => (src.startsWith('http') ? `${src}?w=2600&fit=max&q=90` : src);
 
@@ -43,18 +33,10 @@ const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null => {
 
 const toPictures = (pictures: CmsPicture[] | null | undefined, alt: string) => list(pictures).map((g) => toPicture(g, alt)).filter((g) => g !== null);
 
-/** The camera moves to the middle of the circle, and the smaller the circle, the closer it comes. */
-export function toLook(spot?: Hotspot | null): Look | undefined {
-  const { x, y, width, height } = spot ?? {};
-  if (![x, y, width, height].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) return;
-  const zoom = Math.min(2.2, 1 / Math.max(width!, height!, 0.1));
-  return zoom > 1.01 ? [Math.round(x! * 1000) / 10, Math.round(y! * 1000) / 10, Math.round(zoom * 100) / 100] : undefined;
-}
-
 /** A sentence without a picture, or a picture without a sentence, is left out. */
 const toParts = (parts: CmsPart[] | null | undefined, alt: string) => list(parts).flatMap((p): Part[] => {
   const words = text(p.text), picture = toPicture(p.picture, alt);
-  return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined, look: toLook(p.picture?.hotspot) }] : [];
+  return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined }] : [];
 });
 
 const toColour = (value: unknown) => (/^#[0-9a-f]{6}$/i.test(text(value) ?? '') ? text(value)!.toLowerCase() : undefined);
@@ -92,10 +74,6 @@ export function toProject(p: CmsProject | null): Project | null {
     slug, title, client, cover,
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
-    tablet: toPicture(p.tablet, client) ?? undefined,
-    centred: p.centred === true || undefined,
-    glass: toGlass(p.glass),
-    opening: text(p.opening),
     film: text(p.film),
     tour: text(p.tour),
     url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,

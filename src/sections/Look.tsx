@@ -1,6 +1,5 @@
 // The design of a website: its colours, its typefaces drawn large in ours, a film of the website, and
-// pictures that are worth a closer look. They stand in one of three ways, so that two projects after
-// each other do not look the same.
+// pictures that are worth a closer look. They stand in one of three ways.
 import type { CSSProperties } from 'react';
 import Image, { getImageProps } from 'next/image';
 import { Film } from '@/components/Film';
@@ -27,7 +26,7 @@ function Letters({ name, path, box: [left, , right] }: (typeof letters)[string][
   );
 }
 
-/** Three screens of the website on a phone, for a window that lies down: one that stands up has them in the tour.
+/** Three screens of the website on a phone. On a phone they are in the tour already.
  *  With more than three the first is left out, because it is mostly what the page opens with. */
 function phonesOf({ parts, phone }: Project) {
   const all = parts.flatMap((part) => part.phone ?? []);
@@ -42,7 +41,7 @@ export function Look({ project }: { project: Project }) {
   const wide = arrange === 'full' ? gallery[0] : undefined, others = wide ? gallery.slice(1) : gallery;
   if (!colours.length && !typefaces && !tour && !gallery.length) return null;
   return (
-    <section className="look" aria-labelledby="look-title">
+    <section className="section look" aria-labelledby="look-title">
       <div className="look__head">
         <Title id="look-title" className="t-h2">{colours.length || typefaces ? 'Colour and type' : 'Up close'}</Title>
         <dl className="look__facts">
@@ -57,15 +56,15 @@ export function Look({ project }: { project: Project }) {
         </div>
       )}
       {phones.length > 1 && (
-        <ul className="phones">
-          {phones.map((p, i) => <li key={p.src} data-move={40 + i * 75}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}
+        <ul className="phones" data-show>
+          {phones.map((p) => <li key={p.src}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}
         </ul>
       )}
-      {wide && <div className="look__wide" data-open><Image src={wide.src} alt={wide.alt} fill quality={85} sizes="max(100vw, 178vh)" /></div>}
+      {wide && <div className="look__wide" data-show><Image src={wide.src} alt={wide.alt} fill quality={85} sizes="98vw" /></div>}
       {others.length > 0 && (
         <div className={`gallery${arrange ? ` gallery--${arrange}` : ''}`} style={{ '--count': others.length } as CSSProperties}>
           {others.map((g, i) => (
-            <div key={g.src} className="gallery__image" data-open data-delay={arrange === 'row' ? i * 0.1 : undefined}>
+            <div key={g.src} className="gallery__image" data-show data-delay={arrange === 'row' ? i * 0.1 : undefined}>
               <Image src={g.src} alt={g.alt} fill quality={85} sizes={sizes(arrange, i, others.length)} />
             </div>
           ))}

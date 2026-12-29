@@ -47,9 +47,9 @@ npm run build
 | `src/content` | All copy that is not on a page itself, and the project data |
 | `src/sanity`, `sanity.config.ts` | The CMS: schema, queries and the seed |
 | `src/app/(site)` | The pages |
-| `src/sections` | Larger blocks and the scroll scenes. DESIGN.md says which file is which |
-| `src/components` | Menu, footer, buttons, page openings, pictures of websites |
+| `src/sections` | The sections of the pages. DESIGN.md says which file is which |
+| `src/components` | Menu, footer, buttons, page openings, project cards |
 | `src/contact` | The contact form and how it is sent |
-| `src/engine`, `src/motion` | Smooth scroll, the sheets and their curve, reveals and page changes |
+| `src/engine`, `src/motion` | Smooth scroll, reveals and page changes |
 | `src/styles` | Colours, type and layout |
 | `DESIGN.md` | The design in short |

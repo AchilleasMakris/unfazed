@@ -1,5 +1,5 @@
 // Page lifecycle. No DOM access at import time (SSR-safe). The Next adapter calls:
-//   boot(setup)     once, on first load
+//   boot()          once, on first load
 //   leave(from)     when a link is pressed; the old page is torn down when the next one takes its place
 //   enter()         after the new page is in the DOM
 // Components hook in with usePage(fn): it runs inside a gsap.context, so tweens and ScrollTriggers
@@ -8,15 +8,15 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
+import { watchHeight } from './grow';
 import { initReveals } from './reveal';
-import { drift, initScroll, jumpToHash, resetScroll, stay, startScroll, stopDrift, stopScroll } from './scroll';
-import { initSheets } from './sheets';
-import { announce, finish, land, nearly, settled } from './turn';
+import { initScroll, jumpToHash, resetScroll, stay, startScroll, stopScroll } from './scroll';
+import { announce, finish, land, nearly } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
-export { goAway, hold, setStandIn } from './turn';
-export { canHover, follower, prefersReducedMotion } from './env';
+export { goAway, hold } from './turn';
+export { canHover, prefersReducedMotion } from './env';
 
 export type PageFn = () => void | (() => void);
 const pageFns = new Set<PageFn>();
@@ -33,10 +33,13 @@ export function onPage(fn: PageFn) {
   return () => { pageFns.delete(fn); };
 }
 
-/** Back or forward: the next page shows as it was, so what plays on arrival does not play again. */
+/** The opening of a page plays once, on the first page of a visit. */
+const opened = () => document.documentElement.classList.add('has-opened');
+
+/** Back or forward: the page that is open goes at once. */
 export function awaitPage(on: boolean) {
   waiting = on;
-  if (on) document.documentElement.classList.add('is-back');
+  if (on) opened();
 }
 
 function runPageFn(fn: PageFn) {
@@ -50,10 +53,11 @@ function runPageFn(fn: PageFn) {
 
 const syncFlags = () => document.documentElement.classList.toggle('motion', !prefersReducedMotion());
 
-function initPage(arrived = false) {
+/** `complete`: what can be seen at once is simply there. */
+function initPage(complete = false) {
   syncFlags();
-  ctx = gsap.context(() => initReveals(arrived));
-  if (!prefersReducedMotion()) runPageFn(initSheets);
+  ctx = gsap.context(() => initReveals(complete));
+  runPageFn(() => watchHeight([...document.getElementById('main')!.children] as HTMLElement[]));
   ready = true;
   waiting = false;
   pageFns.forEach(runPageFn);
@@ -61,35 +65,33 @@ function initPage(arrived = false) {
   requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
-export async function boot(setup?: () => void) {
+export async function boot() {
   if (booted) return;
   booted = true;
   syncFlags();
   initScroll();
   if (!prefersReducedMotion()) watchSpeed();
-  setup?.();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
   if (!change) initPage(); // a quick click may already have started the next page
 }
 
 /** Someone goes to another page. The old one stays as it is until the next one is ready to come up. */
-export function leave(from: string, link?: HTMLElement) {
+export function leave(from: string) {
   change++;
   startScroll(); // the page before this one may still be on its way in
   announce(from, (seen) => {
     stopScroll();
-    document.documentElement.classList.remove('is-back');
+    opened();
     if (seen) waiting = true; // enter() tears it down
     else cleanup();
-  }, link);
+  });
 }
 
 /** Tear down the current page: reverts every tween, ScrollTrigger and split. */
 export function cleanup() {
   if (!ready) return;
   ready = false;
-  stopDrift();
   cleanups.splice(0).forEach((c) => c());
   ctx?.revert();
   ctx = null;
@@ -105,24 +107,16 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (mine !== change) return;
   // From here until land() nothing may wait. Safari shows a scroll at once, also while it holds the
   // picture of the old page, so the scroll and the new page have to reach the screen together.
-  if (scrollTop) resetScroll();
-  initPage(!scrollTop);
   if (scrollTop) {
-    ScrollTrigger.refresh(); // measured before it can be seen
+    resetScroll();
     jumpToHash();
-    if (scrollY > 0) document.documentElement.classList.add('is-back'); // it opens at a section, so the title above does not play
   }
+  initPage(true);
+  if (scrollTop) ScrollTrigger.refresh(); // measured before it can be seen
   const leaveIt = scrollTop ? stay(scrollY) : undefined;
-  const still = transition ? await land() : finish();
+  if (transition) await land();
+  else finish();
   leaveIt?.();
   if (mine !== change) return;
   startScroll();
-  if (still) moveOn();
-}
-
-/** A project that opened without the curve looks as if nothing had happened. So the camera pulls back by itself until the website stands on its device. */
-function moveOn() {
-  const opening = document.querySelector<HTMLElement>('.arrive:not(.arrive--still)');
-  if (opening && scrollY < 2 && !prefersReducedMotion()) drift((opening.offsetHeight - innerHeight) * 0.55, 1.4, settled);
-  else settled();
 }

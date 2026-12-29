@@ -1,19 +1,12 @@
-/* Text that rises as the page opens (components/OnMount.tsx) */
+/* The first page of a visit opens: the words of its title rise, and what belongs to it follows. */
 .mount__word { display: inline-block; white-space: nowrap; }
-.mount__part { display: inline-block; }
-.mount__dot { display: inline-block; transform-origin: 50% 85%; }
+.motion .mount__word { animation: rise 0.75s var(--spring-0) calc(var(--i) * 0.04s) both; }
+.motion .mount-block { animation: settle 0.8s var(--ease) 0.25s both; }
 
-.motion .mount__part { animation: rise var(--for) var(--spring-0) calc(var(--wait) + var(--i) * var(--each)) both; }
-.motion .mount__dot { animation: pop 0.8s var(--spring-30) 0.8s both; }
-.motion .mount-block { animation: settle 1s var(--ease) 0.7s both; }
-/* While the page transition covers the window, the next page holds its opening. */
-.is-covered :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes__draw, .lanes__trail) { animation-play-state: paused; }
+/* Every page after it comes up complete, on the sheet of the page change. */
+html.has-opened :is(.mount__word, .mount-block, .lanes__draw) { animation: none; }
 
-/* Someone who comes back finds the page as it was. */
-html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes__draw, .lanes__trail) { animation: none; }
-
-@keyframes rise { from { opacity: 0; transform: translateY(var(--from)); } }
-@keyframes pop { from { opacity: 0; transform: scale(0.2); } }
+@keyframes rise { from { opacity: 0; transform: translateY(3rem); } }
 @keyframes settle { from { opacity: 0; transform: translateY(1rem); } }
 @keyframes fade { from { opacity: 0; } }
 
@@ -49,7 +42,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
   .btn--blue:hover { --bg: var(--blue-light); }
 }
 .btn:focus-visible .btn__tile { rotate: -45deg; }
-:is(.btn, .window__link, .next__link):active .btn__tile { scale: 0.9; }
+:is(.btn, .card, .row):active .btn__tile { scale: 0.9; }
 .btn--blue:active { --bg: var(--blue-press); }
 
 /* Menu */
@@ -62,7 +55,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
   pointer-events: none;
   transition: translate 0.7s var(--ease);
 }
-.nav.is-away, html.is-still:not(.is-loading) .nav:not(:focus-within) { translate: 0 -110%; } /* also while a project opens by itself, see moveOn() in engine/index.ts */
+.nav.is-away { translate: 0 -110%; }
 html.is-turning .nav { transition: none; }
 .nav__bar {
   position: relative;
@@ -124,7 +117,6 @@ html.is-turning .nav { transition: none; }
 .lanes svg { width: 100%; height: 100%; overflow: visible; }
 .lanes__draw { stroke-dasharray: 1 1; }
 .motion .lanes__draw { animation: draw 1.15s cubic-bezier(0.65, 0, 0.2, 1) both; }
-.motion .lanes__trail { animation: fade 1.2s ease-out 1.1s both; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 .clock { font-variant-numeric: tabular-nums; }
@@ -153,32 +145,87 @@ html.is-turning .nav { transition: none; }
   .page-hero__foot { flex-direction: column; align-items: flex-start; }
 }
 
-/* A client's website from the top of the page, as wide as the window. A picture that would end above
-   the bottom edge gets wider instead. Where the window is lower than the first view of the website,
-   it starts a little further down the page, so the headline stays between our menu and the plate. */
-.site { --shape: var(--wide); --view: var(--wide-view); --lift: var(--wide-lift); position: absolute; top: 0; left: 0; width: max(100%, 100 * var(--lvh) * var(--shape)); max-width: none; height: auto; aspect-ratio: var(--shape); translate: var(--pan, clamp(-3.3vw, (100vw - 100%) * 0.3, 0px)) min(0px, (100 * var(--lvh) - var(--view)) * var(--lift)); }
-@media (max-aspect-ratio: 4/5) {
-  .site.has-phone { --shape: var(--tall); --view: var(--tall-view); --lift: 0.36; }
+/* A project, see components/ProjectCard.tsx */
+.card { display: grid; gap: 1.25rem; }
+.card__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.card__view :is(picture, img, video) { display: block; width: 100%; height: 100%; }
+.card__view :is(img, video) { object-fit: cover; object-position: 50% 0; }
+.card__view picture { transition: scale 0.9s var(--ease); }
+.card__view video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s linear, scale 0.9s var(--ease); }
+.card__view video.is-on { opacity: 1; }
+.card__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.5rem; align-items: start; }
+.card__text > * { grid-column: 1; }
+.card__tags { margin-top: 0.375rem; }
+.card__arrow { grid-area: 1 / 2 / span 2; }
+:is(.card, .row, .jump) .btn__tile { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; background: var(--surface); color: var(--cream); }
+.card--row { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem var(--gap); }
+.card--row .card__view { grid-column: span 8; }
+.card--row .card__text { grid-column: span 4; align-content: start; row-gap: 0.5rem; height: 100%; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.card--row .card__summary { margin-top: 0.75rem; }
+.card--row .card__tags { margin-top: 1rem; }
+@media (hover: hover) {
+  .card:hover .card__view :is(picture, video) { scale: 1.02; }
+  :is(.card, .row, .jump a):hover .btn__tile { background: var(--blue); color: var(--ink); }
+  :is(.card, .row):hover .btn__tile { rotate: -45deg; }
 }
-@media (min-width: 700px) and (max-aspect-ratio: 4/5) {
-  .site.has-tablet { --shape: var(--tablet); --view: var(--tablet-view); }
+:is(.card, .row):focus-visible .btn__tile { rotate: -45deg; background: var(--blue); color: var(--ink); }
+@media (max-width: 1199.98px) and (min-width: 810px) { .card--row .card__view { grid-column: span 7; } .card--row .card__text { grid-column: span 5; } }
+@media (max-width: 809.98px) { .card--row .card__view, .card--row .card__text { grid-column: 1 / -1; } .card--row .card__text { height: auto; padding-top: 0; border: 0; } .card { gap: 1rem; } }
+@media (max-width: 809.98px) and (min-height: 520.02px) { .card__view { aspect-ratio: 1080 / 1432; } } /* where none of the five websites is cut through a line of text */
+
+/* Names with a value beside them */
+.list { width: 100%; }
+.list > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.list dt { white-space: nowrap; }
+.list dd { text-align: right; text-wrap: balance; }
+
+/* A person: the photo on the left, the words on the right */
+.person { align-items: center; }
+.person__photo { grid-column: 1 / span 5; }
+.person__photo > div { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
+.person__photo img { object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08); }
+.person__photo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-top: 1rem; }
+.person__text { grid-column: 7 / -1; display: grid; justify-items: start; gap: 2rem; }
+.person__text > p, .person__note { max-width: 34rem; }
+.person__note { display: grid; gap: 1.25rem; }
+@media (max-width: 1199.98px) { .person__text { grid-column: 6 / -1; } }
+@media (max-width: 809.98px) { .person__photo, .person__text { grid-column: 1 / -1; } .person__text { gap: 1.5rem; margin-top: 0.5rem; } }
+
+/* Steps side by side, each under a line of its own */
+.steps { display: grid; grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.step { display: grid; align-content: start; gap: 0.75rem; padding-top: 1.25rem; border-top: 2px solid var(--text); }
+.step__time { margin-bottom: 1.5rem; }
+.step__text { max-width: 30rem; }
+@media (min-width: 1200px) { .steps--three .step__name { font-size: clamp(1.125rem, 1.55vw, 1.625rem); } } /* one line each */
+@media (min-width: 1200px) and (max-width: 1399.98px) { .step__time + .step__name { min-height: 2.5em; } } /* one of the names takes two lines */
+@media (max-width: 1199.98px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.5rem var(--gap); padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .step > * { margin: 0; }
+  .step__name { grid-column: 1 / span 4; grid-row: 1; }
+  .step__time { grid-column: 11 / -1; grid-row: 1; text-align: right; white-space: nowrap; justify-self: end; }
+  .step__text { grid-column: 5 / span 6; grid-row: 1; }
+  .steps--three .step__text { grid-column: 6 / -1; }
 }
-.is-cover { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 809.98px) {
+  .step__name { grid-column: 1 / span 8; }
+  .step__time { grid-column: 9 / -1; }
+  .step__text, .steps--three .step__text { grid-column: 1 / -1; grid-row: 2; }
+  .steps--three .step__name { grid-column: 1 / -1; }
+}
 
 /* Closing invitation, see sections/Finale.tsx */
-.finale { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: 100vh; min-height: 100svh; padding: clamp(5rem, 16vh, 11rem) var(--side) 2.75rem; }
-.motion .finale { padding-bottom: calc(100lvh - 100svh + 2.75rem); }
-.finale__title { margin-left: -0.04em; font-size: min(calc((100vw - 2 * var(--side)) / 7.3), calc(62vh / var(--lines))); white-space: nowrap; } /* the longest line fits */
+.finale { display: grid; gap: clamp(3rem, 7vw, 6rem); padding: calc(var(--space) * 1.15) var(--side) 3rem; }
+.finale__title { margin-left: -0.04em; font-size: min(calc((100vw - 2 * var(--side)) / 9), 11rem); white-space: nowrap; } /* the longest line fits */
 .finale__title :is(a, a > span) { display: block; width: fit-content; }
 .finale__side { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .finale__side p { max-width: 28.75rem; }
-@media (max-aspect-ratio: 4/5) { .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / var(--widest)), calc(62vh / var(--lines))); } }
+@media (max-width: 809.98px) { .finale__title { font-size: calc((100vw - 2 * var(--side)) / var(--widest)); } }
 @media (max-width: 809.98px) { .finale__side { flex-direction: column; align-items: flex-start; } }
 
 /* Footer */
-.footer { position: relative; display: flex; flex-direction: column; padding: clamp(5rem, 16vh, 9rem) var(--side) 1.75rem; background: var(--surface); overflow: var(--clip); --line: #3a404e; }
-.motion .footer { padding-bottom: calc(100lvh - 100svh + 1.75rem); }
-.footer__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 2fr) minmax(0, 2fr); gap: 3rem 1.5rem; }
+.footer { position: relative; display: flex; flex-direction: column; padding: var(--space) var(--side) 1.75rem; background: var(--surface); overflow: var(--clip); --line: #3a404e; }
+.footer__top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 2fr) minmax(0, 2fr); gap: 3rem var(--gap); }
 .footer__studio { display: grid; gap: 1.75rem; align-content: start; justify-items: start; }
 .footer__column { display: grid; gap: 0.6875rem; align-content: start; }
 .footer__link { display: inline-block; padding-block: 3px; transition: color 0.25s var(--ease); }
@@ -190,7 +237,7 @@ html.is-turning .nav { transition: none; }
 .footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 1.5rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
 /* The logo fills the width: at a font size of 1 the symbol, the room after it and the word are 6.4 wide. */
-.name { margin-top: auto; padding-top: clamp(3rem, 12vh, 9rem); container-type: inline-size; }
+.name { padding-top: clamp(4rem, 9vw, 8rem); container-type: inline-size; }
 .name p { display: flex; align-items: flex-end; font: 900 1em / 0.76 var(--font-wide), sans-serif; font-size: calc((100vw - 2 * var(--side)) / 6.5); font-size: calc(100cqw / 6.4); letter-spacing: -0.02em; clip-path: inset(-40% -5% -3% -5%); }
 .name span { display: block; }
 .name__symbol { flex: none; margin-right: 0.26em; }

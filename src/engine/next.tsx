@@ -1,8 +1,7 @@
 'use client';
-// Next.js App Router adapter. Render <Engine setup={…} /> once, as the LAST child of <body> in the
+// Next.js App Router adapter. Render <Engine /> once, as the LAST child of <body> in the
 // root layout (React runs child effects first, so page components register before the engine boots).
-// `setup` (the page transition) must come from a client module. Internal links, plain <a> or
-// next/link, get the page change by themselves. Back and forward have none.
+// Internal links, plain <a> or next/link, get the page change by themselves. Back and forward have none.
 import { use, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { awaitPage, boot, endGlide, enter, goAway, hold, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
@@ -21,7 +20,7 @@ const menuAt = ({ clientX: x, clientY: y }: MouseEvent) => [...document.querySel
   return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom && getComputedStyle(el).visibility === 'visible';
 });
 
-export function Engine({ setup }: { setup?: () => void }) {
+export function Engine() {
   const router = useRouter();
   const pathname = usePathname();
   const shown = useRef(pathname); // the page on the screen: the address can already be a step ahead
@@ -29,8 +28,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const popped = useRef(false);
   const below = useRef(false); // the link stood in the footer, below the page
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { boot(setup); }, []);
+  useEffect(() => { boot(); }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -53,14 +51,14 @@ export function Engine({ setup }: { setup?: () => void }) {
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
-      if ('alone' in document.documentElement.dataset) { goAway(url.href, a); return; }
+      if ('alone' in document.documentElement.dataset) { goAway(url.href); return; }
       // Someone who changes their mind while the next page loads gets the last one.
       leaving.current = true;
       popped.current = false; // also after "back", when that page has not arrived yet
       awaitPage(false);
       below.current = !!a.closest('.footer');
       document.dispatchEvent(new Event('unfazed:navigate'));
-      leave(shown.current, a);
+      leave(shown.current);
       router.push(url.pathname + url.search + url.hash, { scroll: false });
     };
     // Also fires for links to a section of the same page. Those need nothing here.

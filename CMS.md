@@ -37,9 +37,6 @@ or if you ever start again with an empty one. Then skip step 2. Run these in the
 2. **Basics:** client, title, page address (press Generate) and tags.
 3. **Text:** a summary of two sentences, then "The business" in one short paragraph.
 4. **What the site does:** three to five sentences, each with a screenshot of the part it is about.
-   Press the crop button of the screenshot and put the circle on that place. The page moves the camera
-   there while the visitor scrolls. A smaller circle comes closer. Only the circle counts, the crop
-   frame is not used. Look at the result on the page: no word should be cut when the camera stands still.
 5. **Pictures:** only the cover is needed. The others make the project look like the first five. Write
    one sentence for each picture about what it shows.
 6. Press **Publish**.
@@ -49,27 +46,22 @@ of its own, and in the list that Google reads. What you leave out is not shown.
 
 | Picture | What it does | How to make it |
 |---|---|---|
-| Cover | Shared links, and the photo the project page pulls back to | A photo or mockup, 2400 wide or more. The room dark and blue like the first five, only the website keeps its own colours |
-| The website on a computer | Fills the window on the homepage, the Work page and the project page, and scrolls | From the top of the page, in a window of 1280 wide, double size: 2560 wide and up to 3600 high |
-| The website on a phone | The same, for visitors on a phone | 1080 wide and up to 3738 high |
-| The website on a tablet | The same, for a tablet that stands up. Without it a tablet shows the phone picture | In a window of 820 by 1180, double size: 1640 wide and up to 4120 high |
-| The first view is built around its middle | A switch, for a website with its headline in the middle | Then a narrow window cuts both sides |
-| The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
-| A film for the homepage | Plays on the homepage while this website stands alone in the window. Only for a website whose first view moves by itself | 5 to 8 seconds, mp4, under 3 MB, 1920 by 1200, only the first view and without the menu. It begins and ends like the picture above |
-| A film of the website | Plays on the Work page and the project page | 6 to 10 seconds, mp4, under 3 MB. Recorded in a window of 1280 by 800 from the top of the page, so it begins exactly where the picture stands |
+| Cover | The picture of shared links. It also stands in for a missing screenshot | A photo or mockup, 2400 wide or more |
+| The website on a computer | On the homepage, the Work page and at the top of the project | From the top of the page, in a window of 1280 by 800, double size: 2560 by 1600 |
+| The website on a phone | The same, for visitors on a phone | 1080 wide and at least 1440 high |
+| A film of the website | Plays when someone points at the project with a mouse, and on the project page | 6 to 10 seconds, mp4, under 3 MB. Recorded in a window of 1280 by 800 from the top of the page, so it begins exactly where the picture stands |
 | A longer film | Takes the place of the first one on the project page | 10 to 15 seconds that visit other pages of the website, same size |
 | Details and photos | Small places of the website, enlarged, or photos of the client | See "How they stand" |
 | How they stand | **A wide one above two others** | The first 2400 by 1170, the others 1600 by 1033. Two alone stand side by side |
 | | **Upright, side by side**, best for photos | Three or four, 1080 by 1440 |
-| | **The first one across the whole window** | The first 2400 by 1350, the two below it 1600 by 1033 |
+| | **The first one across the page** | The first 2400 by 1350, the two below it 1600 by 1033 |
 | Colours, typefaces | Small samples of the colours, and the names of the typefaces | Three colour codes, the ground first |
 
 The first five projects also show two large letters of each typeface. Those are drawings in the code
 (`src/content/letters.ts`). A new project shows the names of its typefaces and is complete without them.
 
 The screenshots of "What the site does" are 2400 by 1550, and 1080 by 2337 for phones. Hide cookie
-banners and private phone numbers before you take them. Take another arrangement than the projects
-before and after it, so that no two after each other look the same.
+banners and private phone numbers before you take them.
 
 | To do this | Do this |
 |---|---|

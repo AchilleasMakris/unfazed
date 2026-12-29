@@ -6,9 +6,9 @@ import { ButtonFace } from '@/components/Button';
 import { Finale } from '@/sections/Finale';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
+import { ProjectPicture } from '@/components/ProjectPicture';
 import { site } from '@/content';
 import { getProject, getProjects } from '@/content/load';
-import { Arrival } from '@/sections/Arrival';
 import { Look } from '@/sections/Look';
 import { NextProject } from '@/sections/NextProject';
 import { Tour } from '@/sections/Tour';
@@ -47,21 +47,22 @@ export default async function Case({ params }: Props) {
 
   return (
     <>
-      <Arrival project={found.project}>
-        <div className="window__top t-label c-muted"><Link className="deep-link" href="/work">← All work</Link><p>{tags}</p></div>
-        <div className="plate__words">
-          <p className="t-label c-muted">{client}</p>
-          <OnMount className="t-h4" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
-        </div>
-        {url && <p><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></p>}
-      </Arrival>
       <div>
-        <div className="story">
-          <div className="story__side" data-held>
+        <header className="case">
+          <p className="t-label"><Link className="deep-link" href="/work">← All work</Link></p>
+          <OnMount className="t-h1" text={title} dot />
+          <div className="case__line mount-block">
+            <p><span className="t-h5">{client}</span><span className="t-body-l c-muted">{tags}</span></p>
+            {url && <a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a>}
+          </div>
+          <div className="case__view mount-block"><ProjectPicture project={found.project} sizes="96vw" first /></div>
+        </header>
+        <div className="section grid">
+          <div className="side story__side">
             <h2 className="t-h5 c-accent">Overview</h2>
             <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
           </div>
-          <div className="story__text">
+          <div className="main story">
             <p className="t-lead">{summary}</p>
             <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
           </div>

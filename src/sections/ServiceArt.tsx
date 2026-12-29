@@ -1,5 +1,5 @@
 // A picture for each service. They fill any shape: what matters stays in the middle, and the lines run
-// on past every edge.
+// on to every edge.
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
@@ -72,8 +72,8 @@ const pictures: Record<string, { Picture: () => React.ReactNode; ground: string 
   'motion-systems': { Picture: Motion, ground: 'art--night' },
 };
 
-/** Decoration: the name and the text of the service are always next to it. `alive`: it moves while it can be seen. */
-export function ServiceArt({ id, className = '', alive }: { id: string; className?: string; alive?: boolean }) {
+/** Decoration: the name and the text of the service are always next to it. It moves while it can be seen. */
+export function ServiceArt({ id }: { id: string }) {
   const { Picture, ground } = pictures[id];
-  return <div className={`art ${ground} ${className}`} data-alive={alive ? '' : undefined} aria-hidden="true"><Picture /></div>;
+  return <div className={`art ${ground}`} data-alive aria-hidden="true"><Picture /></div>;
 }

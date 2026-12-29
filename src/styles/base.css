@@ -4,6 +4,7 @@ html {
   background: var(--ink);
   color: var(--text);
   color-scheme: dark;
+  scroll-padding-block: 6.5rem 2rem; /* what the keyboard reaches stays clear of the menu */
   -webkit-tap-highlight-color: transparent; /* buttons answer by themselves */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -27,7 +28,7 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 main:focus, main [tabindex='-1']:focus { outline: none; }
 main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 
-/* Panels that are not Night. */
+/* Sections that are not Night. */
 .on-blue { --ground: var(--blue); --text: var(--ink); --muted: rgb(17 19 24 / 0.78); --line: rgb(17 19 24 / 0.24); --accent: var(--cream); background: var(--blue); color: var(--text); }
 .on-surface { --ground: var(--surface); --line: #3a404e; background: var(--surface); }
 .on-light { --ground: var(--cream); --text: var(--ink); --muted: #5a5f6c; --line: #d3d6dd; --accent: var(--blue-deep); background: var(--cream); color: var(--text); }
@@ -66,27 +67,32 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 
 /* Clear until the script takes over, only when scripts and motion are both on. Not hidden, so the
    keyboard and screen readers still find what is inside. */
-.motion [data-text] { opacity: 0; }
-.motion [data-text='fade'] { opacity: 0.16; }
+.motion :is([data-text], [data-show]) { opacity: 0; }
 
 /* The edge that a title rises from behind leaves room for the tails of letters like g. */
 .word-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 
-/* Every part of a page is a sheet, see engine/sheets.ts. It stands still once its end is reached, rests
-   for a moment, and the next one comes up over it. The last one stays for the footer. */
-main > * { position: relative; isolation: isolate; background: var(--ground, var(--ink)); }
-.motion main > * { --rest: 16vh; position: sticky; top: min(0px, 100lvh - var(--height, 999999px)); min-height: 100lvh; margin-bottom: var(--rest); }
-.motion main::after { content: ''; display: block; height: 100lvh; } /* here the last one stands still while the footer comes */
-.motion .footer { z-index: 1; min-height: 100lvh; margin-top: -100lvh; }
-.motion main > .belief { --rest: 45vh; } /* the sentence is read in full before the next sheet comes */
-@media (min-width: 1200px) and (min-aspect-ratio: 1/1) { .motion main > .service { --rest: 35vh; } } /* and the button stays free for a while */
-/* What is covered takes our blue, the deep one on a dark ground, so the curve can be seen on all of them. */
-.motion :is(main > *, .window__view, .part__view)::after { content: ''; position: absolute; inset: 0; background: var(--blue-deep); opacity: calc(min(1, var(--shade, 0) / 0.45) * 0.62); pointer-events: none; }
-.motion main > *::after { z-index: 9; }
-.motion main > :is(.on-light, .on-blue)::after { background: var(--blue); opacity: calc(min(1, var(--shade, 0) / 0.45) * 0.42); }
-.is-calm main > *::after { content: none; }
+/* The page is a stack of sections, each on its own ground. They scroll as they are. Everything stands on
+   twelve columns: a title or a picture on the left, and what belongs to it on the right. */
+main > * { position: relative; background: var(--ground, var(--ink)); }
+.section { padding: var(--space) var(--side); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gap); align-items: start; }
+.side { grid-column: 1 / span 4; }
+.main { grid-column: 5 / -1; }
+.side--title { display: grid; justify-items: start; gap: 1.5rem; }
+.side--title > p { max-width: 22rem; }
+.section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem var(--gap); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.section__head > p { max-width: 26rem; }
+@media (max-width: 1199.98px) { .side, .main { grid-column: 1 / -1; } }
+@media (max-width: 809.98px) { .section__head { flex-direction: column; align-items: flex-start; } }
 
-/* A page change is the same movement, see engine/turn.ts. */
+/* A light or a blue section starts with one round corner, the bend of the symbol. The corner shows the
+   ground of the section above it. */
+main > :is(.on-light, .on-blue):not(:first-child)::before { content: ''; position: absolute; top: 0; left: 0; width: var(--curve); height: var(--curve); background: radial-gradient(circle at 100% 100%, transparent calc(var(--curve) - 0.5px), var(--above, var(--ink)) calc(var(--curve) + 0.5px)); pointer-events: none; }
+main > .on-surface + * { --above: var(--surface); }
+main > .on-light + * { --above: var(--cream); }
+
+/* A page change, see engine/turn.ts. */
 ::view-transition { background: var(--blue); pointer-events: none; } /* the old page takes our blue while it is covered, so the edge of a dark sheet can be seen on a dark page */
 ::view-transition-image-pair(root) { isolation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
@@ -94,32 +100,9 @@ main > * { position: relative; isolation: isolate; background: var(--ground, var
 ::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(nav) { animation: none; opacity: 0; }
 ::view-transition-new(nav) { height: auto; animation: none; opacity: 1; }
-/* A website that fills the window already: it lies still, and only the plate on it changes. */
-html.is-still::view-transition-new(root) { animation: fade 0.2s ease both; }
-html.is-still .arrive__plate { view-transition-name: plate; }
-::view-transition-group(plate) { z-index: 1; animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-::view-transition-old(plate), ::view-transition-new(plate) { height: 100%; object-fit: none; object-position: 0 100%; animation-duration: 0.35s; }
-/* A website on a card in the list of projects: the card grows until it is the window. */
-html.is-grow::view-transition { background: var(--ink); }
-html.is-grow::view-transition-new(root) { animation: fade 0.4s ease both; }
-html.is-grow .arrive__stage { view-transition-name: site; }
-html.is-grow .arrive .arrive__stage .arrive__site { box-shadow: none; } /* it is clear here, but Safari would move the picture by its size */
-::view-transition-group(site) { z-index: 1; animation-duration: 0.8s; animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1); }
-::view-transition-image-pair(site) { overflow: clip; animation: grow 0.8s cubic-bezier(0.7, 0, 0.15, 1) both; }
-::view-transition-old(site) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(site) { animation: fade 0.3s ease 0.1s both; mix-blend-mode: normal; }
-@keyframes grow { from { border-radius: 1.25rem; } to { border-radius: 0; } }
-/* The tile that follows the pointer over a website, see motion/pointer.ts */
-#pointer { position: fixed; top: 0; left: 0; z-index: 8; pointer-events: none; }
-#pointer > div { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0.875rem 0 0 0.875rem; border-radius: 0.1875rem 1rem 1rem 1rem; background: var(--blue); color: var(--ink); transform: scale(0); transform-origin: 0 0; transition: transform 0.25s var(--ease); }
-#pointer svg { width: 1.125rem; height: 1.125rem; rotate: -90deg; transition: rotate 0.45s var(--spring-15); }
-#pointer.is-on > div { transform: none; transition-duration: 0.45s; }
-#pointer.is-on svg { rotate: -45deg; }
-
 #curtain { position: fixed; inset: 0; z-index: 9; visibility: hidden; opacity: 0; } /* a tap on it goes nowhere */
 #curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
 #curtain > div { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
-#curtain picture { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; }
 .is-loading { cursor: progress; }
 .is-loading .nav.is-away { translate: none; }
 .is-loading .nav__bar::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--blue); transform-origin: 0 50%; animation: load 1.4s var(--ease) infinite; }
@@ -135,7 +118,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Stacks never grow wider than their place. */
-:is(.story__text, .form) { grid-template-columns: minmax(0, 1fr); }
+.form { grid-template-columns: minmax(0, 1fr); }
 
 /* A computer that cannot keep up, see engine/calm.ts. */
 .is-calm .nav__bar { background: var(--surface); backdrop-filter: none; }
