@@ -13,7 +13,7 @@ import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './
 import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
 
 export { isCalm } from './calm';
-export { endGlide, scrollToY } from './scroll';
+export { endGlide, jumpToHash, scrollToY } from './scroll';
 export { setTransition } from './transition';
 export { canHover, follower, prefersReducedMotion } from './env';
 
@@ -23,12 +23,19 @@ const cleanups: (() => void)[] = [];
 let ctx: gsap.Context | null = null;
 let ready = false;
 let booted = false;
+let waiting = false; // the page that comes back is on its way in, and starts as a whole
 let change = 0; // counts page changes, so an older one can see that a newer one took over
 
 export function onPage(fn: PageFn) {
   pageFns.add(fn);
-  if (ready) runPageFn(fn);
+  if (ready && !waiting) runPageFn(fn);
   return () => { pageFns.delete(fn); };
+}
+
+/** Back or forward: the next page shows as it was, so what plays on arrival does not play again. */
+export function awaitPage(on: boolean) {
+  waiting = on;
+  if (on) document.documentElement.classList.add('is-back');
 }
 
 function runPageFn(fn: PageFn) {
@@ -46,6 +53,7 @@ function initPage(arrived = false) {
   syncFlags();
   ctx = gsap.context(() => { initReveals(arrived); });
   ready = true;
+  waiting = false;
   pageFns.forEach(runPageFn);
   document.documentElement.dataset.ready = ''; // from here on a script that fails is no reason for the plain page
   requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -72,6 +80,7 @@ export async function leave(link?: HTMLElement) {
   await playLeave(link);
   if (mine !== change) return false;
   document.documentElement.classList.add('is-covered');
+  document.documentElement.classList.remove('is-back');
   return true;
 }
 

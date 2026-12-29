@@ -4,6 +4,7 @@ html {
   background: var(--ink);
   color: var(--text);
   color-scheme: dark;
+  -webkit-tap-highlight-color: transparent; /* buttons answer by themselves */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -23,7 +24,7 @@ dl, dd, figure, blockquote { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
-main:focus { outline: none; }
+main:focus, main [tabindex='-1']:focus { outline: none; }
 main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 
 /* Panels that are not Night. */
@@ -92,7 +93,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Stacks never grow wider than their place. */
-:is(.story__text, .form, .rules, .ways) { grid-template-columns: minmax(0, 1fr); }
+:is(.story__text, .form, .ways) { grid-template-columns: minmax(0, 1fr); }
 
 /* A computer that cannot keep up, see engine/calm.ts. */
 .is-calm .nav__bar { background: var(--surface); backdrop-filter: none; }

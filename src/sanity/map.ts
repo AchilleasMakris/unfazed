@@ -7,7 +7,7 @@ type CmsPicture = { src?: string | null; alt?: string | null; width?: number | n
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; glass?: string | null; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; centred?: boolean | null; glass?: string | null; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; phones?: CmsPicture[] | null; colour?: string | null;
 };
 
@@ -73,6 +73,7 @@ export function toProject(p: CmsProject | null): Project | null {
     slug, title, client, cover,
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
+    centred: p.centred === true || undefined,
     glass: toGlass(p.glass),
     film: text(p.film),
     url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,

@@ -12,8 +12,7 @@ const drive = (time: number) => lenis?.raf(time * 1000);
 
 export function initScroll() {
   if (lenis || prefersReducedMotion()) return;
-  // Links to a section keep the room set with scroll-margin in base.css.
-  lenis = new Lenis({ lerp: 0.1, anchors: true });
+  lenis = new Lenis({ lerp: 0.1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(drive);
   gsap.ticker.lagSmoothing(0);
@@ -44,13 +43,19 @@ export function scrollToY(y: number, now = false) {
   lenis.scrollTo(y, { immediate: now });
 }
 
-/** After a page change, an address like /services#motion lands on its section. */
-export function jumpToHash() {
+/**
+ * An address like /services#motion lands on its section, with the room set by scroll-margin. After a
+ * page change it is there at once. On the page that is open it glides, and the keyboard goes on from there.
+ */
+export function jumpToHash(glide = false) {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
   if (lenis) {
-    lenis.resize(); // it still knows the height of the page before
-    lenis.scrollTo(el, { immediate: true, force: true });
+    lenis.resize(); // it may still know the height of the page before
+    lenis.scrollTo(el, glide ? {} : { immediate: true, force: true });
   }
   else el.scrollIntoView();
+  if (!glide) return;
+  if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+  el.focus({ preventScroll: true });
 }

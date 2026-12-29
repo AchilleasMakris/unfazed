@@ -1,7 +1,8 @@
 'use client';
-import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { ButtonFace } from '@/components/Button';
 import { site } from '@/content/site';
+import { useScripts } from '@/engine/next';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
 import { sendMessage } from './send';
 
@@ -23,11 +24,9 @@ async function safeSend(state: FormState, data: FormData): Promise<FormState> {
   }
 }
 
-const never = () => () => {};
-
 export function Form() {
   // The page is sent with the server action itself, so the form also works without scripts.
-  const ready = useSyncExternalStore(never, () => true, () => false);
+  const ready = useScripts();
   const [state, action, sending] = useActionState(ready ? safeSend : sendMessage, empty, '/contact');
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
@@ -49,7 +48,7 @@ export function Form() {
     name: f, defaultValue: v[f], required: true, onChange: check(f), readOnly: sent,
     'aria-invalid': wrong(f) || undefined, 'aria-describedby': wrong(f) ? `${f}-error` : undefined,
   });
-  const error = (f: Field) => wrong(f) && <span className="field__error t-label" id={`${f}-error`}>{ERRORS[f]}</span>;
+  const error = (f: Field) => wrong(f) && <span className="field__error t-label" id={`${f}-error`}>{f === 'email' && v.email ? 'This address looks incomplete. Please check it.' : ERRORS[f]}</span>;
 
   return (
     <form

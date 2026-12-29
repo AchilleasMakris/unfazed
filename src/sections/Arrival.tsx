@@ -34,17 +34,20 @@ export function Arrival({ project, children }: { project: Project; children: Rea
   usePage(() => {
     const el = root.current;
     if (!el || !screen || prefersReducedMotion()) return;
-    const stage = el.querySelector<HTMLElement>('.arrive__stage')!, site = el.querySelector<HTMLElement>('.arrive__site')!, photo = el.querySelector<HTMLElement>('.arrive__photo');
+    const stage = el.querySelector<HTMLElement>('.arrive__stage')!, site = el.querySelector<HTMLElement>('.arrive__site')!, image = site.querySelector('img')!, photo = el.querySelector<HTMLElement>('.arrive__photo');
     const upright = matchMedia('(max-aspect-ratio: 4/5)');
-    let W = 0, H = 0, bw = 0, bh = 0, bx = 0, by = 0, landing: Four | undefined, room: { zoom: number; x: number; y: number } | null;
+    let W = 0, H = 0, bw = 0, bh = 0, bx = 0, by = 0, open = 0, more = 0, landing: Four | undefined, room: { zoom: number; x: number; y: number } | null;
 
     const measure = () => {
       W = stage.clientWidth;
       H = stage.clientHeight;
-      // At the start the website fills the window. Its size and place come from the styles.
-      site.style.transform = '';
+      // At the start the website fills the window. Its size and place come from the styles. Only its
+      // first view arrives on the laptop, so what goes on below that is cut off on the way.
+      site.style.transform = site.style.height = '';
       const box = site.getBoundingClientRect(), edge = stage.getBoundingClientRect();
-      [bw, bh, bx, by] = [box.width, box.height, box.left - edge.left, box.top - edge.top];
+      [bw, bh, bx, by] = [box.width, (box.height * parseFloat(getComputedStyle(site).getPropertyValue('--view'))) / 100, box.left - edge.left, box.top - edge.top];
+      open = Math.max(bh, H - by);
+      more = Math.min(box.height - bh, bh * 0.7);
       const tall = upright.matches && !!phone, ratio = bw / bh;
       room = null;
       if (glass && photo && !upright.matches) {
@@ -79,11 +82,19 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       const start: Four = [[0, 0], [bw, 0], [bw, bh], [0, bh]]; // counted from where the website stands
       const to = landing.map(([px, py], i) => [start[i][0] + (px * scale + x - bx - start[i][0]) * lean, start[i][1] + (py * scale + y - by - start[i][1]) * lean] as const) as unknown as Four;
       site.style.transform = progress > 0 ? onto(to, bw, bh) : '';
+      site.style.height = progress > 0 ? `${(open + (bh - open) * lean).toFixed(1)}px` : '';
       site.style.setProperty('--off', lean.toFixed(3)); // how far it has come off the window
+      // Once it stands there, the website scrolls on the device.
+      const run = smooth(clamp((progress - 0.55) / 0.45)) * more;
+      image.style.transform = run > 0.5 ? `translate3d(0, ${-run.toFixed(1)}px, 0)` : '';
     };
     ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: (self) => place(self.progress), onRefresh: (self) => { measure(); place(self.progress); } });
     if (!upright.matches) curlAway(stage, el, 'left'); // the text is on the right, and on a phone it fills the width
-    return () => { site.removeAttribute('style'); photo?.removeAttribute('style'); };
+    return () => {
+      site.style.transform = site.style.height = image.style.transform = '';
+      site.style.removeProperty('--off');
+      photo?.removeAttribute('style');
+    };
   });
 
   return (

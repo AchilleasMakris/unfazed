@@ -15,9 +15,14 @@ export type Project = {
   tags: string;
   year?: string;
   cover: Picture;
-  /** The first view of the website itself, on a computer and on a phone. The homepage fills the window with it. */
+  /**
+   * The website itself from the top, without its menu, on a computer and on a phone. The homepage fills
+   * the window with it, and a picture that goes on below the first view scrolls there.
+   */
   screen?: Picture;
   phone?: Picture;
+  /** The first view is built around its middle, so a narrow window cuts it on both sides. */
+  centred?: boolean;
   /** Where the screen of the laptop is in the cover: its four corners from the top left, clockwise, as x and y in percent of the photo. */
   glass?: Glass;
   /** A short silent recording of the website (mp4). */

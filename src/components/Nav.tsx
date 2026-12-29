@@ -83,8 +83,9 @@ export function Nav() {
           </div>
         </div>
         <div id="menu" className="nav__panel">
-          <ul className="nav__list t-h3">
-            {links.map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)} onClick={() => { if (path === href) setOpenOn(''); }}>{name}</Link></li>)}
+          {/* a link to the page that is open only closes the menu */}
+          <ul className="nav__list t-h3" onClick={(e) => { if ((e.target as Element).closest('a')?.pathname === path) setOpenOn(''); }}>
+            {links.map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
             <li><Button href="/contact">Start a project</Button></li>
           </ul>
         </div>

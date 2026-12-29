@@ -4,9 +4,9 @@ import { body, h2, li, link, p } from './blocks';
 import type { Project } from './types';
 
 const picture = (slug: string, file: string, alt: string, width = 2400, height = 1550) => ({ src: `/work/${slug}/${file}.jpg`, alt, width, height });
-const screens = (slug: string, client: string) => ({
-  screen: picture(slug, 'screen', `${client} website on a computer`, 2560, 1600),
-  phone: picture(slug, 'phone', `${client} website on a phone`, 1080, 2337),
+const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738) => ({
+  screen: picture(slug, 'page', `${client} website on a computer`, 2560, height),
+  phone: picture(slug, 'page-phone', `${client} website on a phone`, 1080, phoneHeight),
   film: `/work/${slug}/film.mp4`,
 });
 
@@ -52,7 +52,8 @@ export const localProjects: readonly Project[] = [
     url: 'https://marioschadoulos.gr',
     tags: 'Website, Architecture',
     cover: picture('marios-chadoulos', 'cover', 'Marios Chadoulos website on a laptop in a sunlit white room', 2600, 1950),
-    ...screens('marios-chadoulos', 'Marios Chadoulos'),
+    ...screens('marios-chadoulos', 'Marios Chadoulos', 1600, 2337),
+    centred: true,
     glass: [28.34, 27.37, 71.24, 27.44, 71.03, 63.5, 28.58, 63.33],
     span: 5,
     summary: 'Marios Chadoulos runs an architecture and design studio in Larissa. The site opens on the interiors themselves and keeps everything else out of the way.',
@@ -81,7 +82,7 @@ export const localProjects: readonly Project[] = [
     url: 'https://alliewine.com',
     tags: 'Website, Wine',
     cover: picture('allie-wine-office', 'cover', 'ALLIÉ Wine Office website on a laptop resting on a cream bouclé chair', 2600, 2000),
-    ...screens('allie-wine-office', 'ALLIÉ Wine Office'),
+    ...screens('allie-wine-office', 'ALLIÉ Wine Office', 3200),
     glass: [29.49, 23.23, 71.54, 23.39, 71.67, 59.21, 29.43, 58.66],
     span: 5,
     summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, in Greek, French and English.',
@@ -113,7 +114,7 @@ export const localProjects: readonly Project[] = [
     url: 'https://nona.organizationzed.com',
     tags: 'Website, Restaurant',
     cover: picture('nonna-rossa', 'cover', 'Nonna Rossa website on a laptop resting on an orange armchair', 2600, 1950),
-    ...screens('nonna-rossa', 'Nonna Rossa'),
+    ...screens('nonna-rossa', 'Nonna Rossa', 1600),
     glass: [34.03, 14.42, 82.97, 18.7, 79.93, 66.55, 31.58, 60.35],
     span: 7,
     summary: 'Nonna Rossa is an Italian restaurant in Larissa, known for wood-fired pizza and meat cooked over charcoal. The site gets people from the kitchen to the menu to a table.',
@@ -144,6 +145,7 @@ export const localProjects: readonly Project[] = [
     tags: 'Web app, Education',
     cover: picture('study-saga', 'cover', 'Study Saga website on a laptop in violet light', 2600, 1736),
     ...screens('study-saga', 'Study Saga'),
+    centred: true,
     glass: [21.53, 28.5, 61.09, 26.49, 67.42, 62.81, 28.02, 67.59],
     span: 12,
     summary: 'Study Saga is a free study app with lofi music, a Pomodoro timer and shared study rooms. It turns the hours people put in into levels they can see.',

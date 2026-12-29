@@ -22,7 +22,8 @@ import { curlAway } from './curl';
 import { Lanes } from './Lanes';
 
 const LEAD = 0.14; // how far the colour runs ahead of the website
-const HOLD = 0.5; // the part of each turn in which nothing moves
+const HOLD = 0.6; // the part of each turn in which one website stands alone, and scrolls
+const PACE = 0.8; // how far a website scrolls while the page scrolls one window
 const GLIDE = 40; // pixels the page may still glide while a change finishes by itself
 
 const clamp = (v: number, most = 1) => Math.max(0, Math.min(most, v));
@@ -43,8 +44,8 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const windows = all('.window').map((item) => ({ colour: item.children[0] as HTMLElement, view: item.children[1] as HTMLElement, image: item.querySelector('img')! }));
     const links = all('.window__link');
     const sheet = symbolSheet(canvas, '#f1f2f5');
-    let w = 0, h = 0, r = 0, dive = 80, step = 66, total = 0, kept = -1;
-    let from: View | undefined, to: View;
+    let w = 0, h = 0, r = 0, wide = innerWidth, dive = 80, step = 66, total = 0, kept = -1;
+    let from: View | undefined, to: View, rooms: number[] = [];
 
     // Only the pictures next to the one on show are fetched, so the page itself is not slowed down by them.
     const near = new Set<number>();
@@ -73,6 +74,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const rest = { scrolled: 0.5, shown: 0.5 };
     let progress = 0, p = 0, raw = 0, before = 0, down = true, front = -1, finishing: gsap.core.Tween | undefined;
     let speed = 0, touched = 0, rested = 0;
+    const born = performance.now();
     const part = (x: number) => (x <= rest.scrolled ? (x / rest.scrolled) * rest.shown : rest.shown + ((x - rest.scrolled) / (1 - rest.scrolled)) * (1 - rest.shown));
     const within = (x: number) => clamp((x - HOLD / 2) / (1 - HOLD));
     const read = (now: number) => {
@@ -80,18 +82,26 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       p = clamp((progress * total) / dive);
       raw = clamp((progress * total - dive) / step, count);
     };
+    /** The page opens in the middle, after a reload or "back": what was changing is simply there. */
+    const settle = () => {
+      const turn = within(raw % 1);
+      if (turn > 0 && turn < 1) Object.assign(rest, { scrolled: turn, shown: turn > 0.25 ? 1 : 0 });
+    };
     const follow = (self: ScrollTrigger) => {
+      if (innerWidth !== wide) return; // the phone was turned, and nothing is measured yet
       const faster = speed, y = self.scroll();
       speed = Math.abs(self.getVelocity());
       read(self.progress);
+      if (performance.now() - born < 400) { before = raw; settle(); place(); return; }
       const turn = within(raw % 1), halfway = turn > 0 && turn < 1 && Math.floor(raw) === Math.floor(before), onwards = raw >= before;
       before = raw;
-      if (finishing?.isActive() && halfway && onwards === down && Math.abs(y - rested) < GLIDE) {
+      if (finishing && halfway && onwards === down && Math.abs(y - rested) < GLIDE) {
         rest.scrolled = turn;
         place();
         return;
       }
       finishing?.kill();
+      finishing = undefined;
       down = onwards;
       if (!halfway) rest.scrolled = rest.shown = 0.5;
       place();
@@ -104,7 +114,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       Object.assign(rest, { scrolled: turn, shown });
       rested = scroll.scroll();
       const goal = down ? (shown > 0.25 ? 1 : 0) : (shown < 0.75 ? 0 : 1);
-      if (goal !== shown) finishing = gsap.to(rest, { shown: goal, duration: 0.35 + 0.5 * Math.abs(goal - shown), ease: 'power2.inOut', onUpdate: place });
+      if (goal !== shown) finishing = gsap.to(rest, { shown: goal, duration: 0.5 + 0.5 * Math.abs(goal - shown), ease: 'sine.out', onUpdate: place });
     };
     const touch = () => { touched = performance.now(); };
 
@@ -140,10 +150,13 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
           colour.style.clipPath = bend(turn * (1.3 + LEAD));
           view.style.clipPath = bend(turn * (1.3 + LEAD) - LEAD);
         }
-        if (isCalm()) { image.style.transform = ''; return; }
+        // The website scrolls with the page, as far as its picture goes.
+        const y = Math.min(rooms[i], (clamp(raw - i + (i ? HOLD / 2 : 0), 1.2) * step * h * PACE) / 100);
+        const push = rooms[i] ? 0 : 0.05 * clamp((raw - i + HOLD / 2) / 1.3); // one that ends there comes slowly closer
+        if (isCalm()) { image.style.transform = y ? `translate3d(0, ${-y.toFixed(1)}px, 0)` : ''; return; }
         // It settles as it comes in. As it leaves, it grows a little more than it moves, so no edge shows.
-        const drift = (-5 * next).toFixed(3);
-        image.style.transform = `translate3d(${drift}%, ${drift}%, 0) scale(${(1 + 0.07 * next + (i ? 0.12 * (1 - turn) : 0.15 * (1 - way))).toFixed(4)})`;
+        const drift = 0.05 * next;
+        image.style.transform = `translate3d(${(-(drift + push / 2) * w).toFixed(1)}px, ${(-y - (drift + push / 2) * h).toFixed(1)}px, 0) scale(${(1 + push + 0.07 * next + (i ? 0.12 * (1 - turn) : 0.15 * (1 - way))).toFixed(4)})`;
       });
 
       // 3. The symbol comes in: a cream band, a dark one, and the blue that stays.
@@ -165,23 +178,37 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       front = now;
       [now, now + 1, now - 1].forEach(bring); // the page may also start or jump into the middle
     };
+    // GSAP tells where the page is only after it measured, so the place before that is kept here.
+    let was = { progress, p, raw, total };
+    const remember = () => { was = { progress, p, raw, total }; };
     const measure = () => {
-      const box = stage.getBoundingClientRect(), style = getComputedStyle(el), turned = w > 0 && Math.abs(box.width - w) > 1;
-      const past = (1 - progress) * total;
+      const box = stage.getBoundingClientRect(), style = getComputedStyle(el), turned = w > 0 && Math.abs(box.width - w) + Math.abs(box.height - h) > 1;
+      wide = innerWidth;
       w = box.width; h = box.height; r = Math.round(Math.min(w, h) * 0.62);
       [dive, step, total] = ['--dive', '--step', '--end'].map((name) => parseFloat(style.getPropertyValue(name)));
       total += dive + step * count;
       // Someone who turns the phone stays with the same website.
-      if (turned && progress > 0 && progress < 1) kept = clamp((p < 1 ? p * dive : raw < count ? dive + raw * step : total - past) / total);
+      if (turned && was.progress > 0 && was.progress < 1) kept = clamp((was.p < 1 ? was.p * dive : was.raw < count ? dive + was.raw * step : total - (1 - was.progress) * was.total) / total);
       from = viewOf(svg, box);
       to = insideCorner(w, h);
       sheet.size(w, h);
+      rooms = windows.map(({ image }) => { // how much of the website lies below the window, from the same numbers as in the styles
+        const styles = getComputedStyle(image), [shape, view, lift] = ['--shape', '--view', '--lift'].map((name) => parseFloat(styles.getPropertyValue(name)));
+        const height = Math.max(w, h * shape) / shape;
+        return Math.max(0, height + Math.min(0, (h - (height * view) / 100) * lift) - h) || 0;
+      });
     };
 
     const scroll = ScrollTrigger.create({
       trigger: el, start: 'top top', end: 'bottom bottom',
       onUpdate: follow,
-      onRefresh: (self) => { measure(); read(self.progress); before = raw; place(); },
+      onRefresh: (self) => {
+        measure();
+        read(kept < 0 ? self.progress : kept);
+        before = raw;
+        if (performance.now() - born < 400) settle();
+        place();
+      },
     });
     const stay = () => {
       if (kept < 0) return;
@@ -189,6 +216,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       kept = -1;
     };
     ScrollTrigger.addEventListener('scrollEnd', finish);
+    ScrollTrigger.addEventListener('refreshInit', remember);
     ScrollTrigger.addEventListener('refresh', stay);
     addEventListener('wheel', touch, { passive: true });
     addEventListener('touchmove', touch, { passive: true });
@@ -205,11 +233,13 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     return () => {
       finishing?.kill();
       ScrollTrigger.removeEventListener('scrollEnd', finish);
+      ScrollTrigger.removeEventListener('refreshInit', remember);
       ScrollTrigger.removeEventListener('refresh', stay);
       removeEventListener('wheel', touch);
       removeEventListener('touchmove', touch);
       el.removeEventListener('focusin', focus);
-      [stage, canvas, lanes, title, sign, showcase, ours, ...bands, ...windows.flatMap((x) => Object.values(x))].forEach((x) => x.removeAttribute('style'));
+      [stage, canvas, lanes, title, sign, showcase, ours, ...bands, ...windows.flatMap(({ colour, view }) => [colour, view])].forEach((x) => x.removeAttribute('style'));
+      windows.forEach(({ image }) => { image.style.transform = ''; }); // its size comes from the page itself
     };
   });
 

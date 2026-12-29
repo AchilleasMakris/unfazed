@@ -4,6 +4,7 @@
 import { useRef } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion, scrollToY } from '@/engine';
+import { watchHeight } from '@/engine/grow';
 import { usePage } from '@/engine/next';
 
 export function Sheets({ children }: { children: React.ReactNode }) {
@@ -21,10 +22,12 @@ export function Sheets({ children }: { children: React.ReactNode }) {
     // A sheet that is covered counts as visible for the browser, so with the keyboard it is uncovered here.
     const focus = (e: FocusEvent) => {
       const target = e.target as HTMLElement, i = sheets.findIndex((sheet) => sheet.contains(target));
-      if (i >= 0 && target.matches(':focus-visible')) scrollToY(places[i].start + Math.max(innerHeight, sheets[i].offsetHeight), true);
+      if (i >= 0 && target !== sheets[i] && target.matches(':focus-visible')) scrollToY(places[i].start + Math.max(innerHeight, sheets[i].offsetHeight), true);
     };
     el.addEventListener('focusin', focus);
+    const stop = watchHeight(el); // a sheet that grew stays until its new end
     return () => {
+      stop?.();
       el.removeEventListener('focusin', focus);
       sheets.forEach((sheet) => sheet.style.removeProperty('--tall'));
     };

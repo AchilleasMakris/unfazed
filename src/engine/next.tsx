@@ -3,9 +3,9 @@
 // root layout (React runs child effects first, so page components register before the engine boots).
 // `setup` (the page transition) must come from a client module. Internal links, plain <a> or
 // next/link, get the leave → push → enter transition by themselves. Back and forward have none.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { boot, cleanup, endGlide, enter, leave, onPage, scrollToY, type PageFn } from './index';
+import { awaitPage, boot, cleanup, endGlide, enter, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -26,8 +26,12 @@ export function Engine({ setup }: { setup?: () => void }) {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === shown.current) {
-        // A link to the page that is open goes back to its start. Links to a section are left alone.
-        if (!url.hash) { e.preventDefault(); if (location.hash) history.replaceState(null, '', url); scrollToY(0); }
+        // A link to the page that is open goes back to its start, or to a section of it. Next learns the
+        // new address through pushState. A step that the browser makes by itself would be lost on "back".
+        e.preventDefault();
+        if (url.href !== location.href) history[url.hash ? 'pushState' : 'replaceState'](null, '', url);
+        if (url.hash) jumpToHash(true);
+        else scrollToY(0);
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
@@ -45,6 +49,7 @@ export function Engine({ setup }: { setup?: () => void }) {
     // Also fires for links to a section of the same page. Those need nothing here.
     const onPop = () => {
       popped.current = location.pathname !== shown.current;
+      awaitPage(popped.current);
       if (popped.current) endGlide(); // or it carries on into the page that comes back
       if (!leaving.current) return;
       // Going back cancels a page change that is under way.
@@ -70,6 +75,10 @@ export function Engine({ setup }: { setup?: () => void }) {
 
   return null;
 }
+
+const never = () => () => {};
+/** False in the HTML and true from the moment scripts run, for what only a script can undo. */
+export const useScripts = () => useSyncExternalStore(never, () => true, () => false);
 
 /** Component-level page code: runs when the page is ready, reverted on leave. */
 export function usePage(fn: PageFn) {

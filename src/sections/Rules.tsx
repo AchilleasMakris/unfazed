@@ -25,9 +25,12 @@ export function Rules() {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
     const brushes = el.querySelectorAll('.rules__brush');
+    // On an upright window the symbol stands above the words, so each part is ready while they are still below it.
+    const upright = matchMedia('(max-width: 1199.98px) and (max-aspect-ratio: 1/1)');
+    const during = (trigger: Element, from: number, to: number, uprightTo: number) => ({ trigger, start: () => `top ${upright.matches ? 92 : from}%`, end: () => `top ${upright.matches ? uprightTo : to}%`, scrub: true, invalidateOnRefresh: true });
     el.querySelectorAll<HTMLElement>('.rule').forEach((rule, i) => {
-      gsap.fromTo(brushes[i], { strokeDashoffset: 1.02, autoRound: false }, { strokeDashoffset: 0, autoRound: false, ease: 'none', scrollTrigger: { trigger: rule, start: 'top 82%', end: 'top 38%', scrub: true } });
-      gsap.fromTo(rule, { '--lit': 0 }, { '--lit': 1, ease: 'none', scrollTrigger: { trigger: rule, start: 'top 82%', end: 'top 52%', scrub: true } });
+      gsap.fromTo(brushes[i], { strokeDashoffset: 1.02, autoRound: false }, { strokeDashoffset: 0, autoRound: false, ease: 'none', scrollTrigger: during(rule, 82, 38, 58) });
+      gsap.fromTo(rule, { '--lit': 0 }, { '--lit': 1, ease: 'none', scrollTrigger: during(rule, 82, 52, 66) });
     });
   });
 

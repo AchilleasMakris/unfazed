@@ -13,6 +13,9 @@ const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 
 export const viewport: Viewport = { themeColor: '#111318' };
 
+// Without scripts everything that a button would open is open.
+const open = `.services__body,.faq__answer{grid-template-rows:1fr!important;visibility:visible!important;opacity:1!important}.faq__icon{display:none!important}.services .services__words{position:static;visibility:visible;opacity:1;padding-top:.5rem}`;
+
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',
   description: 'Unfazed is a small web design and development studio in Larissa, Greece. We design and build every site from scratch.',
@@ -57,6 +60,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en" className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
+        <noscript><style dangerouslySetInnerHTML={{ __html: open }} /></noscript>
       </head>
       <body>
         <a className="skip-link t-label" href="#main">Skip to the content</a>

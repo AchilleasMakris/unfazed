@@ -1,10 +1,10 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { canHover, prefersReducedMotion } from '@/engine';
 
 /** The website in motion, over the picture of its card, while someone points at the card. */
-export function CardFilm({ src }: { src: string }) {
+export function CardFilm({ src, centred }: { src: string; centred?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = video.current, card = el?.closest('a');
@@ -19,6 +19,7 @@ export function CardFilm({ src }: { src: string }) {
       if (inside && !el.paused) card.classList.add('is-playing'); // only once there is something to see
     };
     const stop = () => {
+      if (!inside) return;
       inside = false;
       card.classList.remove('is-playing');
       resting = window.setTimeout(() => el.pause(), 900); // once it is closed
@@ -31,5 +32,5 @@ export function CardFilm({ src }: { src: string }) {
       card.removeEventListener('pointerleave', stop);
     };
   }, []);
-  return <video ref={video} className="card__film" src={src} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />;
+  return <video ref={video} className="card__film" style={centred ? ({ '--film': '50% 0' } as CSSProperties) : undefined} src={src} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />;
 }

@@ -30,8 +30,20 @@ function drawing() {
     .fromTo('.method__outline', hidden, { ...whole, duration: 0.8, stagger: 0.08 }, 2)
     .fromTo('.method__brush', hidden, { ...whole, duration: 0.7, stagger: 0.12 }, 3)
     .to(['.method__dots', '.method__guides', '.method__point', '.method__outline'], { opacity: 0, duration: 0.4 }, 4)
-    .fromTo('.method__light', { strokeDashoffset: 0.42, autoRound: false }, { strokeDashoffset: -1.02, duration: 0.85, stagger: 0.1 }, 4.05)
-    .fromTo('.method__bar', { scaleX: 0 }, { scaleX: 1, duration: 1, stagger: 1 }, 0);
+    .fromTo('.method__light', { strokeDashoffset: 0.42, autoRound: false }, { strokeDashoffset: -1.02, duration: 0.85, stagger: 0.1 }, 4.05);
+}
+const bars = () => gsap.timeline().fromTo('.method__bar', { scaleX: 0 }, { scaleX: 1, duration: 1, stagger: 1, ease: 'none' });
+
+/** The drawing follows the scroll until the symbol is ready. Then the light runs through it, once, by itself. */
+function follow(all: gsap.core.Timeline, place: ScrollTrigger.Vars, ready?: () => void) {
+  ScrollTrigger.create({
+    ...place, scrub: true, animation: gsap.to(all, { time: DRAWN, ease: 'none' }),
+    onLeave: (self) => {
+      self.kill(false, true);
+      gsap.killTweensOf(all);
+      all.tweenTo(all.duration(), { duration: 1, ease: 'none', overwrite: true, onComplete: ready });
+    },
+  });
 }
 
 export function Method() {
@@ -44,25 +56,32 @@ export function Method() {
     const media = gsap.matchMedia();
 
     media.add('(min-width: 1200px) and (min-aspect-ratio: 1/1)', () => {
-      const all = drawing().pause();
-      let arrived = false;
-      const go = (to: number, duration: number, ease: string) => { gsap.killTweensOf(all); all.tweenTo(to, { duration, ease, overwrite: true }); };
-      ScrollTrigger.create({
-        animation: gsap.to(all, { time: DRAWN, ease: 'none' }), trigger: el, start: 'top 78%', end: 'top top', scrub: true,
-        onLeave: (self) => { arrived = true; self.kill(false, true); go(all.duration(), 1, 'none'); }, // then the light runs, once
-      });
-      const point = (e: PointerEvent) => { if (arrived && e.pointerType === 'mouse') go(items.indexOf(e.currentTarget as HTMLElement) + 0.96, 0.7, 'power2.out'); };
-      const leave = () => { if (arrived) go(all.duration(), 0.9, 'power2.out'); };
-      items.forEach((item) => { item.addEventListener('pointerenter', point); item.addEventListener('pointerleave', leave); });
-      return () => items.forEach((item) => { item.removeEventListener('pointerenter', point); item.removeEventListener('pointerleave', leave); });
+      const all = drawing().add(bars(), 0).pause();
+      let ready = false, shown = -1; // the stage that someone points at
+      const go = (to: number, duration: number) => { gsap.killTweensOf(all); all.tweenTo(to, { duration, ease: 'power2.out', overwrite: true }); };
+      follow(all, { trigger: el, start: 'top 78%', end: 'top top' }, () => { ready = true; });
+      const point = (e: PointerEvent) => {
+        const i = items.indexOf(e.currentTarget as HTMLElement);
+        if (!ready || i === shown || e.pointerType !== 'mouse' || ScrollTrigger.isScrolling()) return; // a stage that only passes under the pointer does nothing
+        shown = i;
+        go(i + 0.96, 0.7);
+      };
+      const leave = () => { if (shown >= 0) go(all.duration(), 0.9); shown = -1; };
+      items.forEach((item) => { item.addEventListener('pointermove', point); item.addEventListener('pointerleave', leave); });
+      return () => items.forEach((item) => { item.removeEventListener('pointermove', point); item.removeEventListener('pointerleave', leave); });
+    });
+
+    // On a smaller window the stages stand below each other, and their lines fill while they are read.
+    media.add('(max-width: 1199.98px), (max-aspect-ratio: 1/1)', () => {
+      ScrollTrigger.create({ animation: bars(), trigger: '.method__steps', start: 'top 80%', end: 'bottom 88%', scrub: true });
     });
 
     media.add('(max-width: 1199.98px) and (min-height: 520.02px), (max-aspect-ratio: 1/1)', () => {
-      ScrollTrigger.create({ animation: drawing(), trigger: '.method__steps', start: 'top 80%', end: 'bottom 88%', scrub: true });
+      follow(drawing().pause(), { trigger: '.method__steps', start: 'top 80%', endTrigger: items[DRAWN - 1] ?? el, end: 'bottom 88%' });
     });
     // On a phone on its side there is no room for both, so the drawing is ready when it is in the middle.
     media.add('(max-width: 1199.98px) and (max-height: 520px) and (min-aspect-ratio: 1/1)', () => {
-      ScrollTrigger.create({ animation: drawing(), trigger: '.method__figure', start: 'top 90%', end: 'center center', scrub: true });
+      follow(drawing().pause(), { trigger: '.method__figure', start: 'top 90%', end: 'center center' });
     });
   });
 

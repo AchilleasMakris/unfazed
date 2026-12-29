@@ -2,23 +2,31 @@ import { getImageProps } from 'next/image';
 import type { CSSProperties } from 'react';
 import type { Picture, Project } from '@/content/types';
 
+const FIRST = { wide: 1280 / 800, tall: 390 / 844 }; // the windows the pictures were taken in
 const shape = ({ width, height }: Picture) => +(width / height).toFixed(4);
+/** How much of the picture the first view takes, in percent of its height. */
+const view = (picture: Picture, first: number) => `${Math.min(100, (shape(picture) / first) * 100).toFixed(2)}%`;
 
 /**
- * The first view of a client's website, as attributes for a picture: the phone version for a window
- * that stands up. `className` and `style` make it fill the window without its own menu, see
- * components.css. A cover that stands in for a missing website is only cut to fit.
+ * A client's website, as attributes for a picture: the phone version for a window that stands up.
+ * `className` and `style` make it fill the window from the top, see components.css. A cover that
+ * stands in for a missing website is only cut to fit.
  */
-export function screenSources({ screen, phone, cover }: Project) {
-  const wide = screen ?? cover;
+export function screenSources({ screen, phone, cover, centred }: Project) {
+  const wide = screen ?? cover, wideView = view(wide, FIRST.wide);
   const sized = (picture: Picture, sizes: string) => getImageProps({ src: picture.src, alt: picture.alt, width: picture.width, height: picture.height, quality: 85, sizes }).props;
-  const { src, srcSet, sizes, width, height, alt } = sized(wide, 'max(100vw, 178vh)');
-  const tall = screen && phone && sized(phone, 'max(100vw, 47vh)');
+  const asWide = (picture: Picture) => `max(100vw, ${Math.ceil(shape(picture) * 100)}vh)`;
+  const { src, srcSet, sizes, width, height, alt } = sized(wide, asWide(wide));
+  const tall = screen && phone && sized(phone, asWide(phone));
   return {
     image: { src, srcSet, sizes, width, height, alt },
     tall: tall && { media: '(max-aspect-ratio: 4/5)', srcSet: tall.srcSet, sizes: tall.sizes },
     className: screen ? `site${tall ? ' has-phone' : ''}` : 'is-cover',
-    style: { '--wide': shape(wide), ...(tall && { '--tall': shape(phone) }) } as CSSProperties,
+    style: {
+      '--wide': shape(wide), '--wide-view': wideView, '--wide-lift': wideView === '100.00%' ? 0.53 : 0.3, // one that scrolls shows the rest by itself
+      ...(tall && { '--tall': shape(phone), '--tall-view': view(phone, FIRST.tall) }),
+      ...(centred && { '--pan': 'calc((100vw - 100%) / 2)' }),
+    } as CSSProperties,
   };
 }
 

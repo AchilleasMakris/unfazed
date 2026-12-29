@@ -85,7 +85,7 @@ export default async function Case({ params }: Props) {
         )}
         {phones.length > 0 && (
           <div className="phones" role="group" aria-label={`${client} website on a phone`} tabIndex={0}>
-            {phones.map((g, i) => <div key={i} className="phones__one" data-open><Image src={g.src} alt={g.alt} width={g.width} height={g.height} quality={85} sizes="(max-width: 809px) 66vw, 1px" /></div>)}
+            {phones.map((g, i) => <div key={i} className="phones__one" data-open><Image src={g.src} alt={g.alt} width={g.width} height={g.height} quality={85} sizes="(max-width: 412px) 66vw, (max-width: 809px) 272px, 1px" /></div>)}
           </div>
         )}
       </article>

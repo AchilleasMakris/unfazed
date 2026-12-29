@@ -13,7 +13,7 @@ function bendPath(x: number, y: number, radius: number) {
 }
 
 type Attributes = Record<string, string | undefined>;
-type Sources = { image: Attributes; tall?: Attributes; className: string; style: Record<string, number> };
+type Sources = { image: Attributes; tall?: Attributes; className: string; style: Record<string, string | number> };
 const ready = new WeakMap<HTMLElement, HTMLPictureElement>();
 
 /** The website behind a link to a project: a copy of the picture inside the link, or one made from `data-site`. */

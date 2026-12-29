@@ -24,6 +24,7 @@
   --spring-15: cubic-bezier(0.22, 1.05, 0.36, 1);
   --spring-30: cubic-bezier(0.3, 1.3, 0.5, 1);
 
+  --lvh: 1vh; /* 1lvh where it exists: the window of a phone without its address bar */
   --clip: hidden; /* `clip` where it exists: then nothing can scroll such a box from inside, the keyboard for example */
 
   --page: 90rem; /* 1440, and wider on large screens */
@@ -51,6 +52,10 @@
     --spring-15: linear(0, 0.053, 0.174, 0.319, 0.463, 0.593, 0.703, 0.791, 0.859, 0.909, 0.945, 0.97, 0.986, 0.996, 1.002, 1.005, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1.002, 1.002, 1);
     --spring-30: linear(0, 0.046, 0.157, 0.299, 0.448, 0.59, 0.715, 0.818, 0.898, 0.958, 0.999, 1.026, 1.04, 1.046, 1.045, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006, 1.003, 1.001, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 1);
   }
+}
+
+@supports (height: 100lvh) {
+  :root { --lvh: 1lvh; }
 }
 
 @supports (overflow: clip) {
