@@ -9,8 +9,8 @@
 .motion .opening__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--ink); }
 .motion .opening__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
 .motion :is(.hero__title, .hero__sign) { z-index: 1; } /* in front of the canvas */
-.motion :is(.work, .ours) { position: absolute; inset: 0; z-index: -1; } /* behind it */
-.motion .work { visibility: hidden; }
+.motion :is(.showcase, .ours) { position: absolute; inset: 0; z-index: -1; } /* behind it */
+.motion .showcase { visibility: hidden; }
 .motion .ours { opacity: 0; pointer-events: none; } /* clear, not hidden, so the keyboard finds the buttons */
 .motion .hero { pointer-events: none; }
 .motion .hero__sign { pointer-events: auto; }
@@ -51,9 +51,9 @@
 }
 
 /* The work: one website after another fills the window */
-.work { padding: 6rem 0.75rem 10rem; }
-.work__title { margin: 0 auto 3.5rem; max-width: var(--page); padding-inline: calc(var(--gutter) - 0.75rem); }
-.work ul { display: grid; gap: 0.75rem; }
+.showcase { padding: 6rem 0.75rem 10rem; }
+.showcase__title { margin: 0 auto 3.5rem; max-width: var(--page); padding-inline: calc(var(--gutter) - 0.75rem); }
+.showcase ul { display: grid; gap: 0.75rem; }
 .window { position: relative; }
 .window__view { overflow: var(--clip); border-radius: 1.5rem; background: var(--colour, var(--surface)); }
 .window picture { display: block; height: 100%; }
@@ -81,9 +81,9 @@
 .window__way { display: none; }
 @media (hover: hover) { .window__link:hover .btn__tile { rotate: -45deg; } .window__link:hover .btn { --bg: var(--blue-light); } }
 
-.motion .work { padding: 0; }
-.motion .work__title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.motion .work :is(ul, .window__colour, .window__view) { position: absolute; inset: 0; display: block; }
+.motion .showcase { padding: 0; }
+.motion .showcase__title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.motion .showcase :is(ul, .window__colour, .window__view) { position: absolute; inset: 0; display: block; }
 .motion .window { position: static; }
 .motion .window__colour { background: var(--colour, var(--blue)); visibility: hidden; }
 .motion .window__view { border-radius: 0; visibility: hidden; }
@@ -119,8 +119,8 @@
 }
 
 @media (max-width: 809.98px) {
-  .work { padding-block: 4rem 6.5rem; }
-  .work__title { margin-bottom: 2.25rem; }
+  .showcase { padding-block: 4rem 6.5rem; }
+  .showcase__title { margin-bottom: 2.25rem; }
   .window__plate { right: 0.75rem; width: calc(100% - 1.5rem); }
   .motion .window__link .window__plate { bottom: calc(100lvh - 100svh + 0.75rem); }
 }

@@ -37,7 +37,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const find = <T extends Element = HTMLElement>(selector: string) => el.querySelector<T & (HTMLElement | SVGElement)>(selector)!;
     const all = (selector: string) => [...el.querySelectorAll<HTMLElement>(selector)];
     const stage = find('.opening__stage') as HTMLElement, canvas = find<HTMLCanvasElement>('canvas'), lanes = find('.hero .lanes'), svg = find<SVGSVGElement>('.lanes svg');
-    const title = find('.hero__title'), sign = find('.hero__sign'), work = find('.work'), ours = find('.ours');
+    const title = find('.hero__title'), sign = find('.hero__sign'), showcase = find('.showcase'), ours = find('.ours');
     const bands = [...ours.children] as HTMLElement[]; // cream, ink, and the blue with the text
     const windows = all('.window').map((item) => ({ colour: item.children[0] as HTMLElement, view: item.children[1] as HTMLElement, image: item.querySelector('img')! }));
     const links = all('.window__link');
@@ -104,7 +104,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       const cover = clamp(p / 0.03); // the living symbol gives way to a flat one in the same place
       show(canvas, covered);
       show(lanes, cover < 1);
-      show(work, cover === 1 && count > 0 && at < count);
+      show(showcase, cover === 1 && count > 0 && at < count);
       if (covered) sheet.paintWindow(between(from, to, way), count ? CLOSED - (CLOSED - EDGE) * both(clamp((p - 0.04) / 0.48)) * first.open : CLOSED, cover);
       const a = clamp(p / 0.3) ** 2, b = clamp(p / 0.2) ** 2;
       title.style.transform = a ? `translate3d(0, ${(-16 * a).toFixed(2)}vh, 0)` : '';
@@ -139,8 +139,8 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
 
       // The plate stands still. Only its words change, in the middle of a turn.
       const up = out(clamp((p - 0.8) / 0.15)), gone = both(clamp(last / 0.35));
-      work.style.setProperty('--plate', `${(100 * (1 - up * (1 - gone))).toFixed(1)}%`);
-      work.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
+      showcase.style.setProperty('--plate', `${(100 * (1 - up * (1 - gone))).toFixed(1)}%`);
+      showcase.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
       const now = p < 0.8 || !count ? -1 : Math.min(count - 1, Math.round(at));
       if (now === front) return;
       front = now;
@@ -177,7 +177,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       finishing?.kill();
       ScrollTrigger.removeEventListener('scrollEnd', finish);
       el.removeEventListener('focusin', focus);
-      [stage, canvas, lanes, title, sign, work, ours, ...bands, ...windows.flatMap((x) => Object.values(x))].forEach((x) => x.removeAttribute('style'));
+      [stage, canvas, lanes, title, sign, showcase, ours, ...bands, ...windows.flatMap((x) => Object.values(x))].forEach((x) => x.removeAttribute('style'));
     };
   });
 
@@ -198,8 +198,8 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
         </div>
         <canvas aria-hidden="true" />
 
-        <div className="work">
-          <h2 className="work__title t-h1">Featured work<span className="c-accent">.</span></h2>
+        <div className="showcase">
+          <h2 className="showcase__title t-h1">Featured work<span className="c-accent">.</span></h2>
           <ul>
             {projects.map((project, i) => (
               <li key={project.slug} className="window" style={{ '--colour': project.colour } as CSSProperties}>
