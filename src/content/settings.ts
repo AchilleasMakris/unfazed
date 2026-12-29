@@ -2,8 +2,8 @@ import type { Settings } from './types';
 
 /** What shows until a Sanity project is connected. */
 export const localSettings: Settings = {
-  availability: 'Available for new work — Q1 2027',
-  slots: '2 slots open — Q1 2027',
+  availability: 'Open for new work in Q1 2027',
+  slots: '2 slots open, Q1 2027',
   launched: '5+',
   questions: [
     { q: 'What services does Unfazed provide?', a: 'Brand strategy, visual identity, web design and development in Framer, and motion systems. Hire us for one discipline or the full journey.' },

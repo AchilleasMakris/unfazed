@@ -28,13 +28,13 @@ export function OnMount({ as: Tag = 'h1', text, by = 'word', dot, className = ''
             {word.map((part, i) => (
               <span key={i} className="mount__part" style={{ '--i': before[w] + i } as CSSProperties}>
                 {part}
-                {dot === 'word' && w === words.length - 1 && i === word.length - 1 && <span className="c-blue">.</span>}
+                {dot === 'word' && w === words.length - 1 && i === word.length - 1 && <span className="c-accent">.</span>}
               </span>
             ))}
           </span>
         </span>
       ))}
-      {dot === 'pop' && <span className="mount__dot c-blue" aria-hidden={by === 'char' || undefined}>.</span>}
+      {dot === 'pop' && <span className="mount__dot c-accent" aria-hidden={by === 'char' || undefined}>.</span>}
     </Tag>
   );
 }

@@ -47,9 +47,9 @@ vec3 light(vec2 p) {
   p += 0.03 * drift(p, 6.0, 0.19) + 0.02 * vec2(sin(p.y * 9.0), sin(p.x * 8.0));
   float wide = oval(p, vec2(-0.11 + 0.05 * sway(0.13), 0.475 + 0.03 * sway(0.17)), 0.62 + 0.1 * sway(0.11), vec2(0.43, 0.24)) - 1.4 * min(0.0, p.x + 0.2);
   float core = oval(p, vec2(-0.31 + 0.05 * sway(0.15), 0.45 + 0.04 * sway(0.12)), 0.58 + 0.12 * sway(0.1), vec2(0.37, 0.17));
-  vec3 c = mix(${rgb('#E8431A')}, ${rgb('#FF6A33')}, smoothstep(-0.12, 0.45, wide));
-  c = mix(c, ${rgb('#FFB089')}, smoothstep(-0.1, 0.5, core));
-  return mix(c, ${rgb('#FFEADC')}, smoothstep(0.25, 0.85, core));
+  vec3 c = mix(${rgb('#3452C7')}, ${rgb('#6E8BF7')}, smoothstep(-0.12, 0.45, wide));
+  c = mix(c, ${rgb('#A9BCFF')}, smoothstep(-0.1, 0.5, core));
+  return mix(c, ${rgb('#D5DEFF')}, smoothstep(0.25, 0.85, core));
 }
 vec3 card(vec2 p) {
   vec3 c = vec3(light(p).rg, light(mix(p, vec2(-0.3, 0.45), 0.06)).b);
@@ -63,17 +63,17 @@ vec3 card(vec2 p) {
 // Many thin rings around the middle of the bottom edge.
 const research = `
 vec3 light(vec2 p, float ring, float glow) {
-  // At a ring the picture jumps towards the middle. The lower rings also show a warm and a dark line.
+  // At a ring the picture jumps towards the middle. The lower rings also show a light and a dark line.
   glow *= 1.15 * max(0.0, oval(p, vec2(0.18, 0.0), 2.05, vec2(0.92, 0.38)));
   glow *= 1.0 - smoothstep(-0.35, 0.4, oval(p, vec2(0.33, 0.60), -0.6, vec2(0.42, 0.30)));
   float dark = smoothstep(-0.1, 0.15, p.x + 0.12 - 0.5 * length(p));
   p *= 1.0 - 0.75 * ring;
   p += 0.03 * drift(p, 5.0, 0.21) + 0.02 * vec2(sin(p.y * 9.0), sin(p.x * 8.0));
   float deep = oval(p, vec2(0.31 - 0.04 * sway(0.12), 0.53 + 0.04 * sway(0.15)), -0.6, vec2(0.42, 0.34));
-  vec3 rim = mix(${rgb('#FFC8A8')}, ${rgb('#A9BCFF')}, smoothstep(-0.3, 0.2, p.y - p.x * 0.9 - 0.1));
+  vec3 rim = mix(${rgb('#D5DEFF')}, ${rgb('#A9BCFF')}, smoothstep(-0.3, 0.2, p.y - p.x * 0.9 - 0.1));
   vec3 c = mix(${rgb('#8AA4FF')}, rim, smoothstep(-0.2, 0.1, deep));
   c = mix(c, ${rgb('#3452C7')}, smoothstep(-0.02, 0.4, deep));
-  c = mix(c, ${rgb('#FFC8A8')}, 0.85 * smoothstep(0.04, 0.28, glow));
+  c = mix(c, ${rgb('#D5DEFF')}, 0.85 * smoothstep(0.04, 0.28, glow));
   return mix(c, mix(${rgb('#A9BCFF')}, ${rgb('#3452C7')}, dark), smoothstep(0.28, 0.6, glow));
 }
 vec3 card(vec2 p) {
@@ -107,14 +107,14 @@ vec3 tone(vec2 p, float pull, float side) {
   float high = (p.y - middle) * (1.0 - pull);
   float low = (middle - p.y - 0.23 - 0.42 * x + 0.07 * sway(0.14)) * (1.0 - pull);
   float blue = max(max(smoothstep(-0.08, 0.14, high), smoothstep(-0.1, 0.16, low)), 0.28 - 0.28 * smoothstep(-0.4, 0.1, x));
-  return mix(mix(${rgb('#1E222B')}, ${rgb('#8AA4FF')}, blue), ${rgb('#F4EFE8')}, max(smoothstep(0.15, 0.3, high), smoothstep(0.14, 0.34, low)));
+  return mix(mix(${rgb('#1E222B')}, ${rgb('#8AA4FF')}, blue), ${rgb('#D5DEFF')}, max(smoothstep(0.15, 0.3, high), smoothstep(0.14, 0.34, low)));
 }
 vec3 card(vec2 p) {
   float bar = fract(p.x / 0.1351) - 0.5, t = abs(bar) * 2.0, pull = 0.35 * t * t + 0.38 * bend(t), side = 0.05 * bar * t * t;
   return vec3(tone(p, pull * 0.94, side).r, tone(p, pull, side).g, tone(p, pull * 1.06, side).b);
 }`;
 
-// Slow liquid: dark pools, blue in between, a thin warm crest around every pool.
+// Slow liquid: dark pools, blue in between, a thin light crest around every pool.
 const launch = `
 // How far a point is from the shore of a long pool from a to b; below 0 in the pool.
 float pool(vec2 p, vec2 a, vec2 b, float size) {
@@ -135,7 +135,7 @@ vec3 card(vec2 p) {
   c = mix(c, ${rgb('#6E8BF7')}, smoothstep(0.03, 0.07, shore) - 0.75 * smoothstep(0.08, 0.15, shore));
   float crest = max(0.0, 1.0 - abs(shore - 0.075) / (shore < 0.075 ? 0.028 : 0.045));
   c = mix(c, ${rgb('#A9BCFF')}, min(1.0, crest * 1.4));
-  return mix(c, ${rgb('#FFC8A8')}, crest * crest);
+  return mix(c, ${rgb('#D5DEFF')}, crest * crest);
 }`;
 
 export const cards = [discover, research, design, build, launch].map((card) => start + card + end);

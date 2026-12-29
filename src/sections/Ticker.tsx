@@ -29,7 +29,7 @@ export function Ticker({ names }: { names: readonly string[] }) {
   return (
     <div ref={root} className="ticker">
       <div className="ticker__track">
-        {Array.from({ length: rounds }, (_, i) => <ul key={i} className="ticker__list t-logo" aria-hidden={i > 0 || undefined}>{names.map((n) => <li key={n}>{n}</li>)}</ul>)}
+        {Array.from({ length: rounds }, (_, i) => <ul key={i} className="ticker__list t-h4" aria-hidden={i > 0 || undefined}>{names.map((n) => <li key={n}>{n}</li>)}</ul>)}
       </div>
     </div>
   );

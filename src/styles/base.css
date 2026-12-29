@@ -1,8 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--text);
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -25,8 +26,12 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 main:focus { outline: none; }
 main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 
-:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
-.on-dark :focus-visible { outline-color: var(--blue); }
+/* Panels that are not Night. */
+.on-blue { --text: var(--ink); --muted: rgb(17 19 24 / 0.78); --line: rgb(17 19 24 / 0.24); --accent: var(--cream); background: var(--blue); color: var(--text); }
+.on-light { --text: var(--ink); --muted: #5a5f6c; --line: #d3d6dd; --accent: var(--blue-deep); background: var(--cream); color: var(--text); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+:is(.on-blue, .on-light) :focus-visible { outline-color: var(--ink); }
 
 ::selection { background: var(--blue); color: var(--ink); }
 
@@ -53,8 +58,8 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 }
 
 /* A larger area to tap around small links. */
-:is(.nav__link, .footer__link, .deep-link, .ink-link) { position: relative; }
-:is(.nav__link, .footer__link, .deep-link, .ink-link)::after { content: ''; position: absolute; inset: -5px -4px; }
+:is(.nav__link, .footer__link, .footer__mail, .deep-link, .ink-link) { position: relative; }
+:is(.nav__link, .footer__link, .footer__mail, .deep-link, .ink-link)::after { content: ''; position: absolute; inset: -5px -4px; }
 .nav__links .nav__link::after { inset: -14px -12px; }
 
 /* Hidden until the script takes over. Only when scripts and motion are both on. */
@@ -81,5 +86,5 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
 
-/* Stacks of sections and texts never grow wider than their place. */
-:is(.intro, .featured, .about__panel, .process, .service, .ways, .rules, .jump, .case, .story__text, .form) { grid-template-columns: minmax(0, 1fr); }
+/* Stacks never grow wider than their place. */
+:is(.featured, .process, .case, .story__text, .form, .rules, .ways) { grid-template-columns: minmax(0, 1fr); }

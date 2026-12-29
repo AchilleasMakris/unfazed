@@ -1,22 +1,21 @@
-/* Colours, curves and sizes, with the names they have in Framer. */
+/* The Night palette, curves and sizes. */
 :root {
+  --ink: #111318; /* the ground */
+  --surface: #1e222b; /* panels */
   --cream: #f1f2f5;
-  --ink: #111318;
   --blue: #8aa4ff;
   --blue-light: #a9bcff;
   --blue-press: #6f8cf0;
-  --blue-deep: #3452c7; /* the accent on light surfaces */
-  --surface: #1e222b;
-  --line-ink: #dadce1;
-  --line-cream: #2c313c;
-  --subtle: #a3a7b3;
-  --muted: #5a5f6c;
+  --blue-deep: #3452c7;
+
+  /* These change inside blue and light panels, see .on-blue and .on-light in base.css. */
+  --text: var(--cream);
+  --muted: #a3a7b3;
+  --line: #2c313c;
+  --accent: var(--blue);
+
   --field-line: #7c8291;
-  --cream-90: rgb(241 242 245 / 0.9);
-  --cream-72: rgb(241 242 245 / 0.72);
-  --cream-08: rgb(241 242 245 / 0.08);
-  --ink-45: rgb(17 19 24 / 0.45);
-  --ink-55: rgb(17 19 24 / 0.55);
+  --wrong: #ff8f8f;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Framer springs as curves. The number is the bounce. */
@@ -27,6 +26,7 @@
 
   --page: 90rem; /* 1440 */
   --gutter: 2.5rem;
+  --side: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); /* for sections that run to the edges of the window */
 }
 
 @media (max-width: 1199.98px) {

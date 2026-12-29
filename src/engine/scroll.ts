@@ -26,6 +26,9 @@ export function resetScroll() {
   else scrollTo(0, 0);
 }
 
+/** Moves up to the start of the page that is open. */
+export const scrollToTop = () => (lenis ? lenis.scrollTo(0) : scrollTo(0, 0));
+
 /** After a page change, an address like /services#motion lands on its section. */
 export function jumpToHash() {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));

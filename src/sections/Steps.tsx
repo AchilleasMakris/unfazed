@@ -98,10 +98,10 @@ export function Steps({ autoPlay = false }: { autoPlay?: boolean }) {
     <div className="steps__frame">
       <ul ref={ref} className="steps" tabIndex={0} aria-label="The five stages">
         {steps.map(({ name, text, time }, i) => (
-          <li key={name} className="step on-dark" data-appear data-x="60" data-for="0.9" data-delay={(i * 0.08).toFixed(2)} data-at="0.3" data-replay>
+          <li key={name} className="step" data-appear data-x="60" data-for="0.9" data-delay={(i * 0.08).toFixed(2)} data-at="0.3" data-replay>
             <StepShader index={i} />
-            <h3 className="t-h6 c-cream">{name}</h3>
-            <div className="step__text"><p className="t-body c-cream-72">{text}</p><p className="t-label c-cream">{time}</p></div>
+            <div className="step__head"><h3 className="t-h4">{name}</h3><span className="t-h4" aria-hidden="true">{i + 1}</span></div>
+            <div className="step__text"><p className="t-body">{text}</p><p className="t-label">{time}</p></div>
           </li>
         ))}
       </ul>

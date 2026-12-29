@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export type Tone = 'dark' | 'cream' | 'blue';
+export type Tone = 'blue' | 'light' | 'dark';
 
 /** What is inside every button: the label and a tile with an arrow that turns on hover. */
 export function ButtonFace({ children }: { children: React.ReactNode }) {

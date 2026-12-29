@@ -5,7 +5,7 @@
 // next/link, get the leave → push → enter transition by themselves. Back and forward have none.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { boot, cleanup, enter, leave, onPage, type PageFn } from './index';
+import { boot, cleanup, enter, leave, onPage, scrollToTop, type PageFn } from './index';
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -23,7 +23,12 @@ export function Engine({ setup }: { setup?: () => void }) {
       const a = (e.target as Element).closest('a');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === shown.current) return; // another site, or this page
+      if (url.origin !== location.origin) return;
+      if (url.pathname === shown.current) {
+        // A link to the page that is open goes back to its start. Links to a section are left alone.
+        if (!url.hash) { e.preventDefault(); if (location.hash) history.replaceState(null, '', url); scrollToTop(); }
+        return;
+      }
       e.preventDefault(); // next/link sees this and stands down
       if (leaving.current) return;
       leaving.current = true;

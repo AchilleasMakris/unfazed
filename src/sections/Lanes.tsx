@@ -1,7 +1,6 @@
 'use client';
-// The hero graphic: the symbol draws itself, light runs through the lanes and follows the pointer.
-// A copy of the Unfazed_Lanes component in Framer.
-import { useRef } from 'react';
+// The symbol, very large: it draws itself, light runs through the lanes and follows the pointer.
+import { useId, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { canHover, follower, prefersReducedMotion } from '@/engine';
@@ -31,8 +30,10 @@ function pointOnLane(radius: number, progress: number) {
   return { x: -59 + radius, y: -78 - (distance - RUN_IN - arc) };
 }
 
-export function Lanes() {
+/** Whole and bright on the homepage. `cropped`: dark lanes and a blue corner that run off the top and the right edge. */
+export function Lanes({ cropped = false }: { cropped?: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
+  const id = useId();
 
   usePage(() => {
     const svg = ref.current;
@@ -40,7 +41,7 @@ export function Lanes() {
 
     const runs = LANES.map(({ key, radius }, i) => {
       const group = svg.querySelector(`[data-run="${key}"]`)!;
-      const light = svg.querySelector(`#run-${key}`)!;
+      const light = group.querySelector('radialGradient')!;
       const at = { p: 0 };
       return gsap.to(at, {
         p: 1, duration: TRAVEL, delay: 1.4 + i * 0.4, repeat: -1, repeatDelay: EVERY - TRAVEL, ease: 'run',
@@ -55,7 +56,7 @@ export function Lanes() {
     ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => runs.forEach((r) => r.paused(!isActive)) });
 
     if (!canHover()) return;
-    const lights = svg.querySelectorAll('#lanes-light, #lanes-shine');
+    const lights = svg.querySelectorAll('[data-light]');
     const lit = svg.querySelectorAll<SVGPathElement>('.lanes__lit');
     const x = follower(REST.x, { stiffness: 70, damping: 20, mass: 0.8 });
     const y = follower(REST.y, { stiffness: 70, damping: 20, mass: 0.8 });
@@ -87,41 +88,42 @@ export function Lanes() {
     };
   });
 
-  const mask = { maskUnits: 'userSpaceOnUse', x: -100, y: -104, width: 125, height: 108 } as const;
+  const box = { maskUnits: 'userSpaceOnUse', x: -100, y: -104, width: 125, height: 108 } as const;
   const draw = { className: 'lanes__draw', pathLength: 1, fill: 'none', stroke: '#fff' } as const;
+  const light = { 'data-light': true, gradientUnits: 'userSpaceOnUse', cx: REST.x, cy: REST.y } as const;
+  const at = (name: string) => `url(#${id}${name})`;
   return (
-    <div className="lanes" aria-hidden="true">
-      <svg ref={ref} viewBox="-96 -100 117 100" preserveAspectRatio="xMaxYMax meet" focusable="false">
+    <div className={`lanes${cropped ? ' lanes--cropped' : ''}`} aria-hidden="true">
+      <svg ref={ref} viewBox={cropped ? '-96 -83.4 99 83.4' : '-96 -100 117 100'} preserveAspectRatio={cropped ? 'xMaxYMin meet' : 'xMaxYMax meet'} focusable="false">
         <defs>
-          <radialGradient id="lanes-glow"><stop offset="0" stopColor="rgb(52 82 199 / 0.42)" /><stop offset="1" stopColor="rgb(52 82 199 / 0)" /></radialGradient>
-          <radialGradient id="lanes-light" gradientUnits="userSpaceOnUse" cx={REST.x} cy={REST.y} r="40"><stop offset="0" stopColor="#3452c7" /><stop offset="1" stopColor="#3452c7" stopOpacity="0" /></radialGradient>
-          <radialGradient id="lanes-shine" gradientUnits="userSpaceOnUse" cx={REST.x} cy={REST.y} r="52"><stop offset="0" stopColor="#f1f2f5" stopOpacity="0.9" /><stop offset="1" stopColor="#f1f2f5" stopOpacity="0" /></radialGradient>
-          <linearGradient id="lanes-left" gradientUnits="userSpaceOnUse" x1="-86" x2="-150" y1="0" y2="0"><stop offset="0" stopColor="#8aa4ff" stopOpacity="0.2" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" /></linearGradient>
-          <linearGradient id="lanes-up" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-100" y2="-150"><stop offset="0" stopColor="#8aa4ff" stopOpacity="0.2" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" /></linearGradient>
+          <radialGradient id={`${id}light`} {...light} r="40"><stop offset="0" stopColor="#3452c7" /><stop offset="1" stopColor="#3452c7" stopOpacity="0" /></radialGradient>
+          <radialGradient id={`${id}shine`} {...light} r="52"><stop offset="0" stopColor="#f1f2f5" stopOpacity="0.9" /><stop offset="1" stopColor="#f1f2f5" stopOpacity="0" /></radialGradient>
+          <linearGradient id={`${id}left`} gradientUnits="userSpaceOnUse" x1="-86" x2="-150" y1="0" y2="0"><stop offset="0" stopColor="#8aa4ff" stopOpacity="0.2" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" /></linearGradient>
+          <linearGradient id={`${id}up`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-100" y2="-150"><stop offset="0" stopColor="#8aa4ff" stopOpacity="0.2" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" /></linearGradient>
           {LANES.map(({ key, radius }, i) => (
-            <mask key={key} id={`lanes-${key}`} {...mask}><path {...draw} d={line(radius, -90, -104)} strokeWidth="20" style={{ animationDelay: `${0.1 + i * 0.12}s` }} /></mask>
+            <mask key={key} id={`${id}${key}`} {...box}><path {...draw} d={line(radius, -90, -104)} strokeWidth="20" style={{ animationDelay: `${0.1 + i * 0.12}s` }} /></mask>
           ))}
-          <mask id="lanes-corner" {...mask}><path {...draw} d={line(85, -100, -106)} strokeWidth="60" style={{ animationDelay: '0.34s' }} /></mask>
-          {LANES.map(({ key, radius }) => (
-            <radialGradient key={key} id={`run-${key}`} gradientUnits="userSpaceOnUse" cx={-59 - RUN_IN} cy={-78 + radius} r="30">
-              <stop offset="0" stopColor="#8aa4ff" stopOpacity="0.95" /><stop offset="0.45" stopColor="#8aa4ff" stopOpacity="0.5" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" />
-            </radialGradient>
-          ))}
+          <mask id={`${id}corner`} {...box}><path {...draw} d={line(85, -100, -106)} strokeWidth="60" style={{ animationDelay: '0.34s' }} /></mask>
         </defs>
 
-        <circle cx="-6" cy="-22" r="120" fill="url(#lanes-glow)" />
-        <g className="lanes__trail">
-          {LANES.map(({ key, top, left }) => (
-            <g key={key}><rect x="-150" y={top} width="65" height="16" fill="url(#lanes-left)" /><rect x={left} y="-150" width="16" height="51" fill="url(#lanes-up)" /></g>
-          ))}
-        </g>
+        {!cropped && (
+          <g className="lanes__trail">
+            {LANES.map(({ key, top, left }) => (
+              <g key={key}><rect x="-150" y={top} width="65" height="16" fill={at('left')} /><rect x={left} y="-150" width="16" height="51" fill={at('up')} /></g>
+            ))}
+          </g>
+        )}
         {LANES.map(({ key, shape }) => (
-          <g key={key} mask={`url(#lanes-${key})`}><path d={shape} fill="#f1f2f5" /><path className="lanes__lit" d={shape} fill="url(#lanes-light)" opacity="0" /></g>
+          <g key={key} mask={at(key)}><path d={shape} fill="var(--lane)" /><path className="lanes__lit" d={shape} fill={at('light')} opacity="0" /></g>
         ))}
-        <g mask="url(#lanes-corner)"><path d={CORNER} fill="#8aa4ff" /><path className="lanes__lit" d={CORNER} fill="url(#lanes-shine)" opacity="0" /></g>
-        {LANES.map(({ key, shape, top, left }) => (
-          <g key={key} data-run={key} opacity="0" fill={`url(#run-${key})`}>
-            <rect x="-190" y={top} width="104.5" height="16" /><rect x={left} y="-190" width="16" height="90.5" /><path d={shape} />
+        <g mask={at('corner')}><path d={CORNER} fill="var(--turn)" /><path className="lanes__lit" d={CORNER} fill={at('shine')} opacity="0" /></g>
+        {LANES.map(({ key, radius, shape, top, left }) => (
+          <g key={key} data-run={key} opacity="0" fill={at(`run-${key}`)}>
+            <radialGradient id={`${id}run-${key}`} gradientUnits="userSpaceOnUse" cx={-59 - RUN_IN} cy={-78 + radius} r="30">
+              <stop offset="0" stopColor="#8aa4ff" stopOpacity="0.95" /><stop offset="0.45" stopColor="#8aa4ff" stopOpacity="0.5" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" />
+            </radialGradient>
+            {!cropped && <><rect x="-190" y={top} width="104.5" height="16" /><rect x={left} y="-190" width="16" height="90.5" /></>}
+            <path d={shape} />
           </g>
         ))}
       </svg>

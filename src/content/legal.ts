@@ -2,7 +2,7 @@
 // form, and it does not count visits.
 export const legal = [
   {
-    id: 'privacy', label: '[ 01 — Privacy policy ]', title: 'Privacy policy',
+    id: 'privacy', title: 'Privacy policy',
     intro: 'This policy explains how Achilleas Makris, who runs Unfazed in Larissa, Greece (“we”, “us”), collects and uses personal information when you visit this website or get in touch with us.',
     blocks: [
       { title: 'Information we collect', text: 'We collect the details you choose to share through our contact form, such as your name, email address, company and project information. We do not run analytics or advertising tools on this website.' },
@@ -11,7 +11,7 @@ export const legal = [
     ],
   },
   {
-    id: 'terms', label: '[ 02 — Terms of use ]', title: 'Terms of use',
+    id: 'terms', title: 'Terms of use',
     intro: 'By using this website you agree to these terms. If you do not agree, please do not use the site.',
     blocks: [
       { title: 'Content and ownership', text: 'All content on this website, including text, images and case studies, belongs to Achilleas Makris or the clients of Unfazed and may not be reused without permission.' },
@@ -19,7 +19,7 @@ export const legal = [
     ],
   },
   {
-    id: 'cookies', label: '[ 03 — Cookies ]', title: 'Cookies',
+    id: 'cookies', title: 'Cookies',
     intro: 'We do not use advertising or tracking cookies on this website. If we add a tool that needs cookies, we will update this page and ask for your consent where the law requires it.',
     blocks: [
       { title: 'Managing cookies', text: 'You can block or delete cookies in your browser settings at any time. Some parts of the site may not work as expected without them.' },

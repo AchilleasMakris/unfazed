@@ -48,14 +48,14 @@ export default async function Case({ params }: Props) {
         <header className="case">
           <div className="case__top">
             <Link className="deep-link t-label" href="/work">← All work</Link>
-            <p className="t-label c-muted">[ Case study — {tags} ]</p>
+            <p className="t-label c-muted">{tags}</p>
           </div>
-          <OnMount className="case__title t-h2" text={title} y={60} each={0.06} duration={1} delay={0.15} />
-          <dl className="case__facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-label-strong">{value}</dd></div>)}</dl>
+          <OnMount className="case__title t-h1" text={title} y={60} each={0.06} duration={1} delay={0.15} />
+          <dl className="case__facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
         </header>
         <div className="case__cover"><div className="mount-cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes={coverSizes(cover, [780, 520, 320])} /></div></div>
         <div className="story">
-          <p className="story__label t-label"><span aria-hidden="true" />Overview</p>
+          <h2 className="story__label t-h5 c-accent">Overview</h2>
           <div className="story__text">
             <p className="t-lead" data-text="fade" data-each="0.02">{summary}</p>
             <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
@@ -73,13 +73,13 @@ export default async function Case({ params }: Props) {
       </article>
       {next && (
         <div className="next">
-          <Link className="next__card on-dark" href={`/work/${next.slug}`} data-corner={next.colour}>
-            <span className="next__text"><span className="t-label">Next project →</span><span className="next__title">{next.title}</span></span>
+          <Link className="next__card" href={`/work/${next.slug}`} data-corner={next.colour}>
+            <span className="next__text"><span className="t-body-l">Next project</span><span className="t-h1">{next.title}</span></span>
             <span className="next__thumb"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 90vw, 312px" quality={85} /></span>
           </Link>
         </div>
       )}
-      <CallToAction label="[ Start a project ]" first="Got a brand" second="like this?" />
+      <CallToAction first="Your brand" second="is next" />
       <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
     </>
   );

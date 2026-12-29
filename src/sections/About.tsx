@@ -1,36 +1,38 @@
-import { getSettings } from '@/content/load';
+import Image from 'next/image';
+import { Button } from '@/components/Button';
+import { Clock } from '@/components/Clock';
+import { getProjects, getSettings } from '@/content/load';
 import { site } from '@/content/site';
+import { Lanes } from './Lanes';
 import { Polaroid } from './Polaroid';
 
-/** The dark panel about the studio. The studio page shows it without the number card. */
-export async function About({ label = '[ Inside Unfazed ]', stat = true }: { label?: string; stat?: boolean }) {
-  const { availability, launched } = await getSettings();
+/** Who is behind the studio: the promise, the founder, the work so far, the place and the free slots. */
+export async function About() {
+  const [{ availability, launched }, projects] = await Promise.all([getSettings(), getProjects()]);
   return (
-    <section className={`about on-dark${stat ? '' : ' about--short'}`}>
-      <div className="about__panel">
-        <div className="about__head">
-          <div className="about__title">
-            <p className="t-label c-cream">{label}</p>
-            <h2 className="t-h3 c-cream" data-text="rise" data-y="48" data-each="0.06">Small <span>team.</span> <span>Big</span> footprint<span className="c-blue">.</span></h2>
-          </div>
-          <p className="t-label c-cream">Est. {site.founded} — Larissa / Remote</p>
+    <section className="about" aria-labelledby="about-title">
+      <div className="about__promise on-blue" data-appear data-y="60">
+        <Lanes cropped />
+        <h2 id="about-title" className="t-h1">Small team. Big&nbsp;footprint.</h2>
+        <p className="t-body-l">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>
+      </div>
+      <div className="about__founder" data-appear data-y="60" data-delay="0.1">
+        <Polaroid />
+        <p className="t-body-l c-muted">{site.role}</p>
+      </div>
+      <div className="about__work" data-appear data-y="60">
+        <div className="about__covers" aria-hidden="true">
+          {projects.slice(0, 5).map(({ slug, cover }) => <span key={slug}><Image src={cover.src} alt="" fill sizes="220px" quality={85} /></span>)}
         </div>
-        <div className="about__cards">
-          {stat && (
-            <div className="about__card about__stat">
-              <div data-appear data-y="24" data-for="0.9" data-delay="0.12" data-at="0.4" data-replay><p className="t-h3 c-cream">{launched}</p><p className="t-label c-subtle">Brands launched</p></div>
-            </div>
-          )}
-          <div className="about__card about__photo"><Polaroid /><p className="t-label c-subtle" aria-hidden="true">[ Flip the photo ]</p></div>
-          <div className="about__card about__info">
-            <div className="about__facts">
-              <h3 className="t-h5 c-cream">Based in {site.place}</h3>
-              <p className="about__chip t-label c-cream"><span className="about__dot" />{availability}</p>
-              <p className="t-body c-cream-72">We’re a small team of designers and developers in Larissa. No handoffs — the people you meet are the people who do the work.</p>
-            </div>
-            <div className="about__sign"><p className="t-body c-cream">{site.founder}</p><p className="t-label c-cream">{site.role}</p></div>
-          </div>
-        </div>
+        <p className="about__fact t-body-l c-muted"><span className="t-h1">{launched}</span> brands launched</p>
+      </div>
+      <div className="about__place" data-appear data-y="60" data-delay="0.1">
+        <p className="t-body-l c-muted">{site.place}, since {site.founded}</p>
+        <p className="about__fact t-body-l c-muted"><Clock className="t-h1" /> at the studio right now</p>
+      </div>
+      <div className="about__slots on-light" data-appear data-y="60" data-delay="0.2">
+        <p className="t-h4"><span className="about__dot" aria-hidden="true" />{availability}</p>
+        <Button href="/contact" tone="dark">Start a project</Button>
       </div>
     </section>
   );

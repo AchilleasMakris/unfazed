@@ -1,5 +1,6 @@
 import { CallToAction } from '@/components/CallToAction';
 import { PageHero } from '@/components/PageHero';
+import { Title } from '@/components/Title';
 import { About } from '@/sections/About';
 import { pageMetadata } from '../../RootShell';
 
@@ -14,21 +15,18 @@ const rules = [
 export default function Studio() {
   return (
     <>
-      <PageHero label="[ About us — est. 2026 ]" title="Unfazed" intro="A small team of designers and developers in Larissa, working with brands everywhere." meta={['Brand', 'Web', 'Motion', '(Scroll ↓)']} />
+      <PageHero title="Studio" meta={['Brand', 'Web', 'Motion']}><p className="t-body-l">Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
       <section className="manifesto">
-        <p className="t-lead-xl" data-text="fade">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
+        <p className="t-lead" data-text="fade">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
       </section>
-      <About label="[ About us ]" stat={false} />
+      <About />
       <section className="rules" aria-labelledby="rules-title">
-        <div className="rules__head">
-          <p className="t-label c-muted">[ How we work ]</p>
-          <h2 id="rules-title" className="t-h2" data-text="rise" data-y="48" data-each="0.06">Three rules we never break<span className="c-deep">.</span></h2>
-        </div>
+        <Title id="rules-title" className="t-h2">Three rules we never break</Title>
         <ol className="rules__list">
-          {rules.map(([title, text], i) => <li key={title}><p className="t-label c-muted" aria-hidden="true">(0{i + 1})</p><h3 className="t-h6">{title}</h3><p className="t-caption">{text}</p></li>)}
+          {rules.map(([title, text], i) => <li key={title}><span className="t-h2 c-accent" aria-hidden="true">{i + 1}</span><h3 className="t-h4">{title}</h3><p className="t-body-l c-muted">{text}</p></li>)}
         </ol>
       </section>
-      <CallToAction first="Want to work" second="together?" />
+      <CallToAction first="Want to work" second="together" />
     </>
   );
 }

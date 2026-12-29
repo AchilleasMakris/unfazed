@@ -47,7 +47,7 @@ export function Form() {
     name: f, defaultValue: v[f], required: true, onChange: check(f), readOnly: sent,
     'aria-invalid': wrong(f) || undefined, 'aria-describedby': wrong(f) ? `${f}-error` : undefined,
   });
-  const error = (f: Field) => wrong(f) && <span className="field__error t-caption" id={`${f}-error`}>{ERRORS[f]}</span>;
+  const error = (f: Field) => wrong(f) && <span className="field__error t-label" id={`${f}-error`}>{ERRORS[f]}</span>;
 
   return (
     <form
@@ -74,7 +74,7 @@ export function Form() {
       <input ref={seconds} type="hidden" name="seconds" />
 
       <div className="form__end">
-        <button type="submit" className={`btn btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
+        <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Something went wrong — email us' : 'Send brief'}</ButtonFace>
         </button>
         {!sent && <p className="t-label c-muted">We reply within one working day</p>}

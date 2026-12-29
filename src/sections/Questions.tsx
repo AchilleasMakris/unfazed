@@ -14,8 +14,7 @@ export function Questions({ items }: { items: readonly Question[] }) {
           <li key={q} className={`faq__item${on ? ' is-open' : ''}`}>
             <h3 className="faq__q">
               <button type="button" aria-expanded={on} aria-controls={`answer-${i}`} onClick={() => toggle(i)}>
-                <span className="faq__number t-label c-muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="faq__text t-h6">{q}</span>
+                <span className="faq__text t-h5">{q}</span>
                 <span className="faq__icon" aria-hidden="true" />
               </button>
             </h3>
