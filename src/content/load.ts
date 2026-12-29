@@ -13,11 +13,11 @@ export async function getProjects(): Promise<readonly Project[]> {
   return list.length ? list : localProjects;
 }
 
-/** A project and the one that follows it. The last one has none. */
+/** A project and the one that follows it. After the last one comes the first. */
 export async function getProject(slug: string) {
   const all = await getProjects();
   const i = all.findIndex((p) => p.slug === slug);
-  return i < 0 ? null : { project: all[i], next: all[i + 1] ?? null };
+  return i < 0 ? null : { project: all[i], next: all.length > 1 ? all[(i + 1) % all.length] : null };
 }
 
 /** Availability, questions and answers. */

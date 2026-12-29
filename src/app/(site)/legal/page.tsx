@@ -7,7 +7,7 @@ export const metadata = pageMetadata('/legal', { title: 'Legal', description: 'H
 export default function Legal() {
   return (
     <>
-      <PageHero title="Legal" meta={['Updated December 2026']}><p className="t-body-l">How we handle your information, and the terms for using this website.</p></PageHero>
+      <PageHero title="Legal" lanes="none" meta={['Updated December 2026']}><p className="t-body-l">How we handle your information, and the terms for using this website.</p></PageHero>
       {legal.map(({ id, title, intro, blocks }) => (
         <section key={id} id={id} className="legal" aria-labelledby={`${id}-title`}>
           <h2 id={`${id}-title`} className="legal__title t-h3">{title}</h2>

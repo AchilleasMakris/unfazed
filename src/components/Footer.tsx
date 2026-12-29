@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { site } from '@/content/site';
-import { Lanes } from '@/sections/Lanes';
 import { Clock } from './Clock';
 import { Name } from './Name';
 
@@ -12,7 +11,6 @@ const columns = [
 export function Footer() {
   return (
     <footer className="footer">
-      <Lanes cropped />
       <div className="footer__top">
         <div className="footer__studio">
           <p className="t-body-l c-muted">Web design and development.<br />From {site.place}, for brands everywhere.</p>

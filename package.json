@@ -35,9 +35,9 @@
     "node": ">=22.21"
   },
   "browserslist": [
-    "chrome 100",
-    "edge 100",
-    "firefox 100",
+    "chrome 109",
+    "edge 109",
+    "firefox 115",
     "safari 15.4",
     "ios_saf 15.4"
   ]

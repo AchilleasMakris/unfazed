@@ -26,8 +26,8 @@ export function resetScroll() {
   else scrollTo(0, 0);
 }
 
-/** Moves up to the start of the page that is open. */
-export const scrollToTop = () => (lenis ? lenis.scrollTo(0) : scrollTo(0, 0));
+/** Glides to a place on the page that is open. `now` jumps, so a glide never fights the keyboard. */
+export const scrollToY = (y: number, now = false) => (lenis ? lenis.scrollTo(y, { immediate: now }) : scrollTo(0, y));
 
 /** After a page change, an address like /services#motion lands on its section. */
 export function jumpToHash() {

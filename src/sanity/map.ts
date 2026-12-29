@@ -6,7 +6,7 @@ import type { Picture, Project, Settings } from '@/content/types';
 type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
 
 export type CmsProject = {
-  slug?: string | null; title?: string | null; client?: string | null; tags?: string | null; year?: string | null;
+  slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; colour?: string | null;
 };
@@ -63,6 +63,7 @@ export function toProject(p: CmsProject | null): Project | null {
     slug, title, client, cover,
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
+    url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,
     tags: text(p.tags) ?? '',
     year: text(p.year),
     span: Math.min(12, Math.max(1, Math.round(typeof p.span === 'number' ? p.span : 6))),

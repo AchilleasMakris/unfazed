@@ -4,7 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import { services, ways } from '@/content/services';
 import { Faq } from '@/sections/Faq';
-import { Process } from '@/sections/Process';
+import { Method } from '@/sections/Method';
 import { ServiceArt } from '@/sections/ServiceArt';
 import { pageMetadata } from '../../RootShell';
 
@@ -13,7 +13,7 @@ export const metadata = pageMetadata('/services', { title: 'Services', descripti
 export default function Services() {
   return (
     <>
-      <PageHero title="Services"><p className="t-body-l">Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
+      <PageHero title="Services" lanes="down"><p className="t-body-l">Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
 
       <nav className="jump" aria-label="Jump to a service">
         <ul>{services.map(({ id, name }) => <li key={id}><a className="t-h5" href={`#${id}`}>{name}<span aria-hidden="true">↓</span></a></li>)}</ul>
@@ -21,7 +21,7 @@ export default function Services() {
 
       {services.map(({ id, name, lead, text, included, timeline, idealFor, button }) => (
         <section key={id} id={id} className="service" aria-labelledby={`${id}-title`}>
-          <div className="service__picture" data-appear data-y="60" data-at="0.2"><ServiceArt id={id} className="is-on" /></div>
+          <div className="service__picture" data-open><ServiceArt id={id} className="is-on" /></div>
           <div className="service__text">
             <Title id={`${id}-title`} className="t-h2">{name}</Title>
             <p className="t-h5">{lead}</p>
@@ -51,7 +51,7 @@ export default function Services() {
         </ul>
       </section>
 
-      <Process />
+      <Method />
       <Faq />
       <CallToAction />
     </>

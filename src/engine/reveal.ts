@@ -1,12 +1,15 @@
-// The Framer effects that play when something scrolls into view, as data attributes.
+// What moves while the page scrolls, as data attributes.
 //
-//   data-text="rise"    words come up one after another
-//   data-text="fade"    words go from faint to full
+//   data-text="rise"    words come up from behind an edge, one after another
+//   data-text="fade"    words go from faint to full while they scroll through the window
 //   data-appear         a block comes in
+//   data-open           a picture opens from the bottom right, behind the bend of the symbol
+//   data-drift          a picture moves a little inside its frame
+//   data-move="80"      a block travels this many pixels against the page
+//   data-bend           sets --bend, a large round corner that straightens while the block comes in
 //
-// Optional numbers: data-y, data-x (where it starts), data-for (seconds), data-each
-// (seconds between parts), data-delay (seconds), data-at (how much must be visible, 0 to 1).
-// data-replay plays it again each time it comes back into view.
+// Optional numbers: data-y, data-for (seconds), data-each (seconds between words), data-delay
+// (seconds), data-at (how much must be visible, 0 to 1).
 //
 // Effects that play on arrival are plain CSS (components/OnMount.tsx), so they do not wait for this.
 import { gsap } from 'gsap';
@@ -20,38 +23,49 @@ const number = (el: HTMLElement, key: string, fallback: number) => {
   const v = parseFloat(el.dataset[key] ?? '');
   return Number.isNaN(v) ? fallback : v;
 };
+const seen = (el: HTMLElement, at: number): ScrollTrigger.Vars => ({ trigger: el, start: `${number(el, 'at', at) * 100}% bottom`, once: true });
+const across = (trigger: Element): ScrollTrigger.Vars => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: true });
 
-const inView = (el: HTMLElement, fallback: number): ScrollTrigger.Vars => {
-  const start = `${number(el, 'at', fallback) * 100}% bottom`;
-  return 'replay' in el.dataset
-    ? { trigger: el, start, end: 'bottom top', toggleActions: 'play reset play reset' }
-    : { trigger: el, start, once: true };
+const effects: Record<string, (el: HTMLElement) => void> = {
+  text(el) {
+    const fade = el.dataset.text === 'fade';
+    const split = SplitText.create(el, { type: 'words', mask: fade ? undefined : 'words', wordsClass: 'word', aria: 'none' }); // whole words still read normally
+    gsap.set(el, { opacity: 1 });
+    if (fade) {
+      gsap.from(split.words, { opacity: 0.16, ease: 'none', stagger: 0.1, duration: 0.4, scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: true } });
+      return;
+    }
+    gsap.from(split.words, {
+      yPercent: 115, rotation: 3, transformOrigin: '0% 100%',
+      duration: 1.1, stagger: number(el, 'each', 0.07), delay: number(el, 'delay', 0), ease: 'soft',
+      onComplete: () => split.revert(), // back to plain text
+      scrollTrigger: seen(el, 0.4),
+    });
+  },
+  appear(el) {
+    gsap.fromTo(el, { opacity: 0, y: number(el, 'y', 0) }, { opacity: 1, y: 0, duration: number(el, 'for', 1), delay: number(el, 'delay', 0), ease: 'soft', scrollTrigger: seen(el, 0.15) });
+  },
+  open(el) {
+    gsap.fromTo(el, { clipPath: 'inset(70% 0% 0% 55% round 320px 0px 0px 0px)' }, {
+      clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', duration: 1.4, delay: number(el, 'delay', 0), ease: 'soft', clearProps: 'clipPath',
+      scrollTrigger: seen(el, 0.12),
+    });
+  },
+  drift(el) {
+    gsap.fromTo(el, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none', scrollTrigger: across(el.parentElement!) });
+  },
+  move(el) {
+    const by = number(el, 'move', 60);
+    gsap.fromTo(el, { y: by }, { y: -by, ease: 'none', scrollTrigger: across(el.parentElement!) });
+  },
+  bend(el) {
+    gsap.fromTo(el, { '--bend': () => `${Math.round(Math.min(innerWidth, innerHeight) * 0.6)}px` }, {
+      '--bend': '0px', ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 10%', scrub: true, invalidateOnRefresh: true },
+    });
+  },
 };
-
-function text(el: HTMLElement) {
-  const fade = el.dataset.text === 'fade';
-  const split = SplitText.create(el, { type: 'words', aria: 'none' }); // whole words still read normally
-  gsap.set(el, { opacity: 1 });
-  gsap.from(split.words, {
-    ...(fade ? { opacity: 0.15 } : { opacity: 0, y: number(el, 'y', 60) }),
-    duration: number(el, 'for', fade ? 0.8 : 1),
-    stagger: number(el, 'each', fade ? 0.03 : 0.08),
-    delay: number(el, 'delay', 0),
-    ease: fade ? 'soft' : 'spring',
-    onComplete: () => split.revert(), // back to plain text
-    scrollTrigger: inView(el, 0.5),
-  });
-}
-
-function appear(el: HTMLElement) {
-  gsap.fromTo(el, { opacity: 0, x: number(el, 'x', 0), y: number(el, 'y', 0) }, {
-    opacity: 1, x: 0, y: 0,
-    duration: number(el, 'for', 1), delay: number(el, 'delay', 0), ease: 'soft',
-    scrollTrigger: inView(el, 0.15),
-  });
-}
 
 export function initReveals() {
   if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>('[data-text], [data-appear]').forEach((el) => ('text' in el.dataset ? text(el) : appear(el)));
+  for (const [name, effect] of Object.entries(effects)) document.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach(effect);
 }

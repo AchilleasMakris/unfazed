@@ -22,6 +22,7 @@ const project = defineType({
       name: 'slug', title: 'Page address', type: 'slug', group: 'basics', description: 'Press Generate. Do not change it once the project is online, or old links stop working.', options: { source: 'client' },
       validation: (r) => r.required().custom((slug) => !slug?.current || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug.current) || 'Use only small Latin letters, numbers and dashes.'),
     }),
+    defineField({ name: 'url', title: 'Website address', type: 'url', group: 'basics', description: 'Optional. The live website, like https://swishwash.gr. It becomes the “Visit site” button.', validation: (r) => r.uri({ scheme: ['http', 'https'] }) }),
     defineField({ name: 'tags', title: 'Tags', type: 'string', group: 'basics', description: 'The kind of project and the trade, like “Website, Car wash”.', validation: (r) => r.required() }),
     defineField({
       name: 'span', title: 'Card width', type: 'number', group: 'basics', description: 'On large screens. The last card in a row always grows to fill it, so there are never gaps.',

@@ -5,13 +5,13 @@ import type { Project } from '@/content';
 import { fillRows } from '@/content/rows';
 import { coverSizes } from './sizes';
 
-type Options = { eager?: boolean; replay?: boolean; heading?: 'h2' | 'h3' };
+type Options = { eager?: boolean; heading?: 'h2' | 'h3' };
 
-export function ProjectCard({ project: { slug, client, title, tags, year, cover, span, colour }, eager, replay, heading: Heading = 'h3' }: { project: Project } & Options) {
+export function ProjectCard({ project: { slug, client, title, tags, year, cover, span, colour }, eager, heading: Heading = 'h3' }: { project: Project } & Options) {
   return (
-    <li className="card" style={{ '--span': span } as CSSProperties} data-appear data-y="60" data-for="1.1" data-replay={replay || undefined}>
+    <li className="card" style={{ '--span': span } as CSSProperties} data-open={eager ? undefined : ''}>
       <Link className="card__link" href={`/work/${slug}`} data-corner={colour}>
-        <Image className="card__cover" src={cover.src} alt={cover.alt} fill quality={85} loading={eager ? 'eager' : 'lazy'} sizes={coverSizes(cover, [620, 480, 440])} />
+        <Image className="card__cover" data-drift src={cover.src} alt={cover.alt} fill quality={85} loading={eager ? 'eager' : 'lazy'} sizes={coverSizes(cover, [620, 480, 440])} />
         <span className="card__chips t-label"><span className="card__tags">{tags}</span>{year && <span className="card__year">{year}</span>}</span>
         <div className="card__text">
           <p className="t-label">{client}</p>

@@ -7,6 +7,8 @@ export type Project = {
   slug: string;
   title: string;
   client: string;
+  /** The address of the live website. */
+  url?: string;
   /** Kind of project and trade, like "Website, Car wash". */
   tags: string;
   year?: string;
