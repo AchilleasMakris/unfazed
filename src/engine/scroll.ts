@@ -32,9 +32,18 @@ export const startScroll = () => lenis?.start();
 /** Stops a glide that is under way, and leaves the page free to scroll. */
 export const endGlide = () => { lenis?.stop(); lenis?.start(); };
 
-export function resetScroll() {
-  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-  else scrollTo(0, 0);
+/**
+ * To the top of a page that has just come. While a change of page holds the picture still, Safari on an
+ * iPhone reports the place of the page before once more, and then the page stands there. So this asks
+ * again until it stays. `scrollTo` by itself too, because Lenis believes that it is there already.
+ */
+export async function resetScroll() {
+  for (let tries = 0; tries < 8; tries++) {
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    if (scrollY > 0) scrollTo(0, 0);
+    await new Promise((done) => setTimeout(done, 32));
+    if (scrollY < 1) return;
+  }
 }
 
 /** Glides to a place on the page that is open. `now` jumps, so a glide never fights the keyboard. */
