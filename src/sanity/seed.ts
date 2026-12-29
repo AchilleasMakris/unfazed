@@ -1,24 +1,28 @@
 // Turns the content that ships with the code into Sanity documents.
 import { localProjects } from '@/content/projects';
 import { localSettings } from '@/content/settings';
-import type { Picture } from '@/content/types';
+import type { Picture, Project } from '@/content/types';
 
 type Doc = { _id: string; _type: string } & Record<string, unknown>;
 
 const reference = (id: string) => ({ _type: 'reference', _ref: id });
 
+export const picturesOf = ({ cover, screen, phone, gallery }: Project) => [cover, screen, phone, ...gallery].filter((p) => p !== undefined);
+
 /** Every picture the documents point at, as paths inside /public. */
-export const seedFiles = localProjects.flatMap((p) => [p.cover, ...p.gallery].map((g) => g.src));
+export const seedFiles = localProjects.flatMap((p) => picturesOf(p).map((g) => g.src));
 
 /** `asset` gives the Sanity id of an uploaded file. */
 export function seedDocuments(asset: (path: string) => string): Doc[] {
   const image = ({ src, alt }: Picture) => ({ _type: 'image', asset: reference(asset(src)), alt });
-  const projects = localProjects.map(({ slug, cover, gallery, ...fields }): Doc => ({
+  const projects = localProjects.map(({ slug, cover, screen, phone, gallery, ...fields }): Doc => ({
     _id: `project-${slug}`,
     _type: 'project',
     ...fields,
     slug: { _type: 'slug', current: slug },
     cover: image(cover),
+    ...(screen && { screen: image(screen) }),
+    ...(phone && { phone: image(phone) }),
     gallery: gallery.map((g, i) => ({ _key: `picture-${i + 1}`, ...image(g) })),
   }));
   const settings: Doc = {

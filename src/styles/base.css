@@ -62,8 +62,9 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 :is(.nav__link, .footer__link, .footer__mail, .deep-link, .ink-link)::after { content: ''; position: absolute; inset: -5px -4px; }
 .nav__links .nav__link::after { inset: -14px -12px; }
 
-/* Hidden until the script takes over. Only when scripts and motion are both on. */
-.motion [data-text], .motion [data-appear] { visibility: hidden; }
+/* Clear until the script takes over, only when scripts and motion are both on. Not hidden, so the
+   keyboard and screen readers still find what is inside. */
+.motion [data-text], .motion [data-appear] { opacity: 0; }
 
 /* The page transition. */
 #curtain {

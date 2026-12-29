@@ -11,6 +11,9 @@ export type Project = {
   tags: string;
   year?: string;
   cover: Picture;
+  /** The first view of the website itself, on a computer and on a phone. The homepage fills the window with it. */
+  screen?: Picture;
+  phone?: Picture;
   /** How many of the 12 columns the card takes. */
   span: number;
   summary: string;

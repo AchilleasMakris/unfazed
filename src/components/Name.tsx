@@ -1,7 +1,7 @@
 'use client';
 import { useRef } from 'react';
 import { gsap } from 'gsap';
-import { canHover, prefersReducedMotion, spring } from '@/engine';
+import { canHover, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
 
 const LIFT = 16; // how far a letter jumps, in percent of its height
@@ -15,7 +15,7 @@ export function Name({ text }: { text: string }) {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
     const letters = [...el.children] as HTMLElement[];
-    gsap.from(letters, { yPercent: 110, duration: 1.3, stagger: 0.06, ease: spring(0), scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
+    gsap.from(letters, { yPercent: 110, duration: 1.3, stagger: 0.06, ease: 'spring', scrollTrigger: { trigger: el, start: 'top 96%', once: true } });
 
     if (!canHover()) return;
     const glyphs = letters.map((l) => l.firstElementChild as HTMLElement);

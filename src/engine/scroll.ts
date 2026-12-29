@@ -33,6 +33,9 @@ export const scrollToTop = () => (lenis ? lenis.scrollTo(0) : scrollTo(0, 0));
 export function jumpToHash() {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { immediate: true, force: true });
+  if (lenis) {
+    lenis.resize(); // it still knows the height of the page before
+    lenis.scrollTo(el, { immediate: true, force: true });
+  }
   else el.scrollIntoView();
 }

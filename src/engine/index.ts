@@ -13,7 +13,7 @@ import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
 
 export { scrollToTop } from './scroll';
 export { setTransition } from './transition';
-export { canHover, follower, prefersReducedMotion, spring } from './env';
+export { canHover, follower, prefersReducedMotion } from './env';
 
 export type PageFn = () => void | (() => void);
 const pageFns = new Set<PageFn>();
@@ -36,15 +36,11 @@ function runPageFn(fn: PageFn) {
   });
 }
 
-function syncFlags() {
-  const h = document.documentElement.classList;
-  h.add('js');
-  h.toggle('motion', !prefersReducedMotion());
-}
+const syncFlags = () => document.documentElement.classList.toggle('motion', !prefersReducedMotion());
 
 function initPage() {
   syncFlags();
-  ctx = gsap.context(() => { initReveals(document); });
+  ctx = gsap.context(() => { initReveals(); });
   ready = true;
   pageFns.forEach(runPageFn);
   requestAnimationFrame(() => ScrollTrigger.refresh());

@@ -7,7 +7,7 @@ type CmsPicture = { src?: string | null; alt?: string | null; width?: number | n
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; colour?: string | null;
 };
 
@@ -61,6 +61,8 @@ export function toProject(p: CmsProject | null): Project | null {
   if (!p || !slug || !SLUG.test(slug) || !title || !client || !cover) return null;
   return {
     slug, title, client, cover,
+    screen: toPicture(p.screen, client) ?? undefined,
+    phone: toPicture(p.phone, client) ?? undefined,
     tags: text(p.tags) ?? '',
     year: text(p.year),
     span: Math.min(12, Math.max(1, Math.round(typeof p.span === 'number' ? p.span : 6))),

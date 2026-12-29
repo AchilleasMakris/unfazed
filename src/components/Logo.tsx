@@ -1,10 +1,11 @@
-/** The symbol: two lanes and the corner they turn around. */
+import { CORNER, INNER, OUTER } from './symbol';
+
 export function Logo() {
   return (
-    <svg className="mark" viewBox="-96 -100 117 100" width="28.08" height="24" aria-hidden="true">
-      <path fill="#F1F2F5" d="M-84.4-42H-59c19.88 0 36-16.12 36-36v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 28.72-23.28 52-52 52h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6" />
-      <path fill="#F1F2F5" d="M-84.4-65H-59c7.18 0 13-5.82 13-13v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 16.02-12.98 29-29 29h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6" />
-      <path fill="#8AA4FF" d="M-93.6-19H-59c32.58 0 59-26.42 59-59v-19.6c0-1.39 1.01-2.4 2.4-2.4h16.2c1.39 0 2.4 1.01 2.4 2.4v95.2C21-1.01 19.99 0 18.6 0H-93.6C-94.99 0-96-1.01-96-2.4v-14.2c0-1.39 1.01-2.4 2.4-2.4" />
+    <svg viewBox="-96 -100 117 100" width="28.08" height="24" aria-hidden="true">
+      <path fill="var(--cream)" d={INNER} />
+      <path fill="var(--cream)" d={OUTER} />
+      <path fill="var(--blue)" d={CORNER} />
     </svg>
   );
 }

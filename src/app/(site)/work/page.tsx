@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Work() {
   return (
     <>
-      <PageHero title="Work" meta={['2024 to 2026']}><p className="t-body-l">Identity systems, launches and motion-first websites for founders who refuse to blend in.</p></PageHero>
+      <PageHero title="Work"><p className="t-body-l">Identity systems, launches and motion-first websites for founders who refuse to blend in.</p></PageHero>
       <section className="work" aria-label="Projects"><ProjectGrid projects={await getProjects()} eager={2} heading="h2" replay /></section>
       <CallToAction />
     </>

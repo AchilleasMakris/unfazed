@@ -4,6 +4,10 @@ import { body, h2, li, link, p } from './blocks';
 import type { Project } from './types';
 
 const picture = (slug: string, file: string, alt: string, width = 2400, height = 1550) => ({ src: `/work/${slug}/${file}.jpg`, alt, width, height });
+const screens = (slug: string, client: string) => ({
+  screen: picture(slug, 'screen', `${client} website on a computer`, 2560, 1600),
+  phone: picture(slug, 'phone', `${client} website on a phone`, 1080, 2337),
+});
 
 export const localProjects: readonly Project[] = [
   {
@@ -12,6 +16,7 @@ export const localProjects: readonly Project[] = [
     client: 'Swish',
     tags: 'Website, Car wash',
     cover: picture('swish', 'cover', 'Swish website on a laptop in a blue-grey concrete room', 2600, 1733),
+    ...screens('swish', 'Swish'),
     span: 7,
     summary: 'Swish is a robotic, brushless car wash in Larissa that never closes. The site tells drivers how it works, what each wash costs and how to get there.',
     services: 'Website',
@@ -40,6 +45,7 @@ export const localProjects: readonly Project[] = [
     client: 'Marios Chadoulos',
     tags: 'Website, Architecture',
     cover: picture('marios-chadoulos', 'cover', 'Marios Chadoulos website on a laptop in a sunlit white room', 2600, 1950),
+    ...screens('marios-chadoulos', 'Marios Chadoulos'),
     span: 5,
     summary: 'Marios Chadoulos runs an architecture and design studio in Larissa. The site opens on the interiors themselves and keeps everything else out of the way.',
     services: 'Website',
@@ -55,9 +61,7 @@ export const localProjects: readonly Project[] = [
       link('marioschadoulos.gr', 'https://marioschadoulos.gr'),
     ),
     gallery: [
-      picture('marios-chadoulos', '1', 'Marios Chadoulos home page with four full-height interior photos'),
-      picture('marios-chadoulos', '2', 'Marios Chadoulos interior photos with one panel lit up on hover'),
-      picture('marios-chadoulos', '3', 'Marios Chadoulos contact section with a form and a map'),
+      picture('marios-chadoulos', '1', 'Marios Chadoulos home page with four full-height interior photos, one of them lit up'),
     ],
     colour: '#C9A27B',
   },
@@ -67,6 +71,7 @@ export const localProjects: readonly Project[] = [
     client: 'ALLIÉ Wine Office',
     tags: 'Website, Wine',
     cover: picture('allie-wine-office', 'cover', 'ALLIÉ Wine Office website on a laptop resting on a cream bouclé chair', 2600, 2000),
+    ...screens('allie-wine-office', 'ALLIÉ Wine Office'),
     span: 5,
     summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, in Greek, French and English.',
     services: 'Website',
@@ -95,6 +100,7 @@ export const localProjects: readonly Project[] = [
     client: 'Nonna Rossa',
     tags: 'Website, Restaurant',
     cover: picture('nonna-rossa', 'cover', 'Nonna Rossa website on a laptop resting on an orange armchair', 2600, 1950),
+    ...screens('nonna-rossa', 'Nonna Rossa'),
     span: 7,
     summary: 'Nonna Rossa is an Italian restaurant in Larissa, known for wood-fired pizza and meat cooked over charcoal. The site gets people from the kitchen to the menu to a table.',
     services: 'Website',
@@ -110,9 +116,8 @@ export const localProjects: readonly Project[] = [
       link('nona.organizationzed.com', 'https://nona.organizationzed.com'),
     ),
     gallery: [
-      picture('nonna-rossa', '1', 'Nonna Rossa menu page with dishes, descriptions and prices'),
+      picture('nonna-rossa', '1', 'Nonna Rossa menu page with pizzas, descriptions and prices'),
       picture('nonna-rossa', '2', 'Nonna Rossa booking page with party size, date and time'),
-      picture('nonna-rossa', '3', 'Nonna Rossa contact page with address, map and opening hours'),
     ],
     colour: '#EE4338',
   },
@@ -122,6 +127,7 @@ export const localProjects: readonly Project[] = [
     client: 'Study Saga',
     tags: 'Web app, Education',
     cover: picture('study-saga', 'cover', 'Study Saga website on a laptop in violet light', 2600, 1736),
+    ...screens('study-saga', 'Study Saga'),
     span: 12,
     summary: 'Study Saga is a free study app with lofi music, a Pomodoro timer and shared study rooms. It turns the hours people put in into levels they can see.',
     services: 'Website, Web app',
@@ -139,7 +145,7 @@ export const localProjects: readonly Project[] = [
     ),
     gallery: [
       picture('study-saga', '1', 'Study Saga timer running beside a group chat and a study room'),
-      picture('study-saga', '2', 'Study Saga section on study rooms, global chat and Discord'),
+      picture('study-saga', '2', 'Study Saga section where people pick a character'),
       picture('study-saga', '3', 'Study Saga section on levels, quests and statistics'),
     ],
     colour: '#8B6CFF',

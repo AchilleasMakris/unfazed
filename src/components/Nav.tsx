@@ -19,11 +19,17 @@ export function Nav() {
   const open = openOn === path;
   const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 
-  // It moves out of the way while someone reads on, and comes back when they scroll up.
+  // It moves out of the way while someone reads on, and comes back when they scroll up. It stays for
+  // someone who moves through it with the keyboard.
   usePage(() => {
     const el = root.current;
     if (!el) return;
-    const hide = (on: boolean) => el.classList.toggle('is-away', on);
+    const hide = (on: boolean) => {
+      const away = on && !el.querySelector(':focus-visible');
+      el.classList.toggle('is-away', away);
+      if (away) setOpenOn('');
+    };
+    const show = () => hide(false);
     let turned = scrollY, last = scrollY, direction = 0;
     ScrollTrigger.create({
       start: 0,
@@ -32,20 +38,27 @@ export function Nav() {
         const y = self.scroll();
         if (self.direction !== direction) { direction = self.direction; turned = last; }
         last = y;
-        if (y < TOP) hide(false);
+        if (y < TOP) show();
         else if (Math.abs(y - turned) > SLACK) hide(direction > 0);
       },
     });
-    return () => hide(false);
+    el.addEventListener('focusin', show);
+    return () => { show(); el.removeEventListener('focusin', show); };
   });
 
   useEffect(() => {
     if (!open) return;
     const close = () => setOpenOn('');
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); document.getElementById('menu-button')?.focus(); } };
+    const onTap = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) close(); };
     document.addEventListener('unfazed:navigate', close);
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('unfazed:navigate', close); document.removeEventListener('keydown', onKey); };
+    document.addEventListener('pointerdown', onTap);
+    return () => {
+      document.removeEventListener('unfazed:navigate', close);
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onTap);
+    };
   }, [open]);
 
   return (

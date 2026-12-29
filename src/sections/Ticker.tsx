@@ -16,7 +16,7 @@ export function Ticker({ names }: { names: readonly string[] }) {
   usePage(() => {
     const track = root.current?.firstElementChild as HTMLElement | null;
     if (!root.current || !track || prefersReducedMotion()) return;
-    const run = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -100 / rounds, duration: track.scrollWidth / rounds / SPEED, ease: 'none', repeat: -1 });
+    const run = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -100 / rounds, duration: track.scrollWidth / rounds / SPEED, ease: 'none', repeat: -1, paused: true });
     ScrollTrigger.create({ trigger: root.current, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => run.paused(!isActive) });
     if (!canHover()) return;
     const pace = (v: number) => () => gsap.to(run, { timeScale: v, duration: 0.6, ease: 'soft', overwrite: true });

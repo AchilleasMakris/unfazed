@@ -15,7 +15,7 @@
 @media (hover: hover) { .jump a:hover { background: var(--blue); color: var(--ink); } .jump a:hover span { translate: 0 4px; } }
 
 /* Services: details. Every other picture is on the right. */
-.service { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px; max-width: var(--page); margin-inline: auto; padding: 160px 12px 0; }
+.service { scroll-margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px; max-width: var(--page); margin-inline: auto; padding: 160px 12px 0; }
 .service__picture { position: sticky; top: 12px; height: min(100svh - 24px, 820px); }
 .service__picture .art { height: 100%; }
 .service__text { display: grid; align-content: center; justify-items: start; gap: 28px; padding-right: 28px; }

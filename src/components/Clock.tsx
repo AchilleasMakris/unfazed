@@ -6,7 +6,7 @@ const listen = (change: () => void) => { const id = setInterval(change, 1000); r
 
 /** The time at the studio. The page is built ahead of time, so the time itself only shows in the browser. */
 export function Clock({ className }: { className?: string }) {
-  const time = useSyncExternalStore(listen, () => format.format(), () => '');
+  const time = useSyncExternalStore(listen, () => format.format(), () => '--:--');
   const [hours, minutes] = time.split(':');
-  return <time className={`clock ${className ?? ''}`} dateTime={time || undefined}>{hours ?? '--'}<span className="clock__colon">:</span>{minutes ?? '--'}</time>;
+  return <time className={`clock ${className ?? ''}`} dateTime={hours === '--' ? undefined : time}>{hours}<span className="clock__colon">:</span>{minutes}</time>;
 }

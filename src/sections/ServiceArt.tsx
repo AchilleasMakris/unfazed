@@ -2,6 +2,7 @@
 // what matters stays in the middle, the lines run on past every edge.
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
+import { CORNER, INNER, OUTER } from '@/components/symbol';
 
 const INPUTS = [90, 190, 290, 390, 490, 590, 690];
 const BENDS = [40, 95, 150, 205, 260, 315, 370, 425, 480];
@@ -25,8 +26,8 @@ const Strategy = () => (
 const Identity = () => (
   <svg {...canvas} fill="none">
     <g transform="translate(562 640) scale(4.3)">
-      <path fill="#111318" d="M-84.4-42H-59c19.88 0 36-16.12 36-36v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 28.72-23.28 52-52 52h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6M-84.4-65H-59c7.18 0 13-5.82 13-13v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 16.02-12.98 29-29 29h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6" />
-      <path fill="#8aa4ff" d="M-93.6-19H-59c32.58 0 59-26.42 59-59v-19.6c0-1.39 1.01-2.4 2.4-2.4h16.2c1.39 0 2.4 1.01 2.4 2.4v95.2C21-1.01 19.99 0 18.6 0H-93.6C-94.99 0-96-1.01-96-2.4v-14.2c0-1.39 1.01-2.4 2.4-2.4" />
+      <path fill="var(--ink)" d={INNER + OUTER} />
+      <path fill="var(--blue)" d={CORNER} />
       <g className="art__plan" stroke="#3452c7" strokeWidth="0.28">
         {[13, 29, 36, 52, 59].map((r, i) => <circle key={r} cx="-59" cy="-78" r={r} pathLength={1} style={order(i)} />)}
         {[-96, -86, -59, 0, 21].map((x) => <path key={x} d={`M${x}-400V300`} opacity="0.45" />)}

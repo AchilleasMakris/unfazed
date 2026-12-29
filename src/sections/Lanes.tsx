@@ -5,12 +5,12 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { canHover, follower, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
+import { CORNER, INNER, OUTER } from '@/components/symbol';
 
 const LANES = [
-  { key: 'inner', radius: 21, top: -65, left: -46, shape: 'M-84.4-65H-59c7.18 0 13-5.82 13-13v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 16.02-12.98 29-29 29h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6' },
-  { key: 'outer', radius: 44, top: -42, left: -23, shape: 'M-84.4-42H-59c19.88 0 36-16.12 36-36v-20.4c0-.93.67-1.6 1.6-1.6h12.8c.93 0 1.6.67 1.6 1.6V-78c0 28.72-23.28 52-52 52h-25.4c-.93 0-1.6-.67-1.6-1.6v-12.8c0-.93.67-1.6 1.6-1.6' },
+  { key: 'inner', radius: 21, top: -65, left: -46, shape: INNER },
+  { key: 'outer', radius: 44, top: -42, left: -23, shape: OUTER },
 ] as const;
-const CORNER = 'M-93.6-19H-59c32.58 0 59-26.42 59-59v-19.6c0-1.39 1.01-2.4 2.4-2.4h16.2c1.39 0 2.4 1.01 2.4 2.4v95.2C21-1.01 19.99 0 18.6 0H-93.6C-94.99 0-96-1.01-96-2.4v-14.2c0-1.39 1.01-2.4 2.4-2.4';
 
 // Centre lines: a level run, a quarter turn around (-59, -78), then straight up.
 const line = (radius: number, startX: number, endY: number) => `M${startX} ${-78 + radius}H-59A${radius} ${radius} 0 0 0 ${-59 + radius} -78V${endY}`;
@@ -44,7 +44,7 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
       const light = group.querySelector('radialGradient')!;
       const at = { p: 0 };
       return gsap.to(at, {
-        p: 1, duration: TRAVEL, delay: 1.4 + i * 0.4, repeat: -1, repeatDelay: EVERY - TRAVEL, ease: 'run',
+        p: 1, duration: TRAVEL, delay: 1.4 + i * 0.4, repeat: -1, repeatDelay: EVERY - TRAVEL, ease: 'run', paused: true,
         onUpdate: () => {
           const { x, y } = pointOnLane(radius, at.p);
           light.setAttribute('cx', x.toFixed(2));
@@ -53,7 +53,7 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
         },
       });
     });
-    ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => runs.forEach((r) => r.paused(!isActive)) });
+    const onScreen = ScrollTrigger.create({ trigger: svg, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => runs.forEach((r) => r.paused(!isActive)) });
 
     if (!canHover()) return;
     const lights = svg.querySelectorAll('[data-light]');
@@ -72,8 +72,8 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
     };
     const wake = () => { if (!moving) { moving = true; gsap.ticker.add(tick); } };
     const move = (e: PointerEvent) => {
-      const matrix = svg.getScreenCTM();
-      if (!matrix || svg.getBoundingClientRect().bottom < 0) return;
+      const matrix = onScreen.isActive && svg.getScreenCTM();
+      if (!matrix) return;
       const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
       Object.assign(target, { x: point.x, y: point.y, on: 1 });
       wake();

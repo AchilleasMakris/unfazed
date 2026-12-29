@@ -8,7 +8,7 @@ import { Motion } from '@/motion/Motion';
 import '@/styles/index.css';
 
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
-const flags = `(function(h){h.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.add('motion')})(document.documentElement.classList)`;
+const flags = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`;
 
 export const viewport: Viewport = { themeColor: '#111318' };
 
