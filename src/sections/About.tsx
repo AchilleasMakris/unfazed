@@ -9,7 +9,7 @@ import { Founder } from './Founder';
 export async function About() {
   const { availability, launched } = await getSettings();
   return (
-    <section className="about" aria-labelledby="about-title">
+    <section className="about on-surface" aria-labelledby="about-title">
       <div className="about__text">
         <Title id="about-title" className="t-h1">{'Small team. Big\u00a0footprint'}</Title>
         <p className="t-body-l">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>

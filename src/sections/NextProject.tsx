@@ -5,13 +5,16 @@ import { ButtonFace } from '@/components/Button';
 import { Screen, screenSources } from '@/components/Screen';
 import type { Project } from '@/content';
 
+/** Letters in the longest word, so that a name fills a narrow window whatever it is. An m or a w is wider than the others. */
+const longest = (name: string) => Math.max(...name.split(/\s+/).map((word) => word.length + 0.6 * (word.match(/[mw]/gi)?.length ?? 0)));
+
 export function NextProject({ project }: { project: Project }) {
   const { slug, client, title, tags, screen } = project;
   return (
     <>
       <div className="ending on-light">
         <p className="t-h5">Next project</p>
-        <div className="ending__words"><p className="ending__name t-display" data-text="rise">{client}</p><p className="t-body-l c-muted">{tags}</p></div>
+        <div className="ending__words"><p className="ending__name t-display" style={{ '--letters': longest(client) } as React.CSSProperties} data-text="rise">{client}</p><p className="t-body-l c-muted">{tags}</p></div>
       </div>
       <section className="next" aria-label="Next project">
         <Link className="next__link" href={`/work/${slug}`} data-site={screen && JSON.stringify(screenSources(project))}>

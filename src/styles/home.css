@@ -196,6 +196,7 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 }
 .art__screen img { object-fit: cover; }
 @media (min-width: 1200px) and (min-aspect-ratio: 1/1) { .art__screen { top: calc(13% + var(--i) * 20%); left: calc(4% + var(--i) * 7%); width: min(82cqw, 78cqh); } } /* there it stands up */
+@media (min-width: 600px) and (max-width: 1199.98px) { .art__screen { left: calc(4% + var(--i) * 22%); } } /* there it lies wide */
 /* A picture that is out of sight holds still, and goes on from there when it is back. */
 .motion .art__run { animation: run 5.2s linear calc(var(--i) * -1.9s) infinite; }
 .motion .art__dot { animation: pass 2.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 0.14s - 2.6s) infinite alternate; }
@@ -210,6 +211,7 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
 
 /* About: the words, and the founder's photo with the corner of a sheet */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 5.5rem; padding-left: var(--side); }
+.motion main > .about { --rest: 30vh; } /* the founder stands at its lower edge, and stays a moment before the next sheet comes */
 .about h2 { font-size: clamp(min(2.5rem, 10vw), 5.5vw, 5.375rem); }
 .about__text { display: grid; align-content: space-between; justify-items: start; gap: 2.5rem; padding-block: clamp(5rem, 13vh, 8.5rem) clamp(3rem, 8vh, 5rem); }
 .about__text > .t-body-l:not(dl) { max-width: 32.5rem; }
@@ -260,6 +262,12 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
   .founder__plate { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; }
 }
 @media (max-width: 359.98px) { .founder { height: 39rem; } }
+/* A phone on its side: the photo stands next to the words, or it would be higher than two windows */
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 1199.98px) {
+  .about { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 1.5rem; }
+  .about__text { padding-right: 0; }
+  .founder { height: auto; min-height: 100%; border-top-left-radius: 24vw; }
+}
 
 /* Method: one page of a website in five states, see sections/Method.tsx */
 .method__stage { display: grid; gap: 2.5rem 4rem; align-content: center; padding: clamp(4.5rem, 11vh, 7.5rem) var(--side) clamp(2.5rem, 6vh, 4rem); }

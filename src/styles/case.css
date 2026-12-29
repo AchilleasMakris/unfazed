@@ -122,6 +122,7 @@
 .motion .ending { padding-bottom: calc(100lvh - 100svh + 3rem); }
 .ending__words { display: grid; gap: 1.25rem; }
 .ending__name { margin-left: -0.04em; font-size: clamp(2.75rem, 10.4vw, 13rem); overflow-wrap: anywhere; }
+@media (max-aspect-ratio: 1/1) { .ending__name { font-size: min(11rem, (100vw - 2 * var(--side)) / (max(var(--letters), 5) * 0.87)); line-height: 0.98; } }
 .next { height: 100vh; height: 100svh; overflow: var(--clip); }
 .motion .next { height: 100lvh; }
 .next__link { position: absolute; inset: 0; overflow: var(--clip); }
