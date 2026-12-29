@@ -1,7 +1,7 @@
 'use client';
-// How the studio works, on one screen: five stages, and the symbol drawn on paper in five steps. On
-// a wide window the drawing plays once, and pointing at a stage goes back to it. On a phone it stays
-// at the top and follows the scroll while the stages pass below it.
+// How the studio works, on one screen: five stages, and the symbol drawn on paper in five steps. The
+// drawing follows the scroll. On a wide window it is ready when the paper fills the window, and
+// pointing at a stage goes back to it. On a phone it stays at the top while the stages pass below it.
 import { useRef, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,6 +15,7 @@ const X = -59, Y = -78; // the point that every curve of the symbol turns around
 const LANES = [21, 44];
 const RADII = [13, 29, 36, 52, 59];
 const EDGES = [13, 29, 36, 52, 59, 78];
+const DRAWN = 4; // the second at which the symbol is ready
 
 const middle = (radius: number) => `M-88 ${Y + radius}H${X}A${radius} ${radius} 0 0 0 ${X + radius} ${Y}V-104`;
 
@@ -46,15 +47,22 @@ export function Method() {
       const all = drawing().pause();
       let arrived = false;
       const go = (to: number, duration: number, ease: string) => { gsap.killTweensOf(all); all.tweenTo(to, { duration, ease, overwrite: true }); };
-      ScrollTrigger.create({ trigger: el, start: 'top 45%', once: true, onEnter: () => { arrived = true; go(all.duration(), 3, 'power1.inOut'); } });
+      ScrollTrigger.create({
+        animation: gsap.to(all, { time: DRAWN, ease: 'none' }), trigger: el, start: 'top 78%', end: 'top top', scrub: true,
+        onLeave: (self) => { arrived = true; self.kill(false, true); go(all.duration(), 1, 'none'); }, // then the light runs, once
+      });
       const point = (e: PointerEvent) => { if (arrived && e.pointerType === 'mouse') go(items.indexOf(e.currentTarget as HTMLElement) + 0.96, 0.7, 'power2.out'); };
       const leave = () => { if (arrived) go(all.duration(), 0.9, 'power2.out'); };
       items.forEach((item) => { item.addEventListener('pointerenter', point); item.addEventListener('pointerleave', leave); });
       return () => items.forEach((item) => { item.removeEventListener('pointerenter', point); item.removeEventListener('pointerleave', leave); });
     });
 
-    media.add('(max-width: 1199.98px), (max-aspect-ratio: 1/1)', () => {
+    media.add('(max-width: 1199.98px) and (min-height: 520.02px), (max-aspect-ratio: 1/1)', () => {
       ScrollTrigger.create({ animation: drawing(), trigger: '.method__steps', start: 'top 80%', end: 'bottom 88%', scrub: true });
+    });
+    // On a phone on its side there is no room for both, so the drawing is ready when it is in the middle.
+    media.add('(max-width: 1199.98px) and (max-height: 520px) and (min-aspect-ratio: 1/1)', () => {
+      ScrollTrigger.create({ animation: drawing(), trigger: '.method__figure', start: 'top 90%', end: 'center center', scrub: true });
     });
   });
 
@@ -70,6 +78,7 @@ export function Method() {
           <defs>
             <pattern id="method-dots" patternUnits="userSpaceOnUse" x={X - 6} y={Y - 6} width="12" height="12"><circle className="method__dot" cx="6" cy="6" r="0.6" /></pattern>
             <clipPath id="method-field" className="method__field"><circle cx={X} cy={Y} r="130" /></clipPath>
+            <clipPath id="method-lanes"><path d={INNER} /><path d={OUTER} /></clipPath>
             {LANES.map((radius) => <mask key={radius} id={`method-${radius}`} maskUnits="userSpaceOnUse" x="-100" y="-104" width="125" height="108"><path className="method__brush" pathLength={1} d={middle(radius)} strokeWidth="20" /></mask>)}
             <mask id="method-corner" maskUnits="userSpaceOnUse" x="-100" y="-104" width="125" height="108"><path className="method__brush" pathLength={1} d={`M-100 ${Y + 85}H${X}A85 85 0 0 0 ${X + 85} ${Y}V-106`} strokeWidth="60" /></mask>
           </defs>
@@ -83,7 +92,7 @@ export function Method() {
             <path d={INNER} mask="url(#method-21)" />
             <path d={OUTER} mask="url(#method-44)" />
             <path d={CORNER} mask="url(#method-corner)" />
-            {LANES.map((radius) => <path key={radius} className="method__light" pathLength={1} d={middle(radius)} mask={`url(#method-${radius})`} />)}
+            <g clipPath="url(#method-lanes)">{LANES.map((radius) => <path key={radius} className="method__light" pathLength={1} d={middle(radius)} />)}</g>
             {[INNER, OUTER, CORNER].map((d) => <path key={d} className="method__outline" pathLength={1} d={d} />)}
           </g>
           <circle className="method__point" cx={X} cy={Y} r="2.6" />

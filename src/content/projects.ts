@@ -10,6 +10,8 @@ const screens = (slug: string, client: string) => ({
   film: `/work/${slug}/film.mp4`,
 });
 
+const phones = (slug: string, ...alts: string[]) => alts.map((alt, i) => picture(slug, `phone-${i + 1}`, alt, 1080, 2337));
+
 export const localProjects: readonly Project[] = [
   {
     slug: 'swish',
@@ -40,6 +42,7 @@ export const localProjects: readonly Project[] = [
       picture('swish', '2', 'Swish wash programmes compared side by side'),
       picture('swish', '3', 'Swish franchise page with an enquiry form'),
     ],
+    phones: phones('swish', 'Swish photo tour on a phone', 'Swish wash programme with its steps and its price, on a phone', 'Swish franchise page on a phone'),
     colour: '#23D5E8',
   },
   {
@@ -68,6 +71,7 @@ export const localProjects: readonly Project[] = [
     gallery: [
       picture('marios-chadoulos', '1', 'Marios Chadoulos home page with four full-height interior photos, one of them lit up'),
     ],
+    phones: phones('marios-chadoulos', 'Marios Chadoulos contact form in Greek, on a phone', 'Marios Chadoulos contact form in English, on a phone'),
     colour: '#C9A27B',
   },
   {
@@ -99,6 +103,7 @@ export const localProjects: readonly Project[] = [
       picture('allie-wine-office', '2', 'ALLIÉ equipment and new projects chapter beside drawings of barrels'),
       picture('allie-wine-office', '3', 'ALLIÉ yearly planning chapter beside drawings of wine bottles'),
     ],
+    phones: phones('allie-wine-office', 'ALLIÉ list of services on a phone', 'ALLIÉ chapter on equipment and new projects, on a phone', 'ALLIÉ chapter on yearly planning, on a phone'),
     colour: '#8C1C3A',
   },
   {
@@ -122,12 +127,13 @@ export const localProjects: readonly Project[] = [
       li('The booking form asks for party size, date and time, and the restaurant calls back to confirm.'),
       li('On a phone, the booking button stays within reach at the top of the screen.'),
       h2('See it live'),
-      link('nona.organizationzed.com', 'https://nona.organizationzed.com'),
+      link('Visit the Nonna Rossa website', 'https://nona.organizationzed.com'),
     ),
     gallery: [
       picture('nonna-rossa', '1', 'Nonna Rossa menu page with pizzas, descriptions and prices'),
       picture('nonna-rossa', '2', 'Nonna Rossa booking page with party size, date and time'),
     ],
+    phones: phones('nonna-rossa', 'Nonna Rossa pizza menu on a phone', 'Nonna Rossa booking form on a phone'),
     colour: '#EE4338',
   },
   {
@@ -159,6 +165,7 @@ export const localProjects: readonly Project[] = [
       picture('study-saga', '2', 'Study Saga section where people pick a character'),
       picture('study-saga', '3', 'Study Saga section on levels, quests and statistics'),
     ],
+    phones: phones('study-saga', 'Study Saga study rooms and chat on a phone', 'Study Saga characters on a phone', 'Study Saga levels and quests on a phone'),
     colour: '#8B6CFF',
   },
 ];

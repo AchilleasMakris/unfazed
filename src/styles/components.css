@@ -82,7 +82,7 @@
 @media (max-width: 809.98px) {
   .nav { padding: 0.625rem 0.625rem 0; }
   .nav__row { height: 3.5rem; }
-  .nav__links, .nav .btn { display: none; }
+  .nav__links, .nav__row .btn { display: none; }
   .nav__toggle { position: relative; display: block; width: 2.5rem; height: 2.25rem; border-radius: 0.5rem; background: var(--cream); }
   .nav__toggle::after { content: ''; position: absolute; inset: -6px; }
   .nav__toggle span {
@@ -100,9 +100,11 @@
   .is-open .nav__toggle span + span { translate: 0 -4px; rotate: -45deg; }
   .nav__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.5s var(--spring-0), visibility 0s 0.5s; }
   .is-open .nav__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-  .nav__list { display: grid; justify-items: start; gap: 0.625rem; min-height: 0; overflow: hidden; padding-inline: 1.125rem; }
-  .nav__list li:first-child { padding-top: 1.75rem; }
-  .nav__list li:last-child { padding-bottom: 2rem; }
+  .nav__list { display: grid; min-height: 0; overflow: hidden; padding-inline: 1.125rem; }
+  .nav__list li:first-child { padding-top: 1.375rem; }
+  .nav__list .nav__link { display: block; padding-block: 0.4375rem; }
+  .nav__list li:last-child { padding-block: 1.125rem 1.125rem; }
+  .nav__list .btn { display: flex; justify-content: space-between; width: 100%; font-size: 1rem; }
 }
 
 /* The large symbol */
@@ -139,6 +141,12 @@
 .page-hero__foot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .page-hero__intro { display: grid; gap: 1.5rem; max-width: 35rem; }
 .page-hero__meta { display: flex; gap: 2rem; }
+@media (min-width: 810px) {
+  .page-hero--left .lanes { height: calc(100% - 22rem); } /* clear of the title */
+}
+@media (min-width: 810px) and (max-aspect-ratio: 1/1) {
+  .page-hero--down .lanes { top: 0; bottom: auto; width: 80%; height: 52%; transform: none; }
+}
 @media (max-width: 809.98px) {
   .page-hero { gap: 1.75rem; min-height: 0; padding-top: 20rem; padding-bottom: 1.75rem; }
   .page-hero .lanes { width: 86%; height: 18.75rem; }
@@ -149,20 +157,25 @@
 }
 
 /* Project cards */
+@property --closed { syntax: '<number>'; inherits: false; initial-value: 1; } /* a clip-path that changes by itself loses its round corner in Chrome */
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.75rem; }
 .card { grid-column: span var(--span); height: 40rem; }
-.card__link { position: relative; display: block; height: 100%; overflow: var(--clip); border-radius: 1.5rem; background: var(--surface); }
+.card__link { position: relative; display: block; height: 100%; overflow: var(--clip); border-radius: 1.5rem; background: var(--ink); }
 .card__link::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgb(17 19 24 / 0.3) 0%, transparent 30%, transparent 50%, rgb(17 19 24 / 0.78) 100%);
 }
-.card__cover { object-fit: cover; transition: scale 1.1s var(--ease); }
+.card__cover { object-fit: cover; transition: opacity 0.4s var(--ease), scale 1.1s var(--ease); }
 @media (hover: hover) { .card__link:hover .card__cover { scale: 1.05; } }
-.card__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; clip-path: inset(100% 0% 0% 100% round 100rem 0px 0px 0px); transition: clip-path 0.8s var(--ease); }
-.card__film.is-on { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0px); }
-.card__chips { position: absolute; inset: 1rem 1rem auto; z-index: 1; display: flex; justify-content: space-between; }
+/* The film opens behind the bend and ends above the name, on the night. */
+.card__film { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 6.75rem); object-fit: cover; object-position: 0 0; }
+.card__film, .founder__note { --closed: 1; clip-path: inset(calc(var(--closed) * 100%) 0 0 calc(var(--closed) * 100%) round calc(var(--closed) * 100rem) 0 0 0); transition: --closed 0.8s var(--ease); }
+.is-playing .card__film { --closed: 0; }
+.is-playing .card__cover { opacity: 0; transition: opacity 0.5s var(--ease) 0.3s, scale 1.1s var(--ease); }
+.is-playing .card__chips { opacity: 0; }
+.card__chips { transition: opacity 0.3s var(--ease); position: absolute; inset: 1rem 1rem auto; z-index: 1; display: flex; justify-content: space-between; }
 .card__tags, .card__year { padding: 7px 0.75rem; border-radius: 0.5rem; }
 .card__tags { background: rgb(17 19 24 / 0.6); backdrop-filter: blur(0.625rem); }
 .card__year { background: var(--cream); color: var(--ink); }
@@ -172,7 +185,16 @@
 @media (max-width: 809.98px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { grid-column: auto; height: 27.5rem; }
+  .card__cover { object-position: var(--middle, 50%) 50%; }
 }
+
+/* A client's website that fills the window. Its top tenth, with its own menu, stays above the edge,
+   because our menu is there. On a phone only as much as the picture is taller than the window. */
+.site { position: absolute; top: 0; left: 0; width: max(100%, 100lvh * var(--wide) / 0.9); max-width: none; height: auto; aspect-ratio: var(--wide); translate: clamp(-3.3vw, (100vw - 100%) * 0.3, 0px) -10%; }
+@media (max-aspect-ratio: 4/5) {
+  .site.has-phone { width: max(100%, 100lvh * var(--tall)); aspect-ratio: var(--tall); translate: clamp(-3.3vw, (100vw - 100%) * 0.5, 0px) max(-9.5%, 100lvh - 100%); }
+}
+.is-cover { width: 100%; height: 100%; object-fit: cover; }
 
 /* Closing invitation: a blue panel that turns out to be the corner of the symbol, see sections/Finale.tsx */
 .finale__panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: min(100vh, 58rem); min-height: min(100svh, 58rem); padding: clamp(6rem, 18vh, 12.5rem) var(--side) 2.75rem; }
@@ -187,14 +209,14 @@
   .finale__side { flex-direction: column; align-items: flex-start; }
 }
 
-.motion .finale { --hold: 100vh; position: relative; z-index: 2; height: calc(100vh + var(--hold)); pointer-events: none; }
+.motion .finale { --hold: 135vh; position: relative; z-index: 2; height: calc(100vh + var(--hold)); pointer-events: none; }
 .motion .finale__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--ink); }
 .on-light + .finale .finale__stage { background: var(--cream); } /* seen past the round corner */
 .motion .finale__panel { height: 100%; min-height: 0; padding-bottom: calc(100lvh - 100svh + 2.75rem); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
 .motion .finale__panel canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.finale__title a, .finale:not(.is-over) .finale__side a { pointer-events: auto; }
+.finale__title a, .motion .finale:not(.is-over) .finale__panel { pointer-events: auto; } /* until then nobody reaches the footer behind it */
 .finale.is-moving .finale__stage, .finale.is-moving .finale__panel { background: none; }
-@media (max-width: 809.98px) { .motion .finale { --hold: 85vh; } }
+@media (max-width: 809.98px) { .motion .finale { --hold: 118vh; } }
 @media (max-height: 520px) {
   .motion .finale__panel { gap: 1rem; padding-top: 3.5rem; }
   .motion .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / 7.3), 19vh); }
@@ -220,7 +242,7 @@
    that is taller than the window scrolls on from there. */
 .has-finale main { position: relative; z-index: 1; pointer-events: none; }
 .has-finale main > :not(.finale) { pointer-events: auto; }
-.has-finale .under { --hold: 100vh; margin-top: calc(-100vh - var(--hold)); }
+.has-finale .under { --hold: 135vh; margin-top: calc(-100vh - var(--hold)); }
 .has-finale .under::after { content: ''; display: block; height: var(--hold); }
 .has-finale .footer { position: sticky; top: 0; min-height: 100vh; min-height: 100lvh; }
 .has-finale .footer__mark { visibility: hidden; } /* the panel becomes it */
@@ -228,7 +250,7 @@
   .motion .finale { height: calc(100lvh + var(--hold)); }
   .has-finale .under { margin-top: calc(-100lvh - var(--hold)); }
 }
-@media (max-width: 809.98px) { .has-finale .under { --hold: 85vh; } }
+@media (max-width: 809.98px) { .has-finale .under { --hold: 118vh; } }
 
 /* On the other pages the page lifts off the footer, where the footer fits into the window. */
 @media (min-width: 1200px) and (min-height: 720px) {
@@ -247,4 +269,8 @@
   .footer__top { gap: 1.5rem 3.5rem; max-width: none; }
   .footer__link { padding-block: 7px; }
   .name { padding-top: 3.5rem; }
+}
+@media (min-width: 810px) and (max-aspect-ratio: 1/1) {
+  .footer { padding-top: 49vh; }
+  .footer__mark { height: 43vh; }
 }

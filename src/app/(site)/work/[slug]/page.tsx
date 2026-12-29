@@ -43,7 +43,7 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, screen, phone, film, summary, body, gallery, colour }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, screen, phone, film, summary, body, gallery, phones = [], colour }, next } = found;
   const facts = [['Client', client], ['Services', services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
   return (
@@ -75,12 +75,17 @@ export default async function Case({ params }: Props) {
           </div>
         )}
         {gallery.length > 0 && (
-          <div className="gallery">
+          <div className={`gallery${phones.length > 0 ? ' gallery--wide' : ''}`}>
             {gallery.map((g, i) => (
               <div key={i} className="gallery__image" data-open>
                 <Image src={g.src} alt={g.alt} fill quality={85} sizes={i === 0 ? '(max-width: 1440px) 98vw, 1416px' : '(max-width: 809px) 96vw, (max-width: 1440px) 49vw, 702px'} />
               </div>
             ))}
+          </div>
+        )}
+        {phones.length > 0 && (
+          <div className="phones" role="group" aria-label={`${client} website on a phone`} tabIndex={0}>
+            {phones.map((g, i) => <div key={i} className="phones__one" data-open><Image src={g.src} alt={g.alt} width={g.width} height={g.height} quality={85} sizes="(max-width: 809px) 66vw, 1px" /></div>)}
           </div>
         )}
       </article>

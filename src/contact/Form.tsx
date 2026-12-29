@@ -14,10 +14,12 @@ const ERRORS: Record<Field, string> = {
 
 /** When the network drops, the form says so and keeps what was written. */
 async function safeSend(state: FormState, data: FormData): Promise<FormState> {
+  const values = readValues(data), invalid = findInvalid(values);
+  if (invalid.length) return { status: 'invalid', invalid, values }; // no need to ask the server
   try {
     return await sendMessage(state, data);
   } catch {
-    return { status: 'failed', invalid: [], values: readValues(data) };
+    return { status: 'failed', invalid: [], values };
   }
 }
 
@@ -75,7 +77,7 @@ export function Form() {
 
       <div className="form__end">
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
-          <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Something went wrong — email us' : 'Send brief'}</ButtonFace>
+          <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : 'Send brief'}</ButtonFace>
         </button>
         {!sent && <p className="t-label c-muted">We reply within one working day</p>}
       </div>

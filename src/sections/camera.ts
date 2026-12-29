@@ -46,23 +46,22 @@ export function symbolSheet(canvas: HTMLCanvasElement, laneColour: string) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
     },
-    paint({ scale, x, y }: View, opacity = 1) {
+    paint({ scale, x, y }: View, visible = true) {
       pen.setTransform(1, 0, 0, 1, 0, 0);
       pen.clearRect(0, 0, canvas.width, canvas.height);
-      if (!opacity) return;
+      if (!visible) return;
       pen.setTransform(scale * ratio, 0, 0, scale * ratio, x * ratio, y * ratio);
-      pen.globalAlpha = opacity;
       pen.fillStyle = laneColour;
       pen.fill(lanes);
       pen.fillStyle = '#8aa4ff';
       pen.fill(corner);
+      pen.fillRect(15, -6, 6, 6); // square where it stands in the corner of the window
     },
     /** The symbol on the night, which covers everything. The corner is a window: it is cut out from
      *  the outside up to an arc with this radius. */
-    paintWindow({ scale, x, y }: View, radius: number, opacity = 1) {
+    paintWindow({ scale, x, y }: View, radius: number) {
       pen.setTransform(1, 0, 0, 1, 0, 0);
       pen.clearRect(0, 0, canvas.width, canvas.height);
-      pen.globalAlpha = opacity;
       pen.fillStyle = '#111318';
       pen.fillRect(0, 0, canvas.width, canvas.height);
       pen.setTransform(scale * ratio, 0, 0, scale * ratio, x * ratio, y * ratio);

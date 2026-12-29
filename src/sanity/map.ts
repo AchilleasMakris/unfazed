@@ -8,7 +8,7 @@ type CmsPicture = { src?: string | null; alt?: string | null; width?: number | n
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; glass?: string | null; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; colour?: string | null;
+  body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; phones?: CmsPicture[] | null; colour?: string | null;
 };
 
 export type CmsSettings = {
@@ -22,10 +22,12 @@ export type CmsSettings = {
 const text = (v?: unknown) => (typeof v === 'string' && v.trim()) || undefined;
 const list = <T,>(v?: T[] | null): NonNullable<T>[] => (Array.isArray(v) ? v.filter((x) => x !== null && typeof x === 'object') as NonNullable<T>[] : []);
 
-/** "19.5, 26.3, 57.9, …": the corners of the laptop screen in the cover. Anything else counts as empty. */
+/** "19.5, 26.3, 57.9, …": the corners of the laptop screen in the cover, clockwise from the top left. Anything else counts as empty. */
 export function toGlass(value?: string | null) {
   const numbers = (text(value)?.split(/[\s,;]+/) ?? []).filter(Boolean).map(Number);
-  return numbers.length === 8 && numbers.every((n) => n >= 0 && n <= 100) ? (numbers as unknown as Glass) : undefined;
+  if (numbers.length !== 8 || !numbers.every((n) => n >= 0 && n <= 100)) return;
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = numbers;
+  return Math.min(x1, x2) > Math.max(x0, x3) && Math.min(y2, y3) > Math.max(y0, y1) ? (numbers as unknown as Glass) : undefined;
 }
 
 // Uploads can be huge, so Sanity makes them smaller before the site makes its own sizes.
@@ -35,6 +37,8 @@ const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null => {
   const src = text(p?.src);
   return src ? { src: smaller(src), alt: text(p?.alt) ?? alt, width: p?.width || 2400, height: p?.height || 1550 } : null;
 };
+
+const toPictures = (pictures: CmsPicture[] | null | undefined, alt: string) => list(pictures).map((g) => toPicture(g, alt)).filter((g) => g !== null);
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
@@ -79,7 +83,8 @@ export function toProject(p: CmsProject | null): Project | null {
     services: text(p.services),
     duration: text(p.duration),
     body: tidy(list(p.body)).map(safeLinks),
-    gallery: list(p.gallery).map((g) => toPicture(g, client)).filter((g) => g !== null),
+    gallery: toPictures(p.gallery, client),
+    phones: p.phones ? toPictures(p.phones, client) : undefined,
     colour: /^#[0-9a-f]{6}$/i.test(text(p.colour) ?? '') ? text(p.colour) : undefined,
   };
 }

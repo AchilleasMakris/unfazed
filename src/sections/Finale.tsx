@@ -11,6 +11,7 @@ import { usePage } from '@/engine/next';
 import { between, insideCorner, symbolSheet, viewOf, type View } from './camera';
 
 const ease = gsap.parseEase('power1.inOut');
+const STILL = 0.28; // the first part of the way, in which the invitation stands still
 
 export function Finale({ first = 'Let’s work', second = 'together' }: { first?: string; second?: string }) {
   const root = useRef<HTMLElement>(null);
@@ -23,13 +24,15 @@ export function Finale({ first = 'Let’s work', second = 'together' }: { first?
     const footer = document.querySelector<HTMLElement>('.footer')!, mark = footer.querySelector<SVGSVGElement>('.footer__mark')!;
     const sheet = symbolSheet(find<HTMLCanvasElement>('canvas'), '#1e222b');
     page.classList.add('has-finale'); // puts the footer behind this panel
-    let near: View, far: View, tiny = false;
+    let near: View | undefined, far: View, tiny = false;
 
-    const place = (progress: number) => {
+    const place = (scrolled: number) => {
+      if (!near) return; // not measured yet: the page can open at its end
+      const progress = Math.max(0, (scrolled - STILL) / (1 - STILL));
       const view = between(near, far, ease(progress)), size = view.scale / near.scale;
       el.classList.toggle('is-moving', progress > 0);
       el.classList.toggle('is-over', progress > 0.2);
-      sheet.paint(view, progress > 0 ? 1 : 0);
+      sheet.paint(view, progress > 0);
       // The words are printed on the blue.
       title.style.transform = progress > 0 ? `matrix(${size.toFixed(5)}, 0, 0, ${size.toFixed(5)}, ${(view.x - near.x * size).toFixed(2)}, ${(view.y - near.y * size).toFixed(2)})` : '';
       title.style.opacity = tiny && progress > 0 ? Math.min(1, Math.max(0, (0.75 - progress) / 0.25)).toFixed(3) : '';

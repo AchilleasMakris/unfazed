@@ -38,7 +38,11 @@ export function resetScroll() {
 }
 
 /** Glides to a place on the page that is open. `now` jumps, so a glide never fights the keyboard. */
-export const scrollToY = (y: number, now = false) => (lenis ? lenis.scrollTo(y, { immediate: now }) : scrollTo(0, y));
+export function scrollToY(y: number, now = false) {
+  if (!lenis) { scrollTo(0, y); return; }
+  if (now) lenis.resize(); // the page may just have changed its height
+  lenis.scrollTo(y, { immediate: now });
+}
 
 /** After a page change, an address like /services#motion lands on its section. */
 export function jumpToHash() {

@@ -29,6 +29,8 @@ export type Project = {
   duration?: string;
   body: PortableTextBlock[];
   gallery: readonly Picture[];
+  /** More pictures, taken on a phone. Visitors on a phone see these in place of the gallery. */
+  phones?: readonly Picture[];
   /** The colour that leads the page transition into this project. */
   colour?: string;
 };

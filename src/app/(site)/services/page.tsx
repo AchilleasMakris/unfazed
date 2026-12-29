@@ -4,11 +4,13 @@ import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import { services, ways } from '@/content/services';
 import { Faq } from '@/sections/Faq';
-import { Method } from '@/sections/Method';
 import { ServiceArt } from '@/sections/ServiceArt';
+import { Sheets } from '@/sections/Sheets';
 import { pageMetadata } from '../../RootShell';
 
 export const metadata = pageMetadata('/services', { title: 'Services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
+
+const GROUNDS = ['on-blue', 'on-light', 'service--surface', 'service--night'];
 
 export default function Services() {
   return (
@@ -19,9 +21,9 @@ export default function Services() {
         <ul>{services.map(({ id, name }) => <li key={id}><a className="t-h5" href={`#${id}`}>{name}<span aria-hidden="true">↓</span></a></li>)}</ul>
       </nav>
 
-      {services.map(({ id, name, lead, text, included, timeline, idealFor, button }) => (
-        <section key={id} id={id} className="service" aria-labelledby={`${id}-title`}>
-          <div className="service__picture" data-open><ServiceArt id={id} className="is-on" /></div>
+      <Sheets>{services.map(({ id, name, lead, text, included, timeline, idealFor, button }, i) => (
+        <section key={id} id={id} className={`service ${GROUNDS[i % GROUNDS.length]}`} data-bend aria-labelledby={`${id}-title`}>
+          <ServiceArt id={id} />
           <div className="service__text">
             <Title id={`${id}-title`} className="t-h2">{name}</Title>
             <p className="t-h5">{lead}</p>
@@ -31,10 +33,10 @@ export default function Services() {
               <div><dt className="t-label c-muted">Timeline</dt><dd className="t-body-l">{timeline}</dd></div>
               <div><dt className="t-label c-muted">Ideal for</dt><dd className="t-body-l">{idealFor}</dd></div>
             </dl>
-            <Button href="/contact" tone="light">{button}</Button>
+            <Button href="/contact" tone={i < 2 ? 'dark' : 'light'}>{button}</Button>
           </div>
         </section>
-      ))}
+      ))}</Sheets>
 
       <section className="ways" aria-labelledby="ways-title">
         <div className="ways__head">
@@ -51,8 +53,7 @@ export default function Services() {
         </ul>
       </section>
 
-      <Method />
-      <Faq />
+      <Faq arrives />
       <Finale />
     </>
   );

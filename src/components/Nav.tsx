@@ -85,6 +85,7 @@ export function Nav() {
         <div id="menu" className="nav__panel">
           <ul className="nav__list t-h3">
             {links.map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)} onClick={() => { if (path === href) setOpenOn(''); }}>{name}</Link></li>)}
+            <li><Button href="/contact">Start a project</Button></li>
           </ul>
         </div>
       </nav>

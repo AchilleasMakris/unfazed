@@ -154,7 +154,7 @@ test('a colour that is not a colour code is ignored', () => {
 
 test('the corners of a laptop screen are read from eight numbers, and anything else is ignored', () => {
   assert.deepEqual(toGlass('28.3, 27.4 71;27.4,71, 63.5, 28.6, 63.3'), [28.3, 27.4, 71, 27.4, 71, 63.5, 28.6, 63.3]);
-  for (const bad of [null, undefined, '', '1, 2, 3', '1,2,3,4,5,6,7,x', '1,2,3,4,5,6,7,101', '1,2,3,4,5,6,7,8,9']) assert.equal(toGlass(bad), undefined);
+  for (const bad of [null, undefined, '', '1, 2, 3', '0,0,0,0,0,0,0,0', '28.3,27.4,28.6,63.3,71,63.5,71,27.4', '1,2,3,4,5,6,7,x', '1,2,3,4,5,6,7,101', '1,2,3,4,5,6,7,8,9']) assert.equal(toGlass(bad), undefined);
 });
 
 test('a card takes between 1 and 12 whole columns', () => {

@@ -12,7 +12,8 @@ function bendPath(x: number, y: number, radius: number) {
   return `M0 0H${x}V${y - r}A${r} ${r} 0 0 1 ${x - r} ${y}H0Z`;
 }
 
-type Sources = { image: Record<string, string | undefined>; tall?: Record<string, string | undefined> };
+type Attributes = Record<string, string | undefined>;
+type Sources = { image: Attributes; tall?: Attributes; className: string; style: Record<string, number> };
 const ready = new WeakMap<HTMLElement, HTMLPictureElement>();
 
 /** The website behind a link to a project: a copy of the picture inside the link, or one made from `data-site`. */
@@ -21,15 +22,18 @@ function siteOf(link: HTMLElement) {
   if (known) return known;
   let picture = link.querySelector('picture')?.cloneNode(true) as HTMLPictureElement | undefined;
   if (!picture && link.dataset.site) {
-    const { image, tall } = JSON.parse(link.dataset.site) as Sources;
+    const { image, tall, className, style } = JSON.parse(link.dataset.site) as Sources;
     picture = document.createElement('picture');
-    const fill = (el: HTMLElement, { srcSet, sizes, media, src }: Sources['image']) => Object.entries({ sizes, media, srcset: srcSet, src }).forEach(([k, v]) => v && el.setAttribute(k, v));
+    const fill = (el: HTMLElement, { srcSet, sizes, media, src }: Attributes) => Object.entries({ sizes, media, srcset: srcSet, src }).forEach(([k, v]) => v && el.setAttribute(k, v));
     if (tall) fill(picture.appendChild(document.createElement('source')), tall);
-    fill(picture.appendChild(document.createElement('img')), image);
+    const img = picture.appendChild(document.createElement('img'));
+    img.className = className;
+    Object.entries(style).forEach(([k, v]) => img.style.setProperty(k, String(v)));
+    fill(img, image);
   }
   const image = picture?.querySelector('img');
   if (!picture || !image || image.classList.contains('is-cover')) return;
-  image.removeAttribute('style');
+  image.style.transform = '';
   image.loading = 'eager';
   image.alt = '';
   ready.set(link, picture);

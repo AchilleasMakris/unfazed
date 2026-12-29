@@ -5,7 +5,7 @@
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Screen } from '@/components/Screen';
+import { Screen, screenSources } from '@/components/Screen';
 import type { Project } from '@/content';
 import { prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
@@ -29,21 +29,23 @@ function onto([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Four, w: number, h: numb
 export function Arrival({ project, children }: { project: Project; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
   const { cover, screen, phone, glass, colour } = project;
+  const view = screenSources(project);
 
   usePage(() => {
     const el = root.current;
     if (!el || !screen || prefersReducedMotion()) return;
     const stage = el.querySelector<HTMLElement>('.arrive__stage')!, site = el.querySelector<HTMLElement>('.arrive__site')!, photo = el.querySelector<HTMLElement>('.arrive__photo');
     const upright = matchMedia('(max-aspect-ratio: 4/5)');
-    let W = 0, H = 0, bw = 0, bh = 0, landing: Four | undefined, room: { zoom: number; x: number; y: number } | null;
+    let W = 0, H = 0, bw = 0, bh = 0, bx = 0, by = 0, landing: Four | undefined, room: { zoom: number; x: number; y: number } | null;
 
     const measure = () => {
       W = stage.clientWidth;
       H = stage.clientHeight;
-      const tall = upright.matches && !!phone, picture = tall ? phone : screen, ratio = picture.width / picture.height;
-      bw = Math.max(W, H * ratio);
-      bh = bw / ratio;
-      Object.assign(site.style, { width: `${bw}px`, height: `${bh}px` });
+      // At the start the website fills the window. Its size and place come from the styles.
+      site.style.transform = '';
+      const box = site.getBoundingClientRect(), edge = stage.getBoundingClientRect();
+      [bw, bh, bx, by] = [box.width, box.height, box.left - edge.left, box.top - edge.top];
+      const tall = upright.matches && !!phone, ratio = bw / bh;
       room = null;
       if (glass && photo && !upright.matches) {
         // The photo covers the window, moved up or down so the laptop stands in the middle.
@@ -74,8 +76,8 @@ export function Arrival({ project, children }: { project: Project; children: Rea
         photo.style.transform = `matrix(${scale.toFixed(5)}, 0, 0, ${scale.toFixed(5)}, ${x.toFixed(2)}, ${y.toFixed(2)})`;
       }
       const lean = smooth(clamp(room ? e / 0.6 : e));
-      const start: Four = [[0, 0], [bw, 0], [bw, bh], [0, bh]];
-      const to = landing.map(([px, py], i) => [start[i][0] + (px * scale + x - start[i][0]) * lean, start[i][1] + (py * scale + y - start[i][1]) * lean] as const) as unknown as Four;
+      const start: Four = [[0, 0], [bw, 0], [bw, bh], [0, bh]]; // counted from where the website stands
+      const to = landing.map(([px, py], i) => [start[i][0] + (px * scale + x - bx - start[i][0]) * lean, start[i][1] + (py * scale + y - by - start[i][1]) * lean] as const) as unknown as Four;
       site.style.transform = progress > 0 ? onto(to, bw, bh) : '';
       site.style.setProperty('--off', lean.toFixed(3)); // how far it has come off the window
     };
@@ -89,7 +91,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       <div className="arrive__stage">
         {(glass || !screen) && <div className="arrive__photo"><Image src={cover.src} alt={screen ? '' : cover.alt} width={cover.width} height={cover.height} quality={85} sizes="max(130vw, 170vh)" /></div>}
         <div className="arrive__front">
-          {screen && <div className="arrive__site"><Screen project={project} first /></div>}
+          {screen && <div className={`arrive__site ${view.className}`} style={view.style}><Screen project={project} first /></div>}
           <div className="arrive__plate window__plate">{children}</div>
         </div>
       </div>

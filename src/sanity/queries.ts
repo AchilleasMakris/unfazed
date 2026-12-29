@@ -8,7 +8,7 @@ export const projectsQuery = defineQuery(`[
   ...coalesce(*[_id == "settings"][0].projects[]->, [])
 ]{
   "slug": slug.current, title, client, url, tags, year, "cover": cover{ ${picture} }, "screen": screen{ ${picture} }, "phone": phone{ ${picture} }, glass, "film": film.asset->url, span, summary, services, duration, body,
-  "gallery": gallery[]{ ${picture} }, colour
+  "gallery": gallery[]{ ${picture} }, "phones": phones[]{ ${picture} }, colour
 }`);
 
 export const settingsQuery = defineQuery(`*[_id == "settings"][0]{ availability, slots, launched, questions[]{ question, answer } }`);

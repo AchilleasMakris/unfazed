@@ -40,7 +40,7 @@ Run these in the project folder.
 5. Press **Publish**.
 
 About a minute later the website has it everywhere: first on the homepage and the Work page, on a page
-of its own, in the row of client names, and in the list that Google reads.
+of its own, and in the list that Google reads.
 
 | Picture | What it does | How to make it |
 |---|---|---|
@@ -50,6 +50,7 @@ of its own, in the row of client names, and in the list that Google reads.
 | The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
 | A film of the website | Plays on the project page and when someone points at the card | 6 to 10 seconds, mp4, under 3 MB |
 | More pictures | Parts of the website, on the project page | 2400 by 1550, three look best |
+| More pictures, on a phone | The same parts for visitors on a phone, in a row they can swipe | Screenshots at 390 by 844, triple size |
 
 The **colour** of the project leads the way into it and is the ground behind its screens, so pick the
 main colour of the client.

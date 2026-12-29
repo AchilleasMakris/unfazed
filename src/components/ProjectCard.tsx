@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Project } from '@/content';
+import type { Glass } from '@/content/types';
 import { fillRows } from '@/content/rows';
 import { CardFilm } from './CardFilm';
 import { screenSources } from './Screen';
@@ -9,12 +10,15 @@ import { coverSizes } from './sizes';
 
 type Options = { eager?: boolean; heading?: 'h2' | 'h3' };
 
+/** On a phone the card is narrower than the photo. The laptop in the photo stays in the middle: a card shows about 54% of the width. */
+const middleOf = (glass?: Glass) => glass && ({ '--middle': `${Math.round(Math.max(0, Math.min(1, ((glass[0] + glass[2] + glass[4] + glass[6]) / 400 - 0.27) / 0.46)) * 100)}%` }) as CSSProperties;
+
 export function ProjectCard({ project, eager, heading: Heading = 'h3' }: { project: Project } & Options) {
-  const { slug, client, title, tags, year, cover, screen, film, span, colour } = project;
+  const { slug, client, title, tags, year, cover, screen, film, glass, span, colour } = project;
   return (
     <li className="card" style={{ '--span': span } as CSSProperties} data-open={eager ? undefined : ''}>
       <Link className="card__link" href={`/work/${slug}`} data-corner={colour} data-site={screen && JSON.stringify(screenSources(project))}>
-        <Image className="card__cover" data-drift src={cover.src} alt={cover.alt} fill quality={85} loading={eager ? 'eager' : 'lazy'} sizes={coverSizes(cover, [620, 480, 440])} />
+        <Image className="card__cover" style={middleOf(glass)} data-drift src={cover.src} alt={cover.alt} fill quality={85} loading={eager ? 'eager' : 'lazy'} sizes={coverSizes(cover, [620, 480, 440])} />
         {film && <CardFilm src={film} />}
         <span className="card__chips t-label"><span className="card__tags">{tags}</span>{year && <span className="card__year">{year}</span>}</span>
         <div className="card__text">

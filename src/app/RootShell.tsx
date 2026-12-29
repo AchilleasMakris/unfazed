@@ -9,7 +9,7 @@ import '@/styles/index.css';
 
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
 // Old browsers and pages whose script does not arrive get the plain version, which is complete.
-const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT')h.classList.remove('motion')},true)})(document.documentElement)`;
+const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!('ready' in h.dataset))h.classList.remove('motion')},true)})(document.documentElement)`;
 
 export const viewport: Viewport = { themeColor: '#111318' };
 

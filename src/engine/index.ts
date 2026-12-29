@@ -33,8 +33,10 @@ export function onPage(fn: PageFn) {
 
 function runPageFn(fn: PageFn) {
   ctx?.add(() => {
-    const c = fn();
-    if (typeof c === 'function') cleanups.push(c);
+    try {
+      const c = fn();
+      if (typeof c === 'function') cleanups.push(c);
+    } catch (error) { console.error(error); } // one section that fails never stops the others
   });
 }
 
@@ -45,6 +47,7 @@ function initPage(arrived = false) {
   ctx = gsap.context(() => { initReveals(arrived); });
   ready = true;
   pageFns.forEach(runPageFn);
+  document.documentElement.dataset.ready = ''; // from here on a script that fails is no reason for the plain page
   requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 

@@ -23,6 +23,7 @@ import { Lanes } from './Lanes';
 
 const LEAD = 0.14; // how far the colour runs ahead of the website
 const HOLD = 0.5; // the part of each turn in which nothing moves
+const GLIDE = 40; // pixels the page may still glide while a change finishes by itself
 
 const clamp = (v: number, most = 1) => Math.max(0, Math.min(most, v));
 const both = gsap.parseEase('power1.inOut'), out = gsap.parseEase('power1.out');
@@ -42,7 +43,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const windows = all('.window').map((item) => ({ colour: item.children[0] as HTMLElement, view: item.children[1] as HTMLElement, image: item.querySelector('img')! }));
     const links = all('.window__link');
     const sheet = symbolSheet(canvas, '#f1f2f5');
-    let w = 0, h = 0, r = 0, dive = 80, step = 66, total = 0;
+    let w = 0, h = 0, r = 0, dive = 80, step = 66, total = 0, kept = -1;
     let from: View | undefined, to: View;
 
     // Only the pictures next to the one on show are fetched, so the page itself is not slowed down by them.
@@ -66,33 +67,46 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     };
     const show = (part: HTMLElement | SVGElement, on: boolean) => { part.style.visibility = on ? 'visible' : 'hidden'; };
 
-    // A change always finishes. It follows the scroll, and when the page comes to rest halfway, it plays
-    // the rest by itself. From then on the scroll carries on from there: `scrolled` is the place at
-    // which the page rested, `shown` how far the change is there.
+    // A change always finishes. It follows the scroll, and when the page slows down to a stop halfway,
+    // it plays the rest by itself. From then on the scroll carries on from there: `scrolled` is the
+    // place at which the page rested, `shown` how far the change is there.
     const rest = { scrolled: 0.5, shown: 0.5 };
-    let p = 0, raw = 0, before = 0, down = true, front = -1, finishing: gsap.core.Tween | undefined;
+    let progress = 0, p = 0, raw = 0, before = 0, down = true, front = -1, finishing: gsap.core.Tween | undefined;
+    let speed = 0, touched = 0, rested = 0;
     const part = (x: number) => (x <= rest.scrolled ? (x / rest.scrolled) * rest.shown : rest.shown + ((x - rest.scrolled) / (1 - rest.scrolled)) * (1 - rest.shown));
     const within = (x: number) => clamp((x - HOLD / 2) / (1 - HOLD));
-    const read = (progress: number) => {
+    const read = (now: number) => {
+      progress = now;
       p = clamp((progress * total) / dive);
       raw = clamp((progress * total - dive) / step, count);
     };
-    const follow = (progress: number) => {
-      finishing?.kill();
-      read(progress);
-      down = raw >= before;
-      if (Math.floor(raw) !== Math.floor(before) || !(within(raw % 1) % 1)) rest.scrolled = rest.shown = 0.5;
+    const follow = (self: ScrollTrigger) => {
+      const faster = speed, y = self.scroll();
+      speed = Math.abs(self.getVelocity());
+      read(self.progress);
+      const turn = within(raw % 1), halfway = turn > 0 && turn < 1 && Math.floor(raw) === Math.floor(before), onwards = raw >= before;
       before = raw;
+      if (finishing?.isActive() && halfway && onwards === down && Math.abs(y - rested) < GLIDE) {
+        rest.scrolled = turn;
+        place();
+        return;
+      }
+      finishing?.kill();
+      down = onwards;
+      if (!halfway) rest.scrolled = rest.shown = 0.5;
       place();
+      if (halfway && speed < 250 && speed < faster && performance.now() - touched > 110) finish(); // no need to wait for the full stop
     };
     const finish = () => {
       const turn = within(raw % 1);
-      if (turn < 0.01 || turn > 0.99) return;
+      if (turn < 0.01 || turn > 0.99 || finishing?.isActive()) return;
       const shown = part(turn);
       Object.assign(rest, { scrolled: turn, shown });
-      const goal = down ? (shown > 0.12 ? 1 : 0) : (shown < 0.88 ? 0 : 1);
-      finishing = gsap.to(rest, { shown: goal, duration: 0.35 + 0.5 * Math.abs(goal - shown), ease: 'soft', onUpdate: place });
+      rested = scroll.scroll();
+      const goal = down ? (shown > 0.25 ? 1 : 0) : (shown < 0.75 ? 0 : 1);
+      if (goal !== shown) finishing = gsap.to(rest, { shown: goal, duration: 0.35 + 0.5 * Math.abs(goal - shown), ease: 'power2.inOut', onUpdate: place });
     };
+    const touch = () => { touched = performance.now(); };
 
     const place = () => {
       if (!from) return;
@@ -100,12 +114,13 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       const at = Math.floor(raw) + part(within(raw % 1));
 
       // 1. Into the corner.
-      const covered = p > 0 && (p < 0.93 || (count > 0 && first.open < 1));
+      const covered = p > 0 && (p < 0.93 || (count > 0 && at < 1 && first.open < 1));
       const cover = clamp(p / 0.03); // the living symbol gives way to a flat one in the same place
       show(canvas, covered);
+      canvas.style.opacity = cover < 1 ? cover.toFixed(3) : '';
       show(lanes, cover < 1);
       show(showcase, cover === 1 && count > 0 && at < count);
-      if (covered) sheet.paintWindow(between(from, to, way), count ? CLOSED - (CLOSED - EDGE) * both(clamp((p - 0.04) / 0.48)) * first.open : CLOSED, cover);
+      if (covered) sheet.paintWindow(between(from, to, way), count ? CLOSED - (CLOSED - EDGE) * both(clamp((p - 0.04) / 0.48)) * first.open : CLOSED);
       const a = clamp(p / 0.3) ** 2, b = clamp(p / 0.2) ** 2;
       title.style.transform = a ? `translate3d(0, ${(-16 * a).toFixed(2)}vh, 0)` : '';
       sign.style.transform = b ? `translate3d(0, ${(-9 * b).toFixed(2)}vh, 0)` : '';
@@ -143,15 +158,21 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       showcase.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
       const now = p < 0.8 || !count ? -1 : Math.min(count - 1, Math.round(at));
       if (now === front) return;
+      links.forEach((link, i) => {
+        link.classList.toggle('is-off', i === front && now >= 0); // its words leave on top of the new ones
+        link.classList.toggle('is-on', i === now);
+      });
       front = now;
-      links.forEach((link, i) => link.classList.toggle('is-on', i === now));
       [now, now + 1, now - 1].forEach(bring); // the page may also start or jump into the middle
     };
     const measure = () => {
-      const box = stage.getBoundingClientRect(), style = getComputedStyle(el);
+      const box = stage.getBoundingClientRect(), style = getComputedStyle(el), turned = w > 0 && Math.abs(box.width - w) > 1;
+      const past = (1 - progress) * total;
       w = box.width; h = box.height; r = Math.round(Math.min(w, h) * 0.62);
       [dive, step, total] = ['--dive', '--step', '--end'].map((name) => parseFloat(style.getPropertyValue(name)));
       total += dive + step * count;
+      // Someone who turns the phone stays with the same website.
+      if (turned && progress > 0 && progress < 1) kept = clamp((p < 1 ? p * dive : raw < count ? dive + raw * step : total - past) / total);
       from = viewOf(svg, box);
       to = insideCorner(w, h);
       sheet.size(w, h);
@@ -159,10 +180,18 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
 
     const scroll = ScrollTrigger.create({
       trigger: el, start: 'top top', end: 'bottom bottom',
-      onUpdate: (self) => follow(self.progress),
+      onUpdate: follow,
       onRefresh: (self) => { measure(); read(self.progress); before = raw; place(); },
     });
+    const stay = () => {
+      if (kept < 0) return;
+      scrollToY(scroll.start + (scroll.end - scroll.start) * kept, true);
+      kept = -1;
+    };
     ScrollTrigger.addEventListener('scrollEnd', finish);
+    ScrollTrigger.addEventListener('refresh', stay);
+    addEventListener('wheel', touch, { passive: true });
+    addEventListener('touchmove', touch, { passive: true });
     curlAway(stage, el);
 
     // With the keyboard, the part that has the focus comes to the front.
@@ -176,6 +205,9 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     return () => {
       finishing?.kill();
       ScrollTrigger.removeEventListener('scrollEnd', finish);
+      ScrollTrigger.removeEventListener('refresh', stay);
+      removeEventListener('wheel', touch);
+      removeEventListener('touchmove', touch);
       el.removeEventListener('focusin', focus);
       [stage, canvas, lanes, title, sign, showcase, ours, ...bands, ...windows.flatMap((x) => Object.values(x))].forEach((x) => x.removeAttribute('style'));
     };

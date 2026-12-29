@@ -70,9 +70,9 @@ export const ways = [
 ] as const;
 
 export const steps = [
-  { name: 'Discover', text: 'Workshops, interviews and an honest audit. We map the market and find the tension your brand can own.', time: '1–2 weeks' },
-  { name: 'Research & Strategy', text: 'Positioning, naming direction and a brand platform distilled into one idea the team can repeat.', time: '2–3 weeks' },
-  { name: 'Design', text: 'Two bold routes, one chosen and pushed hard: logo, type, colour, motion and the system that binds them.', time: '3–6 weeks' },
-  { name: 'Build & Test', text: 'We craft the site and assets, then test everything on real screens, real shelves and real people.', time: '6–7 weeks' },
-  { name: 'Launch & Support', text: 'Guidelines, toolkit and launch assets, plus support so the brand keeps growing after day one.', time: '8+ weeks' },
+  { name: 'Discover', text: 'Workshops, interviews and an honest audit. We map the market and find the tension your brand can own.', time: 'Weeks 1 to 2' },
+  { name: 'Research & Strategy', text: 'Positioning, naming direction and a brand platform distilled into one idea the team can repeat.', time: 'Weeks 2 to 3' },
+  { name: 'Design', text: 'Two bold routes, one chosen and pushed hard: logo, type, colour, motion and the system that binds them.', time: 'Weeks 3 to 6' },
+  { name: 'Build & Test', text: 'We craft the site and assets, then test everything on real screens, real shelves and real people.', time: 'Weeks 6 to 7' },
+  { name: 'Launch & Support', text: 'Guidelines, toolkit and launch assets, plus support so the brand keeps growing after day one.', time: 'From week 8' },
 ] as const;
