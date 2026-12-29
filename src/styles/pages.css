@@ -60,6 +60,7 @@ g:last-child > .rules__part { fill: var(--blue); }
 .rule { display: grid; align-content: center; gap: 1.25rem; min-height: 62vh; }
 .rule:last-child { min-height: 88vh; }
 .rule p { max-width: 30rem; }
+html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
 .motion .rule > * { opacity: calc(0.22 + 0.78 * var(--lit, 1)); }
 
 @media (max-width: 1199.98px) and (max-aspect-ratio: 1/1) {
