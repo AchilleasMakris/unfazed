@@ -1,32 +1,19 @@
 import Link from 'next/link';
 
-/** The arrow takes the bend: in from the left, out of the top. */
-export function BendArrow({ className = '' }: { className?: string }) {
+export type Tone = 'dark' | 'cream' | 'blue';
+
+/** What is inside every button: the label and a tile with an arrow that turns on hover. */
+export function ButtonFace({ children }: { children: React.ReactNode }) {
   return (
-    <svg className={`arrow ${className}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path className="arrow__path" pathLength={1} d="M2 18H9.5A7.5 7.5 0 0 0 17 10.5V3.5" />
-      <path className="arrow__head" d="M11.6 8.4 17 3l5.4 5.4" />
-    </svg>
+    <>
+      <span className="btn__label t-label">{children}</span>
+      <span className="btn__tile" aria-hidden="true">
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 2l8 8M10 3v7H3" /></svg>
+      </span>
+    </>
   );
 }
 
-type Props = { href: string; children: React.ReactNode; tone?: 'corner' | 'solid' | 'line'; className?: string; corner?: string };
-
-export function ButtonLink({ href, children, tone = 'corner', className = '' }: Props) {
-  return (
-    <Link href={href} className={`btn btn--${tone} ${className}`}>
-      <span>{children}</span>
-      <BendArrow />
-    </Link>
-  );
-}
-
-/** `corner` is the colour the page transition wears on the way there. */
-export function TextLink({ href, children, className = '', corner }: Omit<Props, 'tone'>) {
-  return (
-    <Link href={href} className={`textlink ${className}`} data-corner={corner}>
-      <span>{children}</span>
-      <BendArrow />
-    </Link>
-  );
+export function Button({ href, tone = 'blue', children }: { href: string; tone?: Tone; children: React.ReactNode }) {
+  return <Link className={`btn btn--${tone}`} href={href}><ButtonFace>{children}</ButtonFace></Link>;
 }

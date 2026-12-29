@@ -1,67 +1,57 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
-import { inkContrast } from '@/content/ink';
 
-const both = (type: 'string' | 'text', name: string, title: string) => defineType({
-  name, title, type: 'object',
-  options: { columns: type === 'string' ? 2 : 1 },
-  fields: [
-    defineField({ name: 'en', title: 'English', type, ...(type === 'text' ? { rows: 3 } : {}), validation: (r) => r.required() }),
-    defineField({ name: 'el', title: 'Ελληνικά', type, ...(type === 'text' ? { rows: 3 } : {}), description: 'If you leave this empty, the Greek site shows the English text.', validation: (r) => r.required().warning('Greek is missing') }),
-  ],
-});
+const alt = defineField({ name: 'alt', title: 'What the picture shows', type: 'string', validation: (r) => r.required() });
 
+// The same fields as the Projects collection in Framer.
 const project = defineType({
   name: 'project', title: 'Project', type: 'document',
-  groups: [{ name: 'basics', title: 'Basics', default: true }, { name: 'media', title: 'Pictures' }, { name: 'text', title: 'Text' }],
+  groups: [{ name: 'basics', title: 'Basics', default: true }, { name: 'text', title: 'Text' }, { name: 'media', title: 'Pictures' }],
   fields: [
+    defineField({ name: 'title', title: 'Title', type: 'string', group: 'basics', validation: (r) => r.required() }),
     defineField({ name: 'client', title: 'Client', type: 'string', group: 'basics', validation: (r) => r.required() }),
-    defineField({ name: 'slug', title: 'Page address', type: 'slug', group: 'basics', options: { source: 'client' }, validation: (r) => r.required() }),
-    defineField({ name: 'url', title: 'Live site', type: 'url', group: 'basics', validation: (r) => r.required().uri({ scheme: ['https'] }) }),
+    defineField({ name: 'slug', title: 'Slug', type: 'slug', group: 'basics', description: 'The end of the page address.', options: { source: 'client' }, validation: (r) => r.required() }),
+    defineField({ name: 'tags', title: 'Tags', type: 'string', group: 'basics', description: 'Like “Website, Car wash”.', validation: (r) => r.required() }),
+    defineField({ name: 'span', title: 'Column span', type: 'number', group: 'basics', description: 'How wide the card is, out of 12. Cards in one row should add up to 12, like 7 and 5.', options: { list: [4, 5, 6, 7, 8, 12] }, initialValue: 6, validation: (r) => r.required().integer().min(4).max(12) }),
+    defineField({ name: 'services', title: 'Services', type: 'string', group: 'basics' }),
+    defineField({ name: 'year', title: 'Year', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
+    defineField({ name: 'duration', title: 'Duration', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
+    defineField({ name: 'colour', title: 'Transition colour', type: 'string', group: 'basics', description: 'Optional. The colour that sweeps in when someone opens the project, like #23D5E8.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, { name: 'colour code' }) }),
+    defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 3, group: 'text', validation: (r) => r.required() }),
     defineField({
-      name: 'corner', title: 'Corner colour', type: 'string', group: 'basics',
-      description: 'The client’s main colour as a code, like #23D5E8. Text on it turns dark or light by itself.',
-      validation: (r) => r.required().custom((v?: string) => {
-        if (!v || !/^#[0-9a-f]{6}$/i.test(v)) return 'Use a # and six characters, like #23D5E8.';
-        return inkContrast(v) >= 4.5 || 'Text would be hard to read on this colour. Try a little lighter or darker.';
-      }),
+      name: 'body', title: 'Body', type: 'array', group: 'text',
+      of: [defineArrayMember({
+        type: 'block',
+        styles: [{ title: 'Text', value: 'normal' }, { title: 'Heading', value: 'h2' }, { title: 'Small heading', value: 'h3' }],
+        lists: [{ title: 'Bullets', value: 'bullet' }],
+        marks: { decorators: [{ title: 'Bold', value: 'strong' }], annotations: [{ name: 'link', title: 'Link', type: 'object', fields: [defineField({ name: 'href', title: 'Address', type: 'url', validation: (r) => r.required() })] }] },
+      })],
+      validation: (r) => r.required(),
     }),
-    defineField({ name: 'cover', title: 'First screen of the site', type: 'image', group: 'media', description: 'A desktop screenshot, 16 by 10, at least 2400 pixels wide.', validation: (r) => r.required() }),
-    defineField({ name: 'focus', title: 'Part that must stay visible', type: 'string', group: 'media', description: 'Optional. Left to right, then top to bottom, like 30% 50%.', validation: (r) => r.regex(/^\d{1,3}% \d{1,3}%$/, { name: 'position' }) }),
-    defineField({ name: 'video', title: 'Recording', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent MP4 of someone scrolling the site, 8 to 12 seconds, under 3 MB.' }),
-    defineField({
-      name: 'gallery', title: 'More screens', type: 'array', group: 'media',
-      of: [defineArrayMember({ type: 'image', fields: [defineField({ name: 'alt', title: 'What the picture shows', type: 'bothString', validation: (r) => r.required() })] })],
-      validation: (r) => r.min(3).warning('The page is designed for three pictures or more.'),
-    }),
-    defineField({ name: 'sector', title: 'Kind of business', type: 'bothString', group: 'text', validation: (r) => r.required() }),
-    defineField({ name: 'title', title: 'Headline', type: 'bothString', group: 'text', validation: (r) => r.required() }),
-    defineField({ name: 'summary', title: 'Summary', type: 'bothText', group: 'text', validation: (r) => r.required() }),
-    defineField({ name: 'scope', title: 'What we made', type: 'bothString', group: 'text', validation: (r) => r.required() }),
-    defineField({ name: 'business', title: 'The business', type: 'bothText', group: 'text', validation: (r) => r.required() }),
-    defineField({ name: 'does', title: 'What the site does', type: 'array', group: 'text', of: [defineArrayMember({ type: 'bothText' })], validation: (r) => r.min(3) }),
+    defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: { hotspot: true }, fields: [alt], description: 'At least 2400 pixels wide.', validation: (r) => r.required() }),
+    defineField({ name: 'gallery', title: 'Gallery', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', fields: [alt] })], description: 'Three pictures: one large, then two side by side.', validation: (r) => r.max(3) }),
   ],
-  preview: { select: { title: 'client', subtitle: 'sector.en', media: 'cover' } },
+  preview: { select: { title: 'client', subtitle: 'title', media: 'cover' } },
 });
 
 const settings = defineType({
   name: 'settings', title: 'Site settings', type: 'document',
   fields: [
-    defineField({ name: 'projects', title: 'Projects on the site', type: 'array', description: 'Drag to change the order. A project that is not in this list is not on the site.', of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }] })], validation: (r) => r.min(1).unique() }),
-    defineField({ name: 'availability', title: 'Availability, long', type: 'bothString', description: 'Under the founder’s name.' }),
-    defineField({ name: 'slots', title: 'Availability, short', type: 'bothString', description: 'In the last corner and on the contact page.' }),
+    defineField({ name: 'projects', title: 'Projects on the site', type: 'array', description: 'Drag to change the order. A project that is not in this list is not on the site.', of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }] })], validation: (r) => r.required().min(1).unique() }),
+    defineField({ name: 'availability', title: 'Availability on the about card', type: 'string' }),
+    defineField({ name: 'slots', title: 'Availability on the contact page', type: 'string' }),
     defineField({
       name: 'questions', title: 'Questions and answers', type: 'array',
       of: [defineArrayMember({
         type: 'object', name: 'question',
         fields: [
-          defineField({ name: 'question', title: 'Question', type: 'bothString', validation: (r) => r.required() }),
-          defineField({ name: 'answer', title: 'Answer', type: 'bothText', validation: (r) => r.required() }),
+          defineField({ name: 'question', title: 'Question', type: 'string', validation: (r) => r.required() }),
+          defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 3, validation: (r) => r.required() }),
         ],
-        preview: { select: { title: 'question.en', subtitle: 'answer.en' } },
+        preview: { select: { title: 'question', subtitle: 'answer' } },
       })],
     }),
   ],
   preview: { prepare: () => ({ title: 'Site settings' }) },
 });
 
-export const schemaTypes = [both('string', 'bothString', 'Text'), both('text', 'bothText', 'Longer text'), project, settings];
+export const schemaTypes = [project, settings];

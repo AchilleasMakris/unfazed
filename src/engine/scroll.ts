@@ -8,6 +8,7 @@ import { prefersReducedMotion } from './env';
 gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
+const OFFSET = 100; // room for the menu above an anchor
 const listeners = new Set<(s: ScrollState) => void>();
 
 export type ScrollState = { y: number; velocity: number; progress: number };
@@ -19,7 +20,7 @@ export function initScroll() {
     if (!lenis) addEventListener('scroll', nativeTick, { passive: true });
     return;
   }
-  lenis = new Lenis({ lerp: 0.105, anchors: { offset: -88 } });
+  lenis = new Lenis({ duration: 2, anchors: { offset: -OFFSET } }); // the smoothing set in Framer
   lenis.on('scroll', (l: Lenis) => {
     state.y = l.scroll;
     state.velocity = l.velocity;
@@ -56,11 +57,6 @@ export function resetScroll() {
 export function jumpToHash() {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -88 });
+  if (lenis) lenis.scrollTo(el, { immediate: true, force: true, offset: -OFFSET });
   else el.scrollIntoView();
-}
-export function scrollToTarget(target: string | HTMLElement | number) {
-  if (lenis) lenis.scrollTo(target, { duration: 1.4, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else if (typeof target === 'number') scrollTo({ top: target });
-  else (typeof target === 'string' ? document.querySelector(target) : target)?.scrollIntoView();
 }

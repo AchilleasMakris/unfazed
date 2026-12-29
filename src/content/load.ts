@@ -1,16 +1,10 @@
 import 'server-only';
 import { cmsReady, fetchCms } from '@/sanity/fetch';
+import { toProject, toSettings, type CmsProject, type CmsSettings } from '@/sanity/map';
 import { projectsQuery, settingsQuery } from '@/sanity/queries';
-import { toFaq, toProject, type CmsProject, type CmsSettings } from '@/sanity/map';
-import { el } from './el';
-import { en } from './en';
 import { localProjects } from './projects';
-import type { Dict, Lang, Project } from './types';
-
-const dicts: Record<Lang, Dict> = { en, el };
-
-/** The words that never come from the CMS. Safe to use for page titles. */
-export const baseDict = (lang: Lang) => dicts[lang];
+import { localSettings } from './settings';
+import type { Project, Settings } from './types';
 
 /** Projects in the order set in the CMS, or the ones in the code when no CMS is connected. */
 export async function getProjects(): Promise<readonly Project[]> {
@@ -20,26 +14,15 @@ export async function getProjects(): Promise<readonly Project[]> {
   return list.length ? list : localProjects;
 }
 
+/** A project and the one that follows it. The last one has none. */
 export async function getProject(slug: string) {
   const all = await getProjects();
   const i = all.findIndex((p) => p.slug === slug);
-  return i < 0 ? null : { project: all[i], next: all[(i + 1) % all.length] };
+  return i < 0 ? null : { project: all[i], next: all[i + 1] ?? null };
 }
 
-/** All copy for a language, with the parts that can be edited in the CMS filled in. */
-export async function getDict(lang: Lang): Promise<Dict> {
-  const base = dicts[lang];
-  if (!cmsReady) return base;
-  const settings = await fetchCms<CmsSettings | null>(settingsQuery);
-  if (!settings) return base;
-  const say = (v?: Partial<Record<Lang, string>> | null) => v?.[lang]?.trim() || v?.en?.trim() || '';
-  const slots = say(settings.slots) || base.cta.availability;
-  const questions = toFaq(settings.questions, lang);
-  return {
-    ...base,
-    cta: { ...base.cta, availability: slots },
-    contactPage: { ...base.contactPage, details: { ...base.contactPage.details, slots } },
-    founder: { ...base.founder, availability: say(settings.availability) || base.founder.availability },
-    faq: { ...base.faq, items: questions.length ? questions : base.faq.items },
-  };
+/** Availability, questions and answers. */
+export async function getSettings(): Promise<Settings> {
+  if (!cmsReady) return localSettings;
+  return toSettings(await fetchCms<CmsSettings | null>(settingsQuery), localSettings);
 }

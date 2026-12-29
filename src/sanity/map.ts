@@ -1,49 +1,50 @@
-// Turns what the CMS returns into what the site uses. Greek falls back to English, field by field,
-// and a project that is missing something essential is left out instead of breaking the page.
-import type { Lang, Project, ProjectCopy } from '@/content/types';
+// Turns what the CMS returns into what the site uses. A project that is missing something essential
+// is left out instead of breaking the page.
+import type { PortableTextBlock } from 'next-sanity';
+import type { Picture, Project, Settings } from '@/content/types';
 
-type Both = Partial<Record<Lang, string | null>> | null | undefined;
+type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
 
 export type CmsProject = {
-  slug?: string | null; client?: string | null; url?: string | null; corner?: string | null; focus?: string | null;
-  cover?: string | null; video?: string | null;
-  gallery?: { src?: string | null; alt?: Both; width?: number | null; height?: number | null }[] | null;
-  sector?: Both; title?: Both; summary?: Both; scope?: Both; business?: Both;
-  does?: Both[] | null;
+  slug?: string | null; title?: string | null; client?: string | null; tags?: string | null; year?: string | null;
+  cover?: CmsPicture; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
+  body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; colour?: string | null;
 };
 
 export type CmsSettings = {
-  availability?: Partial<Record<Lang, string>> | null;
-  slots?: Partial<Record<Lang, string>> | null;
-  questions?: { question?: Both; answer?: Both }[] | null;
+  availability?: string | null;
+  slots?: string | null;
+  questions?: { question?: string | null; answer?: string | null }[] | null;
 };
 
-const pick = (v: Both, lang: Lang) => v?.[lang]?.trim() || v?.en?.trim() || v?.el?.trim() || '';
+const text = (v?: string | null) => v?.trim() || undefined;
 
-const copyFor = (p: CmsProject, lang: Lang): ProjectCopy => ({
-  sector: pick(p.sector, lang),
-  title: pick(p.title, lang),
-  summary: pick(p.summary, lang),
-  scope: pick(p.scope, lang),
-  business: pick(p.business, lang),
-  does: (p.does ?? []).map((d) => pick(d, lang)).filter(Boolean),
-});
+const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null =>
+  (p?.src ? { src: p.src, alt: text(p.alt) ?? alt, width: p.width ?? 2400, height: p.height ?? 1550 } : null);
 
 export function toProject(p: CmsProject | null): Project | null {
-  if (!p?.slug || !p.client || !p.url || !p.cover || !URL.canParse(p.url)) return null;
+  const slug = text(p?.slug), title = text(p?.title), client = text(p?.client);
+  const cover = toPicture(p?.cover, client ?? '');
+  if (!p || !slug || !title || !client || !cover) return null;
   return {
-    slug: p.slug,
-    client: p.client,
-    url: p.url,
-    domain: new URL(p.url).hostname.replace(/^www\./, ''),
-    corner: /^#[0-9a-f]{6}$/i.test(p.corner ?? '') ? p.corner! : '#8AA4FF',
-    focus: p.focus ?? undefined,
-    cover: p.cover,
-    video: p.video ?? undefined,
-    gallery: (p.gallery ?? []).flatMap((g) => (g.src ? [{ src: g.src, alt: { en: pick(g.alt, 'en'), el: pick(g.alt, 'el') }, width: g.width ?? 2400, height: g.height ?? 1550 }] : [])),
-    copy: { en: copyFor(p, 'en'), el: copyFor(p, 'el') },
+    slug, title, client, cover,
+    tags: text(p.tags) ?? '',
+    year: text(p.year),
+    span: Math.min(12, Math.max(1, Math.round(p.span ?? 6))),
+    summary: text(p.summary) ?? '',
+    services: text(p.services),
+    duration: text(p.duration),
+    body: p.body ?? [],
+    gallery: (p.gallery ?? []).map((g) => toPicture(g, client)).filter((g) => g !== null),
+    colour: /^#[0-9a-f]{6}$/i.test(p.colour ?? '') ? p.colour! : undefined,
   };
 }
 
-export const toFaq = (rows: CmsSettings['questions'], lang: Lang) =>
-  (rows ?? []).map((r) => ({ q: pick(r.question, lang), a: pick(r.answer, lang) })).filter((r) => r.q && r.a);
+export function toSettings(s: CmsSettings | null, fallback: Settings): Settings {
+  const questions = (s?.questions ?? []).flatMap((r) => (text(r.question) && text(r.answer) ? [{ q: text(r.question)!, a: text(r.answer)! }] : []));
+  return {
+    availability: text(s?.availability) ?? fallback.availability,
+    slots: text(s?.slots) ?? fallback.slots,
+    questions: questions.length ? questions : fallback.questions,
+  };
+}

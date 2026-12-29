@@ -11,9 +11,9 @@ import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
 import { playEnter, playLeave } from './transition';
 
-export { onScroll, scrollState, scrollToTarget, stopScroll, startScroll } from './scroll';
+export { onScroll, scrollState, stopScroll, startScroll } from './scroll';
 export { setTransition } from './transition';
-export { ease, isTouch, isMobile, prefersReducedMotion } from './env';
+export { canHover, follower, prefersReducedMotion, spring } from './env';
 
 export type PageFn = () => void | (() => void);
 const pageFns = new Set<PageFn>();

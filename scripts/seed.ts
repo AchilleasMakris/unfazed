@@ -20,8 +20,8 @@ async function seed() {
   // Only upload what the missing documents use. Uploading the same file twice gives the same id.
   const used = JSON.stringify(missing);
   const ids = new Map<string, string>();
-  for (const { path, kind } of seedFiles.filter((f) => used.includes(`"${f.path}"`))) {
-    const asset = await client.assets.upload(kind, createReadStream(join(process.cwd(), 'public', path)), { filename: `${path.split('/').at(-2)}-${basename(path)}` });
+  for (const path of seedFiles.filter((f) => used.includes(`"${f}"`))) {
+    const asset = await client.assets.upload('image', createReadStream(join(process.cwd(), 'public', path)), { filename: `${path.split('/').at(-2)}-${basename(path)}` });
     ids.set(path, asset._id);
     console.log(`  uploaded ${path}`);
   }

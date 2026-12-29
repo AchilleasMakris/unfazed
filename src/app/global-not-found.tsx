@@ -1,11 +1,10 @@
-import { baseDict } from '@/content/load';
-import { NotFound } from '@/views/NotFound';
+import { NotFound } from '@/components/NotFound';
 import { RootShell, rootMetadata, viewport } from './RootShell';
 
 export { viewport };
-export const metadata = { ...rootMetadata('en'), ...baseDict('en').meta.notFound };
+export const metadata = { ...rootMetadata, title: 'Page not found', description: 'This page does not exist.' };
 
-/** Any unknown address outside /el. Greek has its own, in `el/[...rest]`. */
+/** Any unknown address. */
 export default function Page() {
-  return <RootShell lang="en"><NotFound lang="en" /></RootShell>;
+  return <RootShell><NotFound /></RootShell>;
 }

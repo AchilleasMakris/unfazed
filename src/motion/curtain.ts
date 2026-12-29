@@ -1,8 +1,14 @@
 // Page transition: the symbol sweeps across the window. Leaving, it closes from the top left with
 // the corner in front. Arriving, the same bend opens a hole and the lanes trail behind it.
 import { gsap } from 'gsap';
-import { bendPath } from '@/bend/geometry';
-import { ease, setTransition } from '@/engine';
+import { setTransition } from '@/engine';
+
+/** Rounded top-left box: everything closer to the origin than a bend whose far corner is (x, y). */
+function bendPath(x: number, y: number, radius: number) {
+  if (x <= 0 || y <= 0) return '';
+  const r = Math.max(0, Math.min(radius, x, y));
+  return `M0 0H${x}V${y - r}A${r} ${r} 0 0 1 ${x - r} ${y}H0Z`;
+}
 
 export function setupCurtain() {
   const root = document.getElementById('curtain');
@@ -32,13 +38,13 @@ export function setupCurtain() {
       const s = { k: 0 };
       close(0);
       return gsap.timeline().set(root, { autoAlpha: 1 })
-        .to(s, { k: END + 0.3, duration: 0.95, ease: ease.bend, onUpdate: () => close(s.k) });
+        .to(s, { k: END + 0.3, duration: 0.95, ease: 'bend', onUpdate: () => close(s.k) });
     },
     enter: () => {
       const s = { k: 0 };
       open(0);
       return gsap.timeline()
-        .to(s, { k: END + 0.3, duration: 1.1, ease: ease.bend, onUpdate: () => open(s.k) })
+        .to(s, { k: END + 0.3, duration: 1.1, ease: 'bend', onUpdate: () => open(s.k) })
         .set(root, { autoAlpha: 0 });
     },
   });

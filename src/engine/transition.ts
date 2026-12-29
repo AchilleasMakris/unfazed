@@ -8,7 +8,7 @@ export type Transition = {
   enter: (curtain: HTMLElement) => Promise<unknown> | gsap.core.Animation;
 };
 
-// Replaced by the bend in src/motion/curtain.ts.
+// Replaced by src/motion/curtain.ts.
 let current: Transition = {
   leave: (c) => gsap.to(c, { autoAlpha: 1, duration: 0.3 }),
   enter: (c) => gsap.to(c, { autoAlpha: 0, duration: 0.3 }),
