@@ -34,7 +34,7 @@ export default function Services() {
               <h2 id={`${id}-title`} className="t-h2" data-text="rise" data-y="48" data-each="0.06">{name}<span className={dark ? 'c-blue' : 'c-deep'}>.</span></h2>
             </div>
             <div className="service__body">
-              <div className="service__image" data-appear data-y="60" data-at="0.2" data-replay><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 620px" /></div>
+              <div className="service__image" data-appear data-y="60" data-at="0.2" data-replay><Image src={image.src} alt={image.alt} fill quality={85} sizes="1600px" /></div>
               <div className="service__text">
                 <h3 className="t-h6">{lead}</h3>
                 <p className="t-body service__soft">{text}</p>

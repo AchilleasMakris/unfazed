@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/Button';
+import { coverSizes } from '@/components/sizes';
 import { services } from '@/content/services';
 import { canHover } from '@/engine';
 import { usePage } from '@/engine/next';
@@ -60,7 +61,7 @@ export function ServicesPanel() {
           ))}
         </div>
         <div className="services__image">
-          {services.map((s, i) => <Image key={s.id} className={i === active ? 'is-on' : ''} src={s.image.src} alt={i === active ? s.image.alt : ''} fill quality={85} sizes="(max-width: 809px) 92vw, (max-width: 1199px) 60vw, 560px" />)}
+          {services.map((s, i) => <Image key={s.id} className={i === active ? 'is-on' : ''} src={s.image.src} alt={i === active ? s.image.alt : ''} fill quality={85} sizes={coverSizes(s.image, [440, 300, 240], 'min(92vw, 560px)')} />)}
           <p className="services__caption t-label c-cream">0{active + 1} — {name}</p>
         </div>
         <div id="services-details" className="services__details" role="tabpanel" aria-labelledby={`tab-${services[active].id}`}>

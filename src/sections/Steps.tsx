@@ -57,6 +57,7 @@ export function Steps({ autoPlay = false }: { autoPlay?: boolean }) {
     };
     const drag = (e: PointerEvent) => {
       if (!down) return;
+      if (!(e.buttons & 1)) { drop(); return; } // the button was let go outside the row
       const x = e.clientX - from;
       if (Math.abs(x) > 3 && !row.classList.contains('is-dragging')) { row.setPointerCapture(e.pointerId); row.classList.add('is-dragging', 'is-moving'); }
       speed = speed * 0.7 + (x - dragged) * 0.3;
@@ -66,7 +67,8 @@ export function Steps({ autoPlay = false }: { autoPlay?: boolean }) {
     const drop = () => {
       if (!down) return;
       down = false;
-      if (!row.classList.contains('is-dragging')) return;
+      // A plain click can stop the row halfway between two cards. This moves it on.
+      if (!row.classList.contains('is-moving')) return;
       row.classList.remove('is-dragging');
       go(nearest(row.scrollLeft - speed * 14), 0.7);
     };

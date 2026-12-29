@@ -78,7 +78,7 @@
 .nav__logo { display: flex; align-items: center; gap: 10px; border-radius: 4px; }
 .nav__links { display: flex; gap: 30px; }
 .nav__link { color: var(--cream); transition: color 0.25s var(--ease); }
-.nav__link[aria-current] { color: var(--blue); }
+.nav__link[aria-current='page'] { color: var(--blue); }
 @media (hover: hover) { .nav__link:hover { color: var(--blue); } }
 .nav__toggle, .nav__panel { display: none; }
 

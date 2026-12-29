@@ -9,9 +9,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
-import { playEnter, playLeave } from './transition';
+import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
 
-export { onScroll, scrollState, stopScroll, startScroll } from './scroll';
 export { setTransition } from './transition';
 export { canHover, follower, prefersReducedMotion, spring } from './env';
 
@@ -21,6 +20,7 @@ const cleanups: (() => void)[] = [];
 let ctx: gsap.Context | null = null;
 let ready = false;
 let booted = false;
+let change = 0; // counts page changes, so an older one can see that a newer one took over
 
 export function onPage(fn: PageFn) {
   pageFns.add(fn);
@@ -57,14 +57,19 @@ export async function boot(setup?: () => void) {
   setup?.();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
-  initPage();
+  if (!change) initPage(); // a quick click may already have started the next page
 }
 
-/** Play the leave animation. Resolves when the screen is covered. */
+/** Plays the leave animation. True when the screen is covered, false when a newer page change took over. */
 export async function leave() {
+  const mine = ++change;
   stopScroll();
+  await hurryEnter();
+  if (mine !== change) return false;
   await playLeave();
+  if (mine !== change) return false;
   document.documentElement.classList.add('is-covered');
+  return true;
 }
 
 /** Tear down the current page: reverts every tween, ScrollTrigger and split. */
@@ -76,15 +81,16 @@ export function cleanup() {
   ctx = null;
 }
 
-/** Start the new page. `transition: false` for back/forward, where no leave ran. */
+/** Start the page that is in the DOM now. `transition: false` opens it at once, for back and forward. */
 export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
+  const mine = ++change;
   cleanup();
   if (scrollTop) resetScroll();
   initPage();
   if (scrollTop) jumpToHash();
-  const opening = transition ? playEnter() : Promise.resolve();
+  const opening = transition ? playEnter() : hideCurtain();
   document.documentElement.classList.remove('is-covered');
   await opening;
-  startScroll();
+  if (mine === change) startScroll();
 }
