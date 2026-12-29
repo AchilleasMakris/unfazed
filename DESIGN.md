@@ -66,6 +66,7 @@ nothing moves and everything is readable at once. Going back shows a page as it 
 
 ## Browsers
 
-Chrome and Edge 109, Firefox 115 and Safari 15.4, which covers Windows 7 and iPhones from 2015. Newer CSS
+Chrome and Edge 109, Firefox 115 and Safari 15.4, which covers Windows 7 and iPhones from 2015. Browsers
+older than that get the plain version of every page, as with "reduce motion". Newer CSS
 has a plain line before it. A line that contains `var()` is never skipped by an old browser, so those
 need `@supports`.

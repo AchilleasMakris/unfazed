@@ -8,7 +8,8 @@ import { Motion } from '@/motion/Motion';
 import '@/styles/index.css';
 
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
-const flags = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')`;
+// Old browsers and pages whose script does not arrive get the plain version, which is complete.
+const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT')h.classList.remove('motion')},true)})(document.documentElement)`;
 
 export const viewport: Viewport = { themeColor: '#111318' };
 

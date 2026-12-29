@@ -8,7 +8,8 @@ CustomEase.create('run', 'M0,0 C0.45,0.05 0.4,0.95 1,1'); // light in the hero l
 
 gsap.registerEase('spring', (t: number) => (t >= 1 ? 1 : 1 - (1 + 9.2334 * t) * Math.exp(-9.2334 * t))); // a spring without bounce
 
-export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Hold still: the visitor asked for that, or the browser is too old for the scenes. The same test runs before the first paint, in app/RootShell.tsx. */
+export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('height', '100lvh');
 export const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /** A stiffness/damping/mass spring that follows a moving target. Call the result once per frame. */

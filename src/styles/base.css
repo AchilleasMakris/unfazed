@@ -65,6 +65,7 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 /* Clear until the script takes over, only when scripts and motion are both on. Not hidden, so the
    keyboard and screen readers still find what is inside. */
 .motion [data-text] { opacity: 0; }
+.motion [data-text='fade'] { opacity: 0.16; }
 
 /* The edge that a title rises from behind leaves room for the tails of letters like g. */
 .word-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
