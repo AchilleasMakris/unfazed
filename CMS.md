@@ -32,28 +32,32 @@ Run these in the project folder.
 ## Add a project
 
 1. Open `/cms`, then **Projects**, and press the plus.
-2. **Basics:** client, title, page address (press Generate), tags and card width.
-3. **Text:** a summary of two sentences, then the text. The headings are already there. A heading with
-   nothing under it is not shown.
-4. **Pictures:** only the cover is needed. The others make the project look like the first five. Write
+2. **Basics:** client, title, page address (press Generate) and tags. The transition colour is the
+   client's main colour: it leads the way into the project and is the ground behind its website.
+3. **Text:** a summary of two sentences, then "The business" in one short paragraph.
+4. **What the site does:** three to five sentences, each with a screenshot of the part it is about.
+   Press the crop button of the screenshot and put the circle on that place. The page moves the camera
+   there while the visitor scrolls. A smaller circle comes closer.
+5. **Pictures:** only the cover is needed. The others make the project look like the first five. Write
    one sentence for each picture about what it shows.
-5. Press **Publish**.
+6. Press **Publish**.
 
 About a minute later the website has it everywhere: first on the homepage and the Work page, on a page
-of its own, and in the list that Google reads.
+of its own, and in the list that Google reads. What you leave out is not shown.
 
 | Picture | What it does | How to make it |
 |---|---|---|
-| Cover | The card on the Work page and shared links | A photo or mockup, 2400 wide or more |
-| The website on a computer | Fills the window on the homepage and opens the project page | Screenshot at 1440 by 900, double size |
-| The website on a phone | The same, for visitors on a phone | Screenshot at 390 by 844, triple size |
+| Cover | Shared links, and the photo the project page pulls back to | A photo or mockup, 2400 wide or more |
+| The website on a computer | Fills the window on the homepage, the Work page and the project page, and scrolls | From the top of the page, in a window of 1280 wide, double size: 2560 wide and up to 3600 high |
+| The website on a phone | The same, for visitors on a phone | 1080 wide and up to 3738 high |
+| The first view is built around its middle | A switch, for a website with its headline in the middle | Then a narrow window cuts both sides |
 | The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
-| A film of the website | Plays on the project page and when someone points at the card | 6 to 10 seconds, mp4, under 3 MB |
-| More pictures | Parts of the website, on the project page | 2400 by 1550, three look best |
-| More pictures, on a phone | The same parts for visitors on a phone, in a row they can swipe | Screenshots at 390 by 844, triple size |
+| A film of the website | Plays on the Work page and the project page | 6 to 10 seconds, mp4, 1280 by 800, under 3 MB |
+| Details | Small places of the website, enlarged | 2400 by 1550, three look best |
+| Colours, typefaces | The symbol in the client's colours, and the names of the typefaces | Three colour codes, the ground first |
 
-The **colour** of the project leads the way into it and is the ground behind its screens, so pick the
-main colour of the client.
+The screenshots of "What the site does" are 2400 by 1550, and 1080 by 2337 for phones. Hide cookie
+banners and private phone numbers before you take them.
 
 | To do this | Do this |
 |---|---|

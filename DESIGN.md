@@ -22,7 +22,6 @@ lines and marks inside it.
 
 - **TikTok Sans**, in its widest and heaviest cut, for titles.
 - **Inter Tight** for everything else.
-- **Kalam** only for the note behind the founder's photo.
 
 Large section titles end in a coloured full stop or question mark.
 
@@ -40,12 +39,19 @@ holding, and each has a plain version for "reduce motion" and for no JavaScript.
 | Scene | What happens | File |
 |---|---|---|
 | The opening | The window moves into the blue corner of the symbol. The corner opens, and behind it is a client's website. More websites follow, each behind the bend. At the end the symbol itself comes in and its blue stays, with what the studio stands for | `src/sections/Opening.tsx` |
-| The founder | The two lanes of the symbol run around the photo as the page scrolls | `src/sections/Founder.tsx` |
+| The founder, on the homepage | The two lanes of the symbol run around the photo as the page scrolls | `src/sections/Founder.tsx` |
+| The founder, on the studio page | The lanes come in from the right, turn around the photo, lead past the facts and flow into the first two rules. The photo comes in our colours, and its own open behind the bend | `src/sections/Portrait.tsx`, `stream.ts` |
+| The work | A road of two lanes leads from the title to the first website and from each website to the next, in the client's colour. The website in the middle of the window plays its film, on phones its page scrolls | `src/sections/Road.tsx` |
 | The services | Four large sheets, each in its own colour. Each one stays when its end is reached, and the next comes in over it behind the bend | `src/sections/Sheets.tsx` |
 | The rules | The symbol has three parts and the studio has three rules. Each rule draws its part while it is read | `src/sections/Rules.tsx` |
+| The pace | Three ways to work with us as three lanes on one time line. The blue one turns the corner and has no end. On smaller windows they run down beside the words | `src/sections/Pace.tsx` |
 | The method | All five stages on one sheet of paper, while the symbol is drawn. Then a light runs through it once | `src/sections/Method.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
-| The end | The blue panel moves back and turns out to be the corner of the symbol, with the footer behind it | `src/sections/Finale.tsx` |
+| What a website does | A window stands on the client's colour. With each sentence the next part of the website comes up in it, and the camera moves to the place the sentence is about | `src/sections/Tour.tsx` |
+| How a website looks | The symbol is drawn in the client's colours, next to the typefaces, the film and a few enlarged details | `src/sections/Look.tsx` |
+| The next project | Its website grows until it fills the window, then the page lifts off the footer. The blue corner there says "Your brand is next" | `src/sections/NextProject.tsx` |
+| The end | The blue panel moves back and turns out to be the corner of the symbol, with the footer behind it. The work and studio pages have a short version, projects end with the next project instead | `src/sections/Finale.tsx` |
+| The contact form | It draws the symbol while it is filled in: who you are, what you need, the message. When it is sent, a light runs through it | `src/contact/Form.tsx` |
 
 A website starts below its own menu, so its headline is clear of ours, see `.site` in `components.css`. A
 change that stops halfway finishes by itself. A page holds still for two scenes at most, and a new
@@ -57,12 +63,12 @@ colour always arrives behind a round top left corner.
 - While scrolling: titles rise word by word, pictures open from behind the bend, panels come in with a
   wide round corner that straightens. Set with data attributes, listed in `src/engine/reveal.ts`.
 - At rest: light runs through the lanes, the service pictures keep moving.
-- Under the pointer: the lanes light up, a project card plays a film of the website, the letters of the
+- Under the pointer: the lanes light up, one pace stands out from the others, the letters of the
   name in the footer jump, the founder's photo gets its colours.
 - The menu moves away on the way down and comes back on the way up.
 - Between pages: the bend sweeps over the window. On the way to a project it takes the client's colour,
   and the client's website comes in behind it and stays on the screen.
-- Pages without the closing panel lift off the footer at the end.
+- The legal and contact pages lift off the footer at the end.
 
 Large things move with a soft curve, some small parts bounce lightly. With "reduce motion" switched on,
 nothing moves and everything is readable at once. Going back shows a page as it was, without replaying.
