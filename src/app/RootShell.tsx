@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Arrow } from '@/components/Button';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { Nav } from '@/components/Nav';
@@ -69,6 +70,7 @@ export function RootShell({ children, alone }: { children: React.ReactNode; alon
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <div id="curtain" aria-hidden="true"><div /></div>
+        <div id="pointer" aria-hidden="true"><div><Arrow /></div></div>
         <JsonLd data={studio} />
         <Motion />
       </body>

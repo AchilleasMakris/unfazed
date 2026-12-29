@@ -6,6 +6,8 @@ import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Arrow } from '@/components/Button';
+import { FilmButton } from '@/components/FilmButton';
 import { screenSources } from '@/components/Screen';
 import type { Picture, Project } from '@/content';
 import { isCalm, prefersReducedMotion } from '@/engine';
@@ -37,9 +39,9 @@ export function Projects({ projects }: { projects: readonly Project[] }) {
 
     if (isCalm()) { el.dataset.calm = ''; return () => { delete el.dataset.calm; }; } // no films, so nothing to stop
 
-    const alive = stops.map((stop) => {
-      const film = stop.querySelector('video'), site = stop.querySelector('img')!, view = stop.querySelector<HTMLElement>('.stop__view')!;
-      let wait = 0, on = false;
+    const alive = stops.map((stop, i) => {
+      const film = stop.querySelector('video'), site = stop.querySelector('picture')!, view = stop.querySelector<HTMLElement>('.stop__view')!;
+      let wait = 0, on = false, first = i === 0 && scrollY < 2 && !phone.matches; // the one that is there on arrival waits for the title
       const play = async () => {
         if (!on || stopped.current) return;
         clearTimeout(wait);
@@ -61,10 +63,11 @@ export function Projects({ projects }: { projects: readonly Project[] }) {
       const toggle = (now: boolean) => {
         on = now;
         clearTimeout(wait);
-        if (on) wait = window.setTimeout(play, 350); // not for one that only passes by
+        if (on) wait = window.setTimeout(play, first ? 1400 : 350); // not for one that only passes by
         else rest();
+        first = false;
       };
-      ScrollTrigger.create({ trigger: view, start: 'top 52%', end: 'bottom 48%', onToggle: (self) => toggle(self.isActive) });
+      ScrollTrigger.create({ trigger: view, start: i ? 'top 52%' : 'top 80%', end: 'bottom 48%', onToggle: (self) => toggle(self.isActive) });
       return { play, rest, end: () => { clearTimeout(wait); film?.pause(); stop.classList.remove('is-playing'); } };
     });
     const change = () => alive.forEach((a) => (stopped.current ? a.rest() : a.play()));
@@ -92,14 +95,10 @@ export function Projects({ projects }: { projects: readonly Project[] }) {
               <div className="stop__text">
                 <p className="t-label c-muted">{client}</p>
                 <h2 className="t-h3">{title}</h2>
-                <p className="stop__tags t-label c-muted"><span>{tags}{year && `, ${year}`}</span><span className="btn__tile" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 2l8 8M10 3v7H3" /></svg></span></p>
+                <p className="stop__tags t-label c-muted"><span>{tags}{year && `, ${year}`}</span><span className="btn__tile" aria-hidden="true"><Arrow /></span></p>
               </div>
             </Link>
-            {film && (
-              <button type="button" className="film__button stop__button" onClick={toggle} aria-label={still ? 'Play the films' : 'Stop the films'}>
-                <svg viewBox="0 0 12 12" width="14" height="14" fill="currentColor" aria-hidden="true"><path d={still ? 'M3 1.2l7.2 4.8L3 10.8z' : 'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z'} /></svg>
-              </button>
-            )}
+            {film && <FilmButton playing={!still} onClick={toggle} label="the films" />}
           </li>
         );
       })}

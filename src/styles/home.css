@@ -97,7 +97,12 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 .motion .window { position: static; }
 .motion .window__view { border-radius: 0; visibility: hidden; }
 .motion .window:not(.is-near) picture { display: none; } /* not fetched yet */
-.motion .window img { transform-origin: 0 0; will-change: transform; }
+/* The film lies on the first view of its website, which can be the upper part of a taller picture. */
+.window__film { --view: 100%; aspect-ratio: 16 / 10; opacity: 0; transition: opacity 0.4s linear; pointer-events: none; }
+.is-alive .window__film { opacity: 1; }
+html:not(.motion) :is(.window__film, .window__button) { display: none; }
+@media (max-aspect-ratio: 4/5) { :is(.window__film, .window__button) { display: none; } }
+.motion .window :is(img, .window__film) { transform-origin: 0 0; will-change: transform; }
 /* The links lie on top of all websites, one over the other. Clear, not hidden, so the keyboard finds them.
    The one that goes stays on top until its words have left. */
 .motion .window__link { z-index: 1; visibility: visible; opacity: 0; pointer-events: none; }
@@ -113,6 +118,11 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
 :is(.window__link, .next__link):focus-visible .btn { outline: 2px solid var(--cream); outline-offset: 3px; }
 :is(.window__link, .next__link):focus-visible .btn__tile { rotate: -45deg; }
 .motion .window__way { position: absolute; right: 0; bottom: 0; left: 0; display: block; height: 3px; background: var(--blue); transform: scaleX(var(--way, 0)); transform-origin: 0 50%; }
+
+/* It lies on the plate and not in it, because the plate is a link */
+.showcase .window__button { right: 1.75rem; bottom: calc(100lvh - 100svh + 2rem); left: auto; z-index: 4; background: none; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0.3s, background-color 0.3s var(--ease), color 0.3s var(--ease); }
+.has-button .window__button { opacity: 1; visibility: visible; }
+@media (hover: hover) { .showcase .window__button:hover { background: var(--blue); } }
 
 .promise__end { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
@@ -153,7 +163,13 @@ html:not(.motion) .window .site { position: static; width: 100%; translate: none
   .window__link .window__words h3 { min-height: 0; }
 }
 @media (min-width: 600px) and (max-width: 809.98px) and (max-aspect-ratio: 4/5) { .window__plate { left: 0.75rem; } }
-@media (min-width: 810px) and (max-width: 1199.98px) and (max-aspect-ratio: 4/5) { .t-hero { font-size: 9.6vw; } .promise__text { font-size: 6.5vw; } }
+@media (min-width: 810px) and (max-width: 1199.98px) and (max-aspect-ratio: 4/5) {
+  .t-hero { font-size: 9.6vw; }
+  .t-lead { font-size: 5.4vw; }
+  .t-h1 { font-size: 8.4vw; }
+  .t-h2 { font-size: 5.6vw; }
+  .promise__text { font-size: 6.5vw; }
+}
 
 /* Services. On a wide window the picture fills the left side, and the text of the name in front stands
    below the list. */
@@ -229,6 +245,7 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 5.5rem; padding-left: var(--side); }
 .motion main > .about { --rest: 30vh; } /* the founder stands at its lower edge, and stays a moment before the next sheet comes */
 .about h2 { font-size: clamp(min(2.5rem, 10vw), 5.5vw, 5.375rem); }
+@media (min-width: 810px) and (max-width: 1199.98px) and (max-aspect-ratio: 4/5) { .about h2 { font-size: 7.4vw; } }
 .about__text { display: grid; align-content: space-between; justify-items: start; gap: 2.5rem; padding-block: clamp(5rem, 13vh, 8.5rem) clamp(3rem, 8vh, 5rem); }
 .about__text > .t-body-l:not(dl) { max-width: 32.5rem; }
 .about__facts { width: 100%; }
@@ -241,10 +258,9 @@ html.is-back :is(.art__guides path, .art__points > *, .art__screen) { animation:
 
 .founder { position: relative; min-height: 40rem; margin: 0; overflow: hidden; border-top-left-radius: min(24vw, 26.25rem); background: var(--ink); }
 .founder__photo { position: absolute; inset: 0; }
-.founder__photo img { object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08); transition: filter 0.9s var(--ease); }
+.founder__photo img { object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08); }
 .founder__photo::after { content: ''; position: absolute; inset: 0; background: var(--blue); mix-blend-mode: multiply; transition: opacity 0.9s var(--ease); }
 @media (hover: hover) {
-  .founder:hover .founder__photo img { filter: none; }
   .founder:hover .founder__photo::after { opacity: 0; }
 }
 .founder__note {

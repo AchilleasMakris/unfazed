@@ -9,9 +9,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
-import { drift, initScroll, jumpToHash, resetScroll, startScroll, stopDrift, stopScroll } from './scroll';
+import { drift, initScroll, jumpToHash, resetScroll, stay, startScroll, stopDrift, stopScroll } from './scroll';
 import { initSheets } from './sheets';
-import { announce, finish, land } from './turn';
+import { announce, finish, land, nearly, settled } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
@@ -99,16 +99,21 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
   const mine = ++change;
   cleanup();
-  if (scrollTop) await resetScroll();
+  if (scrollTop) await nearly();
   else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
   if (mine !== change) return;
+  // From here until land() nothing may wait. Safari shows a scroll at once, also while it holds the
+  // picture of the old page, so the scroll and the new page have to reach the screen together.
+  if (scrollTop) resetScroll();
   initPage(!scrollTop);
   if (scrollTop) {
     ScrollTrigger.refresh(); // measured before it can be seen
     jumpToHash();
     if (scrollY > 0) document.documentElement.classList.add('is-back'); // it opens at a section, so the title above does not play
   }
+  const leaveIt = scrollTop ? stay(scrollY) : undefined;
   const still = transition ? await land() : finish();
+  leaveIt?.();
   if (mine !== change) return;
   startScroll();
   if (still) moveOn();
@@ -117,7 +122,6 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
 /** A project that opened without the curve looks as if nothing had happened. So the camera pulls back by itself until the website stands on its device. */
 function moveOn() {
   const opening = document.querySelector<HTMLElement>('.arrive:not(.arrive--still)');
-  const done = () => document.documentElement.classList.remove('is-still');
-  if (opening && scrollY < 2 && !prefersReducedMotion()) drift((opening.offsetHeight - innerHeight) * 0.55, 1.6, done);
-  else done();
+  if (opening && scrollY < 2 && !prefersReducedMotion()) drift((opening.offsetHeight - innerHeight) * 0.55, 1.4, settled);
+  else settled();
 }

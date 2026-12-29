@@ -58,6 +58,7 @@ export const localProjects: readonly Project[] = [
     tags: 'Website, Architecture',
     cover: picture('marios-chadoulos', 'laptop', 'Marios Chadoulos website on a laptop in front of a wall in moonlight', 2600, 1950),
     ...screens('marios-chadoulos', 'Marios Chadoulos', 1600, 2337, 2360),
+    opening: '/work/marios-chadoulos/film-first.mp4',
     centred: true,
     glass: [28.34, 27.37, 71.24, 27.44, 71.03, 63.5, 28.58, 63.33],
     summary: 'Marios Chadoulos runs an architecture and design studio in Larissa. The site opens on the interiors themselves and keeps everything else out of the way.',
@@ -101,9 +102,9 @@ export const localProjects: readonly Project[] = [
     colours: ['#f2ead9', '#74592d', '#3d3933'],
     typefaces: 'Noto Serif Display, Commissioner',
     gallery: [
-      detail('allie-wine-office', 'detail-3', 'A pencil drawing of a wine barrel, with a row of others behind it'),
+      picture('allie-wine-office', 'bottles', 'A pencil drawing of wine bottles on a round table, in front of a vineyard', 2400, 1170),
       detail('allie-wine-office', 'detail-2', 'A pencil drawing of a wine tank with its ladder'),
-      detail('allie-wine-office', 'detail-4', 'Pencil drawings of wine bottles in front of a vineyard'),
+      detail('allie-wine-office', 'detail-3', 'A pencil drawing of a wine barrel, with a row of others behind it'),
     ],
   },
   {
@@ -114,6 +115,7 @@ export const localProjects: readonly Project[] = [
     tags: 'Website, Restaurant',
     cover: picture('nonna-rossa', 'laptop', 'Nonna Rossa website on a laptop resting on an armchair at night', 2600, 1950),
     ...screens('nonna-rossa', 'Nonna Rossa', 1600, 3738, 2360),
+    opening: '/work/nonna-rossa/film-first.mp4',
     tour: '/work/nonna-rossa/film-tour.mp4',
     glass: [34.03, 14.42, 82.97, 18.7, 79.93, 66.55, 31.58, 60.35],
     summary: 'Nonna Rossa is an Italian restaurant in Larissa, known for wood-fired pizza and meat cooked over charcoal. The site gets people from the kitchen to the menu to a table.',

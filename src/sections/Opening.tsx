@@ -2,14 +2,15 @@
 // The homepage opens with one long movement. The window moves into the blue corner of the symbol,
 // the corner opens, and behind it is a client's website. The next websites come up over it one by
 // one, behind the same curve as every section, and at the end a blue sheet with what the studio
-// stands for.
+// stands for. A website whose first view moves by itself does so while it stands alone.
 //
 // Everything stands in one stage that holds the page. Without motion these are four plain sections.
-import { useRef, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button, ButtonFace } from '@/components/Button';
+import { FilmButton } from '@/components/FilmButton';
 import { OnMount } from '@/components/OnMount';
 import { Screen, screenSources } from '@/components/Screen';
 import type { Project } from '@/content';
@@ -29,6 +30,8 @@ const both = gsap.parseEase('power1.inOut'), out = gsap.parseEase('power1.out');
 export function Opening({ projects }: { projects: readonly Project[] }) {
   const root = useRef<HTMLElement>(null);
   const count = projects.length;
+  const [still, setStill] = useState(false); // someone has stopped the films
+  const stopped = useRef(false);
 
   usePage(() => {
     const el = root.current;
@@ -37,11 +40,31 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     const all = (selector: string) => [...el.querySelectorAll<HTMLElement>(selector)];
     const stage = find('.opening__stage') as HTMLElement, canvas = find<HTMLCanvasElement>('canvas'), lanes = find('.hero .lanes'), svg = find<SVGSVGElement>('.lanes svg');
     const title = find('.hero__title'), sign = find('.hero__sign'), showcase = find('.showcase'), promise = find('.promise'), text = find('.promise__in');
-    const windows = all('.window').map((item) => ({ view: item.querySelector<HTMLElement>('.window__view')!, image: item.querySelector('img')! }));
+    const windows = all('.window').map((item) => ({ item, view: item.querySelector<HTMLElement>('.window__view')!, image: item.querySelector('img')!, film: item.querySelector('video') }));
     const links = all('.window__link');
     const symbol = symbolSheet(canvas, '#f1f2f5');
     let w = 0, h = 0, wide = innerWidth, dive = 80, step = 110, total = 0, kept = -1, front = -1;
     let from: View | undefined, to: View, rooms: number[] = [], arrived = false;
+
+    // A film starts on the same frame as the picture below it, once its website stands alone and the page rests.
+    // It waits while the next one comes up. A tall window shows the website of a phone, and has no film.
+    const upright = matchMedia('(max-aspect-ratio: 4/5)'), moves = () => !upright.matches && !isCalm();
+    let alone = -1, wait = 0;
+    const play = async () => {
+      const i = alone, { item, film } = windows[i] ?? {};
+      if (!film || stopped.current || !moves()) return;
+      await film.play().catch(() => {}); // a browser that saves power may refuse
+      if (alone !== i) film.pause();
+      else if (!film.paused) item.classList.add('is-alive');
+    };
+    const attend = (i: number) => {
+      if (i !== alone) windows[alone]?.film?.pause();
+      alone = i;
+      clearTimeout(wait);
+      if (windows[i]?.film?.paused) wait = window.setTimeout(play, 350);
+    };
+    const change = () => { if (stopped.current) windows[alone]?.film?.pause(); else play(); };
+    el.addEventListener('films', change);
 
     // Only the pictures next to the one on show are fetched, so the page itself is not slowed down by them.
     const near = new Set<number>();
@@ -49,8 +72,10 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       const image = windows[i]?.image;
       if (!image || near.has(i)) return;
       near.add(i);
-      image.closest('.window')!.classList.add('is-near');
+      const { item, film } = windows[i];
+      item.classList.add('is-near');
       image.loading = 'eager';
+      if (film && moves()) film.preload = 'auto';
       return image.decode().catch(() => {});
     };
     // The corner stays blue until there is something behind it.
@@ -87,17 +112,24 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       sign.style.pointerEvents = b > 0.5 ? 'none' : '';
 
       // 2. One website after another.
-      windows.forEach(({ view, image }, i) => {
+      let stands = -1;
+      windows.forEach(({ item, view, image, film }, i) => {
         const turn = turnOf(i), next = turnOf(i + 1), on = cover === 1 && turn > 0 && next < 1;
         show(view, on);
-        if (!on) return;
+        if (!on) {
+          if (film && item.classList.contains('is-alive')) { item.classList.remove('is-alive'); film.currentTime = 0; }
+          return;
+        }
+        if (p === 1 && turn === 1 && next === 0) stands = i;
         view.style.clipPath = i ? sheet(turn, w, h) : '';
         view.style.setProperty('--shade', next.toFixed(3));
         // While it stands there, it scrolls with the page, as far as its picture goes.
         const y = Math.min(rooms[i], (clamp((raw - i) / stand) * stand * step * h * PACE) / 100) - (1 - turn) * TRAVEL * h;
         const scale = i || isCalm() ? 1 : 1 + 0.15 * (1 - way);
         image.style.transform = `translate3d(0, ${(-y).toFixed(1)}px, 0)${scale > 1 ? ` scale(${scale.toFixed(4)})` : ''}`;
+        if (film) film.style.transform = image.style.transform;
       });
+      attend(stands);
 
       // 3. What the studio stands for.
       promise.style.opacity = last > 0 ? '1' : '';
@@ -109,7 +141,9 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       const up = out(clamp((p - 0.8) / 0.15)), gone = both(clamp(last / 0.35));
       showcase.style.setProperty('--plate', `${(100 * (1 - up * (1 - gone))).toFixed(1)}%`);
       showcase.style.setProperty('--way', count ? (raw / count).toFixed(4) : '0');
+      showcase.toggleAttribute('data-follow', last < 0.5); // the tile at the pointer, see motion/pointer.ts
       const now = p < 0.8 || !count ? -1 : windows.reduce((shown, _, i) => (turnOf(i) >= 0.5 ? i : shown), 0);
+      windows.forEach(({ item, film }, i) => { if (film) item.classList.toggle('has-button', i === now && moves() && up === 1 && gone === 0); });
       if (now === front) return;
       showcase.classList.toggle('is-still', now >= 0 && !arrived); // someone who comes back finds the words there
       links.forEach((link, i) => {
@@ -151,7 +185,11 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
       onRefresh: (self) => {
         measure();
         read(kept < 0 ? self.progress : kept);
-        links.forEach((link, i) => { link.dataset.stand = String(self.start + ((self.end - self.start) * (dive + step * i)) / total); }); // here its website stands alone, see engine/turn.ts
+        const pixels = (self.end - self.start) / total;
+        links.forEach((link, i) => { // here its website stands alone, and one that fits the window stays the same for a while, see engine/turn.ts
+          link.dataset.stand = String(self.start + (dive + step * i) * pixels);
+          link.dataset.alone = String(rooms[i] < 1 ? (step - CHANGE) * pixels : 0);
+        });
         place();
       },
     });
@@ -166,20 +204,29 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
     // With the keyboard, the part that has the focus comes to the front.
     const focus = (e: FocusEvent) => {
       const target = e.target as HTMLElement, i = links.indexOf(target);
-      if (!target.matches(':focus-visible')) return;
+      if (!target.matches(':focus-visible') || target.matches('.film__button')) return;
       const share = i >= 0 ? (dive + step * (i + 0.05)) / total : promise.contains(target) ? 1 : 0;
       scrollToY(scroll.start + (scroll.end - scroll.start) * share, true);
     };
     el.addEventListener('focusin', focus);
     return () => {
+      clearTimeout(wait);
+      el.removeEventListener('films', change);
+      windows.forEach(({ item, film }) => { film?.pause(); item.classList.remove('is-alive', 'has-button'); });
       ScrollTrigger.removeEventListener('refreshInit', remember);
       ScrollTrigger.removeEventListener('refresh', stay);
       el.removeEventListener('focusin', focus);
       [stage, canvas, lanes, title, sign, showcase, promise, text, ...windows.map(({ view }) => view)].forEach((x) => x.removeAttribute('style'));
-      links.forEach((link) => { delete link.dataset.stand; });
-      windows.forEach(({ image }) => { image.style.transform = ''; }); // its size comes from the page itself
+      links.forEach((link) => { delete link.dataset.stand; delete link.dataset.alone; });
+      windows.forEach(({ image, film }) => { image.style.transform = ''; if (film) film.style.transform = ''; }); // its size comes from the page itself
     };
   });
+
+  const toggle = () => {
+    stopped.current = !still;
+    setStill(!still);
+    root.current?.dispatchEvent(new Event('films'));
+  };
 
   return (
     <section ref={root} className="opening" style={{ '--count': count } as CSSProperties}>
@@ -203,7 +250,10 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
           <ul>
             {projects.map((project, i) => (
               <li key={project.slug} className="window">
-                <div className="window__view"><Screen project={project} /></div>
+                <div className="window__view">
+                  <Screen project={project} />
+                  {project.opening && project.screen && <video className="site window__film" style={screenSources(project).style} src={project.opening} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />}
+                </div>
                 <Link className="window__link" href={`/work/${project.slug}`} data-site={project.screen && JSON.stringify(screenSources(project))}>
                   <div className="window__plate">
                     <p className="window__top t-label c-muted" aria-hidden="true">
@@ -217,6 +267,7 @@ export function Opening({ projects }: { projects: readonly Project[] }) {
                     <i className="window__way" />
                   </div>
                 </Link>
+                {project.opening && project.screen && <FilmButton playing={!still} onClick={toggle} label="the films" className="window__button" />}
               </li>
             ))}
           </ul>

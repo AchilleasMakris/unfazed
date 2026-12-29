@@ -8,7 +8,7 @@ export function Founder() {
   const [open, setOpen] = useState(false);
   return (
     <figure className={`founder${open ? ' is-open' : ''}`}>
-      <div className="founder__photo"><Image src="/founder.jpg" alt={`${site.founder}, ${site.role}`} fill sizes="(max-width: 1199px) 100vw, 52vw" quality={85} /></div>
+      <div className="founder__photo"><Image src="/founder-portrait.jpg" alt={`${site.founder}, ${site.role}`} fill sizes="(max-width: 1199px) 100vw, 52vw" quality={85} /></div>
       <div id="founder-note" className="founder__note on-blue" aria-hidden={!open}>
         {site.note.map((line, i) => <p key={line} className={i ? 't-body-l' : 't-h4'}>{line}</p>)}
       </div>

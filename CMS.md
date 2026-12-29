@@ -55,6 +55,7 @@ of its own, and in the list that Google reads. What you leave out is not shown.
 | The website on a tablet | The same, for a tablet that stands up. Without it a tablet shows the phone picture | In a window of 820 by 1180, double size: 1640 wide and up to 4120 high |
 | The first view is built around its middle | A switch, for a website with its headline in the middle | Then a narrow window cuts both sides |
 | The laptop screen in the cover | Lets the website land on the laptop of the cover | Eight numbers, explained at the field |
+| A film for the homepage | Plays on the homepage while this website stands alone in the window. Only for a website whose first view moves by itself | 5 to 8 seconds, mp4, under 3 MB, 1920 by 1200, only the first view and without the menu. It begins and ends like the picture above |
 | A film of the website | Plays on the Work page and the project page | 6 to 10 seconds, mp4, under 3 MB. Recorded in a window of 1280 by 800 from the top of the page, so it begins exactly where the picture stands |
 | A longer film | Takes the place of the first one on the project page | 10 to 15 seconds that visit other pages of the website, same size |
 | Details and photos | Small places of the website, enlarged, or photos of the client | See "How they stand" |

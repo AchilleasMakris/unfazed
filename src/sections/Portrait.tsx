@@ -1,6 +1,6 @@
 'use client';
-// The founder says hello, next to the facts about the studio. The photo comes in our colours, and
-// its own colours come up over them behind the curve.
+// The founder says hello, next to the facts about the studio. The photo comes in our blue, and
+// behind the curve it turns into black and white.
 import { useRef } from 'react';
 import Image from 'next/image';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,18 +17,18 @@ export function Portrait({ launched, availability }: { launched: string; availab
   usePage(() => {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
-    const photo = el.querySelector<HTMLElement>('.portrait__photo')!, colour = el.querySelector<HTMLElement>('.portrait__colour')!;
-    const open = (self: ScrollTrigger) => { colour.style.clipPath = sheet(self.progress, photo.offsetWidth, photo.offsetHeight); };
+    const photo = el.querySelector<HTMLElement>('.portrait__photo')!, plain = el.querySelector<HTMLElement>('.portrait__plain')!;
+    const open = (self: ScrollTrigger) => { plain.style.clipPath = sheet(self.progress, photo.offsetWidth, photo.offsetHeight); };
     ScrollTrigger.create({ trigger: photo, start: 'top 45%', end: 'top -15%', onUpdate: open, onRefresh: open });
-    return () => { colour.style.clipPath = ''; };
+    return () => { plain.style.clipPath = ''; };
   });
 
-  const picture = (alt: string) => <Image src="/founder.jpg" alt={alt} fill sizes="(max-aspect-ratio: 1/1) 100vw, 66vw" quality={85} />;
+  const picture = (alt: string) => <Image src="/founder-portrait.jpg" alt={alt} fill sizes="(max-aspect-ratio: 1/1) 100vw, 66vw" quality={85} />;
   return (
     <section ref={root} className="portrait on-surface" aria-labelledby="portrait-title">
       <div className="portrait__photo">
         <div className="portrait__ours">{picture(`${site.founder}, ${site.role}`)}</div>
-        <div className="portrait__colour">{picture('')}</div>
+        <div className="portrait__plain">{picture('')}</div>
       </div>
       <div className="portrait__words">
         <Title id="portrait-title" className="t-h2">{site.note[0].replace(/\.$/, '')}</Title>

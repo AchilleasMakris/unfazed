@@ -25,6 +25,7 @@
 .motion .arrive__site { transform-origin: 0 0; }
 .motion .arrive:not(.arrive--room) .arrive__site { border-radius: calc(var(--off, 0) * 1.75rem); box-shadow: 0 2rem 6rem rgb(17 19 24 / calc(var(--off, 0) * 0.45)); }
 .motion .arrive__plate { animation: plate 0.7s var(--ease) 0.05s both; }
+.motion.is-covered .arrive__plate { animation-play-state: paused; }
 .motion .arrive:not(.arrive--still) .arrive__plate { bottom: calc(100lvh - 100svh + 1rem); }
 @keyframes plate { from { opacity: 0; transform: translateY(1.75rem); } }
 @media (max-aspect-ratio: 4/5) {
@@ -121,7 +122,7 @@
 .phones img { display: block; width: 100%; height: auto; }
 
 /* The next project: its name on one sheet, its website on the next, see sections/NextProject.tsx */
-.ending { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; min-height: 60vh; padding: clamp(6rem, 18vh, 11rem) var(--side) 3rem; }
+.ending { display: flex; flex-direction: column; gap: 1.25rem; min-height: 60vh; padding: clamp(6rem, 18vh, 11rem) var(--side) 3rem; }
 .motion .ending { padding-bottom: calc(100lvh - 100svh + 3rem); }
 .ending__words { display: grid; gap: 1.25rem; }
 .ending__name { --fit: calc((100vw - 2 * var(--side)) / (max(var(--letters), 5) * 0.87)); margin-left: -0.04em; font-size: min(13rem, 10.4vw, var(--fit)); overflow-wrap: anywhere; }

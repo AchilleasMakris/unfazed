@@ -33,6 +33,8 @@ export type Project = {
   centred?: boolean;
   /** Where the screen of the laptop is in the cover: its four corners from the top left, clockwise, as x and y in percent of the photo. */
   glass?: Glass;
+  /** A silent recording of its first view without the menu (mp4), for the homepage. */
+  opening?: string;
   /** A short silent recording of the website (mp4), for the list of projects. */
   film?: string;
   /** A longer one that visits other pages of it, for the project itself. */

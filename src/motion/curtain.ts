@@ -34,8 +34,8 @@ function siteOf(link: HTMLElement) {
 export function setupCurtain() {
   const prepare = (e: Event) => { const link = (e.target as Element).closest?.<HTMLElement>('a[data-site]'); if (link) siteOf(link); };
   for (const type of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(type, prepare, { passive: true });
-  setStandIn((link) => {
+  setStandIn((link, empty) => {
     const picture = siteOf(link), image = picture?.querySelector('img');
-    return image?.complete && image.naturalWidth ? picture : undefined; // never waits for it
+    return empty || (image?.complete && image.naturalWidth) ? picture : undefined; // never waits for it
   });
 }

@@ -63,6 +63,7 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
   transition: translate 0.7s var(--ease);
 }
 .nav.is-away, html.is-still:not(.is-loading) .nav:not(:focus-within) { translate: 0 -110%; } /* also while a project opens by itself, see moveOn() in engine/index.ts */
+html.is-turning .nav { transition: none; }
 .nav__bar {
   position: relative;
   max-width: var(--page);

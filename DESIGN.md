@@ -54,23 +54,30 @@ A change of page takes a picture of the old page, washes it blue and brings the 
 (`src/engine/turn.ts`). Browsers without view transitions get a dark sheet in the same shape, and the next
 page comes out of it.
 
-One case goes without the curve. When a client's website already fills the window and its project opens, the
-website stays where it is and only the plate with the title changes, because the same picture would otherwise
-come up over itself. The plate is the same one in all three places: homepage, project and next project.
-So that the click leads somewhere, the camera then pulls back to the laptop by itself (`moveOn()` in
+Two cases go without the curve, because the same picture would otherwise come up over itself.
+
+- When a client's website already fills the window, it stays where it is and only the plate with the title
+  changes. The plate is the same one in all three places: homepage, project and next project.
+- On the Work page the card grows until its website fills the window.
+
+After the first one the picture is the same as before. So that the click leads somewhere, the camera then pulls back to the laptop by itself (`moveOn()` in
 `src/engine/index.ts`). Any wheel, touch, key or click takes over at once.
+
+Safari on an iPhone shows a scroll at once, even while it holds the picture of the old page. So in `enter()`
+nothing may wait between the jump to the top and the moment the next page is shown. Firefox takes the picture
+as if nothing was held by `position: sticky`, see `pin()` in `turn.ts`.
 
 ## Scenes
 
 | Scene | What happens | File |
 |---|---|---|
-| The opening | The window moves into the corner of the symbol, and behind it is a client's website. Four more follow as sheets. The last sheet is blue and says what the studio stands for | `src/sections/Opening.tsx` |
+| The opening | The window moves into the corner of the symbol, and behind it is a client's website. Four more follow as sheets. One whose first view moves by itself has a film, which starts when the page rests there and has a button to stop it. The last sheet is blue and says what the studio stands for | `src/sections/Opening.tsx` |
 | The services, on the homepage | Four names. The picture next to them changes with the name, behind the curve | `src/sections/ServicesPanel.tsx`, `stack.ts` |
 | The method | One real website in five stages, from notes to the finished page. The stage follows the scroll | `src/sections/Method.tsx` |
 | The work | One website after the other. The one in the middle of the window plays its film, on phones its page scrolls | `src/sections/Projects.tsx` |
 | The services | A sheet for each, with a drawing of what it does: screens, many lines that come to one point, a letter with its handles, dots that follow an ease | `src/sections/ServiceArt.tsx` |
 | The pace | Three ways to work with us as bars on one time line. The blue one has no end | `src/sections/Pace.tsx` |
-| The founder, on the studio page | The photo comes in our colours, and its own come up over them behind the curve | `src/sections/Portrait.tsx` |
+| The founder, on the studio page | The photo comes in our blue, and behind the curve it turns into black and white | `src/sections/Portrait.tsx` |
 | The rules | Three rules. The line above each one is drawn as it comes in | `src/sections/Rules.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
 | What a website does | With each sentence the next part of the website comes up in the window, and the camera moves to the place the sentence is about | `src/sections/Tour.tsx` |
@@ -84,8 +91,9 @@ So that the click leads somewhere, the camera then pulls back to the laptop by i
 - While scrolling: titles rise word by word, pictures open behind the curve. Set with data attributes, listed
   in `src/engine/reveal.ts`.
 - At rest: light runs through the lanes of the opening, the drawings of the services keep moving.
-- Under the pointer: arrows turn, one pace stands out from the others, the founder's photo gets its colours, the letters
-  of the name in the footer jump.
+- Under the pointer: arrows turn, one pace stands out from the others, the founder's photo loses its blue, the letters
+  of the name in the footer jump. Over a website that fills the window a tile like the one in our buttons follows
+  the pointer (`src/motion/pointer.ts`).
 - The menu moves away on the way down and comes back on the way up.
 
 With "reduce motion" switched on nothing moves, a change of page is a short fade, and everything is readable

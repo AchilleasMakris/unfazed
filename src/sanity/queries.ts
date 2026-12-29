@@ -7,7 +7,7 @@ export const projectsQuery = defineQuery(`[
   ...*[_type == "project" && !(_id in coalesce(*[_id == "settings"][0].projects[]._ref, []))] | order(_createdAt desc),
   ...coalesce(*[_id == "settings"][0].projects[]->, [])
 ]{
-  "slug": slug.current, title, client, url, tags, year, "cover": cover{ ${picture} }, "screen": screen{ ${picture} }, "phone": phone{ ${picture} }, "tablet": tablet{ ${picture} }, centred, glass, "film": film.asset->url, "tour": tour.asset->url, summary, services, duration, body,
+  "slug": slug.current, title, client, url, tags, year, "cover": cover{ ${picture} }, "screen": screen{ ${picture} }, "phone": phone{ ${picture} }, "tablet": tablet{ ${picture} }, centred, glass, "opening": opening.asset->url, "film": film.asset->url, "tour": tour.asset->url, summary, services, duration, body,
   "parts": parts[]{ text, "picture": picture{ ${picture}, hotspot }, "phone": phone{ ${picture} } }, colours, typefaces,
   "gallery": gallery[]{ ${picture} }, arrange
 }`);

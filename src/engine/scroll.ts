@@ -32,18 +32,21 @@ export const startScroll = () => lenis?.start();
 /** Stops a glide that is under way, and leaves the page free to scroll. */
 export const endGlide = () => { lenis?.stop(); lenis?.start(); };
 
-/**
- * To the top of a page that has just come. While a change of page holds the picture still, Safari on an
- * iPhone reports the place of the page before once more, and then the page stands there. So this asks
- * again until it stays. `scrollTo` by itself too, because Lenis believes that it is there already.
- */
-export async function resetScroll() {
-  for (let tries = 0; tries < 8; tries++) {
-    lenis?.scrollTo(0, { immediate: true, force: true });
-    if (scrollY > 0) scrollTo(0, 0);
-    await new Promise((done) => setTimeout(done, 32));
-    if (scrollY < 1) return;
-  }
+/** The old page goes and the next one comes: the window stays as tall as it was, or the browser would scroll. */
+export const holdHeight = (on: boolean) => { document.documentElement.style.minHeight = on ? `${document.documentElement.scrollHeight}px` : ''; };
+
+/** To the top of a page that has just come. */
+export function resetScroll() {
+  lenis?.scrollTo(0, { immediate: true, force: true });
+  if (scrollY > 0) scrollTo(0, 0); // Lenis may believe that it is there already
+  holdHeight(false);
+}
+
+/** Safari on an iPhone may report the place of the page before once more, and then the page stands there. Until the returned function is called, this puts it back. */
+export function stay(y: number) {
+  const look = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); };
+  gsap.ticker.add(look);
+  return () => { look(); gsap.ticker.remove(look); };
 }
 
 /** Glides to a place on the page that is open. `now` jumps, so a glide never fights the keyboard. */
@@ -77,7 +80,7 @@ export function drift(y: number, seconds: number, done: () => void) {
     done();
   };
   HANDS.forEach((name) => addEventListener(name, take, { capture: true, passive: true })); // before Lenis hears of it
-  lenis.scrollTo(y, { duration: seconds, easing: gsap.parseEase('sine.inOut'), onComplete: () => endDrift() });
+  lenis.scrollTo(y, { duration: seconds, easing: gsap.parseEase('power2.inOut'), onComplete: () => endDrift() });
 }
 export const stopDrift = () => endDrift();
 
