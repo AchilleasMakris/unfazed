@@ -6,13 +6,8 @@ import type { CSSProperties } from 'react';
 const canvas = { viewBox: '0 0 800 800', preserveAspectRatio: 'xMidYMid slice', focusable: false } as const;
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
-/** Three websites of our clients. */
-const SCREENS = ['/work/allie-wine-office/part-2.jpg', '/work/nonna-rossa/part-2.jpg', '/work/swish/part-3.jpg'];
-const Web = () => (
-  <div className="art__screens">
-    {SCREENS.map((src, i) => <div key={src} className="art__screen" style={order(i)}><Image src={src} alt="" fill quality={85} sizes="(max-width: 1199px) 90vw, 760px" /></div>)}
-  </div>
-);
+/** The website of a client, so large that it can be read. */
+const Web = () => <div className="art__screen"><Image src="/services/website.jpg" alt="" width={1280} height={1536} quality={85} sizes="(max-width: 809px) 92vw, 38vw" /></div>;
 
 /** Many opinions go in, and they come to one point. */
 const INPUTS = [60, 145, 230, 315, 400, 485, 570, 655, 740];
@@ -66,7 +61,7 @@ const Motion = () => (
 );
 
 const pictures: Record<string, { Picture: () => React.ReactNode; ground: string }> = {
-  'web-design': { Picture: Web, ground: 'art--surface' },
+  'web-design': { Picture: Web, ground: 'art--deep' },
   'brand-strategy': { Picture: Strategy, ground: 'on-blue' },
   'visual-identity': { Picture: Identity, ground: 'on-light' },
   'motion-systems': { Picture: Motion, ground: 'art--night' },

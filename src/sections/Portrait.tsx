@@ -6,10 +6,10 @@ import { site } from '@/content/site';
 /** The founder says hello, next to the facts about the studio. */
 export function Portrait({ launched, availability }: { launched: string; availability: string }) {
   return (
-    <section className="section grid person on-surface" aria-labelledby="portrait-title">
+    <section className="section grid person person--large on-surface" aria-labelledby="portrait-title">
       <figure className="person__photo">
         <div data-show><Image src="/founder-portrait.jpg" alt={`${site.founder}, ${site.role}`} fill sizes="(max-width: 809px) 96vw, 40vw" quality={85} /></div>
-        <figcaption><span className="t-body-l">{site.founder}</span> <span className="t-label c-muted">{site.role}</span></figcaption>
+        <figcaption><span className="t-body-l">{site.founder}</span><span className="t-label c-muted">{site.role}</span></figcaption>
       </figure>
       <div className="person__text">
         <Title id="portrait-title" className="t-h2">{site.note[0].replace(/\.$/, '')}</Title>

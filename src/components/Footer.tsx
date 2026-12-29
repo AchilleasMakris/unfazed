@@ -14,7 +14,7 @@ export function Footer() {
       <div className="footer__top">
         <div className="footer__studio">
           <p className="t-body-l c-muted">Web design and development.<br />From {site.place}, for brands everywhere.</p>
-          <p className="t-h3"><a className="footer__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p className="t-lead"><a className="footer__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         {columns.map(([title, links]) => (
           <nav key={title} className="footer__column" aria-label={title}>

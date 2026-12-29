@@ -10,9 +10,9 @@ const RULES = [
 export function Rules() {
   return (
     <section className="section on-light" aria-labelledby="rules-title">
-      <div className="section__head"><Title id="rules-title" className="t-h2">Three rules we never break</Title></div>
+      <div className="head"><Title id="rules-title" className="t-h2">Three rules we never break</Title></div>
       <ol className="steps steps--three">
-        {RULES.map(([title, text]) => <li key={title} className="step"><h3 className="step__name t-h4">{title}</h3><p className="step__text t-body-l c-muted">{text}</p></li>)}
+        {RULES.map(([title, text]) => <li key={title} className="step"><h3 className="step__name t-h3">{title}</h3><p className="step__text t-body c-muted">{text}</p></li>)}
       </ol>
     </section>
   );

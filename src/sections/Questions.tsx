@@ -8,14 +8,14 @@ export function Questions({ items }: { items: readonly Question[] }) {
   const ready = useScripts(); // without them every answer is open
   const toggle = (i: number) => setOpen((all) => { const next = new Set(all); if (!next.delete(i)) next.add(i); return next; });
   return (
-    <ul className="main faq__list">
+    <ul className="faq__list">
       {items.map(({ q, a }, i) => {
         const on = open.has(i);
         return (
           <li key={q} className={`faq__item${on ? ' is-open' : ''}`}>
             <h3 className="faq__q">
               <button type="button" aria-expanded={on} aria-controls={`answer-${i}`} onClick={() => toggle(i)}>
-                <span className="faq__text t-h5">{q}</span>
+                <span className="faq__text t-h4">{q}</span>
                 <span className="faq__icon" aria-hidden="true" />
               </button>
             </h3>

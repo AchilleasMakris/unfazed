@@ -1,22 +1,22 @@
-import { Button } from '@/components/Button';
+import { More } from '@/components/Button';
 import { OnMount } from '@/components/OnMount';
+import { ProjectCard } from '@/components/ProjectCard';
+import type { Project } from '@/content';
 import { site } from '@/content/site';
-import { Lanes } from './Lanes';
 
-/** The homepage opens with the headline and the large symbol, which draws itself once. */
-export function Hero() {
+/** The homepage opens with the headline, two lines that fill the page and four on a phone, and goes straight to the first project. */
+export function Hero({ project }: { project?: Project }) {
   return (
     <section className="hero">
-      <Lanes />
-      <div className="hero__title">
-        <p className="t-body-l c-accent">Web design &amp; development</p>
-        <OnMount className="t-hero" text="Κάθε brand θέλει το δικό του site" lang="el" dot />
+      <OnMount className="t-hero" text={'Κάθε brand θέλει το\u00a0δικό του\u00a0site'} lang="el" dot />
+      <div className="hero__foot mount-block">
+        <div className="hero__intro">
+          <p className="t-body-l" lang="el">Είμαστε μικρό στούντιο. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή.</p>
+          <More href="/work">Explore work</More>
+        </div>
+        <p className="hero__place t-body-l">Web design &amp; development<br /><span className="c-muted">{site.place}</span></p>
       </div>
-      <div className="hero__sign">
-        <p className="t-body-l" lang="el">Είμαστε μικρό στούντιο. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή.</p>
-        <Button href="/work">Explore work</Button>
-        <p className="hero__place t-label c-muted">{site.place}</p>
-      </div>
+      {project && <div className="hero__work mount-block"><ProjectCard project={project} as="h2" first sizes="96vw" /></div>}
     </section>
   );
 }

@@ -1,53 +1,51 @@
 /* A project opens with its title and the website */
-.case { padding: clamp(7.5rem, 16vh, 11rem) var(--side) 0; }
+.case { padding: clamp(7rem, 15vh, 9.5rem) var(--side) 0; }
 .case h1 { max-width: 13em; margin: 1.5rem 0 0 -0.04em; }
-.case__line { display: flex; align-items: center; justify-content: space-between; gap: 1rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.case__line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem var(--gap); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .case__line > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 1.25rem; }
-.case__view { position: relative; aspect-ratio: 16 / 10; margin-top: 1.5rem; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.case__view { position: relative; aspect-ratio: 16 / 10; margin-top: clamp(1.5rem, 2.2vw, 2rem); overflow: hidden; border-radius: var(--curve) var(--radius) var(--radius); background: var(--surface); }
 .case__view :is(picture, img) { display: block; width: 100%; height: 100%; }
 .case__view img { object-fit: cover; object-position: 50% 0; }
-@media (max-width: 809.98px) and (min-height: 520.02px) { .case__view { aspect-ratio: 1080 / 1432; } }
+@media (max-width: 809.98px) and (min-height: 520.02px) { .case__view { aspect-ratio: 1080 / 1753; } }
 
 .facts { display: grid; gap: 1.25rem; margin-top: 2rem; }
 .facts > div { display: grid; gap: 4px; }
 .story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
-.prose { max-width: 45rem; }
+.prose { max-width: 42rem; color: var(--muted); }
+.prose :is(h2, h3, strong) { color: var(--text); }
 
 .prose > * + * { margin-top: 1.25rem; }
-.prose > * + h2 { margin-top: 3.5rem; }
-.prose h2 { font: 900 clamp(1.25rem, 1.9vw, 1.75rem) / 1.16 var(--font-wide), sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
-.prose h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.prose > * + h2 { margin-top: 3rem; }
+.prose h2 + * { margin-top: 0.75rem; }
+.prose h2 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.018em; text-wrap: balance; }
+.prose h3 { font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; text-wrap: balance; }
 .prose ul { padding-left: 1.2em; list-style: none; }
 .prose li + li { margin-top: 0.625rem; }
 .prose li { position: relative; }
 .prose li::before { content: ''; position: absolute; top: calc(0.75em - 3px); left: calc(1px - 1.2em); width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 .prose strong { font-weight: 700; }
 
-/* What the website does: each sentence beside its picture */
-.tour__parts { display: grid; gap: clamp(2.5rem, 4.6vw, 4.5rem); margin-top: 2rem; }
-.part { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem var(--gap); align-items: start; }
-.part__text { grid-column: 1 / span 4; max-width: 24rem; padding-top: 1.25rem; border-top: 1px solid var(--line); text-wrap: pretty; }
-.part__view { grid-column: 5 / -1; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+/* What the website does: each sentence under its picture, the first one large and the others in pairs */
+.tour__parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4.6vw, 4.5rem) var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.part { display: grid; gap: 1.25rem; align-content: start; }
+.part--wide { grid-column: 1 / -1; }
+.part__text { max-width: 32rem; text-wrap: pretty; }
+.part__view { overflow: hidden; border-radius: var(--radius); background: var(--surface); }
 .part__view :is(picture, img) { display: block; width: 100%; }
 .part__view img { height: auto; aspect-ratio: 2400 / 1550; object-fit: cover; }
-@media (max-width: 809.98px) {
-  .part__text, .part__view { grid-column: 1 / -1; max-width: none; }
-  .part__text { padding-top: 1rem; }
-}
+@media (max-width: 809.98px) { .tour__parts { grid-template-columns: minmax(0, 1fr); } .part { gap: 1rem; } }
 @media (max-width: 809.98px) and (min-height: 520.02px) {
-  .has-phones .part__view { padding: 2rem 21% 0; }
-  .has-phones .part__view img { aspect-ratio: 1080 / 1900; object-position: 50% 0; border-radius: 1.25rem 1.25rem 0 0; }
+  .has-phones .part__view { padding: 1.5rem 1.5rem 0; }
+  .has-phones .part__view img { aspect-ratio: 1080 / 1840; object-position: 50% 0; border-radius: 0.75rem 0.75rem 0 0; }
 }
 
 /* The colours, the type and details of the website, see sections/Look.tsx */
-.look__head { margin-bottom: 2.5rem; }
-.look__head h2 { margin-bottom: 1.5rem; }
-.look__facts { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; }
-.look__facts > div { display: grid; gap: 0.625rem; align-content: start; }
+.look__facts { display: grid; gap: 1.25rem; }
+.look__facts > div { display: grid; gap: 0.625rem; }
 .swatches { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
 .swatches li { display: flex; align-items: center; gap: 0.5rem; }
 .swatches i { width: 1.375rem; height: 1.375rem; border-radius: 0.375rem; box-shadow: inset 0 0 0 1px rgb(241 242 245 / 0.28); }
-.look > * + *:not(.look__head) { margin-top: var(--gap); }
+.look > * + *:not(.head) { margin-top: var(--gap); }
 .look__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .look__row > * { grid-column: span 8; }
 .look__row > .look__type { grid-column: span 4; }
@@ -78,14 +76,12 @@
 .look__wide { aspect-ratio: 16 / 9; }
 .look__wide img { object-fit: cover; object-position: 50% 45%; }
 
-.next h2 { margin-bottom: 2rem; }
-
 @media (max-width: 1199.98px) {
   .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 }
 @media (min-width: 810px) and (max-width: 1199.98px) { .look__letters { min-height: 0; } }
 @media (max-width: 809.98px) {
-  .case__line { flex-direction: column; align-items: flex-start; }
+  .case__line { flex-direction: column; }
   .story { gap: 2rem; }
   .look__row > *, .look__row > .look__type { grid-column: 1 / -1; }
   .phones { display: none; }

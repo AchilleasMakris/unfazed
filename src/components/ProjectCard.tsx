@@ -3,12 +3,11 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import type { Project } from '@/content/types';
 import { canHover, isCalm, prefersReducedMotion } from '@/engine';
-import { Arrow } from './Button';
 import { ProjectPicture } from './ProjectPicture';
 
 /**
- * A project: its website, and its name below. `row`: the name and a summary stand beside it. Under a
- * mouse the website plays its film, and it stops when the mouse leaves.
+ * A project: its website, and its name below. `row`: the name and a summary stand beside it. `first`: it
+ * is on the first screen of the page. Under a mouse the website plays its film, and it stops when the mouse leaves.
  */
 export function ProjectCard({ project, as: Name = 'h3', row = false, first = false, sizes, delay }: { project: Project; as?: 'h2' | 'h3'; row?: boolean; first?: boolean; sizes: string; delay?: number }) {
   const { slug, client, title, tags, year, summary, film } = project;
@@ -36,11 +35,10 @@ export function ProjectCard({ project, as: Name = 'h3', row = false, first = fal
         {film && <video ref={video} src={film} preload="none" muted loop playsInline tabIndex={-1} aria-hidden="true" />}
       </div>
       <div className="card__text">
-        <Name className="card__name t-h4">{client}</Name>
-        <p className="card__title t-body-l">{title}</p>
+        <Name className={`card__name ${row ? 't-h3' : 't-h4'}`}>{client}</Name>
+        <p className={`card__title ${row ? 't-h3' : 't-h4'} c-muted`}>{title}</p>
         {row && <p className="card__summary t-body c-muted">{summary}</p>}
         <p className="card__tags t-label c-muted">{tags}{year && `, ${year}`}</p>
-        <span className="card__arrow btn__tile" aria-hidden="true"><Arrow /></span>
       </div>
     </Link>
   );

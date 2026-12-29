@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
-import { ButtonFace } from '@/components/Button';
+import { Back, More } from '@/components/Button';
 import { Finale } from '@/sections/Finale';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { ProjectPicture } from '@/components/ProjectPicture';
+import { Title } from '@/components/Title';
 import { site } from '@/content';
 import { getProject, getProjects } from '@/content/load';
 import { Look } from '@/sections/Look';
@@ -34,7 +34,7 @@ const prose: PortableTextComponents = {
     link: ({ value, children }) => {
       const href = String(value?.href ?? '');
       const away = /^https?:/.test(href);
-      return <a className="deep-link" href={href} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr-only"> (opens in a new tab)</span>}</a>;
+      return <a className="text-link" href={href} {...(away && { target: '_blank', rel: 'noopener' })}>{children}{away && <span className="sr-only"> (opens in a new tab)</span>}</a>;
     },
   },
 };
@@ -43,24 +43,25 @@ export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
   const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts }, next } = found;
-  const facts = [['Client', client], ['Services', services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
+  // The client and the kind of project stand under the title already.
+  const facts = [['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
   return (
     <>
       <div>
         <header className="case">
-          <p className="t-label"><Link className="deep-link" href="/work">← All work</Link></p>
+          <Back href="/work">All work</Back>
           <OnMount className="t-h1" text={title} dot />
           <div className="case__line mount-block">
-            <p><span className="t-h5">{client}</span><span className="t-body-l c-muted">{tags}</span></p>
-            {url && <a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a>}
+            <p><span className="t-h4">{client}</span><span className="t-body-l c-muted">{tags}</span></p>
+            {url && <More href={url} away>Visit site</More>}
           </div>
           <div className="case__view mount-block"><ProjectPicture project={found.project} sizes="96vw" first /></div>
         </header>
         <div className="section grid">
           <div className="side story__side">
-            <h2 className="t-h5 c-accent">Overview</h2>
-            <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>
+            <Title className="t-h2">Overview</Title>
+            {facts.length > 0 && <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>}
           </div>
           <div className="main story">
             <p className="t-lead">{summary}</p>
@@ -72,7 +73,7 @@ export default async function Case({ params }: Props) {
       {parts.length > 0 && <Tour parts={parts} />}
       <Look project={found.project} />
       {next && <NextProject project={next} />}
-      <Finale lines={['Your brand', 'is next']} widest={6.8} />
+      <Finale lines={['Your brand', 'is next']} long={11.4} />
     </>
   );
 }

@@ -61,8 +61,8 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 }
 
 /* A larger area to tap around small links. */
-:is(.nav__link, .footer__link, .footer__mail, .deep-link, .ink-link) { position: relative; }
-:is(.nav__link, .footer__link, .footer__mail, .deep-link, .ink-link)::after { content: ''; position: absolute; inset: -5px -4px; }
+:is(.nav__link, .footer__link, .footer__mail, .text-link) { position: relative; }
+:is(.nav__link, .footer__link, .footer__mail, .text-link)::after { content: ''; position: absolute; inset: -5px -4px; }
 .nav__links .nav__link::after { inset: -14px -12px; }
 
 /* Clear until the script takes over, only when scripts and motion are both on. Not hidden, so the
@@ -73,18 +73,19 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 .word-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 
 /* The page is a stack of sections, each on its own ground. They scroll as they are. Everything stands on
-   twelve columns: a title or a picture on the left, and what belongs to it on the right. */
+   twelve columns, and starts on the first, the fifth, the seventh or the ninth of them. */
 main > * { position: relative; background: var(--ground, var(--ink)); }
 .section { padding: var(--space) var(--side); }
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gap); align-items: start; }
+main > :not([class*='on-']) + .section:not([class*='on-']) { padding-top: 0; } /* on the same ground one space is enough */
+.grid, .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gap); align-items: start; }
 .side { grid-column: 1 / span 4; }
 .main { grid-column: 5 / -1; }
-.side--title { display: grid; justify-items: start; gap: 1.5rem; }
-.side--title > p { max-width: 22rem; }
-.section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem var(--gap); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.section__head > p { max-width: 26rem; }
-@media (max-width: 1199.98px) { .side, .main { grid-column: 1 / -1; } }
-@media (max-width: 809.98px) { .section__head { flex-direction: column; align-items: flex-start; } }
+/* A section starts with its title, and a note on the ninth column. It ends with the link that leads on. */
+.head { align-items: end; align-items: last baseline; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.head > :first-child { grid-column: 1 / span 8; }
+.head__note { grid-column: 9 / -1; }
+.section__end { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+@media (max-width: 1199.98px) { .side, .main, .head > :first-child, .head__note { grid-column: 1 / -1; } .head { row-gap: 1.25rem; } .head__note { max-width: 34rem; } }
 
 /* A light or a blue section starts with one round corner, the bend of the symbol. The corner shows the
    ground of the section above it. */

@@ -42,11 +42,11 @@ export function Look({ project }: { project: Project }) {
   if (!colours.length && !typefaces && !tour && !gallery.length) return null;
   return (
     <section className="section look" aria-labelledby="look-title">
-      <div className="look__head">
+      <div className="head">
         <Title id="look-title" className="t-h2">{colours.length || typefaces ? 'Colour and type' : 'Up close'}</Title>
-        <dl className="look__facts">
-          {colours.length > 0 && <div><dt className="t-label c-muted">Colours</dt><dd><ul className="swatches t-label">{[...new Set(colours)].map((c) => <li key={c}><i style={{ background: c }} />{c.toUpperCase()}</li>)}</ul></dd></div>}
-          {typefaces && <div><dt className="t-label c-muted">Typefaces</dt><dd className="t-body-l">{typefaces}</dd></div>}
+        <dl className="head__note look__facts">
+          {colours.length > 0 && <div><dt className="sr-only">Colours</dt><dd><ul className="swatches t-label">{[...new Set(colours)].map((c) => <li key={c}><i style={{ background: c }} />{c.toUpperCase()}</li>)}</ul></dd></div>}
+          {typefaces && !type.length && <div><dt className="t-label c-muted">Typefaces</dt><dd className="t-body-l">{typefaces}</dd></div>}
         </dl>
       </div>
       {(type.length > 0 || tour) && (

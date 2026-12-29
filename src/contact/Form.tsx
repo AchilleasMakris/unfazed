@@ -93,7 +93,7 @@ export function Form({ sends }: { sends: boolean }) {
       </div>
       <label className="field"><span className="t-label c-muted">Company / brand</span><input name="company" type="text" autoComplete="organization" maxLength={160} defaultValue={v.company} readOnly={sent} placeholder="Acme Studio" /></label>
       <fieldset className="needs">
-        <legend className="t-label">What do you need?</legend>
+        <legend className="t-label c-muted">What do you need?</legend>
         <div className="needs__list">
           {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
         </div>
@@ -103,10 +103,10 @@ export function Form({ sends }: { sends: boolean }) {
       <input ref={seconds} type="hidden" name="seconds" />
 
       <div className="form__end">
-        <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
+        <button type="submit" className={`btn btn--blue btn--send t-label${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
         </button>
-        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="ink-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
+        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}

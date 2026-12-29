@@ -20,7 +20,7 @@ export function Nav() {
   const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 
   // It moves out of the way while someone reads on, and comes back when they scroll up. It stays for
-  // someone who moves through it with the keyboard.
+  // someone who moves through it with the keyboard. At the top of a page it has no ground of its own.
   usePage(() => {
     const el = root.current;
     if (!el) return;
@@ -30,7 +30,9 @@ export function Nav() {
       if (away) setOpenOn('');
     };
     const show = () => hide(false);
+    const rest = (y: number) => el.classList.toggle('is-top', y < 8);
     let turned = scrollY, last = scrollY, direction = 0;
+    rest(scrollY);
     ScrollTrigger.create({
       start: 0,
       end: 'max',
@@ -38,6 +40,7 @@ export function Nav() {
         const y = self.scroll();
         if (self.direction !== direction) { direction = self.direction; turned = last; }
         last = y;
+        rest(y);
         if (y < TOP) show();
         else if (Math.abs(y - turned) > SLACK) hide(direction > 0);
       },
@@ -75,16 +78,15 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header ref={root} className="nav">
-      <nav className={`nav__bar${open ? ' is-open' : ''}`} aria-label="Main">
+    <header ref={root} className="nav is-top">
+      <nav className={`nav__bar${open ? ' is-open' : ''}${path === '/contact' ? ' is-contact' : ''}`} aria-label="Main">
         <div className="nav__row">
-          <div className="nav__side">
-            <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpenOn(''); }}><Logo /><span className="t-name">{site.name}</span></Link>
-          </div>
+          <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpenOn(''); }}><Logo /><span className="t-name">{site.name}</span></Link>
           <ul className="nav__links t-label">
             {links.slice(0, 3).map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
           </ul>
-          <div className="nav__side nav__side--end">
+          <div className="nav__end">
+            {/* on a phone not where the form is already open, see components.css */}
             <Button href="/contact">Start a project</Button>
             <button id="menu-button" type="button" className="nav__toggle" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpenOn(open ? '' : path)}><span /><span /></button>
           </div>
