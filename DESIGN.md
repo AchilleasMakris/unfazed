@@ -34,7 +34,7 @@ windows that stand up, and on phones that lie on their side.
 
 ## Scenes
 
-Four scenes hold the page while the visitor scrolls. All are `position: sticky`, so the browser does the
+Five scenes hold the page while the visitor scrolls. All are `position: sticky`, so the browser does the
 holding, and each has a plain version for "reduce motion" and for no JavaScript.
 
 | Scene | What happens | File |
@@ -43,6 +43,7 @@ holding, and each has a plain version for "reduce motion" and for no JavaScript.
 | The work | The window becomes one client website after another. A change that stops halfway finishes by itself | `src/sections/Windows.tsx` |
 | The method | The symbol is drawn on paper, one part for each stage | `src/sections/Method.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
+| The end | The blue panel moves back and turns out to be the corner of the symbol, with the footer behind it | `src/sections/Finale.tsx` |
 
 ## Motion
 
@@ -55,7 +56,7 @@ holding, and each has a plain version for "reduce motion" and for no JavaScript.
 - The menu moves away on the way down and comes back on the way up.
 - Between pages: the bend sweeps over the window. On the way to a project it takes the client's colour,
   and the client's website comes in behind it and stays on the screen.
-- At the end the page lifts off the footer.
+- Pages without the closing panel lift off the footer at the end.
 
 Large things move with a soft curve, some small parts bounce lightly. With "reduce motion" switched on,
 nothing moves and everything is readable at once. Going back shows a page as it was, without replaying.

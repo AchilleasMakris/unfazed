@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { ButtonFace } from '@/components/Button';
-import { CallToAction } from '@/components/CallToAction';
+import { Finale } from '@/sections/Finale';
 import { Film } from '@/components/Film';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
@@ -94,7 +94,7 @@ export default async function Case({ params }: Props) {
           </div>
         </Link>
       )}
-      <CallToAction first="Your brand" second="is next" />
+      <Finale first="Your brand" second="is next" />
       <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
     </>
   );

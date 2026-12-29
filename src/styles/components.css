@@ -174,32 +174,39 @@
   .card { grid-column: auto; height: 27.5rem; }
 }
 
-/* Closing invitation */
-.cta {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 4rem;
-  min-height: min(100vh, 58rem);
-  min-height: min(100svh, 58rem);
-  padding: clamp(6rem, 18vh, 12.5rem) var(--side) 2.75rem;
-  clip-path: inset(0 0 0 0 round 0 var(--bend, 0px) 0 0);
-}
-.cta__title { margin-left: -0.04em; font-size: clamp(2.75rem, 13vw, 13rem); }
-.cta__title > span { display: block; width: fit-content; }
-.cta__side { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.cta__side p { max-width: 28.75rem; }
+/* Closing invitation: a blue panel that turns out to be the corner of the symbol, see sections/Finale.tsx */
+.finale__panel { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: min(100vh, 58rem); min-height: min(100svh, 58rem); padding: clamp(6rem, 18vh, 12.5rem) var(--side) 2.75rem; }
+.finale__panel canvas { display: none; }
+.finale__title { position: relative; margin-left: -0.04em; font-size: min(calc((100vw - 2 * var(--side)) / 7.3), 22vh); white-space: nowrap; } /* the longest line fits */
+.finale__title a { display: block; width: fit-content; }
+.finale__title a > span { display: block; width: fit-content; }
+.finale__side { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.finale__side p { max-width: 28.75rem; }
 @media (max-width: 809.98px) {
-  .cta { min-height: 37.5rem; padding-bottom: 1.5rem; }
-  .cta__side { flex-direction: column; align-items: flex-start; }
+  .finale__panel { min-height: 37.5rem; padding-bottom: 1.5rem; }
+  .finale__side { flex-direction: column; align-items: flex-start; }
+}
+
+.motion .finale { --hold: 100vh; position: relative; z-index: 2; height: calc(100vh + var(--hold)); pointer-events: none; }
+.motion .finale__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--ink); }
+.motion .finale__panel { height: 100%; min-height: 0; padding-bottom: calc(100lvh - 100svh + 2.75rem); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
+.motion .finale__panel canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.finale__title a, .finale:not(.is-over) .finale__side a { pointer-events: auto; }
+.finale.is-moving .finale__stage, .finale.is-moving .finale__panel { background: none; }
+@media (max-width: 809.98px) { .motion .finale { --hold: 85vh; } }
+@media (max-height: 520px) {
+  .motion .finale__panel { gap: 1rem; padding-top: 3.5rem; }
+  .motion .finale__title { font-size: min(calc((100vw - 2 * var(--side)) / 7.3), 19vh); }
 }
 
 /* Footer */
-.footer { position: relative; padding: 7.5rem var(--side) 1.75rem; overflow: var(--clip); }
-.footer__top { position: relative; display: flex; gap: 4rem; }
-.footer__studio { display: grid; gap: 1.75rem; align-content: start; }
+.footer { position: relative; display: flex; flex-direction: column; padding: clamp(4.5rem, 13vh, 7.5rem) var(--side) 1.75rem; overflow: var(--clip); }
+.footer__mark { position: absolute; top: 0; right: 0; width: 38%; height: 54%; fill: var(--surface); }
+.footer__mark path:last-child { fill: var(--blue); }
+.footer__top { position: relative; display: flex; flex-wrap: wrap; gap: clamp(1.75rem, 5vh, 3rem) 3rem; max-width: 58%; }
+.footer__studio { display: grid; gap: 1.75rem; align-content: start; width: 100%; }
 .footer__column { display: grid; gap: 0.6875rem; align-content: start; }
+.footer__column ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
 .footer__link { display: inline-block; padding-block: 3px; transition: color 0.25s var(--ease); }
 .footer__mail { font-size: min(6.2vw, clamp(1.75rem, 3.3vw, 3rem)); background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 3px no-repeat; transition: background-size 0.6s var(--ease), color 0.25s var(--ease); }
 @media (hover: hover) {
@@ -208,25 +215,35 @@
 }
 .footer__bar { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 1.5rem; padding-top: 1.5rem; }
 
-/* The page lifts off the footer at the end, where the footer fits into the window. */
+/* Behind the closing panel. Both start at the same height and stand still for the same time. A footer
+   that is taller than the window scrolls on from there. */
+.has-finale main { position: relative; z-index: 1; pointer-events: none; }
+.has-finale main > :not(.finale) { pointer-events: auto; }
+.has-finale .under { --hold: 100vh; margin-top: calc(-100vh - var(--hold)); }
+.has-finale .under::after { content: ''; display: block; height: var(--hold); }
+.has-finale .footer { position: sticky; top: 0; min-height: 100vh; min-height: 100lvh; }
+.has-finale .footer__mark { visibility: hidden; } /* the panel becomes it */
+@supports (height: 100lvh) {
+  .motion .finale { height: calc(100lvh + var(--hold)); }
+  .has-finale .under { margin-top: calc(-100lvh - var(--hold)); }
+}
+@media (max-width: 809.98px) { .has-finale .under { --hold: 85vh; } }
+
+/* On the other pages the page lifts off the footer, where the footer fits into the window. */
 @media (min-width: 1200px) and (min-height: 720px) {
-  .motion main { position: relative; z-index: 1; background: var(--ink); }
-  .motion .footer { position: sticky; bottom: 0; }
+  .motion:not(.has-finale) main { position: relative; z-index: 1; background: var(--ink); }
+  .motion:not(.has-finale) .under { position: sticky; bottom: 0; }
 }
 
 /* The name fills the width: 5.27 is the width of the word at a font size of 1. */
-.name { position: relative; margin-top: 7.5rem; container-type: inline-size; }
+.name { position: relative; margin-top: auto; padding-top: clamp(2.5rem, 9vh, 7.5rem); container-type: inline-size; }
 .name p { display: flex; margin-left: -0.05em; font: 900 1em / 0.76 var(--font-wide), sans-serif; font-size: calc((100vw - 2 * var(--side)) / 5.4); font-size: calc(100cqw / 5.27); letter-spacing: -0.02em; clip-path: inset(-40% -5% 0 -5%); }
 .name span { display: block; }
 
-@media (max-width: 1199.98px) {
-  .footer { padding-top: 6rem; }
-  .footer__top { flex-wrap: wrap; gap: 3rem 4.5rem; }
-  .footer__studio { width: 100%; }
-}
-@media (max-width: 809.98px) {
-  .footer { padding-top: 4.5rem; }
-  .footer__top { gap: 2.5rem 3.5rem; }
+@media (max-width: 809.98px), (max-aspect-ratio: 1/1) {
+  .footer { padding-top: max(14.75rem, 38vh); }
+  .footer__mark { width: 86%; height: max(12rem, 34vh); }
+  .footer__top { gap: 1.5rem 3.5rem; max-width: none; }
   .footer__link { padding-block: 7px; }
-  .name { margin-top: 4.5rem; }
+  .name { padding-top: 3.5rem; }
 }

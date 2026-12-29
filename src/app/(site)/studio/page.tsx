@@ -1,4 +1,4 @@
-import { CallToAction } from '@/components/CallToAction';
+import { Finale } from '@/sections/Finale';
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import { About } from '@/sections/About';
@@ -26,7 +26,7 @@ export default function Studio() {
           {rules.map(([title, text], i) => <li key={title}><span className="t-h2 c-accent" aria-hidden="true">{i + 1}</span><h3 className="t-h4">{title}</h3><p className="t-body-l c-muted">{text}</p></li>)}
         </ol>
       </section>
-      <CallToAction />
+      <Finale />
     </>
   );
 }

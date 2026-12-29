@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { site } from '@/content/site';
 import { Clock } from './Clock';
 import { Name } from './Name';
+import { CORNER, INNER, OUTER } from './symbol';
 import { Under } from './Under';
 
 const columns = [
@@ -12,6 +13,7 @@ const columns = [
 export function Footer() {
   return (
     <Under>
+      <svg className="footer__mark" viewBox="-96 -83.4 117 83.4" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" focusable="false"><path d={INNER} /><path d={OUTER} /><path d={CORNER} /></svg>
       <div className="footer__top">
         <div className="footer__studio">
           <p className="t-body-l c-muted">Web design and development.<br />From {site.place}, for brands everywhere.</p>

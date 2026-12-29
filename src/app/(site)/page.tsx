@@ -1,5 +1,5 @@
 import { Button } from '@/components/Button';
-import { CallToAction } from '@/components/CallToAction';
+import { Finale } from '@/sections/Finale';
 import { Title } from '@/components/Title';
 import { getProjects } from '@/content/load';
 import { About } from '@/sections/About';
@@ -37,7 +37,7 @@ export default async function Home() {
       <About />
       <Method />
       <Faq />
-      <CallToAction />
+      <Finale />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { Button } from '@/components/Button';
-import { CallToAction } from '@/components/CallToAction';
+import { Finale } from '@/sections/Finale';
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import { services, ways } from '@/content/services';
@@ -53,7 +53,7 @@ export default function Services() {
 
       <Method />
       <Faq />
-      <CallToAction />
+      <Finale />
     </>
   );
 }
