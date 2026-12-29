@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { CORNER, INNER, OUTER } from './symbol';
 
 // The shape of each part, and the line in the middle of it that draws it.
@@ -16,7 +16,7 @@ export function Drawing({ fills }: { fills?: readonly string[] }) {
       {PARTS.map(({ way, width }, i) => (
         <mask key={way} id={`${id}${i}`} maskUnits="userSpaceOnUse" x="-100" y="-104" width="125" height="108"><path className="drawing__brush" d={way} pathLength={1} fill="none" stroke="#fff" strokeWidth={width} strokeDasharray="1.01 2" /></mask>
       ))}
-      {PARTS.map(({ shape }, i) => <g key={i}>{!fills && <path className="drawing__outline" d={shape} />}<path className="drawing__part" d={shape} style={fills && { fill: fills[i] }} mask={`url(#${id}${i})`} /></g>)}
+      {PARTS.map(({ shape }, i) => <g key={i} style={{ '--i': i } as CSSProperties}>{!fills && <path className="drawing__outline" d={shape} />}<path className="drawing__part" d={shape} style={fills && { fill: fills[i] }} mask={`url(#${id}${i})`} /></g>)}
     </svg>
   );
 }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test, { afterEach, beforeEach } from 'node:test';
 import { empty, findInvalid, readValues, toMailto } from '../src/contact/message';
+import { services, ways } from '../src/content/services';
 import { sendMessage } from '../src/contact/send';
 
 const realFetch = globalThis.fetch;
@@ -41,6 +42,19 @@ test('a good message is sent once, with a reply address', async () => {
   assert.equal(body.subject, 'New project: Bakery');
   assert.match(body.text, /Needs: Website, Motion/);
   assert.match(body.text, /We need a site\.\nBy May\./);
+});
+
+test('the pace from the services page goes along, in one short line', async () => {
+  await sendMessage(empty, filled({ pace: 'Sprint, 2–3 weeks' }));
+  assert.match(JSON.parse(String(calls[0].init.body)).text, /Needs: Website, Motion\nPace: Sprint, 2–3 weeks\n/);
+  await sendMessage(empty, filled({ pace: `a\nb${'x'.repeat(500)}` }));
+  assert.match(JSON.parse(String(calls[1].init.body)).text, /\nPace: a bx{57}\n/);
+  await sendMessage(empty, filled());
+  assert.doesNotMatch(JSON.parse(String(calls[2].init.body)).text, /Pace/);
+});
+
+test('every service and every pace has its own address for the form', () => {
+  for (const list of [services.map((s) => s.id), ways.map((w) => w.id), services.map((s) => s.need)]) assert.equal(new Set(list).size, list.length);
 });
 
 test('it never says sent when the email service refuses, fails or is not set up', async () => {

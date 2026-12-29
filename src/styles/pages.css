@@ -66,16 +66,51 @@ html:not(.motion) .stop .film__button { display: none; }
 .service__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; width: 100%; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .service__meta > div { display: grid; gap: 4px; align-content: start; }
 
-/* Services: ways to work */
-.ways { display: grid; gap: 3rem; max-width: var(--page); margin-inline: auto; padding: 12.5rem 0.75rem 10rem; }
-.ways__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-inline: 1.75rem; }
-.ways__head > p { max-width: 25rem; }
-.ways__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-.way { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; min-height: 28.75rem; padding: 2rem; border-radius: 1.5rem; }
-.way:not(.on-blue) { background: var(--surface); }
-.way__top { display: grid; gap: 1rem; }
-.way__bottom { display: grid; gap: 1.5rem; }
-.way__bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+/* Services: three lanes on one time line, see sections/Pace.tsx. The blue lane is the ground of the
+   section; a panel of the night with one round corner leaves its two sides free. */
+.pace { --week: min(3.5vw, 3.5rem); --lane: min(7.6vw, 7.5rem); --gap: calc(var(--lane) * 0.44); position: relative; z-index: 0; padding-block: 10rem 8rem; overflow: var(--clip); }
+.pace__head { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding: 0 calc(var(--side) + var(--lane) * 1.25 + var(--gap)) 0 var(--side); }
+.pace__head > p { flex: none; width: 21rem; }
+.way__weeks { display: contents; }
+.way__weeks span { position: absolute; bottom: 100%; left: calc(var(--side) + var(--at) * var(--week) - 1px); height: calc(var(--gap) * 0.72); padding-left: 0.625rem; border-left: 1px solid var(--field-line); line-height: 1; white-space: nowrap; opacity: var(--run, 1); }
+.pace__ways { padding-top: calc(var(--gap) * 2.4); pointer-events: none; } /* between the lanes nothing is pointed at */
+.way { pointer-events: auto; }
+.way { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; min-height: var(--lane); margin-bottom: var(--gap); padding-right: calc(var(--side) + var(--lane) * 1.25 + var(--gap)); padding-left: calc(var(--side) + var(--most) * var(--week) + var(--gap)); transition: opacity 0.4s var(--ease); }
+.way__lane { position: absolute; top: 0; left: 0; width: calc(var(--side) + var(--most) * var(--week)); height: var(--lane); overflow: hidden; border-radius: 0 0.4rem 0.4rem 0; background: #6d7180; clip-path: inset(0 calc((1 - var(--run, 1)) * 100%) 0 0); } /* the weeks it may take */
+.way__lane i { position: absolute; inset: 0 auto 0 0; width: calc(var(--side) + var(--least) * var(--week)); background: var(--cream); }
+.way__name { position: absolute; top: 0; left: var(--side); display: flex; align-items: center; height: var(--lane); color: var(--ink); }
+.way__text { display: grid; gap: 0.5rem; max-width: 34rem; }
+.way:not(.way--on) .way__text p { color: var(--muted); }
+.way__bar { display: flex; align-items: center; gap: 1.25rem; white-space: nowrap; }
+.way__rails { display: none; }
+.way:nth-child(2) { grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
+.way--on { position: static; z-index: 0; min-height: calc(var(--lane) * 1.25); margin: 0; padding-left: calc(var(--side) + 3 * var(--week) + var(--gap)); color: var(--ink); }
+.way--on > :not(.way__lane, .way__night) { z-index: 1; }
+.way--on > :is(.way__text, .way__bar) { position: relative; }
+.way--on .way__name { top: auto; bottom: 8rem; height: calc(var(--lane) * 1.25); }
+.way--on .way__lane { z-index: -1; top: 0; right: 0; bottom: 8rem; width: auto; height: auto; border-radius: 0; background: linear-gradient(var(--ink), var(--blue) 46%); clip-path: inset(calc((1 - var(--turn, 1)) * (100% - var(--lane) * 1.25)) calc((1 - var(--run, 1)) * 100%) 0 0); pointer-events: none; }
+.way__night { position: absolute; z-index: -1; top: 0; right: calc(var(--lane) * 1.25); bottom: calc(8rem + var(--lane) * 1.25); left: 0; pointer-events: none; border-bottom-right-radius: min(20vw, 22rem); background: var(--ink); }
+@media (hover: hover) { .pace__ways:hover .way:not(:hover) { opacity: 0.42; } }
+.pace__ways:focus-within .way:not(:focus-within) { opacity: 0.42; }
+
+@media (max-width: 1199.98px) {
+  .pace { --rail: 1.75rem; --between: 0.75rem; padding-block: 7.5rem; }
+  .pace__head { padding-right: var(--side); }
+  .way__weeks, .way__night, .way__lane, .way--on .way__lane { display: none; }
+  .way, .way:nth-child(2), .way--on { position: relative; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-height: 0; margin: 0; padding: 0 var(--side) 5rem calc(var(--side) + 3 * var(--rail) + 2 * var(--between) + 2rem); color: var(--cream); }
+  .way__name, .way--on .way__name { position: static; height: auto; color: var(--blue); }
+  .way--on { padding-bottom: 7.5rem; }
+  .way--on .btn { --bg: var(--cream); color: var(--ink); }
+  /* From right to left: the sprint, the full brand and the blue lane. Each one ends beside its own words. */
+  .way__rails { position: absolute; inset: 0 0 -1px var(--side); display: block; clip-path: inset(0 0 calc((1 - var(--run, 1)) * 100%) 0); pointer-events: none; }
+  .way__rails i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--rail); background: var(--blue); }
+  .way__rails i:nth-child(n + 2) { left: calc(var(--rail) + var(--between)); background: var(--cream); }
+  .way__rails i:nth-child(3) { left: calc(2 * (var(--rail) + var(--between))); }
+  .way:nth-child(1) .way__rails i:nth-child(3), .way:nth-child(2) .way__rails i:nth-child(2) { bottom: 5rem; border-radius: 0 0 0.3rem 0.3rem; }
+  .way:nth-child(2) .way__rails i:nth-child(3), .way--on .way__rails i:nth-child(n + 2) { display: none; }
+  .way--on .way__rails { clip-path: inset(0 calc((1 - var(--turn, 1)) * (100% - 8rem)) calc((1 - var(--run, 1)) * 100%) 0); }
+  .way--on .way__rails i { right: 0; width: auto; border: solid var(--blue); border-width: 0 0 var(--rail) var(--rail); border-bottom-left-radius: 8rem; background: none; }
+}
 
 /* Studio */
 .manifesto { max-width: var(--page); margin-inline: auto; padding: 10rem var(--gutter) 12.5rem; }
@@ -131,10 +166,14 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
 }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 5.5rem; max-width: var(--page); margin-inline: auto; padding: 10.5rem 0.75rem 7.5rem var(--gutter); }
-.contact h1 { grid-column: 1 / -1; margin-left: -0.04em; }
-.contact__side { display: grid; align-content: start; gap: 3rem; }
-.contact__facts > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.contact { display: grid; grid-template: 'title facts' auto 'side card' 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 5.5rem; max-width: var(--page); margin-inline: auto; padding: 10.5rem 0.75rem 7.5rem var(--gutter); }
+.contact h1 { grid-area: title; width: max-content; margin-left: -0.04em; }
+.contact__side { grid-area: side; align-self: start; display: grid; align-content: start; gap: 3rem; }
+.motion .contact__side { position: sticky; top: 7rem; }
+.contact__side .drawing { width: auto; height: clamp(12rem, 100vh - 35rem, 26rem); justify-self: start; }
+.contact__card { grid-area: card; }
+.contact__facts { grid-area: facts; align-self: end; justify-self: end; width: min(23rem, 24.5vw); padding-right: 1.25rem; }
+.contact__facts > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
 .contact__facts dd { text-align: right; }
 .contact__card { padding: 2.75rem; border-radius: 1.5rem; background: var(--surface); }
 
@@ -184,6 +223,14 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   border-color: var(--blue);
   background: var(--blue-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M3 7.4l2.7 2.6L11 4.4'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
+.form__pace { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; border-left: 0.375rem solid var(--blue); border-radius: 0.375rem; background: rgb(138 164 255 / 0.1); }
+.form__pace button { padding: 0.25rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+/* The form draws the symbol: who you are, what you need, and the message, see contact/Form.tsx */
+.motion .contact .drawing__brush { stroke-dashoffset: 1.02; }
+.form__end .drawing { display: none; width: 4.75rem; margin-left: auto; }
+.form__end .drawing__outline { stroke: var(--field-line); stroke-width: 1; }
+.motion .is-lit .drawing__part { animation: lit 0.9s var(--ease) calc(1s + var(--i) * 0.16s); }
+@keyframes lit { 35% { fill: #fff; filter: brightness(1.35); } }
 .form__trap { position: absolute; left: -624.9375rem; }
 .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1.25rem; }
 .form__failed a { text-decoration: underline; text-underline-offset: 0.2em; }
@@ -215,14 +262,16 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .stop:first-child .road__lanes { top: -16.5rem; width: 28rem; height: 18.2rem; }
   .jump ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheets { padding-top: 5.5rem; }
-  .ways { padding-block: 8.75rem 7.5rem; }
-  .ways__head { padding-inline: 0.75rem; }
-  .ways__cards { grid-template-columns: minmax(0, 1fr); }
-  .way { min-height: 20rem; }
   .manifesto { padding-block: 7.5rem 8.75rem; }
   .rules { gap: 2.5rem; padding-inline: var(--gutter); }
-  .contact { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; padding: 9rem 0.75rem 5rem; }
-  .contact h1, .contact__side { margin-inline: 0.75rem; }
+  .contact { grid-template: 'title' auto 'side' auto 'facts' auto 'card' auto / minmax(0, 1fr); gap: 3rem; padding: 9rem 0.75rem 5rem; }
+  .contact h1, .contact__side, .contact__facts { margin-inline: 0.75rem; }
+  .motion .contact__side { position: static; }
+  .form__end { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; }
+  .form__end .drawing { display: block; grid-area: 1 / 2 / span 2; }
+  .contact__side .drawing { display: none; }
+  .contact__facts { justify-self: stretch; width: auto; padding: 0; }
+  .contact__facts > div { padding-block: 1.125rem; }
   .legal { grid-template-columns: minmax(0, 1fr); padding-block: 4.5rem; }
   .legal__title { position: static; }
 }
@@ -243,12 +292,13 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .service { grid-template-rows: 19rem auto; min-height: 0; }
   .service__text { gap: 1.375rem; padding: 2rem var(--gutter) 3.5rem; }
   .service__list, .service__meta { column-gap: 1rem; }
-  .ways { gap: 2rem; padding-block: 6.5rem; }
-  .ways__head { flex-direction: column; align-items: flex-start; padding-inline: 4px; }
-  .way { min-height: 23.75rem; padding: 1.5rem 1.25rem 1.25rem; }
+  .pace { --rail: 0.875rem; --between: 0.375rem; padding-block: 5.5rem; }
+  .pace__head { flex-direction: column; align-items: flex-start; }
+  .pace__head > p { width: auto; }
+  .way, .way:nth-child(2), .way--on { padding-left: calc(var(--side) + 3 * var(--rail) + 2 * var(--between) + 1.25rem); }
   .manifesto { padding-block: 5rem 6.5rem; }
   .contact { gap: 2.5rem; padding-block: 7.5rem 3.5rem; }
-  .contact h1, .contact__side { margin-inline: 4px; }
+  .contact h1, .contact__side, .contact__facts { margin-inline: 4px; }
   .contact__card { padding: 1.75rem 1.25rem; }
   .form__pair { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .form__end { flex-direction: column; align-items: flex-start; }

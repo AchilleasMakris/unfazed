@@ -93,7 +93,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Stacks never grow wider than their place. */
-:is(.story__text, .form, .ways) { grid-template-columns: minmax(0, 1fr); }
+:is(.story__text, .form) { grid-template-columns: minmax(0, 1fr); }
 
 /* A computer that cannot keep up, see engine/calm.ts. */
 .is-calm .nav__bar { background: var(--surface); backdrop-filter: none; }

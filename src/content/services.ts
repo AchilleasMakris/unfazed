@@ -1,6 +1,8 @@
 export type Service = {
   id: string;
   name: string;
+  /** What it is called in the contact form. */
+  need: string;
   /** One line, for the panel on the homepage. */
   short: string;
   chips: readonly string[];
@@ -16,6 +18,7 @@ export const services: readonly Service[] = [
   {
     id: 'brand-strategy',
     name: 'Brand Strategy',
+    need: 'Brand strategy',
     short: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
     chips: ['Research', 'Positioning', 'Naming', 'Platform'],
     lead: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
@@ -28,6 +31,7 @@ export const services: readonly Service[] = [
   {
     id: 'visual-identity',
     name: 'Visual Identity',
+    need: 'Visual identity',
     short: 'Logo, type, colour and image language, built as a living system and delivered as a toolkit.',
     chips: ['Logo', 'Typography', 'Colour', 'Guidelines', 'Toolkit'],
     lead: 'Logo, type, colour and image language, built as a living system your team can actually use.',
@@ -40,6 +44,7 @@ export const services: readonly Service[] = [
   {
     id: 'web-design',
     name: 'Web Design & Dev',
+    need: 'Website',
     short: 'Award-ready Framer sites with motion baked in. Your team edits everything after launch.',
     chips: ['UX', 'UI', 'Framer', 'CMS', 'SEO'],
     lead: 'Award-ready Framer sites with motion baked in, plus a tidy CMS your team edits after launch.',
@@ -52,6 +57,7 @@ export const services: readonly Service[] = [
   {
     id: 'motion-systems',
     name: 'Motion Systems',
+    need: 'Motion',
     short: 'Motion principles, launch films and social kits that make the brand feel alive everywhere.',
     chips: ['Motion Identity', 'Launch Film', 'Social Kit'],
     lead: 'Motion principles, launch films and social kits that make the brand feel alive on every screen.',
@@ -63,11 +69,12 @@ export const services: readonly Service[] = [
   },
 ];
 
-export const ways = [
-  { name: 'Sprint', title: 'One focused problem, solved fast.', text: 'A two to three week engagement for a naming sprint, a positioning reset or a campaign idea. Small team, quick decisions.', time: '2–3 weeks' },
-  { name: 'Full brand', title: 'From first workshop to launch day.', text: 'Strategy, identity, website and launch assets delivered by one small team, with no handoffs in between.', time: '8–14 weeks' },
-  { name: 'Partnership', title: 'Ongoing support after launch.', text: 'A monthly retainer for teams that need regular design, motion and web updates without hiring in-house.', time: 'Monthly' },
-] as const;
+/** `weeks`: how long it takes at least and at most, for the drawing. Without it there is no end. */
+export const ways: readonly { id: string; name: string; title: string; text: string; time: string; weeks?: readonly [number, number] }[] = [
+  { id: 'sprint', name: 'Sprint', title: 'One focused problem, solved fast.', text: 'A two to three week engagement for a naming sprint, a positioning reset or a campaign idea. Small team, quick decisions.', time: '2–3 weeks', weeks: [2, 3] },
+  { id: 'full-brand', name: 'Full brand', title: 'From first workshop to launch day.', text: 'Strategy, identity, website and launch assets delivered by one small team, with no handoffs in between.', time: '8–14 weeks', weeks: [8, 14] },
+  { id: 'partnership', name: 'Partnership', title: 'Ongoing support after launch.', text: 'A monthly retainer for teams that need regular design, motion and web updates without hiring in-house.', time: 'Monthly' },
+];
 
 export const steps = [
   { name: 'Discover', text: 'Workshops, interviews and an honest audit. We map the market and find the tension your brand can own.', time: 'Weeks 1 to 2' },

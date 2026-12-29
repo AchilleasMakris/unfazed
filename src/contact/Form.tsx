@@ -1,12 +1,16 @@
 'use client';
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { gsap } from 'gsap';
 import { ButtonFace } from '@/components/Button';
+import { Drawing } from '@/components/Drawing';
+import { services, ways } from '@/content/services';
 import { site } from '@/content/site';
+import { prefersReducedMotion } from '@/engine';
 import { useScripts } from '@/engine/next';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
 import { sendMessage } from './send';
 
-const NEEDS = ['Brand strategy', 'Visual identity', 'Website', 'Motion', 'Packaging', 'Not sure yet'];
+const NEEDS = [...services.map((s) => s.need), 'Not sure yet'];
 const ERRORS: Record<Field, string> = {
   name: 'Please add your name.',
   email: 'Please add an email address we can reply to.',
@@ -24,12 +28,33 @@ async function safeSend(state: FormState, data: FormData): Promise<FormState> {
   }
 }
 
+/** How much of each part of the symbol is drawn: who is writing, what they need, and the message. */
+function progress(form: HTMLFormElement) {
+  const v = readValues(new FormData(form)), wrong = findInvalid(v);
+  return [(v.name ? 0.5 : 0) + (wrong.includes('email') ? 0 : 0.5), v.needs.length || v.pace ? 1 : 0, Math.min(1, v.message.length / 80)];
+}
+
+function draw(form: HTMLFormElement, sent: boolean) {
+  const parts = sent ? [1, 1, 1] : progress(form);
+  document.querySelectorAll('.contact .drawing').forEach((drawing) => {
+    drawing.classList.toggle('is-lit', sent); // the light runs through it once
+    drawing.querySelectorAll('.drawing__brush').forEach((brush, i) => gsap.to(brush, { strokeDashoffset: 1.02 * (1 - parts[i]), autoRound: false, duration: prefersReducedMotion() ? 0 : 0.9, ease: 'power3.out', overwrite: true }));
+  });
+}
+
+const never = () => () => {};
+
 export function Form() {
   // The page is sent with the server action itself, so the form also works without scripts.
   const ready = useScripts();
   const [state, action, sending] = useActionState(ready ? safeSend : sendMessage, empty, '/contact');
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
+  // A button on the services page brings its choice along: /contact?need=web-design or ?pace=sprint
+  const asked = new URLSearchParams(useSyncExternalStore(never, () => location.search, () => ''));
+  const need = services.find((s) => s.id === asked.get('need'))?.need;
+  const [dropped, setDropped] = useState(false);
+  const way = dropped ? undefined : ways.find((w) => w.id === asked.get('pace'));
   const seconds = useRef<HTMLInputElement>(null);
   const opened = useRef(0);
 
@@ -37,6 +62,11 @@ export function Form() {
   useEffect(() => {
     if (state.status === 'invalid') form.current?.querySelector<HTMLElement>(`[name="${state.invalid[0]}"]`)?.focus();
   }, [state]);
+
+  useEffect(() => {
+    form.current?.querySelectorAll<HTMLInputElement>('[name="need"]').forEach((box) => { if (box.value === need) box.checked = true; });
+  }, [need]);
+  useEffect(() => { if (form.current) draw(form.current, state.status === 'sent'); }, [state, need, way]);
 
   const { values: v, status } = state;
   const sent = status === 'sent';
@@ -53,6 +83,7 @@ export function Form() {
   return (
     <form
       ref={form} action={action} noValidate className="form" aria-label="Project brief"
+      onInput={(e) => !sent && draw(e.currentTarget, false)}
       onSubmit={(e) => {
         if (sending || sent) { e.preventDefault(); return; }
         setFixed([]);
@@ -70,6 +101,13 @@ export function Form() {
           {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
         </div>
       </fieldset>
+      {way && (
+        <div className="form__pace t-label">
+          <span><span className="c-muted">Your pace:</span> {way.name}, {way.time.toLowerCase()}</span>
+          {!sent && <button type="button" onClick={() => { setDropped(true); form.current?.querySelector<HTMLElement>('[name="message"]')?.focus(); }}>Remove<span className="sr-only"> this pace</span></button>}
+          <input type="hidden" name="pace" value={`${way.name}, ${way.time.toLowerCase()}`} />
+        </div>
+      )}
       <label className="field"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
       <div className="form__trap" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <input ref={seconds} type="hidden" name="seconds" />
@@ -79,6 +117,7 @@ export function Form() {
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : 'Send brief'}</ButtonFace>
         </button>
         {!sent && <p className="t-label c-muted">We reply within one working day</p>}
+        <Drawing />
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}
