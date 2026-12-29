@@ -107,7 +107,7 @@
 
 /* The next project grows until it fills the window, see sections/NextProject.tsx */
 .ending { background: var(--colour, var(--blue)); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
-.ending__words { display: grid; gap: 0.75rem; padding: 6rem var(--side) 3.5rem; }
+.ending__words { display: grid; gap: 0.75rem; padding: 6rem var(--side) 3.5rem; overflow-wrap: anywhere; }
 .next { position: relative; display: block; height: 100vh; height: 100svh; overflow: var(--clip); background: var(--surface); }
 .next { --text: var(--cream); --muted: #a3a7b3; --line: #2c313c; --accent: var(--blue); color: var(--text); } /* Night again */
 .motion .ending { height: 200vh; height: calc(100lvh + 100vh); background: none; }

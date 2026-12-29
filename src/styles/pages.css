@@ -284,6 +284,7 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .stop__link, .stop:nth-child(odd) .stop__link { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .stop:nth-child(odd) .stop__text { order: 0; }
   .stop__view { aspect-ratio: 4 / 5; }
+  .stop__view img { min-height: var(--high); object-fit: cover; } /* a project that has only a cover */
   .stop__film, .stop .film__button, .stop:not(:first-child) .road__lanes { display: none; }
   .stop:not(:last-child) .stop__text { padding-right: 6.5rem; }
   .stop:first-child .road__lanes { top: -14.25rem; width: 18rem; height: 11.7rem; }
