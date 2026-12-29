@@ -36,7 +36,7 @@ export function Opening() {
     const stage = sheet.parentElement!, svg = stage.querySelector<SVGSVGElement>('.lanes svg')!;
     const lanes = new Path2D(`${INNER} ${OUTER}`), corner = new Path2D(CORNER);
     const at = { zoom: 0, cover: 0 };
-    let from: View, to: View, ratio = 1;
+    let from: View | undefined, to: View, ratio = 1;
 
     const measure = () => {
       const box = stage.getBoundingClientRect(), matrix = svg.getScreenCTM()!;
@@ -50,6 +50,7 @@ export function Opening() {
     };
     // The flat shapes fade in over the living symbol first, then move in on one fixed point.
     const draw = () => {
+      if (!from) return; // it is drawn as soon as it is measured
       pen.setTransform(1, 0, 0, 1, 0, 0);
       pen.clearRect(0, 0, sheet.width, sheet.height);
       if (!at.cover) return;
@@ -68,7 +69,7 @@ export function Opening() {
       .to(at, { cover: 1, duration: 0.03, onUpdate: draw }, 0)
       .set(svg, { autoAlpha: 0 }, 0.03)
       .to(at, { zoom: 1, duration: 0.5, ease: 'power1.inOut', onUpdate: draw }, 0.03)
-      .to('.hero__title', { x: '-7vw', y: '-16vh', opacity: 0, duration: 0.24, ease: 'power1.in' }, 0.02)
+      .to('.hero__title', { y: '-16vh', opacity: 0, duration: 0.24, ease: 'power1.in' }, 0.02)
       .to('.hero__sign', { y: '-9vh', opacity: 0, duration: 0.16, ease: 'power1.in' }, 0.02)
       .to('.promise', { opacity: 1, duration: 0.05 }, 0.48)
       .set('.promise', { pointerEvents: 'auto' }, 0.85)

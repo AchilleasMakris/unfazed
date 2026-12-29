@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { ButtonFace } from '@/components/Button';
 import { CallToAction } from '@/components/CallToAction';
+import { Film } from '@/components/Film';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { Screen } from '@/components/Screen';
@@ -42,7 +43,7 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, cover, screen, phone, summary, body, gallery, colour }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, cover, screen, phone, film, summary, body, gallery, colour }, next } = found;
   const facts = [['Client', client], ['Services', services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
   return (
@@ -66,7 +67,11 @@ export default async function Case({ params }: Props) {
         </div>
         {screen && (
           <div className="screens" style={{ '--colour': colour } as CSSProperties}>
-            <div className="screens__wide" data-move="30"><Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} quality={85} sizes="(max-width: 809px) 92vw, 74vw" /></div>
+            <div className="screens__wide" data-move="30">
+              {film
+                ? <Film src={film} poster={getImageProps({ src: screen.src, alt: '', width: 1280, height: 800, quality: 85 }).props.src} label={`${client} website in use`} />
+                : <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} quality={85} sizes="(max-width: 809px) 92vw, 74vw" />}
+            </div>
             {phone && <div className="screens__phone" data-move="90"><Image src={phone.src} alt={phone.alt} width={phone.width} height={phone.height} quality={85} sizes="(max-width: 809px) 46vw, 20vw" /></div>}
           </div>
         )}

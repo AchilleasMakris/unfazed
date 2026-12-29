@@ -16,6 +16,8 @@ export type Project = {
   /** The first view of the website itself, on a computer and on a phone. The homepage fills the window with it. */
   screen?: Picture;
   phone?: Picture;
+  /** A short silent recording of the website (mp4). */
+  film?: string;
   /** How many of the 12 columns the card takes. */
   span: number;
   summary: string;

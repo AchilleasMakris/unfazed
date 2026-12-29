@@ -12,7 +12,7 @@ let lenis: Lenis | null = null;
 export function initScroll() {
   if (lenis || prefersReducedMotion()) return;
   // Links to a section keep the room set with scroll-margin in base.css.
-  lenis = new Lenis({ duration: 1.4, anchors: true });
+  lenis = new Lenis({ duration: 1.2, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

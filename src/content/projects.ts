@@ -7,6 +7,7 @@ const picture = (slug: string, file: string, alt: string, width = 2400, height =
 const screens = (slug: string, client: string) => ({
   screen: picture(slug, 'screen', `${client} website on a computer`, 2560, 1600),
   phone: picture(slug, 'phone', `${client} website on a phone`, 1080, 2337),
+  film: `/work/${slug}/film.mp4`,
 });
 
 export const localProjects: readonly Project[] = [

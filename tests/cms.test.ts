@@ -10,7 +10,7 @@ import { toProject, toProjects, toSettings, type CmsProject, type CmsSettings } 
 import { fillRows } from '../src/content/rows';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
-import { picturesOf, seedDocuments, seedFiles } from '../src/sanity/seed';
+import { picturesOf, seedDocuments, seedFilms, seedPictures } from '../src/sanity/seed';
 
 type Doc = ReturnType<typeof seedDocuments>[number];
 type Link = { _key: string; _type: string; href: string };
@@ -18,10 +18,13 @@ type Link = { _key: string; _type: string; href: string };
 // Stands in for the id that Sanity gives an uploaded picture.
 const assetId = (path: string) => `image-${path.replace(/\W/g, '')}-2400x1550-jpg`;
 const pictures = new Map(localProjects.flatMap(picturesOf).map((g) => [g.src, g]));
-const assets = seedFiles.map((path) => {
-  const { width, height } = pictures.get(path)!;
-  return { _id: assetId(path), _type: 'sanity.imageAsset', url: path, metadata: { dimensions: { width, height } } };
-});
+const assets = [
+  ...seedPictures.map((path) => {
+    const { width, height } = pictures.get(path)!;
+    return { _id: assetId(path), _type: 'sanity.imageAsset', url: path, metadata: { dimensions: { width, height } } };
+  }),
+  ...seedFilms.map((path) => ({ _id: assetId(path), _type: 'sanity.fileAsset', url: path })),
+];
 
 const documents = () => structuredClone(seedDocuments(assetId));
 const find = (docs: Doc[], id: string) => docs.find((d) => d._id === id)!;

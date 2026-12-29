@@ -38,9 +38,9 @@ function runPageFn(fn: PageFn) {
 
 const syncFlags = () => document.documentElement.classList.toggle('motion', !prefersReducedMotion());
 
-function initPage() {
+function initPage(arrived = false) {
   syncFlags();
-  ctx = gsap.context(() => { initReveals(); });
+  ctx = gsap.context(() => { initReveals(arrived); });
   ready = true;
   pageFns.forEach(runPageFn);
   requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -84,7 +84,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   const mine = ++change;
   cleanup();
   if (scrollTop) resetScroll();
-  initPage();
+  initPage(!scrollTop);
   if (scrollTop) jumpToHash();
   const opening = transition ? playEnter() : hideCurtain();
   document.documentElement.classList.remove('is-covered');

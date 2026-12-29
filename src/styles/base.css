@@ -84,8 +84,7 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-stopped { overflow: hidden; overflow: clip; }
 
 /* Stacks never grow wider than their place. */
-:is(.featured, .process, .case, .story__text, .form, .rules, .ways) { grid-template-columns: minmax(0, 1fr); }
+:is(.featured, .case, .story__text, .form, .rules, .ways) { grid-template-columns: minmax(0, 1fr); }

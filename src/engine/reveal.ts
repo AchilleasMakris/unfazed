@@ -46,7 +46,7 @@ const effects: Record<string, (el: HTMLElement) => void> = {
     gsap.fromTo(el, { opacity: 0, y: number(el, 'y', 0) }, { opacity: 1, y: 0, duration: number(el, 'for', 1), delay: number(el, 'delay', 0), ease: 'soft', scrollTrigger: seen(el, 0.15) });
   },
   open(el) {
-    gsap.fromTo(el, { clipPath: 'inset(70% 0% 0% 55% round 320px 0px 0px 0px)' }, {
+    gsap.fromTo(el, { clipPath: 'inset(70% 0% 0% 55% round 1200px 0px 0px 0px)' }, {
       clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)', duration: 1.4, delay: number(el, 'delay', 0), ease: 'soft', clearProps: 'clipPath',
       scrollTrigger: seen(el, 0.12),
     });
@@ -65,7 +65,14 @@ const effects: Record<string, (el: HTMLElement) => void> = {
   },
 };
 
-export function initReveals() {
+/** `arrived`: the visitor comes back to a place they know, so what is there already does not play again. */
+export function initReveals(arrived = false) {
   if (prefersReducedMotion()) return;
-  for (const [name, effect] of Object.entries(effects)) document.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach(effect);
+  for (const [name, effect] of Object.entries(effects)) {
+    const once = name === 'appear' || name === 'open' || name === 'text';
+    document.querySelectorAll<HTMLElement>(`[data-${name}]`).forEach((el) => {
+      if (arrived && once && el.dataset.text !== 'fade' && el.getBoundingClientRect().top < innerHeight) gsap.set(el, { opacity: 1 });
+      else effect(el);
+    });
+  }
 }
