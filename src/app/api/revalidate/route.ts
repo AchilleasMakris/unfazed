@@ -13,6 +13,6 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ message: 'The request could not be read' }, { status: 400 });
   }
-  revalidateTag(CMS_TAG, 'max');
+  revalidateTag(CMS_TAG, { expire: 0 });
   return NextResponse.json({ revalidated: true });
 }

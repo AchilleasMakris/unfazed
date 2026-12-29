@@ -6,7 +6,8 @@ import { evaluate, parse } from 'groq-js';
 import { createSchema, validateDocument } from 'sanity';
 import { localProjects } from '../src/content/projects';
 import { localSettings } from '../src/content/settings';
-import { toProject, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
+import { toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
+import { fillRows } from '../src/content/rows';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
 import { seedDocuments, seedFiles } from '../src/sanity/seed';
@@ -15,7 +16,7 @@ type Doc = ReturnType<typeof seedDocuments>[number];
 type Link = { _key: string; _type: string; href: string };
 
 // Stands in for the id that Sanity gives an uploaded picture.
-const assetId = (path: string) => `image-${path.replace(/\W/g, '')}-10x10-jpg`;
+const assetId = (path: string) => `image-${path.replace(/\W/g, '')}-2400x1550-jpg`;
 const pictures = new Map(localProjects.flatMap((p) => [p.cover, ...p.gallery]).map((g) => [g.src, g]));
 const assets = seedFiles.map((path) => {
   const { width, height } = pictures.get(path)!;
@@ -25,7 +26,7 @@ const assets = seedFiles.map((path) => {
 const documents = () => structuredClone(seedDocuments(assetId));
 const find = (docs: Doc[], id: string) => docs.find((d) => d._id === id)!;
 const run = async <T>(query: string, docs: Doc[]) => (await (await evaluate(parse(query), { dataset: [...docs, ...assets] })).get()) as T;
-const load = async (docs: Doc[]) => (await run<(CmsProject | null)[]>(projectsQuery, docs)).map(toProject).filter((p) => p !== null);
+const load = async (docs: Doc[]) => toProjects(await run<(CmsProject | null)[]>(projectsQuery, docs));
 const slugs = async (docs: Doc[]) => (await load(docs)).map((p) => p.slug);
 const plain = (value: unknown) => JSON.parse(JSON.stringify(value)); // leaves out what is undefined
 
@@ -44,7 +45,7 @@ test('projects survive the trip through the CMS', async () => {
 });
 
 test('availability and questions survive the trip', async () => {
-  const fallback = { availability: '', slots: '', questions: [] };
+  const fallback = { availability: '', slots: '', launched: '', questions: [] };
   assert.deepEqual(toSettings(await run<CmsSettings>(settingsQuery, documents()), fallback), localSettings);
 });
 
@@ -54,11 +55,79 @@ test('settings that are empty or missing fall back to the ones in the code', () 
   assert.equal(toSettings({ slots: 'Fully booked' }, localSettings).slots, 'Fully booked');
 });
 
-test('projects follow the order in the settings, and one that is not listed is not on the site', async () => {
+/** What someone adds in the editor and publishes, without touching anything else. */
+const added = (slug: string, _createdAt: string): Doc => ({
+  ...find(documents(), 'project-swish'), _id: `new-${slug}`, _createdAt, slug: { _type: 'slug', current: slug }, client: slug,
+});
+
+test('projects follow the order in the settings', async () => {
   const docs = documents();
+  (find(docs, 'settings').projects as unknown[]).reverse();
+  assert.deepEqual(await slugs(docs), localProjects.map((p) => p.slug).reverse());
+});
+
+test('a new project is on the site as soon as it is published, newest first', async () => {
+  const before = localProjects.map((p) => p.slug);
+  const docs = [...documents(), added('older', '2027-01-01T00:00:00Z'), added('newer', '2027-02-01T00:00:00Z')];
+  assert.deepEqual(await problems(docs.at(-1)!), []);
+  assert.deepEqual(await slugs(docs), ['newer', 'older', ...before]);
+
+  // Placed in the order, it moves there and is not shown twice.
   const settings = find(docs, 'settings');
-  settings.projects = (settings.projects as unknown[]).reverse().slice(1);
-  assert.deepEqual(await slugs(docs), localProjects.map((p) => p.slug).reverse().slice(1));
+  settings.projects = [...(settings.projects as object[]), { _key: 'n', _type: 'reference', _ref: 'new-newer', _weak: true }];
+  assert.deepEqual(await slugs(docs), ['older', ...before, 'newer']);
+});
+
+test('projects show without any settings', async () => {
+  const docs = documents().filter((d) => d._id !== 'settings');
+  assert.deepEqual((await slugs(docs)).sort(), localProjects.map((p) => p.slug).sort());
+});
+
+test('two projects with the same address do not clash', async () => {
+  assert.deepEqual(await slugs([...documents(), added('swish', '2027-01-01T00:00:00Z')]), localProjects.map((p) => p.slug));
+});
+
+test('any mix of card widths fills every row', () => {
+  assert.deepEqual(fillRows(localProjects.map((p) => p.span)), localProjects.map((p) => p.span), 'the rows from Framer stay as they are');
+  assert.deepEqual(fillRows([6, 7, 5, 5, 7]), [12, 7, 5, 5, 7]);
+  for (const spans of [[], [5], [5, 5], [7, 7, 7], [6, 6, 6], [12, 5, 12], [5, 6, 7, 5, 6, 7, 12, 5]]) {
+    let used = 0;
+    for (const span of fillRows(spans)) { used += span; assert.ok(used <= 12, String(spans)); if (used === 12) used = 0; }
+    assert.equal(used, 0, String(spans));
+  }
+});
+
+test('headings with nothing under them and empty lines are not shown', () => {
+  const block = (style: string, text: string) => ({ _type: 'block', _key: text || style, style, markDefs: [], children: [{ _type: 'span', _key: 'a', text }] });
+  const body = [block('h2', 'Kept'), block('normal', 'Text'), block('normal', ' '), block('h2', 'Empty'), block('h2', 'Last'), block('normal', '')];
+  assert.deepEqual(toProject({ ...good, body })?.body.map((b) => b.children[0].text), ['Kept', 'Text']);
+});
+
+test('data of the wrong kind never breaks the site', () => {
+  const wrong = [null, 5, 'text', ['x'], { a: 1 }, [null], [{ _type: 'block', markDefs: [{ _type: 'link', _key: 'l', href: 'x:' }] }]];
+  for (const field of Object.keys(plain(toProject(good)))) {
+    for (const value of wrong) assert.doesNotThrow(() => toProjects([{ ...good, [field]: value } as unknown as CmsProject]), `${field}: ${JSON.stringify(value)}`);
+  }
+  for (const field of ['availability', 'slots', 'launched', 'questions']) for (const value of wrong) assert.doesNotThrow(() => toSettings({ [field]: value } as CmsSettings, localSettings));
+});
+
+test('an address the site cannot open is refused by the editor and left out', async () => {
+  const doc = find(documents(), 'project-swish');
+  for (const current of ['καφές', 'a/b', 'two words', 'Big', '-a']) {
+    doc.slug = { _type: 'slug', current };
+    assert.deepEqual((await problems(doc)).map((p) => p.path[0]), ['slug'], current);
+    assert.equal(toProject({ ...good, slug: current }), null, current);
+  }
+});
+
+test('the editor warns about a picture that is too small, and still lets it through', async () => {
+  const doc = find(documents(), 'project-swish');
+  (doc.cover as { asset: { _ref: string } }).asset._ref = 'image-abc-1200x800-jpg';
+  assert.deepEqual((await problems(doc)).map((p) => [p.level, p.path[0]]), [['warning', 'cover']]);
+});
+
+test('large uploads are asked for in a sensible size', () => {
+  assert.equal(toProject({ ...good, cover: { src: 'https://cdn.sanity.io/images/a/b/c-6000x4000.jpg' } })?.cover.src, 'https://cdn.sanity.io/images/a/b/c-6000x4000.jpg?w=2600&fit=max&q=90');
 });
 
 test('a project without its essentials is left out, and a deleted one does not break the list', async () => {

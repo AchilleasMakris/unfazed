@@ -24,9 +24,10 @@ export function seedDocuments(asset: (path: string) => string): Doc[] {
   const settings: Doc = {
     _id: 'settings',
     _type: 'settings',
-    projects: projects.map((p) => ({ _key: p._id, ...reference(p._id) })),
+    projects: projects.map((p) => ({ _key: p._id, ...reference(p._id), _weak: true })),
     availability: localSettings.availability,
     slots: localSettings.slots,
+    launched: localSettings.launched,
     questions: localSettings.questions.map(({ q, a }, i) => ({ _key: `question-${i + 1}`, _type: 'question', question: q, answer: a })),
   };
   return [...projects, settings];

@@ -24,4 +24,4 @@ export type Project = {
 
 export type Meta = { title: string; description: string };
 export type Question = { q: string; a: string };
-export type Settings = { availability: string; slots: string; questions: readonly Question[] };
+export type Settings = { availability: string; slots: string; launched: string; questions: readonly Question[] };

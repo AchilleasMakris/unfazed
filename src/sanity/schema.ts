@@ -1,34 +1,55 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
-const alt = defineField({ name: 'alt', title: 'What the picture shows', type: 'string', validation: (r) => r.required() });
+const alt = defineField({ name: 'alt', title: 'What the picture shows', type: 'string', description: 'One short sentence, for people who cannot see it and for Google.', validation: (r) => r.required() });
+const photos = { accept: 'image/jpeg,image/png,image/webp,image/avif' };
+
+/** The id of an uploaded picture ends in its size, like image-abc-2400x1550-jpg. */
+const wide = (value: unknown) => {
+  const width = Number(/-(\d+)x\d+-\w+$/.exec((value as { asset?: { _ref?: string } })?.asset?._ref ?? '')?.[1] ?? Infinity);
+  return width >= 2000 || `This picture is ${width} pixels wide and can look blurry. Use one of at least 2400.`;
+};
+
+const start = (key: string, style: string, text: string, list = {}) => ({ _type: 'block', _key: key, style, markDefs: [], children: [{ _type: 'span', _key: 'text', text, marks: [] }], ...list });
 
 // The same fields as the Projects collection in Framer.
 const project = defineType({
   name: 'project', title: 'Project', type: 'document',
   groups: [{ name: 'basics', title: 'Basics', default: true }, { name: 'text', title: 'Text' }, { name: 'media', title: 'Pictures' }],
   fields: [
-    defineField({ name: 'title', title: 'Title', type: 'string', group: 'basics', validation: (r) => r.required() }),
-    defineField({ name: 'client', title: 'Client', type: 'string', group: 'basics', validation: (r) => r.required() }),
-    defineField({ name: 'slug', title: 'Slug', type: 'slug', group: 'basics', description: 'The end of the page address.', options: { source: 'client' }, validation: (r) => r.required() }),
-    defineField({ name: 'tags', title: 'Tags', type: 'string', group: 'basics', description: 'Like “Website, Car wash”.', validation: (r) => r.required() }),
-    defineField({ name: 'span', title: 'Column span', type: 'number', group: 'basics', description: 'How wide the card is, out of 12. Cards in one row should add up to 12, like 7 and 5.', options: { list: [4, 5, 6, 7, 8, 12] }, initialValue: 6, validation: (r) => r.required().integer().min(4).max(12) }),
-    defineField({ name: 'services', title: 'Services', type: 'string', group: 'basics' }),
+    defineField({ name: 'client', title: 'Client', type: 'string', group: 'basics', description: 'Also shown in the row of client names on the homepage.', validation: (r) => r.required() }),
+    defineField({ name: 'title', title: 'Title', type: 'string', group: 'basics', description: 'One short line, like “A clean car in 3 minutes”.', validation: (r) => r.required() }),
+    defineField({
+      name: 'slug', title: 'Page address', type: 'slug', group: 'basics', description: 'Press Generate. Do not change it once the project is online, or old links stop working.', options: { source: 'client' },
+      validation: (r) => r.required().custom((slug) => !slug?.current || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug.current) || 'Use only small Latin letters, numbers and dashes.'),
+    }),
+    defineField({ name: 'tags', title: 'Tags', type: 'string', group: 'basics', description: 'The kind of project and the trade, like “Website, Car wash”.', validation: (r) => r.required() }),
+    defineField({
+      name: 'span', title: 'Card width', type: 'number', group: 'basics', description: 'On large screens. The last card in a row always grows to fill it, so there are never gaps.',
+      options: { list: [{ title: 'Narrow', value: 5 }, { title: 'Half', value: 6 }, { title: 'Wide', value: 7 }, { title: 'Full width', value: 12 }], layout: 'radio', direction: 'horizontal' },
+      initialValue: 6, validation: (r) => r.required(),
+    }),
+    defineField({ name: 'services', title: 'Services', type: 'string', group: 'basics', description: 'Optional. What we did, like “Website”.' }),
     defineField({ name: 'year', title: 'Year', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
     defineField({ name: 'duration', title: 'Duration', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
-    defineField({ name: 'colour', title: 'Transition colour', type: 'string', group: 'basics', description: 'Optional. The colour that sweeps in when someone opens the project, like #23D5E8.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, { name: 'colour code' }) }),
-    defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 3, group: 'text', validation: (r) => r.required() }),
+    defineField({ name: 'colour', title: 'Transition colour', type: 'string', group: 'basics', description: 'Optional. The client’s colour, like #23D5E8. It sweeps over the screen when someone opens the project.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, { name: 'colour code' }) }),
+    defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 3, group: 'text', description: 'Two sentences: who the client is and what the site does. Google shows it too.', validation: (r) => r.required() }),
     defineField({
-      name: 'body', title: 'Body', type: 'array', group: 'text',
+      name: 'body', title: 'Text', type: 'array', group: 'text', description: 'Fill in under each heading. A heading with nothing under it is not shown.',
       of: [defineArrayMember({
         type: 'block',
         styles: [{ title: 'Text', value: 'normal' }, { title: 'Heading', value: 'h2' }, { title: 'Small heading', value: 'h3' }],
         lists: [{ title: 'Bullets', value: 'bullet' }],
         marks: { decorators: [{ title: 'Bold', value: 'strong' }], annotations: [{ name: 'link', title: 'Link', type: 'object', fields: [defineField({ name: 'href', title: 'Address', type: 'url', description: 'A web page, or an email address like mailto:hello@example.com.', validation: (r) => r.required().uri({ scheme: ['http', 'https', 'mailto'] }) })] }] },
       })],
+      initialValue: [
+        start('business', 'h2', 'The business'), start('business-text', 'normal', ''),
+        start('site', 'h2', 'What the site does'), start('site-text', 'normal', '', { listItem: 'bullet', level: 1 }),
+        start('live', 'h2', 'See it live'), start('live-text', 'normal', ''),
+      ],
       validation: (r) => r.required(),
     }),
-    defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', fields: [alt], description: 'At least 2400 pixels wide.', validation: (r) => r.required() }),
-    defineField({ name: 'gallery', title: 'Gallery', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', fields: [alt] })], description: 'Three pictures: one large, then two side by side.', validation: (r) => r.max(3) }),
+    defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: photos, fields: [alt], description: 'At least 2400 pixels wide, lying down, with the subject in the middle: the sides are cut off on phones.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
+    defineField({ name: 'gallery', title: 'More pictures', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'The first one is large, the others stand two by two. Three look best. Use 2400 by 1550 pixels.' }),
   ],
   preview: { select: { title: 'client', subtitle: 'title', media: 'cover' } },
 });
@@ -36,9 +57,10 @@ const project = defineType({
 const settings = defineType({
   name: 'settings', title: 'Site settings', type: 'document',
   fields: [
-    defineField({ name: 'projects', title: 'Projects on the site', type: 'array', description: 'Drag to change the order. A project that is not in this list is not on the site.', of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }] })], validation: (r) => r.required().min(1).unique() }),
+    defineField({ name: 'projects', title: 'Order of the projects', type: 'array', description: 'Drag to change the order. The homepage shows the first five. A new project comes first until you place it here.', of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }], weak: true })], validation: (r) => r.unique() }),
     defineField({ name: 'availability', title: 'Availability on the about card', type: 'string' }),
     defineField({ name: 'slots', title: 'Availability on the contact page', type: 'string' }),
+    defineField({ name: 'launched', title: 'Brands launched', type: 'string', description: 'The number on the homepage, like 5+.' }),
     defineField({
       name: 'questions', title: 'Questions and answers', type: 'array',
       of: [defineArrayMember({

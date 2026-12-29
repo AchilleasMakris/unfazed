@@ -14,51 +14,78 @@ export type CmsProject = {
 export type CmsSettings = {
   availability?: string | null;
   slots?: string | null;
+  launched?: string | null;
   questions?: { question?: string | null; answer?: string | null }[] | null;
 };
 
-const text = (v?: string | null) => v?.trim() || undefined;
+// Data can be wrong as well as missing, for example after an import.
+const text = (v?: unknown) => (typeof v === 'string' && v.trim()) || undefined;
+const list = <T,>(v?: T[] | null): NonNullable<T>[] => (Array.isArray(v) ? v.filter((x) => x !== null && typeof x === 'object') as NonNullable<T>[] : []);
 
-const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null =>
-  (p?.src ? { src: p.src, alt: text(p.alt) ?? alt, width: p.width ?? 2400, height: p.height ?? 1550 } : null);
+// Uploads can be huge, so Sanity makes them smaller before the site makes its own sizes.
+const smaller = (src: string) => (src.startsWith('http') ? `${src}?w=2600&fit=max&q=90` : src);
+
+const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null => {
+  const src = text(p?.src);
+  return src ? { src: smaller(src), alt: text(p?.alt) ?? alt, width: p?.width || 2400, height: p?.height || 1550 } : null;
+};
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
 /** A link that does not go to a web page or an email address becomes plain text. */
 function safeLinks(block: PortableTextBlock): PortableTextBlock {
-  const bad = (block.markDefs ?? []).filter((m) => m._type === 'link' && !SAFE_LINK.test(String(m.href))).map((m) => m._key);
+  const bad = list(block.markDefs).filter((m) => m._type === 'link' && !SAFE_LINK.test(String(m.href))).map((m) => m._key);
   if (!bad.length) return block;
   const keep = (key: string) => !bad.includes(key);
   return {
     ...block,
     markDefs: block.markDefs?.filter((m) => keep(m._key)),
-    children: block.children.map((c) => (Array.isArray(c.marks) ? { ...c, marks: c.marks.filter(keep) } : c)),
+    children: list(block.children).map((c) => (Array.isArray(c.marks) ? { ...c, marks: c.marks.filter(keep) } : c)),
   };
 }
+
+const isEmpty = (block: PortableTextBlock) => block._type === 'block' && !list(block.children).some((c) => text(c.text));
+const isHeading = (block?: PortableTextBlock) => /^h\d$/.test(block?.style ?? '');
+
+/** Leaves out empty lines, and headings with nothing under them. */
+function tidy(body: PortableTextBlock[]) {
+  const filled = body.filter((b) => !isEmpty(b));
+  return filled.filter((b, i) => !isHeading(b) || (i + 1 < filled.length && !isHeading(filled[i + 1])));
+}
+
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 export function toProject(p: CmsProject | null): Project | null {
   const slug = text(p?.slug), title = text(p?.title), client = text(p?.client);
   const cover = toPicture(p?.cover, client ?? '');
-  if (!p || !slug || !title || !client || !cover) return null;
+  if (!p || !slug || !SLUG.test(slug) || !title || !client || !cover) return null;
   return {
     slug, title, client, cover,
     tags: text(p.tags) ?? '',
     year: text(p.year),
-    span: Math.min(12, Math.max(1, Math.round(p.span ?? 6))),
+    span: Math.min(12, Math.max(1, Math.round(typeof p.span === 'number' ? p.span : 6))),
     summary: text(p.summary) ?? '',
     services: text(p.services),
     duration: text(p.duration),
-    body: (p.body ?? []).map(safeLinks),
-    gallery: (p.gallery ?? []).map((g) => toPicture(g, client)).filter((g) => g !== null),
-    colour: /^#[0-9a-f]{6}$/i.test(p.colour ?? '') ? p.colour! : undefined,
+    body: tidy(list(p.body)).map(safeLinks),
+    gallery: list(p.gallery).map((g) => toPicture(g, client)).filter((g) => g !== null),
+    colour: /^#[0-9a-f]{6}$/i.test(text(p.colour) ?? '') ? text(p.colour) : undefined,
   };
 }
 
+/** Leaves out projects that are not finished, and a second project with the same address. */
+export function toProjects(rows: (CmsProject | null)[] | null): Project[] {
+  const found = new Map<string, Project>();
+  list(rows).forEach((row) => { const p = toProject(row); if (p && !found.has(p.slug)) found.set(p.slug, p); });
+  return [...found.values()];
+}
+
 export function toSettings(s: CmsSettings | null, fallback: Settings): Settings {
-  const questions = (s?.questions ?? []).flatMap((r) => (text(r.question) && text(r.answer) ? [{ q: text(r.question)!, a: text(r.answer)! }] : []));
+  const questions = list(s?.questions).flatMap((r) => (text(r.question) && text(r.answer) ? [{ q: text(r.question)!, a: text(r.answer)! }] : []));
   return {
     availability: text(s?.availability) ?? fallback.availability,
     slots: text(s?.slots) ?? fallback.slots,
+    launched: text(s?.launched) ?? fallback.launched,
     questions: questions.length ? questions : fallback.questions,
   };
 }

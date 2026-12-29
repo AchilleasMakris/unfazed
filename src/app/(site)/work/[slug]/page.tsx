@@ -6,6 +6,7 @@ import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { CallToAction } from '@/components/CallToAction';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
+import { coverSizes } from '@/components/sizes';
 import { site } from '@/content';
 import { getProject, getProjects } from '@/content/load';
 import { pageMetadata } from '../../../RootShell';
@@ -16,7 +17,7 @@ export const generateStaticParams = async () => (await getProjects()).map(({ slu
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await getProject((await params).slug);
-  if (!found) return {};
+  if (!found) return { title: 'Page not found' };
   const { slug, client, title, summary, cover } = found.project;
   // Pictures from the CMS are cut to the size that shared links use.
   const image = cover.src.startsWith('http')
@@ -52,7 +53,7 @@ export default async function Case({ params }: Props) {
           <OnMount className="case__title t-h2" text={title} y={60} each={0.06} duration={1} delay={0.15} />
           <dl className="case__facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-label-strong">{value}</dd></div>)}</dl>
         </header>
-        <div className="case__cover"><div className="mount-cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="(max-width: 1440px) 98vw, 1416px" /></div></div>
+        <div className="case__cover"><div className="mount-cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes={coverSizes(cover, [780, 520, 320])} /></div></div>
         <div className="story">
           <p className="story__label t-label"><span aria-hidden="true" />Overview</p>
           <div className="story__text">
@@ -63,7 +64,7 @@ export default async function Case({ params }: Props) {
         {gallery.length > 0 && (
           <div className="gallery">
             {gallery.map((g, i) => (
-              <div key={g.src} className="gallery__image" data-appear data-y="60" data-at="0.2" data-replay>
+              <div key={i} className="gallery__image" data-appear data-y="60" data-at="0.2" data-replay>
                 <Image src={g.src} alt={g.alt} fill quality={85} sizes={i === 0 ? '(max-width: 1440px) 98vw, 1416px' : '(max-width: 809px) 96vw, (max-width: 1440px) 49vw, 702px'} />
               </div>
             ))}

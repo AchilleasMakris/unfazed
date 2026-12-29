@@ -10,12 +10,13 @@ const SPEED = 50; // pixels a second
 /** Client names moving slowly from right to left. They nearly stop under the pointer. */
 export function Ticker({ names }: { names: readonly string[] }) {
   const root = useRef<HTMLDivElement>(null);
+  // The list is repeated until it is wider than any window, plus one round to move through.
+  const rounds = Math.max(3, Math.ceil(20 / Math.max(1, names.length)));
 
   usePage(() => {
     const track = root.current?.firstElementChild as HTMLElement | null;
     if (!root.current || !track || prefersReducedMotion()) return;
-    // The list is in the page four times, so a quarter of the track is one full round.
-    const run = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -25, duration: track.scrollWidth / 4 / SPEED, ease: 'none', repeat: -1 });
+    const run = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -100 / rounds, duration: track.scrollWidth / rounds / SPEED, ease: 'none', repeat: -1 });
     ScrollTrigger.create({ trigger: root.current, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => run.paused(!isActive) });
     if (!canHover()) return;
     const pace = (v: number) => () => gsap.to(run, { timeScale: v, duration: 0.6, ease: 'soft', overwrite: true });
@@ -28,7 +29,7 @@ export function Ticker({ names }: { names: readonly string[] }) {
   return (
     <div ref={root} className="ticker">
       <div className="ticker__track">
-        {[0, 1, 2, 3].map((i) => <ul key={i} className="ticker__list t-logo" aria-hidden={i > 0 || undefined}>{names.map((n) => <li key={n}>{n}</li>)}</ul>)}
+        {Array.from({ length: rounds }, (_, i) => <ul key={i} className="ticker__list t-logo" aria-hidden={i > 0 || undefined}>{names.map((n) => <li key={n}>{n}</li>)}</ul>)}
       </div>
     </div>
   );

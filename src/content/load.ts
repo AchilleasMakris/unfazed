@@ -1,16 +1,15 @@
 import 'server-only';
 import { cmsReady, fetchCms } from '@/sanity/fetch';
-import { toProject, toSettings, type CmsProject, type CmsSettings } from '@/sanity/map';
+import { toProjects, toSettings, type CmsProject, type CmsSettings } from '@/sanity/map';
 import { projectsQuery, settingsQuery } from '@/sanity/queries';
 import { localProjects } from './projects';
 import { localSettings } from './settings';
 import type { Project, Settings } from './types';
 
-/** Projects in the order set in the CMS, or the ones in the code when no CMS is connected. */
+/** Projects from the CMS, or the ones in the code when no CMS is connected. */
 export async function getProjects(): Promise<readonly Project[]> {
   if (!cmsReady) return localProjects;
-  const rows = await fetchCms<CmsProject[] | null>(projectsQuery);
-  const list = (rows ?? []).map(toProject).filter((p) => p !== null);
+  const list = toProjects(await fetchCms<CmsProject[] | null>(projectsQuery));
   return list.length ? list : localProjects;
 }
 

@@ -4,21 +4,21 @@ import { Polaroid } from './Polaroid';
 
 /** The dark panel about the studio. The studio page shows it without the number card. */
 export async function About({ label = '[ Inside Unfazed ]', stat = true }: { label?: string; stat?: boolean }) {
-  const { availability } = await getSettings();
+  const { availability, launched } = await getSettings();
   return (
     <section className={`about on-dark${stat ? '' : ' about--short'}`}>
       <div className="about__panel">
         <div className="about__head">
           <div className="about__title">
             <p className="t-label c-cream">{label}</p>
-            <h2 className="t-h3 c-cream" data-text="rise" data-y="48" data-each="0.06">Small team. Big footprint<span className="c-blue">.</span></h2>
+            <h2 className="t-h3 c-cream" data-text="rise" data-y="48" data-each="0.06">Small <span>team.</span> <span>Big</span> footprint<span className="c-blue">.</span></h2>
           </div>
           <p className="t-label c-cream">Est. {site.founded} — Larissa / Remote</p>
         </div>
         <div className="about__cards">
           {stat && (
             <div className="about__card about__stat">
-              <div data-appear data-y="24" data-for="0.9" data-delay="0.12" data-at="0.4" data-replay><p className="t-h3 c-cream">5+</p><p className="t-label c-subtle">Brands launched</p></div>
+              <div data-appear data-y="24" data-for="0.9" data-delay="0.12" data-at="0.4" data-replay><p className="t-h3 c-cream">{launched}</p><p className="t-label c-subtle">Brands launched</p></div>
             </div>
           )}
           <div className="about__card about__photo"><Polaroid /><p className="t-label c-subtle" aria-hidden="true">[ Flip the photo ]</p></div>

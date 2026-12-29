@@ -4,6 +4,7 @@ import type { Settings } from './types';
 export const localSettings: Settings = {
   availability: 'Available for new work — Q1 2027',
   slots: '2 slots open — Q1 2027',
+  launched: '5+',
   questions: [
     { q: 'What services does Unfazed provide?', a: 'Brand strategy, visual identity, web design and development in Framer, and motion systems. Hire us for one discipline or the full journey.' },
     { q: 'How long does a brand identity take?', a: 'Most identity projects run six to eight weeks from kick-off to final toolkit. Strategy-only sprints take two to three weeks.' },

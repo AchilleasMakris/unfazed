@@ -1,10 +1,14 @@
+import type { Metadata } from 'next';
 import { CallToAction } from '@/components/CallToAction';
 import { PageHero } from '@/components/PageHero';
 import { ProjectGrid } from '@/components/ProjectCard';
 import { getProjects } from '@/content/load';
 import { pageMetadata } from '../../RootShell';
 
-export const metadata = pageMetadata('/work', { title: 'Work', description: 'Live sites by Unfazed: a robotic car wash, an architecture studio, a wine office, an Italian restaurant and a study app.' });
+export async function generateMetadata(): Promise<Metadata> {
+  const clients = [...new Set((await getProjects()).map((p) => p.client))].slice(0, 5);
+  return pageMetadata('/work', { title: 'Work', description: `Live sites by Unfazed, a web design studio in Larissa: ${clients.join(', ')}.` });
+}
 
 export default async function Work() {
   return (

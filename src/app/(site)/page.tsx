@@ -14,10 +14,9 @@ import { pageMetadata } from '../RootShell';
 
 export const metadata = pageMetadata('/');
 
-const clients = ['Swish', 'Nonna Rossa', 'ALLIÉ Wine Office', 'Marios Chadoulos', 'Study Saga'];
-
 export default async function Home() {
   const projects = await getProjects();
+  const clients = [...new Set(projects.map((p) => p.client))];
   return (
     <>
       <section className="hero">
