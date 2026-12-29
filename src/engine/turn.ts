@@ -18,7 +18,7 @@ import { reach } from './sheets';
 
 const WASH = 0.75; // how blue the old page gets while it is covered
 
-interface Change { from: string; before: () => void; gate: Promise<void>; open: () => void; opened: boolean; begun: boolean; cover?: gsap.core.Animation; link?: HTMLElement; stand?: number; card?: HTMLElement; film?: HTMLElement; there?: Promise<unknown> }
+interface Change { from: string; before: (seen: boolean) => void; gate: Promise<void>; open: () => void; opened: boolean; begun: boolean; cover?: gsap.core.Animation; link?: HTMLElement; stand?: number; card?: HTMLElement; film?: HTMLElement; there?: Promise<unknown> }
 
 /** A picture of what the next page opens with, for the sheet in older browsers. `empty`: it need not have loaded, only its size and place matter. */
 export type StandIn = (link: HTMLElement, empty?: boolean) => HTMLElement | undefined;
@@ -133,8 +133,8 @@ function coverUp(link?: HTMLElement) {
   return gsap.to(at, { way: 1, duration: TURN * 0.8, ease: 'turn', onUpdate: draw }); // a little faster: this sheet is empty when it arrives
 }
 
-/** Someone goes to another page. `before` runs right before the old page leaves. */
-export function announce(from: string, before: () => void, link?: HTMLElement) {
+/** Someone goes to another page. `before` runs right before the old page leaves. `seen`: Safari still draws it for some frames after that, so nothing on it may move. */
+export function announce(from: string, before: (seen: boolean) => void, link?: HTMLElement) {
   finish();
   let open = () => {};
   const gate = new Promise<void>((done) => { open = done; });
@@ -174,7 +174,7 @@ async function begin(change: Change) {
     loading(false);
     if (!quiet) page().classList.add('is-covered'); // the next page holds its opening
     holdHeight(true);
-    change.before();
+    change.before(native());
     if (quiet) page().classList.add('is-back'); // what it opens with is already there
     change.opened = true;
     change.open();

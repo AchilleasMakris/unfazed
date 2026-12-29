@@ -1,6 +1,6 @@
 // Page lifecycle. No DOM access at import time (SSR-safe). The Next adapter calls:
 //   boot(setup)     once, on first load
-//   leave(from)     when a link is pressed; the old page is torn down right before the next one shows
+//   leave(from)     when a link is pressed; the old page is torn down when the next one takes its place
 //   enter()         after the new page is in the DOM
 // Components hook in with usePage(fn): it runs inside a gsap.context, so tweens and ScrollTriggers
 // are reverted on navigation. Return a cleanup for anything else.
@@ -24,7 +24,7 @@ const cleanups: (() => void)[] = [];
 let ctx: gsap.Context | null = null;
 let ready = false;
 let booted = false;
-let waiting = false; // the page that comes back is on its way in, and starts as a whole
+let waiting = false; // the next page is on its way in, and starts as a whole
 let change = 0; // counts page changes, so an older one can see that a newer one took over
 
 export function onPage(fn: PageFn) {
@@ -77,10 +77,11 @@ export async function boot(setup?: () => void) {
 export function leave(from: string, link?: HTMLElement) {
   change++;
   startScroll(); // the page before this one may still be on its way in
-  announce(from, () => {
+  announce(from, (seen) => {
     stopScroll();
     document.documentElement.classList.remove('is-back');
-    cleanup();
+    if (seen) waiting = true; // enter() tears it down
+    else cleanup();
   }, link);
 }
 
