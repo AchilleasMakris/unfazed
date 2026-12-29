@@ -6,11 +6,13 @@
 // are reverted on navigation. Return a cleanup for anything else.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
 import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
 
+export { isCalm } from './calm';
 export { endGlide, scrollToY } from './scroll';
 export { setTransition } from './transition';
 export { canHover, follower, prefersReducedMotion } from './env';
@@ -51,6 +53,7 @@ export async function boot(setup?: () => void) {
   booted = true;
   syncFlags();
   initScroll();
+  if (!prefersReducedMotion()) watchSpeed();
   setup?.();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);

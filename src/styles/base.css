@@ -86,7 +86,10 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; overflow: clip; }
+.lenis.lenis-stopped { overflow: clip; }
 
 /* Stacks never grow wider than their place. */
 :is(.featured, .story__text, .form, .rules, .ways) { grid-template-columns: minmax(0, 1fr); }
+
+/* A computer that cannot keep up, see engine/calm.ts. */
+.is-calm .nav__bar { background: var(--surface); backdrop-filter: none; }

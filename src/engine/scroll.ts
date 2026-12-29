@@ -8,14 +8,22 @@ import { prefersReducedMotion } from './env';
 gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
+const drive = (time: number) => lenis?.raf(time * 1000);
 
 export function initScroll() {
   if (lenis || prefersReducedMotion()) return;
   // Links to a section keep the room set with scroll-margin in base.css.
   lenis = new Lenis({ duration: 1.2, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis?.raf(time * 1000));
+  gsap.ticker.add(drive);
   gsap.ticker.lagSmoothing(0);
+}
+
+/** For computers that cannot keep up. The browser scrolls by itself from here on. */
+export function endSmoothScroll() {
+  gsap.ticker.remove(drive);
+  lenis?.destroy();
+  lenis = null;
 }
 
 export const stopScroll = () => lenis?.stop();

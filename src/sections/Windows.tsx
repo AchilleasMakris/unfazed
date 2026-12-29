@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ButtonFace } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import type { Project } from '@/content';
-import { prefersReducedMotion, scrollToY } from '@/engine';
+import { isCalm, prefersReducedMotion, scrollToY } from '@/engine';
 import { usePage } from '@/engine/next';
 
 const LEAD = 0.14; // how far the colour runs ahead of the website
@@ -66,6 +66,7 @@ export function Windows({ projects }: { projects: readonly Project[] }) {
           view.style.clipPath = bend(k - LEAD);
         } else item.style.opacity = next < 1 ? '1' : '0';
         // It settles as it comes in. As it leaves, it grows a little more than it moves, so no edge shows.
+        if (isCalm()) { image.style.transform = ''; return; }
         const drift = (-5 * next).toFixed(3);
         image.style.transform = `translate3d(${drift}%, ${drift}%, 0) scale(${(1 + 0.07 * next + (i ? 0.12 * (1 - turn) : 0)).toFixed(4)})`;
       });

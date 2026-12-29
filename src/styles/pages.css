@@ -111,7 +111,7 @@
 /* A project opens with the website, see sections/Arrival.tsx. Without motion the photo follows below. */
 .arrive { background: var(--ink); }
 .arrive__stage { display: grid; }
-.arrive__front { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.arrive__front { position: relative; height: 100vh; height: 100svh; overflow: var(--clip); }
 .arrive__photo { order: 1; }
 .arrive__photo img { display: block; width: 100%; height: auto; }
 .arrive__site, .arrive__site picture { display: block; height: 100%; }
@@ -121,7 +121,7 @@
 .arrive--still .arrive__front { height: auto; min-height: 20rem; }
 
 .motion .arrive:not(.arrive--still) { height: 210vh; height: calc(100lvh + 110vh); }
-.motion .arrive:not(.arrive--still) .arrive__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--colour, var(--blue)); }
+.motion .arrive:not(.arrive--still) .arrive__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--colour, var(--blue)); }
 .motion .arrive:not(.arrive--still) .arrive__front { position: absolute; inset: 0; height: auto; overflow: visible; }
 .motion .arrive:not(.arrive--still) .arrive__photo { position: absolute; max-width: none; }
 .motion .arrive__site { transform-origin: 0 0; }
@@ -155,12 +155,12 @@
 .prose strong { font-weight: 700; }
 
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: var(--page); margin-inline: auto; padding: 0 0.75rem 10rem; }
-.gallery__image { position: relative; aspect-ratio: 2400 / 1550; overflow: hidden; overflow: clip; border-radius: 1.5rem; }
+.gallery__image { position: relative; aspect-ratio: 2400 / 1550; overflow: var(--clip); border-radius: 1.5rem; }
 .gallery__image:first-child, .gallery__image:last-child:nth-child(even) { grid-column: 1 / -1; }
 .gallery__image img { object-fit: cover; }
 
 /* The website itself, on the colour of the client */
-.screens { position: relative; padding: clamp(3.5rem, 9vw, 8.75rem) var(--side); overflow: hidden; background: var(--colour, var(--blue)); }
+.screens { position: relative; padding: clamp(3.5rem, 9vw, 8.75rem) var(--side); overflow: var(--clip); background: var(--colour, var(--blue)); }
 .screens img { display: block; width: 100%; height: auto; }
 /* A recording of a website */
 .film { position: relative; }
@@ -173,7 +173,7 @@
 .screens + .gallery { padding-top: 0.75rem; }
 
 /* The next project fills the window */
-.next { position: relative; display: block; height: 100vh; height: 100svh; margin-bottom: 10rem; overflow: hidden; background: var(--surface); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
+.next { position: relative; display: block; height: 100vh; height: 100svh; margin-bottom: 10rem; overflow: var(--clip); background: var(--surface); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
 .next picture { display: block; height: 100%; }
 .next img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform 1.2s var(--ease); }
 @media (hover: hover) { .next:hover img { transform: scale(1.03); } .next:hover .btn__tile { rotate: -45deg; } }

@@ -8,7 +8,7 @@ import { Button } from '@/components/Button';
 import { OnMount } from '@/components/OnMount';
 import { CORNER, INNER, OUTER } from '@/components/symbol';
 import { site } from '@/content/site';
-import { prefersReducedMotion, scrollToY } from '@/engine';
+import { isCalm, prefersReducedMotion, scrollToY } from '@/engine';
 import { usePage } from '@/engine/next';
 import { curlAway } from './curl';
 import { Lanes } from './Lanes';
@@ -44,7 +44,7 @@ export function Opening() {
       from = { scale: matrix.a, x: matrix.e - box.left, y: matrix.f - box.top };
       to = insideCorner(box.width, box.height);
       // Sharp on good screens, never more pixels than an old computer can fill.
-      ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (box.width * box.height)));
+      ratio = Math.min(devicePixelRatio, 2, Math.sqrt((isCalm() ? 1e6 : 4e6) / (box.width * box.height)));
       sheet.width = Math.round(box.width * ratio);
       sheet.height = Math.round(box.height * ratio);
       draw();

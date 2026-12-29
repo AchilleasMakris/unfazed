@@ -2,7 +2,7 @@
 .opening__stage { position: relative; }
 .opening__stage canvas { display: none; }
 .motion .opening { height: 240vh; height: calc(100lvh + 140vh); }
-.motion .opening__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; overflow: clip; }
+.motion .opening__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); }
 .motion .opening__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .motion .promise { position: absolute; inset: 0; opacity: 0; background: none; pointer-events: none; }
 
@@ -45,7 +45,7 @@
 .featured__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; max-width: var(--page); margin: 0 auto 3.5rem; padding-inline: var(--gutter); }
 .windows__stage { display: grid; gap: 0.75rem; padding-inline: 0.75rem; }
 .window { position: relative; }
-.window__view { position: relative; display: block; overflow: hidden; overflow: clip; border-radius: 1.5rem; background: var(--surface); }
+.window__view { position: relative; display: block; overflow: var(--clip); border-radius: 1.5rem; background: var(--surface); }
 .window img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .window img.is-cover { object-position: 50% 50%; }
 .window__plate {
@@ -65,7 +65,7 @@
 
 .motion .windows { height: calc(100vh + var(--turns) * 80vh); }
 @supports (height: 100lvh) { .motion .windows { height: calc(100lvh + var(--turns) * 80vh); } } /* a line with var() is never skipped, so a second line would not do */
-.motion .windows__stage { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; padding: 0; overflow: hidden; overflow: clip; }
+.motion .windows__stage { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; padding: 0; overflow: var(--clip); }
 .motion .window { position: absolute; inset: 0; pointer-events: none; } /* the last one lies on top of all others */
 .motion .window__view { pointer-events: auto; }
 .motion .window__colour { position: absolute; inset: 0; background: var(--colour, var(--blue)); }
@@ -88,7 +88,7 @@
 
 /* Clients */
 .clients { padding-block: 3.5rem; }
-.ticker { overflow: hidden; overflow: clip; mask: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+.ticker { overflow: var(--clip); mask: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%); }
 .ticker__track, .ticker__list { display: flex; width: max-content; }
 .ticker__list li { padding-inline: 2.75rem; color: var(--muted); white-space: nowrap; }
 
@@ -125,7 +125,7 @@
 }
 
 /* Pictures of the services */
-.art { position: relative; overflow: hidden; overflow: clip; border-radius: 1.5rem; }
+.art { position: relative; overflow: var(--clip); border-radius: 1.5rem; }
 .art svg { width: 100%; height: 100%; }
 .art--surface { background: linear-gradient(200deg, #3452c7 0%, var(--surface) 62%); }
 .art--night { background: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
