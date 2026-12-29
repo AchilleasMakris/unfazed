@@ -46,7 +46,7 @@ export function Pace() {
   return (
     <section ref={root} className="pace" aria-labelledby="pace-title">
       <div className="pace__head">
-        <Title id="pace-title" className="t-h1">Pick your pace</Title>
+        <Title id="pace-title" className="t-h1">{'Pick\u00a0your pace'}</Title>
         <p className="t-body-l c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p>
       </div>
       <ul className="pace__ways">
