@@ -4,16 +4,20 @@ import { body, h2, p } from './blocks';
 import type { Look, Part, Project } from './types';
 
 const picture = (slug: string, file: string, alt: string, width = 2400, height = 1550) => ({ src: `/work/${slug}/${file}.jpg`, alt, width, height });
-const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738) => ({
+const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738, tabletHeight = 4120) => ({
   screen: picture(slug, 'page', `${client} website on a computer`, 2560, height),
+  tablet: picture(slug, 'page-tablet', `${client} website on a tablet`, 1640, tabletHeight),
   phone: picture(slug, 'page-phone', `${client} website on a phone`, 1080, phoneHeight),
   film: `/work/${slug}/film.mp4`,
 });
 
 type Line = [text: string, look: Look, alt: string, phoneAlt: string];
-const parts = (slug: string, ...lines: Line[]): Part[] => lines.map(([text, look, alt, phoneAlt], i) => ({
-  text, look, picture: picture(slug, `part-${i + 1}`, alt), phone: picture(slug, `part-${i + 1}-phone`, phoneAlt, 1080, 2337),
-}));
+/** `null` is a number whose picture is no longer used. */
+const parts = (slug: string, ...lines: (Line | null)[]): Part[] => lines.flatMap((line, i) => {
+  if (!line) return [];
+  const [text, look, alt, phoneAlt] = line;
+  return [{ text, look, picture: picture(slug, `part-${i + 1}`, alt), phone: picture(slug, `part-${i + 1}-phone`, phoneAlt, 1080, 2337) }];
+});
 const detail = (slug: string, file: string, alt: string) => picture(slug, file, alt, 1600, 1033);
 
 export const localProjects: readonly Project[] = [
@@ -23,7 +27,7 @@ export const localProjects: readonly Project[] = [
     client: 'Swish',
     url: 'https://www.swishwash.gr',
     tags: 'Website, Car wash',
-    cover: picture('swish', 'cover', 'Swish website on a laptop in a blue-grey concrete room', 2600, 1733),
+    cover: picture('swish', 'laptop', 'Swish website on a laptop in a concrete room at night', 2600, 1733),
     ...screens('swish', 'Swish'),
     glass: [19.5, 26.3, 57.9, 26.6, 59.5, 64.5, 21.7, 70.2],
     summary: 'Swish is a robotic, brushless car wash in Larissa that never closes. The site tells drivers how it works, what each wash costs and how to get there.',
@@ -44,10 +48,7 @@ export const localProjects: readonly Project[] = [
     arrange: 'full',
     gallery: [
       picture('swish', 'night', 'The car wash from above at dusk, with blue light around its four bays', 1920, 1080),
-      detail('swish', 'detail-2', 'One wash programme of Swish with its time and its steps'),
-      detail('swish', 'detail-3', 'Swish numbers: open 24/7, from 3,50 euros'),
     ],
-    colour: '#23d5e8',
   },
   {
     slug: 'marios-chadoulos',
@@ -55,8 +56,8 @@ export const localProjects: readonly Project[] = [
     client: 'Marios Chadoulos',
     url: 'https://marioschadoulos.gr',
     tags: 'Website, Architecture',
-    cover: picture('marios-chadoulos', 'cover', 'Marios Chadoulos website on a laptop in a sunlit white room', 2600, 1950),
-    ...screens('marios-chadoulos', 'Marios Chadoulos', 1600, 2337),
+    cover: picture('marios-chadoulos', 'laptop', 'Marios Chadoulos website on a laptop in front of a wall in moonlight', 2600, 1950),
+    ...screens('marios-chadoulos', 'Marios Chadoulos', 1600, 2337, 2360),
     centred: true,
     glass: [28.34, 27.37, 71.24, 27.44, 71.03, 63.5, 28.58, 63.33],
     summary: 'Marios Chadoulos runs an architecture and design studio in Larissa. The site opens on the interiors themselves and keeps everything else out of the way.',
@@ -75,7 +76,6 @@ export const localProjects: readonly Project[] = [
     arrange: 'row',
     gallery: ['A hallway with lines of light in the floor and two slim figures at its end', 'An office with wooden walls, a dark desk and a tall plant', 'A waiting room with a white sofa, two mirrors and a brass table', 'An office with two wooden chairs on a herringbone floor']
       .map((alt, i) => picture('marios-chadoulos', `room-${i + 1}`, alt, 1080, 1839)),
-    colour: '#c9a27b',
   },
   {
     slug: 'allie-wine-office',
@@ -83,7 +83,7 @@ export const localProjects: readonly Project[] = [
     client: 'ALLIÉ Wine Office',
     url: 'https://alliewine.com',
     tags: 'Website, Wine',
-    cover: picture('allie-wine-office', 'cover', 'ALLIÉ Wine Office website on a laptop resting on a cream bouclé chair', 2600, 2000),
+    cover: picture('allie-wine-office', 'laptop', 'ALLIÉ Wine Office website on a laptop resting on a chair at night', 2600, 2000),
     ...screens('allie-wine-office', 'ALLIÉ Wine Office', 3200),
     glass: [29.49, 23.23, 71.54, 23.39, 71.67, 59.21, 29.43, 58.66],
     summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, from the vine to the bottle.',
@@ -101,11 +101,10 @@ export const localProjects: readonly Project[] = [
     colours: ['#f2ead9', '#74592d', '#3d3933'],
     typefaces: 'Noto Serif Display, Commissioner',
     gallery: [
-      picture('allie-wine-office', 'detail-1', 'The headline of ALLIÉ, with its second line in burgundy italics'),
-      detail('allie-wine-office', 'detail-2', 'A pencil drawing of a wine tank'),
-      detail('allie-wine-office', 'detail-3', 'A pencil drawing of a barrel'),
+      detail('allie-wine-office', 'detail-3', 'A pencil drawing of a wine barrel, with a row of others behind it'),
+      detail('allie-wine-office', 'detail-2', 'A pencil drawing of a wine tank with its ladder'),
+      detail('allie-wine-office', 'detail-4', 'Pencil drawings of wine bottles in front of a vineyard'),
     ],
-    colour: '#8c1c3a',
   },
   {
     slug: 'nonna-rossa',
@@ -113,17 +112,17 @@ export const localProjects: readonly Project[] = [
     client: 'Nonna Rossa',
     url: 'https://nona.organizationzed.com',
     tags: 'Website, Restaurant',
-    cover: picture('nonna-rossa', 'cover', 'Nonna Rossa website on a laptop resting on an orange armchair', 2600, 1950),
-    ...screens('nonna-rossa', 'Nonna Rossa', 1600),
+    cover: picture('nonna-rossa', 'laptop', 'Nonna Rossa website on a laptop resting on an armchair at night', 2600, 1950),
+    ...screens('nonna-rossa', 'Nonna Rossa', 1600, 3738, 2360),
+    tour: '/work/nonna-rossa/film-tour.mp4',
     glass: [34.03, 14.42, 82.97, 18.7, 79.93, 66.55, 31.58, 60.35],
     summary: 'Nonna Rossa is an Italian restaurant in Larissa, known for wood-fired pizza and meat cooked over charcoal. The site gets people from the kitchen to the menu to a table.',
     services: 'Website',
     body: body(
       h2('The business'),
-      p('The restaurant has been in Larissa for 14 years and calls itself the city’s Italian. The website uses that line as its headline and lets the kitchen, the fire and the room do the rest.'),
+      p('The restaurant has been in Larissa for 14 years and calls itself the city’s Italian. The website uses that line as its headline and lets the kitchen, the fire and the room do the rest. The home page fits on one screen: the kitchen, today’s opening hours, the phone number and the three places people go next.'),
     ),
-    parts: parts('nonna-rossa',
-      ['The home page fits on one screen: the kitchen, today’s opening hours, the phone number and the three places people go next.', [2, 82, 1.2], 'Nonna Rossa home page with a pan over the fire and three smaller photos', 'Nonna Rossa home page on a phone'],
+    parts: parts('nonna-rossa', null,
       ['The full menu is split into courses, from antipasti to dolci, with a description and price for each dish.', [100, 48, 1.5], 'Nonna Rossa menu page with pizzas, descriptions and prices', 'Nonna Rossa pizza menu on a phone'],
       ['The booking form asks for party size, date and time, and the restaurant calls back to confirm. On a phone, its button stays within reach at the top.', [100, 25, 1.6], 'Nonna Rossa booking page with party size, date and time', 'Nonna Rossa booking form on a phone'],
     ),
@@ -132,7 +131,6 @@ export const localProjects: readonly Project[] = [
     arrange: 'row',
     gallery: ['A hand slides a pizza into the oven', 'A table lamp and a menu bound like a book, in the dining room at night', 'The red charcoal oven of the kitchen']
       .map((alt, i) => picture('nonna-rossa', `photo-${i + 1}`, alt, 1080, 1440)),
-    colour: '#ee4338',
   },
   {
     slug: 'study-saga',
@@ -140,7 +138,7 @@ export const localProjects: readonly Project[] = [
     client: 'Study Saga',
     url: 'https://www.study-saga.com',
     tags: 'Web app, Education',
-    cover: picture('study-saga', 'cover', 'Study Saga website on a laptop in violet light', 2600, 1736),
+    cover: picture('study-saga', 'laptop', 'Study Saga website on a laptop in a dark concrete room', 2600, 1736),
     ...screens('study-saga', 'Study Saga'),
     centred: true,
     glass: [21.53, 28.5, 61.09, 26.49, 67.42, 62.81, 28.02, 67.59],
@@ -163,6 +161,5 @@ export const localProjects: readonly Project[] = [
       detail('study-saga', 'detail-2', 'The global chat of Study Saga'),
       detail('study-saga', 'levels', 'Two of the levels of Study Saga, each with its own sign'),
     ],
-    colour: '#8b6cff',
   },
 ];

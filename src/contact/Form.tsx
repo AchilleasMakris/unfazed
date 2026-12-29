@@ -1,12 +1,9 @@
 'use client';
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { gsap } from 'gsap';
 import { ButtonFace } from '@/components/Button';
-import { Drawing } from '@/components/Drawing';
 import { services, ways } from '@/content/services';
 import { site } from '@/content/site';
-import { prefersReducedMotion } from '@/engine';
 import { useScripts } from '@/engine/next';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
 import { sendMessage } from './send';
@@ -27,20 +24,6 @@ async function safeSend(state: FormState, data: FormData): Promise<FormState> {
   } catch {
     return { status: 'failed', invalid: [], values };
   }
-}
-
-/** How much of each part of the symbol is drawn: who is writing, what they need, and the message. */
-function progress(form: HTMLFormElement) {
-  const v = readValues(new FormData(form)), wrong = findInvalid(v);
-  return [(v.name ? 0.5 : 0) + (wrong.includes('email') ? 0 : 0.5), v.needs.length || v.pace ? 1 : 0, Math.min(1, v.message.length / 80)];
-}
-
-function draw(form: HTMLFormElement, sent: boolean) {
-  const parts = sent ? [1, 1, 1] : progress(form);
-  document.querySelectorAll('.contact .drawing').forEach((drawing) => {
-    drawing.classList.toggle('is-lit', sent); // the light runs through it once
-    drawing.querySelectorAll('.drawing__brush').forEach((brush, i) => gsap.to(brush, { strokeDashoffset: 1.02 * (1 - parts[i]), autoRound: false, duration: prefersReducedMotion() ? 0 : 0.9, ease: 'power3.out', overwrite: true }));
-  });
 }
 
 const never = () => () => {};
@@ -67,7 +50,6 @@ export function Form() {
   useEffect(() => {
     form.current?.querySelectorAll<HTMLInputElement>('[name="need"]').forEach((box) => { if (box.value === need) box.checked = true; });
   }, [need]);
-  useEffect(() => { if (form.current) draw(form.current, state.status === 'sent'); }, [state, need, way]);
 
   const { values: v, status } = state;
   const sent = status === 'sent';
@@ -84,7 +66,6 @@ export function Form() {
   return (
     <form
       ref={form} action={action} noValidate className="form" aria-label="Project brief"
-      onInput={(e) => !sent && draw(e.currentTarget, false)}
       onSubmit={(e) => {
         if (sending || sent) { e.preventDefault(); return; }
         setFixed([]);
@@ -113,12 +94,11 @@ export function Form() {
       <div className="form__trap" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <input ref={seconds} type="hidden" name="seconds" />
 
-      <div className={`form__end${sent ? ' form__end--sent' : ''}`}>
+      <div className="form__end">
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : 'Send brief'}</ButtonFace>
         </button>
-        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="ink-link" href="/legal#privacy">Privacy policy</Link></p>}
-        <Drawing />
+        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="ink-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}

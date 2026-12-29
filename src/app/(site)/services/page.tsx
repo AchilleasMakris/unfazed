@@ -6,25 +6,26 @@ import { services } from '@/content/services';
 import { Faq } from '@/sections/Faq';
 import { Pace } from '@/sections/Pace';
 import { ServiceArt } from '@/sections/ServiceArt';
-import { Sheets } from '@/sections/Sheets';
 import { pageMetadata } from '../../RootShell';
 
 export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
 
-const GROUNDS = ['on-blue', 'on-light', 'service--surface', 'service--night'];
+/** The ground of each service. Two that follow each other are never the same. */
+const GROUNDS: Record<string, string> = { 'web-design': 'on-surface', 'brand-strategy': 'on-blue', 'visual-identity': 'on-light' };
 
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" lanes="down"><p className="t-body-l">Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
+      <div>
+        <PageHero title="Services"><p className="t-body-l">Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
+        <nav className="jump mount-block" aria-label="Jump to a service">
+          <ul>{services.map(({ id, name, timeline }) => <li key={id}><a href={`#${id}`}><span className="t-h2">{name}</span><span className="jump__time t-label c-muted">{timeline}</span><span className="btn__tile" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 1v9.4M2 6.6l4 4 4-4" /></svg></span></a></li>)}</ul>
+        </nav>
+      </div>
 
-      <nav className="jump" aria-label="Jump to a service">
-        <ul>{services.map(({ id, name }) => <li key={id}><a className="t-h5" href={`#${id}`}>{name}<span aria-hidden="true">↓</span></a></li>)}</ul>
-      </nav>
-
-      <Sheets>{services.map(({ id, name, lead, text, included, timeline, idealFor, button }, i) => (
-        <section key={id} id={id} className={`service ${GROUNDS[i % GROUNDS.length]}`} data-bend aria-labelledby={`${id}-title`}>
-          <ServiceArt id={id} />
+      {services.map(({ id, name, lead, text, included, timeline, idealFor, button }) => (
+        <section key={id} id={id} className={`service ${GROUNDS[id] ?? ''}`} aria-labelledby={`${id}-title`}>
+          <ServiceArt id={id} alive />
           <div className="service__text">
             <Title id={`${id}-title`} className="t-h2">{name}</Title>
             <p className="t-h5">{lead}</p>
@@ -34,13 +35,13 @@ export default function Services() {
               <div><dt className="t-label c-muted">Timeline</dt><dd className="t-body-l">{timeline}</dd></div>
               <div><dt className="t-label c-muted">Ideal for</dt><dd className="t-body-l">{idealFor}</dd></div>
             </dl>
-            <Button href={`/contact?need=${id}`} tone={i < 2 ? 'dark' : 'light'}>{button}</Button>
+            <Button href={`/contact?need=${id}`} tone={/blue|light/.test(GROUNDS[id] ?? '') ? 'dark' : 'blue'}>{button}</Button>
           </div>
         </section>
-      ))}</Sheets>
+      ))}
 
       <Pace />
-      <Faq arrives />
+      <Faq light />
       <Finale />
     </>
   );

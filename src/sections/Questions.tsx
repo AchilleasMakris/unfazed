@@ -1,17 +1,14 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Question } from '@/content';
-import { watchHeight } from '@/engine/grow';
-import { usePage, useScripts } from '@/engine/next';
+import { useScripts } from '@/engine/next';
 
 export function Questions({ items }: { items: readonly Question[] }) {
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set([0]));
-  const list = useRef<HTMLUListElement>(null);
   const ready = useScripts(); // without them every answer is open
-  usePage(() => watchHeight(list.current));
   const toggle = (i: number) => setOpen((all) => { const next = new Set(all); if (!next.delete(i)) next.add(i); return next; });
   return (
-    <ul ref={list} className="faq__list">
+    <ul className="faq__list">
       {items.map(({ q, a }, i) => {
         const on = open.has(i);
         return (

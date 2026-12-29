@@ -10,8 +10,8 @@ export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsP
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; centred?: boolean | null; glass?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; arrange?: string | null; colour?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tablet?: CmsPicture; tour?: string | null; centred?: boolean | null; glass?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
+  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; arrange?: string | null;
 };
 
 export type CmsSettings = {
@@ -92,9 +92,11 @@ export function toProject(p: CmsProject | null): Project | null {
     slug, title, client, cover,
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
+    tablet: toPicture(p.tablet, client) ?? undefined,
     centred: p.centred === true || undefined,
     glass: toGlass(p.glass),
     film: text(p.film),
+    tour: text(p.tour),
     url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,
     tags: text(p.tags) ?? '',
     year: text(p.year),
@@ -107,7 +109,6 @@ export function toProject(p: CmsProject | null): Project | null {
     typefaces: text(p.typefaces),
     gallery: toPictures(p.gallery, client),
     arrange: p.arrange === 'row' || p.arrange === 'full' ? p.arrange : undefined,
-    colour: toColour(p.colour),
   };
 }
 

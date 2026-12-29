@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/Button';
 import { services } from '@/content/services';
 import { prefersReducedMotion } from '@/engine';
-import { watchHeight } from '@/engine/grow';
 import { usePage, useScripts } from '@/engine/next';
 import { ServiceArt } from './ServiceArt';
 import { pictureStack } from './stack';
@@ -50,9 +49,7 @@ export function ServicesPanel() {
   // The pictures load a little before someone can point at them.
   usePage(() => {
     const images = root.current?.querySelectorAll('img');
-    const stop = watchHeight(root.current);
     ScrollTrigger.create({ trigger: root.current, start: 'top 250%', once: true, onEnter: () => images?.forEach((image) => { image.loading = 'eager'; }) });
-    return stop;
   });
 
   return (

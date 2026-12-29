@@ -16,6 +16,19 @@ export type Service = {
 
 export const services: readonly Service[] = [
   {
+    id: 'web-design',
+    name: 'Web Design & Dev',
+    need: 'Website',
+    short: 'Award-ready Framer sites with motion baked in. Your team edits everything after launch.',
+    chips: ['UX', 'UI', 'Framer', 'CMS', 'SEO'],
+    lead: 'Award-ready Framer sites with motion baked in, plus a tidy CMS your team edits after launch.',
+    text: 'We design and build fast, accessible websites in Framer. Every page is made from reusable components and styles, so your team can publish updates confidently long after we hand over.',
+    included: ['UX strategy and sitemap', 'Wireframes and UI design', 'Framer build and interactions', 'CMS setup and content structure', 'SEO and performance basics', 'Handover training'],
+    timeline: '4–8 weeks',
+    idealFor: 'Launches, redesigns, campaign sites',
+    button: 'Plan your website',
+  },
+  {
     id: 'brand-strategy',
     name: 'Brand Strategy',
     need: 'Brand strategy',
@@ -40,19 +53,6 @@ export const services: readonly Service[] = [
     timeline: '6–8 weeks',
     idealFor: 'Launches, repositioning, growing teams',
     button: 'Build your identity',
-  },
-  {
-    id: 'web-design',
-    name: 'Web Design & Dev',
-    need: 'Website',
-    short: 'Award-ready Framer sites with motion baked in. Your team edits everything after launch.',
-    chips: ['UX', 'UI', 'Framer', 'CMS', 'SEO'],
-    lead: 'Award-ready Framer sites with motion baked in, plus a tidy CMS your team edits after launch.',
-    text: 'We design and build fast, accessible websites in Framer. Every page is made from reusable components and styles, so your team can publish updates confidently long after we hand over.',
-    included: ['UX strategy and sitemap', 'Wireframes and UI design', 'Framer build and interactions', 'CMS setup and content structure', 'SEO and performance basics', 'Handover training'],
-    timeline: '4–8 weeks',
-    idealFor: 'Launches, redesigns, campaign sites',
-    button: 'Plan your website',
   },
   {
     id: 'motion-systems',

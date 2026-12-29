@@ -6,5 +6,5 @@ export const metadata = { ...rootMetadata, title: 'Page not found', description:
 
 /** Any unknown address. */
 export default function Page() {
-  return <RootShell><NotFound /></RootShell>;
+  return <RootShell alone><NotFound /></RootShell>;
 }

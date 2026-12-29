@@ -14,7 +14,7 @@ const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 export const viewport: Viewport = { themeColor: '#111318' };
 
 // Without scripts everything that a button would open is open.
-const open = `.services__body,.faq__answer{grid-template-rows:1fr!important;visibility:visible!important;opacity:1!important}.faq__icon{display:none!important}.services .services__words{position:static;visibility:visible;opacity:1;padding-top:.5rem}`;
+const open = `.services__body,.faq__answer{grid-template-rows:1fr!important;visibility:visible!important;opacity:1!important}.faq__icon{display:none!important}.services .services__words{position:static;visibility:visible;opacity:1;padding-top:.5rem}@media (max-width:809.98px){.nav__toggle{display:none!important}.nav__row .nav__links{display:flex!important;gap:1.125rem;padding-right:.5rem}.nav__side--end{flex:none}}@media (max-width:359.98px){.nav__logo .t-name{display:none}}`;
 
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',
@@ -55,9 +55,10 @@ const studio = {
   knowsLanguage: ['en', 'el'],
 };
 
-export function RootShell({ children }: { children: React.ReactNode }) {
+/** `alone`: a page that is not part of the site for Next, so every link on it loads a new document. */
+export function RootShell({ children, alone }: { children: React.ReactNode; alone?: boolean }) {
   return (
-    <html lang="en" className={fonts} suppressHydrationWarning>
+    <html lang="en" className={fonts} data-alone={alone ? '' : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
         <noscript><style dangerouslySetInnerHTML={{ __html: open }} /></noscript>
@@ -67,13 +68,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
         <Nav />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <div id="curtain" aria-hidden="true">
-          <svg>
-            <path fill="var(--corner)" fillRule="evenodd" />
-            <path fill="var(--surface)" fillRule="evenodd" />
-            <path fill="var(--ink)" fillRule="evenodd" />
-          </svg>
-        </div>
+        <div id="curtain" aria-hidden="true"><div /></div>
         <JsonLd data={studio} />
         <Motion />
       </body>

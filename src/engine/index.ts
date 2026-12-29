@@ -1,7 +1,7 @@
 // Page lifecycle. No DOM access at import time (SSR-safe). The Next adapter calls:
-//   boot(setup)            once, on first load
-//   leave() → cleanup()    before the route swaps (leave runs in parallel with the fetch)
-//   enter()                after the new page is in the DOM
+//   boot(setup)     once, on first load
+//   leave(from)     when a link is pressed; the old page is torn down right before the next one shows
+//   enter()         after the new page is in the DOM
 // Components hook in with usePage(fn): it runs inside a gsap.context, so tweens and ScrollTriggers
 // are reverted on navigation. Return a cleanup for anything else.
 import { gsap } from 'gsap';
@@ -10,11 +10,12 @@ import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { initReveals } from './reveal';
 import { initScroll, jumpToHash, resetScroll, startScroll, stopScroll } from './scroll';
-import { hideCurtain, hurryEnter, playEnter, playLeave } from './transition';
+import { initSheets } from './sheets';
+import { announce, finish, land } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
-export { setTransition } from './transition';
+export { goAway, hold, setStandIn } from './turn';
 export { canHover, follower, prefersReducedMotion } from './env';
 
 export type PageFn = () => void | (() => void);
@@ -51,7 +52,8 @@ const syncFlags = () => document.documentElement.classList.toggle('motion', !pre
 
 function initPage(arrived = false) {
   syncFlags();
-  ctx = gsap.context(() => { initReveals(arrived); });
+  ctx = gsap.context(() => initReveals(arrived));
+  if (!prefersReducedMotion()) runPageFn(initSheets);
   ready = true;
   waiting = false;
   pageFns.forEach(runPageFn);
@@ -71,17 +73,15 @@ export async function boot(setup?: () => void) {
   if (!change) initPage(); // a quick click may already have started the next page
 }
 
-/** Plays the leave animation. True when the screen is covered, false when a newer page change took over. */
-export async function leave(link?: HTMLElement) {
-  const mine = ++change;
-  stopScroll();
-  await hurryEnter();
-  if (mine !== change) return false;
-  await playLeave(link);
-  if (mine !== change) return false;
-  document.documentElement.classList.add('is-covered');
-  document.documentElement.classList.remove('is-back');
-  return true;
+/** Someone goes to another page. The old one stays as it is until the next one is ready to come up. */
+export function leave(from: string, link?: HTMLElement) {
+  change++;
+  startScroll(); // the page before this one may still be on its way in
+  announce(from, () => {
+    stopScroll();
+    document.documentElement.classList.remove('is-back');
+    cleanup();
+  }, link);
 }
 
 /** Tear down the current page: reverts every tween, ScrollTrigger and split. */
@@ -102,9 +102,12 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
   if (mine !== change) return;
   initPage(!scrollTop);
-  if (scrollTop) jumpToHash();
-  const opening = transition ? playEnter() : hideCurtain();
-  document.documentElement.classList.remove('is-covered');
-  await opening;
+  if (scrollTop) {
+    ScrollTrigger.refresh(); // measured before it can be seen
+    jumpToHash();
+    if (scrollY > 0) document.documentElement.classList.add('is-back'); // it opens at a section, so the title above does not play
+  }
+  if (transition) await land();
+  else finish();
   if (mine === change) startScroll();
 }

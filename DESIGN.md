@@ -1,22 +1,33 @@
 # Unfazed: the design
 
-**The idea.** The symbol is two lanes that turn a corner. Everything on the site is made from that bend:
-the page openings, the change between pages, the pictures of the services and the closing panel.
+**The idea.** One movement for the whole site. Every part of a page is a sheet. The next one comes up over
+it from below, and its top left corner is round until it has arrived. That corner is the bend of the symbol.
+A change from one page to another is the same movement, once.
 
-It started as a copy of the Framer site. The content and the page changes come from there. The look
-follows the Night brand board.
+The content comes from the Framer site. The look follows the Night brand board.
+
+## Three rules
+
+1. **The logo stands in three places:** in the menu, as the opening of the homepage, and once in the footer.
+   It is never decoration.
+2. **One curve.** Same shape, same rule for its size, same speed, everywhere. It is described once, in
+   `src/engine/curve.ts`. Nothing on the site draws a curve of its own.
+3. **Our colours only.** A client's colours live inside the pictures of their website. Every page, panel and
+   change around them is ours, and so are the rooms the laptops stand in: all of them are the same blue night.
 
 ## Colours (`src/styles/tokens.css`)
 
 | Name | Value | Used for |
 |---|---|---|
-| Ink | `#111318` | The ground of every page |
-| Surface | `#1e222b` | Panels, the menu, the lanes behind a page opening |
-| Cream | `#f1f2f5` | Text, a light panel now and then |
-| Blue | `#8aa4ff` | The corner of the symbol, main buttons, full stops, whole panels |
+| Ink | `#111318` | The ground of the site |
+| Surface | `#1e222b` | A second dark ground, panels, the menu, the footer |
+| Cream | `#f1f2f5` | Text, and a light sheet now and then |
+| Blue | `#8aa4ff` | Main buttons, full stops, whole sheets |
+| Deep blue | `#3452c7` | The accent on a light sheet |
 
-A blue or light panel gets the class `on-blue` or `on-light`. That changes the colours of the text,
-lines and marks inside it.
+A sheet gets its ground from `on-surface`, `on-blue` or `on-light`, or none for ink. The class also changes
+the colours of the text, lines and buttons on it. **Two sheets after each other never have the same ground**,
+or the curve between them could not be seen.
 
 ## Type (`src/styles/type.css`)
 
@@ -31,52 +42,56 @@ Everything is in rem. Up to a window of 1440 the content is 1440 wide with 40, 2
 sides, and on larger windows the whole layout grows with it. Layouts change at 1200 and 810 pixels, on
 windows that stand up, and on phones that lie on their side.
 
-## Scenes
+## How the sheets work
 
-The scenes follow the scroll. Where one holds the page it is `position: sticky`, so the browser does the
-holding, and each has a plain version for "reduce motion" and for no JavaScript.
+Every child of `<main>` is a sheet, and so is the footer. A sheet is `position: sticky` and stops when its
+lower end is reached, so the browser does the moving. `src/engine/sheets.ts` measures the heights, draws the
+corner and washes the sheet below in deep blue. Without that blue the curve would be lost between two dark
+sheets. A new section on a page needs no work: put it in `<main>` with a ground of its own. Nothing else may
+be a direct child of `<main>`.
+
+A change of page takes a picture of the old page, washes it blue and brings the next page up over it
+(`src/engine/turn.ts`). Browsers without view transitions get a dark sheet in the same shape, and the next
+page comes out of it.
+
+One case goes without the curve. When a client's website already fills the window and its project opens, the
+website stays where it is and only the plate with the title changes, because the same picture would otherwise
+come up over itself. The plate is the same one in all three places: homepage, project and next project.
+
+## Scenes
 
 | Scene | What happens | File |
 |---|---|---|
-| The opening | The window moves into the blue corner of the symbol. The corner opens, and behind it is a client's website. More websites follow, each behind the bend. At the end the symbol itself comes in and its blue stays, with what the studio stands for | `src/sections/Opening.tsx` |
-| The founder, on the homepage | The two lanes of the symbol run around the photo as the page scrolls | `src/sections/Founder.tsx` |
-| The founder, on the studio page | The lanes come in from the right, turn around the photo, lead past the facts and flow into the first two rules. The photo comes in our colours, and its own open behind the bend | `src/sections/Portrait.tsx`, `stream.ts` |
-| The work | A road of two lanes leads from the title to the first website and from each website to the next, in the client's colour. On phones it turns twice below the words. The website in the middle of the window plays its film, on phones its page scrolls down and back | `src/sections/Road.tsx` |
-| The services | Four large sheets, each in its own colour. Each one stays when its end is reached, and the next comes in over it behind the bend | `src/sections/Sheets.tsx` |
-| The rules | The symbol has three parts and the studio has three rules. Each rule draws its part while it is read | `src/sections/Rules.tsx` |
-| The pace | Three ways to work with us as three lanes on one time line. The blue one turns the corner and has no end. On smaller windows they run down beside the words | `src/sections/Pace.tsx` |
-| The method | All five stages on one sheet of paper, while the symbol is drawn. Then a light runs through it once | `src/sections/Method.tsx` |
+| The opening | The window moves into the corner of the symbol, and behind it is a client's website. Four more follow as sheets. The last sheet is blue and says what the studio stands for | `src/sections/Opening.tsx` |
+| The services, on the homepage | Four names. The picture next to them changes with the name, behind the curve | `src/sections/ServicesPanel.tsx`, `stack.ts` |
+| The method | One real website in five stages, from notes to the finished page. The stage follows the scroll | `src/sections/Method.tsx` |
+| The work | One website after the other. The one in the middle of the window plays its film, on phones its page scrolls | `src/sections/Projects.tsx` |
+| The services | A sheet for each, with a drawing of what it does: screens, many lines that come to one point, a letter with its handles, dots that follow an ease | `src/sections/ServiceArt.tsx` |
+| The pace | Three ways to work with us as bars on one time line. The blue one has no end | `src/sections/Pace.tsx` |
+| The founder, on the studio page | The photo comes in our colours, and its own come up over them behind the curve | `src/sections/Portrait.tsx` |
+| The rules | Three rules. The line above each one is drawn as it comes in | `src/sections/Rules.tsx` |
 | A project | The website fills the window, then the camera pulls back until it stands on the laptop of the photo | `src/sections/Arrival.tsx` |
-| What a website does | A window stands on the client's colour. With each sentence the next part of the website comes up in it, and the camera moves to the place the sentence is about | `src/sections/Tour.tsx` |
-| How a website looks | The symbol is drawn in the client's colours, next to the typefaces and the film. Below stand details or the client's photos, in one of three arrangements, so that no two projects look the same | `src/sections/Look.tsx` |
-| The next project | Its website grows until it fills the window, then the page lifts off the footer. The blue corner there says "Your brand is next" | `src/sections/NextProject.tsx` |
-| The end | The blue panel moves back and turns out to be the corner of the symbol, with the footer behind it. The work and studio pages have a short version, projects end with the next project instead | `src/sections/Finale.tsx` |
-| The contact form | It draws the symbol while it is filled in: who you are, what you need, the message. When it is sent, a light runs through it | `src/contact/Form.tsx` |
-
-A website starts below its own menu, so its headline is clear of ours, see `.site` in `components.css`. A
-change that stops halfway finishes by itself. A page holds still for two scenes at most, and a new
-colour always arrives behind a round top left corner.
+| What a website does | With each sentence the next part of the website comes up in the window, and the camera moves to the place the sentence is about | `src/sections/Tour.tsx` |
+| How a website looks | Its typefaces, large, next to a film. Below stand details or photos, in one of three arrangements | `src/sections/Look.tsx` |
+| The next project | The name of its client, then its website over the whole window | `src/sections/NextProject.tsx` |
+| The end | "Let's work together" on blue, then the footer as the last sheet | `src/sections/Finale.tsx` |
 
 ## Motion
 
-- On arrival: the words of the title rise and the symbol draws itself.
-- While scrolling: titles rise word by word, pictures open from behind the bend, panels come in with a
-  wide round corner that straightens. Set with data attributes, listed in `src/engine/reveal.ts`.
-- At rest: light runs through the lanes, the service pictures keep moving.
-- Under the pointer: the lanes light up, one pace stands out from the others (only when someone
-  points at it, not when it passes under the pointer), the letters of the
-  name in the footer jump, the founder's photo gets its colours.
+- On arrival: the letters of the title rise.
+- While scrolling: titles rise word by word, pictures open behind the curve. Set with data attributes, listed
+  in `src/engine/reveal.ts`.
+- At rest: light runs through the lanes of the opening, the drawings of the services keep moving.
+- Under the pointer: arrows turn, one pace stands out from the others, the founder's photo gets its colours, the letters
+  of the name in the footer jump.
 - The menu moves away on the way down and comes back on the way up.
-- Between pages: the bend sweeps over the window. On the way to a project it takes the client's colour,
-  and the client's website comes in behind it and stays on the screen.
-- The legal and contact pages lift off the footer at the end.
 
-Large things move with a soft curve, some small parts bounce lightly. With "reduce motion" switched on,
-nothing moves and everything is readable at once. Going back shows a page as it was, without replaying.
+With "reduce motion" switched on nothing moves, a change of page is a short fade, and everything is readable
+at once. Going back shows a page as it was, without replaying.
 
 ## Browsers
 
 Chrome and Edge 109, Firefox 115 and Safari 15.4, which covers Windows 7 and iPhones from 2015. Browsers
-older than that get the plain version of every page, as with "reduce motion". Newer CSS
-has a plain line before it. A line that contains `var()` is never skipped by an old browser, so those
-need `@supports`.
+older than that get the plain version of every page, as with "reduce motion". A computer that cannot keep up
+gets a lighter version while it runs (`src/engine/calm.ts`). Newer CSS has a plain line before it. A line that
+contains `var()` is never skipped by an old browser, so those need `@supports`.
