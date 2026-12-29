@@ -2,7 +2,7 @@
 export const site = {
   name: 'Unfazed',
   /** Set NEXT_PUBLIC_SITE_URL when the site is hosted. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://unfazed.studio',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.unfazed.studio',
   email: 'office@unfazed.studio',
   place: 'Larissa, Greece',
   coordinates: '39.6390° N, 22.4191° E',

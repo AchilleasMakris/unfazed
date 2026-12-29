@@ -172,7 +172,7 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
 
 /* Contact */
 .contact { display: grid; grid-template: 'title facts' auto 'side card' 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 5.5rem; max-width: var(--page); margin-inline: auto; padding: 10.5rem 0.75rem 7.5rem var(--gutter); }
-.contact h1 { grid-area: title; width: max-content; margin-left: -0.04em; }
+.contact h1 { grid-area: title; width: max-content; margin-left: -0.04em; font-size: clamp(3.25rem, 11.4vw, 10.1rem); } /* clear of the facts beside it */
 .contact__side { grid-area: side; align-self: start; display: grid; align-content: start; gap: 3rem; }
 .motion .contact__side { position: sticky; top: 7rem; }
 .contact__side .drawing { width: auto; height: clamp(12rem, 100vh - 35rem, 26rem); justify-self: start; }

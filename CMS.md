@@ -80,9 +80,9 @@ Without a project ID the address `/cms` does not exist on the public website.
 1. Add the values from `.env` at your host as environment variables.
 2. Allow the editor there too:
    ```bash
-   npx sanity cors add https://unfazed.studio --credentials
+   npx sanity cors add https://www.unfazed.studio --credentials
    ```
 3. Optional, to show changes within seconds instead of a minute: make up a long random text and add it
    at the host as `SANITY_REVALIDATE_SECRET`. Then create a webhook at
    [sanity.io/manage](https://www.sanity.io/manage) under API, for create, update and delete, that posts
-   to `https://unfazed.studio/api/revalidate` with the same text as its secret.
+   to `https://www.unfazed.studio/api/revalidate` with the same text as its secret.
