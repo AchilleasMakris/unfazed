@@ -132,6 +132,8 @@ html.is-back :is(.mount__part, .mount__dot, .mount-block, .arrive__plate, .lanes
 .page-hero__meta { display: flex; gap: 2rem; }
 .lost .page-hero { align-content: end; min-height: 100vh; min-height: 100svh; }
 .lost h1 { font-size: min(27vw, 58vh); line-height: 0.8; white-space: nowrap; }
+.lost--word h1 { font-size: min(17vw, 40vh); line-height: 1; }
+.lost__mail { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 @media (max-width: 809.98px) {
   .page-hero { padding-top: 8.75rem; padding-bottom: 1.75rem; }
   .page-hero__foot { flex-direction: column; align-items: flex-start; }

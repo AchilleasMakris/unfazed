@@ -9,6 +9,8 @@ import { gsap } from 'gsap';
 import { corner, sheet, TRAVEL, TURN, TURN_EASE } from './curve';
 import { prefersReducedMotion } from './env';
 
+const WASH = 0.75; // how blue the old page gets while it is covered
+
 interface Change { from: string; before: () => void; gate: Promise<void>; open: () => void; opened: boolean; begun: boolean; cover?: gsap.core.Animation }
 
 /** A picture of what the next page opens with, for the sheet in older browsers. */
@@ -23,13 +25,16 @@ let picture: HTMLElement | undefined;
 let slow = 0;
 
 const page = () => document.documentElement;
-const curtain = () => document.getElementById('curtain')!;
+const curtain = () => document.getElementById('curtain')!; // washes the old page blue; its child is the sheet
+const cloth = () => curtain().firstElementChild as HTMLElement;
 const native = () => 'startViewTransition' in document && !prefersReducedMotion();
 const loading = (on: boolean) => { clearTimeout(slow); if (on) slow = window.setTimeout(() => page().classList.add('is-loading'), 300); else page().classList.remove('is-loading'); };
 
 function hide() {
   gsap.killTweensOf(curtain());
-  gsap.set(curtain(), { autoAlpha: 0, clipPath: 'none' });
+  gsap.set(curtain(), { autoAlpha: 0 });
+  curtain().style.removeProperty('--wash');
+  cloth().style.clipPath = '';
   picture?.remove();
   picture = undefined;
 }
@@ -38,15 +43,16 @@ function coverUp(link?: HTMLElement) {
   hide();
   if (prefersReducedMotion()) return gsap.to(curtain(), { autoAlpha: 1, duration: 0.2 });
   picture = link && standIn(link);
-  if (picture) curtain().append(picture);
+  if (picture) cloth().append(picture);
   const at = { way: 0 }, w = innerWidth, h = innerHeight;
   const draw = () => {
-    curtain().style.clipPath = sheet(at.way, w, h);
+    curtain().style.setProperty('--wash', (Math.min(1, at.way / 0.7) * WASH).toFixed(3));
+    cloth().style.clipPath = sheet(at.way, w, h);
     if (picture) picture.style.transform = `translate3d(0, ${((1 - at.way) * TRAVEL * h).toFixed(1)}px, 0)`;
   };
   draw();
   gsap.set(curtain(), { autoAlpha: 1 });
-  return gsap.to(at, { way: 1, duration: TURN, ease: 'turn', onUpdate: draw });
+  return gsap.to(at, { way: 1, duration: TURN * 0.8, ease: 'turn', onUpdate: draw }); // a little faster: this sheet is empty when it arrives
 }
 
 /** Someone goes to another page. `before` runs right before the old page leaves. */
@@ -94,7 +100,7 @@ function rise() {
     transform: [`translateY(${TRAVEL * h}px)`, 'translateY(0px)'],
     clipPath: [`inset(${(1 - TRAVEL) * h}px 0px ${-r}px 0px round ${r}px 0px 0px 0px)`, 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'],
   }, { ...timing, pseudoElement: '::view-transition-new(root)' });
-  page().animate({ opacity: [1, 0.25] }, { ...timing, duration: TURN * 700, pseudoElement: '::view-transition-old(root)' });
+  page().animate({ opacity: [1, 1 - WASH] }, { ...timing, duration: TURN * 700, pseudoElement: '::view-transition-old(root)' });
   setTimeout(() => page().classList.remove('is-covered'), TURN * 380);
 }
 

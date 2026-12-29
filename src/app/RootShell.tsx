@@ -67,7 +67,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
         <Nav />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <div id="curtain" aria-hidden="true" />
+        <div id="curtain" aria-hidden="true"><div /></div>
         <JsonLd data={studio} />
         <Motion />
       </body>
