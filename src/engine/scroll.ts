@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './env';
+import { reach } from './sheets';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,11 +51,12 @@ export function scrollToY(y: number, now = false) {
 export function jumpToHash(glide = false) {
   const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
+  const y = reach(el, parseFloat(getComputedStyle(el).scrollMarginTop));
   if (lenis) {
     lenis.resize(); // it may still know the height of the page before
-    lenis.scrollTo(el, glide ? {} : { immediate: true, force: true });
+    lenis.scrollTo(y, glide ? {} : { immediate: true, force: true });
   }
-  else el.scrollIntoView();
+  else scrollTo(0, y);
   if (!glide) return;
   if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
   el.focus({ preventScroll: true });

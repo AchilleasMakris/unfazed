@@ -42,17 +42,17 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts, colour }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts }, next } = found;
   const facts = [['Client', client], ['Services', services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
 
   return (
     <>
-      <article>
-        <Arrival project={found.project}>
-          <div className="window__top t-label c-muted"><Link className="deep-link" href="/work">← All work</Link><p>{tags}</p></div>
-          <OnMount className="t-h2" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
-          {url && <p><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></p>}
-        </Arrival>
+      <Arrival project={found.project}>
+        <div className="window__top t-label c-muted"><Link className="deep-link" href="/work">← All work</Link><p>{tags}</p></div>
+        <OnMount className="t-h2" text={title} y={40} each={0.04} duration={0.7} delay={0.1} />
+        {url && <p><a className="btn btn--blue" href={url} target="_blank" rel="noopener"><ButtonFace>Visit site</ButtonFace><span className="sr-only"> (opens in a new tab)</span></a></p>}
+      </Arrival>
+      <div>
         <div className="story">
           <div className="story__side">
             <h2 className="t-h5 c-accent">Overview</h2>
@@ -63,11 +63,11 @@ export default async function Case({ params }: Props) {
             <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
           </div>
         </div>
-        {parts.length > 0 && <Tour parts={parts} colour={colour} />}
-        <Look project={found.project} />
-      </article>
-      {next ? <NextProject project={next} /> : <Finale first="Your brand" second="is next" />}
-      <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
+        <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
+      </div>
+      {parts.length > 0 && <Tour parts={parts} />}
+      <Look project={found.project} />
+      {next ? <NextProject project={next} /> : <Finale title="Your brand is next" />}
     </>
   );
 }

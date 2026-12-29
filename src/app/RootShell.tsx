@@ -67,13 +67,7 @@ export function RootShell({ children }: { children: React.ReactNode }) {
         <Nav />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <div id="curtain" aria-hidden="true">
-          <svg>
-            <path fill="var(--corner)" fillRule="evenodd" />
-            <path fill="var(--surface)" fillRule="evenodd" />
-            <path fill="var(--ink)" fillRule="evenodd" />
-          </svg>
-        </div>
+        <div id="curtain" aria-hidden="true" />
         <JsonLd data={studio} />
         <Motion />
       </body>

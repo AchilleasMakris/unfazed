@@ -27,12 +27,16 @@ export type Project = {
    */
   screen?: Picture;
   phone?: Picture;
+  /** The same on a tablet that stands up. Without it a tablet shows the phone. */
+  tablet?: Picture;
   /** The first view is built around its middle, so a narrow window cuts it on both sides. */
   centred?: boolean;
   /** Where the screen of the laptop is in the cover: its four corners from the top left, clockwise, as x and y in percent of the photo. */
   glass?: Glass;
-  /** A short silent recording of the website (mp4). */
+  /** A short silent recording of the website (mp4), for the list of projects. */
   film?: string;
+  /** A longer one that visits other pages of it, for the project itself. */
+  tour?: string;
   summary: string;
   services?: string;
   duration?: string;
@@ -47,8 +51,6 @@ export type Project = {
   gallery: readonly Picture[];
   /** How they stand: upright side by side, or the first one across the whole window. Otherwise a wide one above two others. */
   arrange?: 'row' | 'full';
-  /** The colour that leads the page transition into this project. */
-  colour?: string;
 };
 
 export type Meta = { title: string; description: string };

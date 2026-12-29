@@ -1,7 +1,7 @@
 'use client';
-import { Engine } from '@/engine/next';
+import { Engine, Gate } from '@/engine/next';
 import { setupCurtain } from './curtain';
 
 export function Motion() {
-  return <Engine setup={setupCurtain} />;
+  return <><Gate /><Engine setup={setupCurtain} /></>;
 }

@@ -57,10 +57,17 @@ export function Nav() {
       e.stopPropagation();
       close();
     };
+    // The keyboard has moved on to the page, or the window is wide enough for the other menu.
+    const onFocus = (e: FocusEvent) => { const el = e.target as Element; if (!root.current?.contains(el) && el.matches(':focus-visible')) close(); };
+    const wide = matchMedia('(min-width: 810px)');
+    document.addEventListener('focusin', onFocus);
+    wide.addEventListener('change', close);
     document.addEventListener('unfazed:navigate', close);
     document.addEventListener('keydown', onKey);
     addEventListener('click', onTap, true);
     return () => {
+      document.removeEventListener('focusin', onFocus);
+      wide.removeEventListener('change', close);
       document.removeEventListener('unfazed:navigate', close);
       document.removeEventListener('keydown', onKey);
       removeEventListener('click', onTap, true);

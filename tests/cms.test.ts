@@ -149,8 +149,7 @@ test('the way the pictures stand is one that the page knows', () => {
 });
 
 test('a colour that is not a colour code is ignored', () => {
-  assert.equal(toProject({ ...good, colour: '#23D5E8' })?.colour, '#23d5e8');
-  for (const colour of ['red', '#fff', '#23D5E8;', 'url(x)', '', null]) assert.equal(toProject({ ...good, colour })?.colour, undefined, String(colour));
+  assert.deepEqual(toProject({ ...good, colours: ['#23D5E8', 'red', '#fff', '#23D5E8;', 'url(x)', '', null] })?.colours, ['#23d5e8']);
 });
 
 test('the circle on a picture becomes the place the camera moves to', () => {

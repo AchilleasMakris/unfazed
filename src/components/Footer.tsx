@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import { site } from '@/content/site';
 import { Clock } from './Clock';
-import { Mark } from './Mark';
 import { Name } from './Name';
-import { Under } from './Under';
 
 const columns = [
   ['Site', [['Home', '/'], ['Work', '/work'], ['Services', '/services'], ['Studio', '/studio'], ['Contact', '/contact']]],
@@ -12,8 +10,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <Under>
-      <Mark />
+    <footer className="footer">
       <div className="footer__top">
         <div className="footer__studio">
           <p className="t-body-l c-muted">Web design and development.<br />From {site.place}, for brands everywhere.</p>
@@ -32,6 +29,6 @@ export function Footer() {
         <p><Clock /> in Larissa</p>
         <p>{site.coordinates}</p>
       </div>
-    </Under>
+    </footer>
   );
 }

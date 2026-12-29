@@ -30,8 +30,7 @@ function pointOnLane(radius: number, progress: number) {
   return { x: -59 + radius, y: -78 - (distance - RUN_IN - arc) };
 }
 
-/** Whole and bright on the homepage. `cropped`: dark lanes and a blue corner that run off the top and the right edge. */
-export function Lanes({ cropped = false }: { cropped?: boolean }) {
+export function Lanes() {
   const ref = useRef<SVGSVGElement>(null);
   const id = useId();
 
@@ -93,8 +92,8 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
   const light = { 'data-light': true, gradientUnits: 'userSpaceOnUse', cx: REST.x, cy: REST.y } as const;
   const at = (name: string) => `url(#${id}${name})`;
   return (
-    <div className={`lanes${cropped ? ' lanes--cropped' : ''}`} aria-hidden="true">
-      <svg ref={ref} viewBox={cropped ? '-96 -83.4 99 83.4' : '-96 -100 117 100'} preserveAspectRatio={cropped ? 'xMaxYMin meet' : 'xMaxYMax meet'} focusable="false">
+    <div className="lanes" aria-hidden="true">
+      <svg ref={ref} viewBox="-96 -100 117 100" preserveAspectRatio="xMaxYMax meet" focusable="false">
         <defs>
           <radialGradient id={`${id}light`} {...light} r="40"><stop offset="0" stopColor="#3452c7" /><stop offset="1" stopColor="#3452c7" stopOpacity="0" /></radialGradient>
           <radialGradient id={`${id}shine`} {...light} r="52"><stop offset="0" stopColor="#f1f2f5" stopOpacity="0.9" /><stop offset="1" stopColor="#f1f2f5" stopOpacity="0" /></radialGradient>
@@ -106,13 +105,11 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
           <mask id={`${id}corner`} {...box}><path {...draw} d={line(85, -100, -106)} strokeWidth="60" style={{ animationDelay: '0.34s' }} /></mask>
         </defs>
 
-        {!cropped && (
-          <g className="lanes__trail">
-            {LANES.map(({ key, top, left }) => (
-              <g key={key}><rect x="-150" y={top} width="65" height="16" fill={at('left')} /><rect x={left} y="-150" width="16" height="51" fill={at('up')} /></g>
-            ))}
-          </g>
-        )}
+        <g className="lanes__trail">
+          {LANES.map(({ key, top, left }) => (
+            <g key={key}><rect x="-150" y={top} width="65" height="16" fill={at('left')} /><rect x={left} y="-150" width="16" height="51" fill={at('up')} /></g>
+          ))}
+        </g>
         {LANES.map(({ key, shape }) => (
           <g key={key} mask={at(key)}><path d={shape} fill="var(--lane)" /><path className="lanes__lit" d={shape} fill={at('light')} opacity="0" /></g>
         ))}
@@ -122,7 +119,7 @@ export function Lanes({ cropped = false }: { cropped?: boolean }) {
             <radialGradient id={`${id}run-${key}`} gradientUnits="userSpaceOnUse" cx={-59 - RUN_IN} cy={-78 + radius} r="30">
               <stop offset="0" stopColor="#8aa4ff" stopOpacity="0.95" /><stop offset="0.45" stopColor="#8aa4ff" stopOpacity="0.5" /><stop offset="1" stopColor="#8aa4ff" stopOpacity="0" />
             </radialGradient>
-            {!cropped && <><rect x="-190" y={top} width="104.5" height="16" /><rect x={left} y="-190" width="16" height="90.5" /></>}
+            <rect x="-190" y={top} width="104.5" height="16" /><rect x={left} y="-190" width="16" height="90.5" />
             <path d={shape} />
           </g>
         ))}

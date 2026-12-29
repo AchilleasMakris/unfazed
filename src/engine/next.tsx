@@ -2,10 +2,18 @@
 // Next.js App Router adapter. Render <Engine setup={…} /> once, as the LAST child of <body> in the
 // root layout (React runs child effects first, so page components register before the engine boots).
 // `setup` (the page transition) must come from a client module. Internal links, plain <a> or
-// next/link, get the leave → push → enter transition by themselves. Back and forward have none.
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+// next/link, get the page change by themselves. Back and forward have none.
+import { use, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { awaitPage, boot, cleanup, endGlide, enter, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
+import { awaitPage, boot, endGlide, enter, hold, jumpToHash, leave, onPage, scrollToY, type PageFn } from './index';
+
+/** Next changes pages in a React transition: it prepares the new one while the old one stays. Here it
+ *  waits until the old page may go, see turn.ts. So nothing is torn down before the next page is there. */
+export function Gate() {
+  const waiting = hold(usePathname());
+  if (waiting) use(waiting);
+  return null;
+}
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -13,14 +21,13 @@ export function Engine({ setup }: { setup?: () => void }) {
   const shown = useRef(pathname); // the page on the screen: the address can already be a step ahead
   const leaving = useRef(false);
   const popped = useRef(false);
-  const to = useRef('');
   const below = useRef(false); // the link stood in the footer, below the page
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { boot(setup); }, []);
 
   useEffect(() => {
-    const onClick = async (e: MouseEvent) => {
+    const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element).closest('a');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
@@ -36,17 +43,12 @@ export function Engine({ setup }: { setup?: () => void }) {
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
-      const href = url.pathname + url.search + url.hash;
-      to.current = href; // someone who changes their mind while the page leaves gets the last one
-      if (leaving.current) { router.prefetch(href); return; }
+      // Someone who changes their mind while the next page loads gets the last one.
       leaving.current = true;
       below.current = !!a.closest('.footer');
-      router.prefetch(href);
-      document.getElementById('curtain')?.style.setProperty('--corner', a.dataset.corner || 'var(--blue)');
       document.dispatchEvent(new Event('unfazed:navigate'));
-      if (!(await leave(a))) return; // back or forward was pressed meanwhile
-      cleanup();
-      router.push(to.current, { scroll: false });
+      leave(shown.current, a);
+      router.push(url.pathname + url.search + url.hash, { scroll: false });
     };
     // Also fires for links to a section of the same page. Those need nothing here.
     const onPop = () => {

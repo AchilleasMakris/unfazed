@@ -11,13 +11,15 @@ export default async function Studio() {
   const { launched, availability } = await getSettings();
   return (
     <>
-      <PageHero title="Studio" lanes="left" meta={['Brand', 'Web', 'Motion']}><p className="t-body-l">Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
-      <section className="manifesto">
-        <p className="t-lead" data-text="fade">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
-      </section>
+      <div>
+        <PageHero title="Studio" meta={['Brand', 'Web', 'Motion']}><p className="t-body-l">Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
+        <section className="manifesto">
+          <p className="t-lead" data-text="fade">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
+        </section>
+      </div>
       <Portrait launched={launched} availability={availability} />
       <Rules />
-      <Finale short />
+      <Finale />
     </>
   );
 }

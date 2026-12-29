@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Finale } from '@/sections/Finale';
 import { PageHero } from '@/components/PageHero';
 import { getProjects } from '@/content/load';
-import { Road } from '@/sections/Road';
+import { Projects } from '@/sections/Projects';
 import { pageMetadata } from '../../RootShell';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -13,9 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Work() {
   return (
     <>
-      <PageHero title="Work" lanes="road"><p className="t-body-l">Websites and web apps, each designed and built from scratch.</p></PageHero>
-      <section aria-label="Projects"><Road projects={await getProjects()} /></section>
-      <Finale short />
+      <div>
+        <PageHero title="Work"><p className="t-body-l">Websites and web apps, each designed and built from scratch.</p></PageHero>
+        <section aria-label="Projects"><Projects projects={await getProjects()} /></section>
+      </div>
+      <Finale />
     </>
   );
 }

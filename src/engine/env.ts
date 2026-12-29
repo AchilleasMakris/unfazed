@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 
 gsap.registerPlugin(CustomEase);
-CustomEase.create('bend', 'M0,0 C0.7,0 0.15,1 1,1'); // the page transition
+CustomEase.create('turn', 'M0,0 C0.7,0 0.15,1 1,1'); // a page change, see curve.ts
 CustomEase.create('soft', 'M0,0 C0.22,1 0.36,1 1,1'); // the Framer tween curve
 CustomEase.create('run', 'M0,0 C0.45,0.05 0.4,0.95 1,1'); // light in the hero lanes
 

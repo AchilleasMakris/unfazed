@@ -1,15 +1,14 @@
 'use client';
 // The start of a project. The website fills the window, then the camera pulls back until the website
-// stands on the laptop of the photo. On a phone, or without a photo that fits, it stands on the
-// client's colour.
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+// stands on the laptop of the photo. On a phone or a tablet, or without a photo that fits, it stands
+// on our blue.
+import { useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Screen, screenSources } from '@/components/Screen';
 import type { Project } from '@/content';
 import { prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
-import { curlAway } from './curl';
 
 type Point = readonly [x: number, y: number];
 type Four = readonly [Point, Point, Point, Point]; // from the top left, clockwise
@@ -28,7 +27,7 @@ function onto([[x0, y0], [x1, y1], [x2, y2], [x3, y3]]: Four, w: number, h: numb
 
 export function Arrival({ project, children }: { project: Project; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
-  const { cover, screen, phone, glass, colour } = project;
+  const { cover, screen, phone, glass } = project;
   const view = screenSources(project);
 
   usePage(() => {
@@ -91,7 +90,6 @@ export function Arrival({ project, children }: { project: Project; children: Rea
       image.style.transform = run > 0.5 ? `translate3d(0, ${-run.toFixed(1)}px, 0)` : '';
     };
     ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onUpdate: (self) => place(self.progress), onRefresh: (self) => { measure(); place(self.progress); } });
-    if (!upright.matches) curlAway(stage, el, 'left'); // the text is on the right, and on a phone it fills the width
     return () => {
       site.style.transform = site.style.height = site.style.translate = image.style.transform = '';
       site.style.removeProperty('--off');
@@ -100,7 +98,7 @@ export function Arrival({ project, children }: { project: Project; children: Rea
   });
 
   return (
-    <header ref={root} className={`arrive${screen ? '' : ' arrive--still'}${glass ? ' arrive--room' : ''}`} style={{ '--colour': colour } as CSSProperties}>
+    <header ref={root} className={`arrive${screen ? '' : ' arrive--still'}${glass ? ' arrive--room' : ''}`}>
       <div className="arrive__stage">
         {(glass || !screen) && <div className="arrive__photo"><Image src={cover.src} alt={screen ? '' : cover.alt} width={cover.width} height={cover.height} quality={85} sizes="max(130vw, 170vh)" /></div>}
         <div className="arrive__front">
