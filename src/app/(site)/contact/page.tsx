@@ -8,6 +8,7 @@ export const metadata = pageMetadata('/contact', { title: 'Contact us in Larissa
 
 export default async function Contact() {
   const { slots } = await getSettings();
+  const sends = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM); // see README, "The contact form"
   const email = <a className="ink-link" href={`mailto:${site.email}`}>{site.email}</a>;
   return (
     <div>
@@ -21,7 +22,7 @@ export default async function Contact() {
           ))}
         </dl>
       </div>
-      <div className="contact__card mount-block"><Form /></div>
+      <div className="contact__card mount-block"><Form sends={sends} /></div>
     </section>
     </div>
   );

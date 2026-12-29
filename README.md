@@ -26,7 +26,8 @@ copy and legal text, stays in the code.
 ## Contact form
 
 Messages go out through [Resend](https://resend.com). Set `RESEND_API_KEY` and `CONTACT_FROM` (see
-`.env.example`). Without them the form says that the message was not sent and offers an email instead.
+`.env.example`). Without them the button opens the visitor's own email app with the whole brief written in it.
+After adding them, publish again: the page looks for them when it is built.
 At the host, limit how often one visitor can send it, to about 5 times in 10 minutes. Next.js accepts the
 form on every address, so the rule has to cover each `POST` with a `Next-Action` header as well as
 `POST /contact`.

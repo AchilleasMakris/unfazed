@@ -1,7 +1,8 @@
 // The rules for a message, shared by the server action, the form and the tests.
 export type Field = 'name' | 'email' | 'message';
 export type Values = Record<Field | 'company' | 'pace', string> & { needs: string[] };
-export type FormState = { status: 'idle' | 'invalid' | 'sent' | 'failed'; invalid: Field[]; values: Values };
+/** `handed` means the visitor's own email app has the message. Whether they send it there, nobody can tell. */
+export type FormState = { status: 'idle' | 'invalid' | 'sent' | 'handed' | 'failed'; invalid: Field[]; values: Values };
 
 export const empty: FormState = { status: 'idle', invalid: [], values: { name: '', email: '', company: '', message: '', pace: '', needs: [] } };
 
