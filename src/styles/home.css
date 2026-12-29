@@ -55,7 +55,7 @@
 .services__list { display: grid; justify-items: start; gap: 10px; }
 .services__tab { color: rgb(241 242 245 / 0.46); font-size: clamp(1.625rem, 3.9vw, 3.75rem); text-align: left; transition: color 0.5s var(--ease), translate 0.5s var(--ease); }
 .services__tab[aria-selected='true'] { color: var(--blue); translate: 0.2em 0; }
-.services__details { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.services__details { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 124px; }
 .services__swap { display: grid; gap: 10px; max-width: 420px; animation: fade 0.55s var(--ease); }
 .services__pictures { position: relative; }
 .services__pictures .art { position: absolute; inset: 0; clip-path: inset(100% 0 0 0 round 24px); transition: clip-path 0.8s var(--ease), z-index 0s 0.8s; }
