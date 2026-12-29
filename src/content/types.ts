@@ -2,6 +2,12 @@ import type { PortableTextBlock } from 'next-sanity';
 
 export type Picture = { src: string; alt: string; width: number; height: number };
 
+/** What the camera moves to in a picture: a point in percent from the left and the top, and how much closer it comes. */
+export type Look = readonly [x: number, y: number, zoom: number];
+
+/** One sentence about a website, and the part of the website that it is about. */
+export type Part = { text: string; picture: Picture; phone?: Picture; look?: Look };
+
 export type Glass = readonly [number, number, number, number, number, number, number, number];
 
 /** The same fields as the Projects collection in Framer. */
@@ -33,9 +39,14 @@ export type Project = {
   services?: string;
   duration?: string;
   body: PortableTextBlock[];
+  /** What the website does, sentence by sentence. */
+  parts: readonly Part[];
+  /** The colours of the website: its ground first, then two others. */
+  colours: readonly string[];
+  /** The names of its typefaces, like "Commissioner". */
+  typefaces?: string;
+  /** Details of the design, enlarged. */
   gallery: readonly Picture[];
-  /** More pictures, taken on a phone. Visitors on a phone see these in place of the gallery. */
-  phones?: readonly Picture[];
   /** The colour that leads the page transition into this project. */
   colour?: string;
 };

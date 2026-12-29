@@ -55,9 +55,6 @@
 .rules__figure { display: grid; align-items: center; }
 .motion .rules__figure { position: sticky; top: 0; height: 100vh; }
 .rules__figure svg { width: 100%; max-height: 76vh; overflow: visible; }
-.rules__outline { fill: none; stroke: var(--line); stroke-width: 0.5; }
-.rules__part { fill: var(--cream); }
-g:last-child > .rules__part { fill: var(--blue); }
 .rules__text > h2 { padding-top: clamp(4rem, 16vh, 10rem); font-size: clamp(min(2.5rem, 10vw), 6.4vw, 6rem); }
 .rule { display: grid; align-content: center; gap: 1.25rem; min-height: 62vh; }
 .rule:last-child { min-height: 88vh; }
@@ -138,90 +135,6 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
 .btn--send.is-sent { --bg: #6fd3a0; cursor: default; }
 .btn--send.is-failed { --bg: var(--wrong); }
 
-/* A project opens with the website, see sections/Arrival.tsx. Without motion the photo follows below. */
-.arrive { background: var(--ink); }
-.arrive__stage { display: grid; }
-.arrive__front { position: relative; height: 100vh; height: 100svh; overflow: var(--clip); }
-.arrive__photo { order: 1; }
-.arrive__photo img { display: block; width: 100%; height: auto; }
-.arrive__site picture { display: block; height: 100%; }
-.arrive__site { overflow: hidden; }
-.arrive__site img { width: 100%; height: auto; }
-.arrive__plate { gap: 1rem; width: min(28rem, 100% - 2rem); }
-.arrive__plate h1 { padding-bottom: 0.15em; font-size: clamp(1.625rem, 2.5vw, 2.25rem); text-wrap: balance; }
-.arrive__plate .mount__word { white-space: normal; overflow-wrap: anywhere; }
-@media (max-height: 520px) {
-  .arrive__plate { gap: 6px; width: 17rem; }
-  .arrive__plate .window__top { display: none; } /* the menu leads to the work as well */
-  .arrive__plate h1 { font-size: 1.0625rem; }
-}
-@media (min-width: 810px) and (max-width: 1199.98px) and (min-aspect-ratio: 1/1) and (min-height: 520.02px) { .arrive__plate { width: 20rem; } }
-@media (max-width: 809.98px) { .arrive__plate { width: min(28rem, 100% - 1.5rem); } }
-/* Without a picture of the website, the photo fills the window instead */
-.arrive--still .arrive__stage { position: relative; height: 100vh; height: 100svh; }
-.arrive--still .arrive__stage > div { position: absolute; inset: 0; height: auto; }
-.arrive--still .arrive__photo img { height: 100%; object-fit: cover; }
-
-.motion .arrive:not(.arrive--still) { height: 235vh; height: calc(100lvh + 135vh); }
-.motion .arrive:not(.arrive--still) .arrive__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: var(--clip); background: var(--colour, var(--blue)); }
-.motion .arrive:not(.arrive--still) .arrive__front { position: absolute; inset: 0; height: auto; overflow: visible; }
-.motion .arrive:not(.arrive--still) .arrive__photo { position: absolute; max-width: none; }
-.motion .arrive__site { transform-origin: 0 0; }
-.motion .arrive:not(.arrive--room) .arrive__site { border-radius: calc(var(--off, 0) * 1.75rem); box-shadow: 0 2rem 6rem rgb(17 19 24 / calc(var(--off, 0) * 0.45)); }
-.motion .arrive__plate { animation: plate 0.7s var(--ease) 0.05s both; }
-.motion .arrive:not(.arrive--still) .arrive__plate { bottom: calc(100lvh - 100svh + 1rem); }
-@keyframes plate { from { opacity: 0; transform: translateY(1.75rem); } }
-@media (max-aspect-ratio: 4/5) {
-  .motion .arrive:not(.arrive--still) { height: 200vh; height: calc(100lvh + 100vh); }
-  .motion .arrive--room .arrive__photo { display: none; }
-  .motion .arrive__site { border-radius: calc(var(--off, 0) * 4rem); box-shadow: 0 0 0 calc(var(--off, 0) * 0.75rem) var(--ink), 0 2rem 6rem rgb(17 19 24 / calc(var(--off, 0) * 0.45)); }
-  .motion .screens__phone { display: none; } /* the page opened with it */
-  .motion .screens__wide { width: 100%; }
-}
-
-.facts { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
-.facts > div { display: grid; gap: 4px; }
-
-.story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem 0.75rem; max-width: var(--page); margin-inline: auto; padding: 10rem var(--gutter); }
-.story__side { position: sticky; top: 7.5rem; grid-column: span 3; align-self: start; padding-top: 0.75rem; }
-.story__text { display: grid; grid-column: span 9; gap: 5.5rem; }
-.prose { max-width: 45rem; }
-
-.prose > * + * { margin-top: 1.25rem; }
-.prose > * + h2 { margin-top: 3.5rem; }
-.prose h2 { font: 900 clamp(1.25rem, 1.9vw, 1.75rem) / 1.16 var(--font-wide), sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
-.prose h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
-.prose ul { padding-left: 1.2em; list-style: none; }
-.prose li + li { margin-top: 0.625rem; }
-.prose li { position: relative; }
-.prose li::before { content: ''; position: absolute; top: calc(0.75em - 3px); left: calc(1px - 1.2em); width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-.prose strong { font-weight: 700; }
-
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: var(--page); margin-inline: auto; padding: 0 0.75rem 10rem; }
-.gallery__image { position: relative; aspect-ratio: 2400 / 1550; overflow: var(--clip); border-radius: 1.5rem; }
-.gallery__image:first-child, .gallery__image:last-child:nth-child(even) { grid-column: 1 / -1; }
-.gallery__image img { object-fit: cover; }
-.phones { display: none; }
-
-/* The website itself, on the colour of the client */
-.screens { position: relative; padding: clamp(3.5rem, 9vw, 8.75rem) var(--side); overflow: var(--clip); background: var(--colour, var(--blue)); }
-.screens img { display: block; width: 100%; height: auto; }
-/* A recording of a website */
-.film { position: relative; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
-.film__button { position: absolute; bottom: 0.875rem; left: 0.875rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; background: var(--ink); color: var(--cream); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
-@media (hover: hover) { .film__button:hover { background: var(--blue); color: var(--ink); } }
-
-.screens__wide { width: 84%; overflow: hidden; border-radius: 1rem; box-shadow: 0 1.875rem 5rem rgb(17 19 24 / 0.35); }
-.screens__phone { position: absolute; right: var(--side); bottom: clamp(3.5rem, 9vw, 8.75rem); width: 21%; max-width: 18.75rem; overflow: hidden; border: 6px solid var(--ink); border-radius: 2rem; box-shadow: 0 1.875rem 5rem rgb(17 19 24 / 0.45); }
-.screens + .gallery { padding-top: 0.75rem; }
-
-/* The next project fills the window */
-.next { position: relative; display: block; height: 100vh; height: 100svh; margin-bottom: 10rem; overflow: var(--clip); background: var(--surface); clip-path: inset(0 0 0 0 round var(--bend, 0px) 0 0 0); }
-.next picture { display: block; height: 100%; }
-.next img { transform-origin: 50% 0; transition: transform 1.2s var(--ease); }
-@media (hover: hover) { .next:hover img { transform: scale(1.03); } .next:hover .btn__tile { rotate: -45deg; } }
-
 /* Legal */
 .legal { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4rem; max-width: var(--page); margin-inline: auto; padding: 5.5rem var(--gutter); }
 .legal + .legal { border-top: 1px solid var(--line); }
@@ -249,11 +162,6 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .rules { gap: 2.5rem; padding-inline: var(--gutter); }
   .contact { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; padding: 9rem 0.75rem 5rem; }
   .contact h1, .contact__side { margin-inline: 0.75rem; }
-  .facts { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-  .story { padding-block: 7.5rem; }
-  .story > * { position: static; grid-column: 1 / -1; }
-  .story__text { gap: 4rem; }
-  .gallery { padding-bottom: 7.5rem; }
   .legal { grid-template-columns: minmax(0, 1fr); padding-block: 4.5rem; }
   .legal__title { position: static; }
 }
@@ -275,19 +183,6 @@ html:not(.motion) .rule { min-height: 0; padding-block: 2.5rem; }
   .contact__card { padding: 1.75rem 1.25rem; }
   .form__pair { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .form__end { flex-direction: column; align-items: flex-start; }
-  .story { padding-block: 5rem; }
-  .story__text { gap: 3rem; }
-  .gallery { grid-template-columns: minmax(0, 1fr); padding-bottom: 6rem; }
-  .gallery--wide { display: none; }
-  /* On a phone: the website as it looks on a phone, in a row to swipe */
-  .phones { display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.75rem 0.75rem 6rem; scroll-padding-inline: 0.75rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .phones::-webkit-scrollbar { display: none; }
-  .phones__one { position: relative; flex: none; width: min(66%, 17rem); overflow: hidden; border-radius: 1.5rem; scroll-snap-align: start; }
-  .phones__one img { display: block; width: 100%; height: auto; }
-  .phones__one::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); } /* a dark website on the dark page */
-  .next { margin-bottom: 6.5rem; }
-  .screens__wide { width: 100%; border-radius: 0.625rem; }
-  .screens__phone { position: relative; right: auto; bottom: auto; width: 56%; margin: -12% 0 0 auto; border-radius: 1.625rem; }
   .legal { padding-block: 3.5rem; }
 }
 

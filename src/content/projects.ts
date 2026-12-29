@@ -1,7 +1,7 @@
 // The projects from Framer. They are used until a Sanity project is connected, and `npm run cms:seed`
 // copies them into it.
-import { body, h2, li, link, p } from './blocks';
-import type { Project } from './types';
+import { body, h2, p } from './blocks';
+import type { Look, Part, Project } from './types';
 
 const picture = (slug: string, file: string, alt: string, width = 2400, height = 1550) => ({ src: `/work/${slug}/${file}.jpg`, alt, width, height });
 const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738) => ({
@@ -10,7 +10,11 @@ const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738
   film: `/work/${slug}/film.mp4`,
 });
 
-const phones = (slug: string, ...alts: string[]) => alts.map((alt, i) => picture(slug, `phone-${i + 1}`, alt, 1080, 2337));
+type Line = [text: string, look: Look, alt: string, phoneAlt: string];
+const parts = (slug: string, ...lines: Line[]): Part[] => lines.map(([text, look, alt, phoneAlt], i) => ({
+  text, look, picture: picture(slug, `part-${i + 1}`, alt), phone: picture(slug, `part-${i + 1}-phone`, phoneAlt, 1080, 2337),
+}));
+const details = (slug: string, first: string, ...others: string[]) => [picture(slug, 'detail-1', first), ...others.map((alt, i) => picture(slug, `detail-${i + 2}`, alt, 1600, 1033))];
 
 export const localProjects: readonly Project[] = [
   {
@@ -28,21 +32,17 @@ export const localProjects: readonly Project[] = [
     body: body(
       h2('The business'),
       p('Swish washes cars automatically, without brushes, 24 hours a day. Most people looking it up want three answers: how long it takes, what it costs and where it is.'),
-      h2('What the site does'),
-      li('The home page opens with the promise in plain Greek: a clean car in 3 minutes.'),
-      li('Four wash programmes sit side by side, each with its time, its price and what it includes.'),
-      li('A photo tour shows drivers the space before they arrive.'),
-      li('Directions, reviews and common questions are all on the home page.'),
-      li('A separate franchise page collects enquiries from investors.'),
-      h2('See it live'),
-      link('swishwash.gr', 'https://www.swishwash.gr'),
     ),
-    gallery: [
-      picture('swish', '1', 'Swish photo tour showing the car wash from above at night'),
-      picture('swish', '2', 'Swish wash programmes compared side by side'),
-      picture('swish', '3', 'Swish franchise page with an enquiry form'),
-    ],
-    phones: phones('swish', 'Swish photo tour on a phone', 'Swish wash programme with its steps and its price, on a phone', 'Swish franchise page on a phone'),
+    parts: parts('swish',
+      ['The promise comes in plain Greek and in numbers: 3 minutes, no brushes, open day and night.', [50, 40, 1.25], 'Swish home page with four numbers: 3 minutes, 0 brushes, 24/7 and from 3,50 euros', 'The numbers of Swish on a phone'],
+      ['Four wash programmes sit side by side, each with its time, its price and what it includes.', [50, 45, 1.2], 'Swish wash programmes compared side by side', 'Swish wash programme with its steps and its price, on a phone'],
+      ['A photo tour shows drivers the space before they arrive.', [50, 66, 1.25], 'Swish photo tour showing the car wash from above at night', 'Swish photo tour on a phone'],
+      ['Directions, reviews and common questions are all on the home page.', [22, 42, 1.4], 'Swish address with a button for directions, above the common questions', 'Swish address and directions on a phone'],
+      ['A separate franchise page collects enquiries from investors.', [76, 52, 1.35], 'Swish franchise page with an enquiry form', 'Swish franchise page on a phone'],
+    ),
+    colours: ['#081B26', '#FFFFFF', '#9FB4BC'],
+    typefaces: 'Commissioner',
+    gallery: details('swish', 'The headline of Swish, “The queue ends here”, in heavy white Greek letters on deep blue', 'One wash programme of Swish with its time and its steps', 'Swish numbers: open 24/7, from 3,50 euros'),
     colour: '#23D5E8',
   },
   {
@@ -61,18 +61,15 @@ export const localProjects: readonly Project[] = [
     body: body(
       h2('The business'),
       p('The studio works on architecture, interior design and 3D visualisation. For a studio like this the work is the pitch, so the photography fills the screen before a word of copy appears.'),
-      h2('What the site does'),
-      li('Tall panels show the studio’s interiors edge to edge.'),
-      li('On a phone the panels become a two-by-two grid, so every room stays visible.'),
-      li('The contact form asks for the subject first, and sits next to a map and the studio’s details.'),
-      li('The site is available in Greek and English.'),
-      h2('See it live'),
-      link('marioschadoulos.gr', 'https://marioschadoulos.gr'),
     ),
-    gallery: [
-      picture('marios-chadoulos', '1', 'Marios Chadoulos home page with four full-height interior photos, one of them lit up'),
-    ],
-    phones: phones('marios-chadoulos', 'Marios Chadoulos contact form in Greek, on a phone', 'Marios Chadoulos contact form in English, on a phone'),
+    parts: parts('marios-chadoulos',
+      ['Tall panels show the interiors edge to edge, and the one under the pointer lights up. On a phone they become a two-by-two grid.', [62, 45, 1.2], 'Marios Chadoulos home page with four full-height interior photos, one of them lit up', 'Marios Chadoulos home page on a phone, with four photos in a grid'],
+      ['The contact form asks for the subject first, and sits next to a map and the studio’s details.', [2, 62, 1.35], 'Marios Chadoulos contact page in Greek, with a form and a map', 'Marios Chadoulos contact form in Greek, on a phone'],
+      ['The site is available in Greek and English.', [2, 20, 1.4], 'The same contact page in English', 'Marios Chadoulos contact form in English, on a phone'],
+    ),
+    colours: ['#0C0C0B', '#ECE8E0', '#98948B'],
+    typefaces: 'EB Garamond, Commissioner',
+    gallery: details('marios-chadoulos', 'The Greek word for contact in wide serif capitals on black', 'Two slim figures in a lit hallway, a piece of one of the photo panels', 'A brass table on a herringbone floor, a piece of another panel'),
     colour: '#C9A27B',
   },
   {
@@ -85,26 +82,21 @@ export const localProjects: readonly Project[] = [
     ...screens('allie-wine-office', 'ALLIÉ Wine Office', 3200),
     glass: [29.49, 23.23, 71.54, 23.39, 71.67, 59.21, 29.43, 58.66],
     span: 5,
-    summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, in Greek, French and English.',
+    summary: 'ALLIÉ is an independent purchasing and oenology office for wineries. The site explains a specialist service step by step, from the vine to the bottle.',
     services: 'Website',
     body: body(
       h2('The business'),
       p('ALLIÉ finds suppliers, compares offers and negotiates on behalf of wineries. It also advises on winemaking, from harvest to bottling. It is run by oenologist Alexios Gkekas and is independent of every supplier.'),
-      h2('What the site does'),
-      li('One long page moves through the winery as you scroll, from the vine to the tank to the barrel.'),
-      li('Each service gets its own short chapter: checking an offer, equipment and new projects, yearly planning, a second opinion and oenology follow-up.'),
-      li('Pencil-style drawings, cream paper and burgundy replace the usual stock photos of wine.'),
-      li('Service chapters end with a way to get in touch about that exact service.'),
-      li('The whole site works in Greek, French and English.'),
-      h2('See it live'),
-      link('alliewine.com', 'https://alliewine.com'),
     ),
-    gallery: [
-      picture('allie-wine-office', '1', 'ALLIÉ list of services beside a drawing of a vineyard'),
-      picture('allie-wine-office', '2', 'ALLIÉ equipment and new projects chapter beside drawings of barrels'),
-      picture('allie-wine-office', '3', 'ALLIÉ yearly planning chapter beside drawings of wine bottles'),
-    ],
-    phones: phones('allie-wine-office', 'ALLIÉ list of services on a phone', 'ALLIÉ chapter on equipment and new projects, on a phone', 'ALLIÉ chapter on yearly planning, on a phone'),
+    parts: parts('allie-wine-office',
+      ['One long page moves through the winery as you scroll, from the vine to the tank to the barrel.', [36, 50, 1.25], 'ALLIÉ chapter on checking an offer, beside drawings of a tank and a press', 'ALLIÉ drawing of a tank and a press on a phone'],
+      ['Each service gets its own short chapter: checking an offer, equipment and new projects, yearly planning, a second opinion and oenology follow-up.', [4, 44, 1.35], 'ALLIÉ list of services beside a drawing of a vineyard', 'ALLIÉ list of services on a phone'],
+      ['Pencil-style drawings, cream paper and burgundy replace the usual stock photos of wine.', [80, 58, 1.5], 'ALLIÉ equipment and new projects chapter beside drawings of barrels', 'ALLIÉ drawing of barrels on a phone'],
+      ['Service chapters end with a way to get in touch about that exact service.', [84, 56, 1.5], 'ALLIÉ yearly planning chapter with a link to talk about it, beside drawings of wine bottles', 'ALLIÉ chapter on yearly planning, on a phone'],
+    ),
+    colours: ['#F2EAD9', '#74592D', '#3D3933'],
+    typefaces: 'Noto Serif Display, Commissioner',
+    gallery: details('allie-wine-office', 'The headline of ALLIÉ, with its second line in burgundy italics', 'A pencil drawing of a wine tank', 'A pencil drawing of a barrel'),
     colour: '#8C1C3A',
   },
   {
@@ -122,19 +114,15 @@ export const localProjects: readonly Project[] = [
     body: body(
       h2('The business'),
       p('The restaurant has been in Larissa for 14 years and calls itself the city’s Italian. The website uses that line as its headline and lets the kitchen, the fire and the room do the rest.'),
-      h2('What the site does'),
-      li('The home page fits on one screen: the kitchen, today’s opening hours, the phone number and the three places people go next.'),
-      li('The full menu is split into courses, from antipasti to dolci, with a description and price for each dish.'),
-      li('The booking form asks for party size, date and time, and the restaurant calls back to confirm.'),
-      li('On a phone, the booking button stays within reach at the top of the screen.'),
-      h2('See it live'),
-      link('Visit the Nonna Rossa website', 'https://nona.organizationzed.com'),
     ),
-    gallery: [
-      picture('nonna-rossa', '1', 'Nonna Rossa menu page with pizzas, descriptions and prices'),
-      picture('nonna-rossa', '2', 'Nonna Rossa booking page with party size, date and time'),
-    ],
-    phones: phones('nonna-rossa', 'Nonna Rossa pizza menu on a phone', 'Nonna Rossa booking form on a phone'),
+    parts: parts('nonna-rossa',
+      ['The home page fits on one screen: the kitchen, today’s opening hours, the phone number and the three places people go next.', [2, 82, 1.2], 'Nonna Rossa home page with a pan over the fire and three smaller photos', 'Nonna Rossa home page on a phone'],
+      ['The full menu is split into courses, from antipasti to dolci, with a description and price for each dish.', [80, 55, 1.35], 'Nonna Rossa menu page with pizzas, descriptions and prices', 'Nonna Rossa pizza menu on a phone'],
+      ['The booking form asks for party size, date and time, and the restaurant calls back to confirm. On a phone, its button stays within reach at the top.', [78, 40, 1.35], 'Nonna Rossa booking page with party size, date and time', 'Nonna Rossa booking form on a phone'],
+    ),
+    colours: ['#0A0B0A', '#EFE7D2', '#EFE7D2'],
+    typefaces: 'GFS Didot, Manrope',
+    gallery: details('nonna-rossa', 'The headline of Nonna Rossa in tall Greek capitals over a pan on the fire', 'One pizza from the menu of Nonna Rossa', 'The name Nonna Rossa in red stencil letters'),
     colour: '#EE4338',
   },
   {
@@ -153,21 +141,16 @@ export const localProjects: readonly Project[] = [
     body: body(
       h2('The app'),
       p('Studying alone is easy to put off. Study Saga gives people a place to sit, a timer to share and a reason to come back tomorrow. It runs in the browser or inside Discord.'),
-      h2('What it does'),
-      li('The timer, the music and the background scene all live in one tab.'),
-      li('Study rooms let friends join with a code and share a single timer.'),
-      li('A global chat runs alongside for company between sessions.'),
-      li('Each finished session earns experience towards 100 levels, with daily and weekly quests and streaks.'),
-      li('It also runs as a Discord Activity, inside a voice channel.'),
-      h2('See it live'),
-      link('study-saga.com', 'https://www.study-saga.com'),
     ),
-    gallery: [
-      picture('study-saga', '1', 'Study Saga timer running beside a group chat and a study room'),
-      picture('study-saga', '2', 'Study Saga section where people pick a character'),
-      picture('study-saga', '3', 'Study Saga section on levels, quests and statistics'),
-    ],
-    phones: phones('study-saga', 'Study Saga study rooms and chat on a phone', 'Study Saga characters on a phone', 'Study Saga levels and quests on a phone'),
+    parts: parts('study-saga',
+      ['The timer, the music and the background scene all live in one tab.', [50, 50, 1.3], 'Study Saga timer running beside a group chat and a study room', 'Study Saga on a phone, with the timer below the headline'],
+      ['Study rooms let friends join with a code and share a single timer, with a global chat alongside. It also runs inside a Discord voice channel.', [50, 40, 1.2], 'Study Saga cards on study rooms, the global chat and Discord', 'Study Saga study rooms and chat on a phone'],
+      ['Each finished session earns experience towards 100 levels, with daily and weekly quests and streaks.', [50, 30, 1.25], 'Study Saga section on levels, quests and statistics', 'The six stages of Study Saga on a phone, from level 1 to level 100'],
+      ['People pick a character, and each one earns in its own way.', [50, 62, 1.3], 'Study Saga section where people pick a character', 'Study Saga characters on a phone'],
+    ),
+    colours: ['#0A0A0F', '#FFFFFF', '#C7D2FE'],
+    typefaces: 'Inter, Instrument Serif',
+    gallery: details('study-saga', 'The headline “Study like it’s a quest”, with the last word in coloured italics', 'The global chat of Study Saga', 'Three of the levels of Study Saga, each with its own sign'),
     colour: '#8B6CFF',
   },
 ];

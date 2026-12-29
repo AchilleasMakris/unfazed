@@ -1,14 +1,17 @@
 // Turns what the CMS returns into what the site uses. A project that is missing something essential
 // is left out instead of breaking the page.
 import type { PortableTextBlock } from 'next-sanity';
-import type { Glass, Picture, Project, Settings } from '@/content/types';
+import type { Glass, Look, Part, Picture, Project, Settings } from '@/content/types';
 
-type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
+type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null; hotspot?: Hotspot | null } | null;
+/** The circle on a picture in the editor. Its middle and its size count from 0 to 1. */
+export type Hotspot = { x?: number; y?: number; width?: number; height?: number };
+export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsPicture } | null;
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; centred?: boolean | null; glass?: string | null; film?: string | null; span?: number | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; gallery?: CmsPicture[] | null; phones?: CmsPicture[] | null; colour?: string | null;
+  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; colour?: string | null;
 };
 
 export type CmsSettings = {
@@ -39,6 +42,22 @@ const toPicture = (p: CmsPicture | undefined, alt: string): Picture | null => {
 };
 
 const toPictures = (pictures: CmsPicture[] | null | undefined, alt: string) => list(pictures).map((g) => toPicture(g, alt)).filter((g) => g !== null);
+
+/** The camera moves to the middle of the circle, and the smaller the circle, the closer it comes. */
+export function toLook(spot?: Hotspot | null): Look | undefined {
+  const { x, y, width, height } = spot ?? {};
+  if (![x, y, width, height].every((n) => typeof n === 'number' && n >= 0 && n <= 1)) return;
+  const zoom = Math.min(1.6, 1 / Math.max(width!, height!, 0.1));
+  return zoom > 1.01 ? [Math.round(x! * 1000) / 10, Math.round(y! * 1000) / 10, Math.round(zoom * 100) / 100] : undefined;
+}
+
+/** A sentence without a picture, or a picture without a sentence, is left out. */
+const toParts = (parts: CmsPart[] | null | undefined, alt: string) => list(parts).flatMap((p): Part[] => {
+  const words = text(p.text), picture = toPicture(p.picture, alt);
+  return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined, look: toLook(p.picture?.hotspot) }] : [];
+});
+
+const toColour = (value: unknown) => (/^#[0-9a-f]{6}$/i.test(text(value) ?? '') ? text(value) : undefined);
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
@@ -84,9 +103,11 @@ export function toProject(p: CmsProject | null): Project | null {
     services: text(p.services),
     duration: text(p.duration),
     body: tidy(list(p.body)).map(safeLinks),
+    parts: toParts(p.parts, client),
+    colours: (Array.isArray(p.colours) ? p.colours : []).flatMap((c) => toColour(c) ?? []).slice(0, 3),
+    typefaces: text(p.typefaces),
     gallery: toPictures(p.gallery, client),
-    phones: p.phones ? toPictures(p.phones, client) : undefined,
-    colour: /^#[0-9a-f]{6}$/i.test(text(p.colour) ?? '') ? text(p.colour) : undefined,
+    colour: toColour(p.colour),
   };
 }
 

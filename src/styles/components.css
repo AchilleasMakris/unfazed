@@ -232,8 +232,12 @@
 
 /* Footer */
 .footer { position: relative; display: flex; flex-direction: column; padding: clamp(4.5rem, 13vh, 7.5rem) var(--side) 1.75rem; overflow: var(--clip); }
-.footer__mark { position: absolute; top: 0; right: 0; width: 38%; height: 54%; fill: var(--surface); }
-.footer__mark path:last-child { fill: var(--blue); }
+.footer__mark { position: absolute; top: 0; right: 0; width: 38%; height: 54%; fill: var(--surface); pointer-events: none; }
+.footer__mark path:nth-of-type(3) { fill: var(--blue); transition: fill 0.4s var(--ease); }
+.footer__mark text { fill: var(--ink); font: 900 6.5px var(--font-wide), 'Arial Black', sans-serif; letter-spacing: -0.02em; }
+.footer__mark tspan { fill: var(--cream); }
+.footer__invite { position: absolute; top: 0; right: 0; width: 38%; height: 54%; }
+@media (hover: hover) { .footer__invite:hover + .footer__mark path:nth-of-type(3) { fill: var(--blue-light); } }
 .footer__top { position: relative; display: flex; flex-wrap: wrap; gap: clamp(1.75rem, 5vh, 3rem) 3rem; max-width: 58%; }
 .footer__studio { display: grid; gap: 1.75rem; align-content: start; width: 100%; }
 .footer__column { display: grid; gap: 0.6875rem; align-content: start; }
@@ -273,12 +277,17 @@
 
 @media (max-width: 809.98px), (max-aspect-ratio: 1/1) {
   .footer { padding-top: max(14.75rem, 38vh); }
-  .footer__mark { width: 86%; height: max(12rem, 34vh); }
+  .footer__mark, .footer__invite { width: 86%; height: max(12rem, 34vh); }
   .footer__top { gap: 1.5rem 3.5rem; max-width: none; }
   .footer__link { padding-block: 7px; }
   .name { padding-top: 3.5rem; }
 }
 @media (min-width: 810px) and (max-aspect-ratio: 1/1) {
   .footer { padding-top: 49vh; }
-  .footer__mark { height: 43vh; }
+  .footer__mark, .footer__invite { height: 43vh; }
 }
+
+/* The symbol in three parts, see components/Drawing.tsx */
+.drawing__outline { fill: none; stroke: var(--line); stroke-width: 0.5; }
+.drawing__part { fill: var(--cream); }
+g:last-child > .drawing__part { fill: var(--blue); }

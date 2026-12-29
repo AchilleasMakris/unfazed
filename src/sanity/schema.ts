@@ -10,7 +10,9 @@ const wide = (value: unknown) => {
   return width >= 2000 || `This picture is ${width} pixels wide and can look blurry. Use one of at least 2400.`;
 };
 
-const start = (key: string, style: string, text: string, list = {}) => ({ _type: 'block', _key: key, style, markDefs: [], children: [{ _type: 'span', _key: 'text', text, marks: [] }], ...list });
+const colourCode = { name: 'colour code' };
+
+const start = (key: string, style: string, text: string) => ({ _type: 'block', _key: key, style, markDefs: [], children: [{ _type: 'span', _key: 'text', text, marks: [] }] });
 
 // The same fields as the Projects collection in Framer.
 const project = defineType({
@@ -33,7 +35,7 @@ const project = defineType({
     defineField({ name: 'services', title: 'Services', type: 'string', group: 'basics', description: 'Optional. What we did, like “Website”.' }),
     defineField({ name: 'year', title: 'Year', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
     defineField({ name: 'duration', title: 'Duration', type: 'string', group: 'basics', description: 'Optional. Hidden when empty.' }),
-    defineField({ name: 'colour', title: 'Transition colour', type: 'string', group: 'basics', description: 'Optional. The client’s colour, like #23D5E8. It sweeps over the screen when someone opens the project.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, { name: 'colour code' }) }),
+    defineField({ name: 'colour', title: 'Transition colour', type: 'string', group: 'basics', description: 'Optional. The client’s colour, like #23D5E8. It sweeps over the screen when someone opens the project.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, colourCode) }),
     defineField({ name: 'summary', title: 'Summary', type: 'text', rows: 3, group: 'text', description: 'Two sentences: who the client is and what the site does. Google shows it too.', validation: (r) => r.required() }),
     defineField({
       name: 'body', title: 'Text', type: 'array', group: 'text', description: 'Fill in under each heading. A heading with nothing under it is not shown.',
@@ -45,10 +47,21 @@ const project = defineType({
       })],
       initialValue: [
         start('business', 'h2', 'The business'), start('business-text', 'normal', ''),
-        start('site', 'h2', 'What the site does'), start('site-text', 'normal', '', { listItem: 'bullet', level: 1 }),
-        start('live', 'h2', 'See it live'), start('live-text', 'normal', ''),
       ],
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'parts', title: 'What the site does', type: 'array', group: 'text',
+      description: 'The heart of the project page. One sentence for each part of the website, with a picture of that part. While a visitor scrolls, the picture follows the sentence. Three to five work best.',
+      of: [defineArrayMember({
+        type: 'object', name: 'part',
+        fields: [
+          defineField({ name: 'text', title: 'Sentence', type: 'text', rows: 2, description: 'One or two short sentences, up to about 150 letters.', validation: (r) => [r.required(), r.max(190).warning('A long text may not fit on small phones.')] }),
+          defineField({ name: 'picture', title: 'That part on a computer', type: 'image', options: { ...photos, hotspot: true }, fields: [alt], description: 'A screenshot of 2400 by 1550 pixels. Press the crop button and put the circle on the place the sentence is about: the camera moves there. The smaller the circle, the closer it gets.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
+          defineField({ name: 'phone', title: 'The same part on a phone', type: 'image', options: photos, fields: [alt], description: 'Optional. A screenshot of 1080 by 2337 pixels, standing up. Visitors on a phone see this one.' }),
+        ],
+        preview: { select: { title: 'text', media: 'picture' } },
+      })],
     }),
     defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: photos, fields: [alt], description: 'At least 2400 pixels wide, lying down, with the subject in the middle: the sides are cut off on phones.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
     defineField({ name: 'screen', title: 'The website on a computer', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional, but the homepage lives from it: a screenshot from the top of the page, taken in a window of 1280 by 800 at double size, so 2560 pixels wide and at least 1600 high. Make it higher, up to 3600, and the website scrolls on the homepage. Hide the menu of the website first, because our menu lies over it. Without this picture the cover is used.', validation: (r) => r.custom(wide).warning() }),
@@ -56,8 +69,9 @@ const project = defineType({
     defineField({ name: 'centred', title: 'The first view is built around its middle', type: 'boolean', group: 'media', description: 'Switch it on when the headline of the website stands in the middle. A narrow window then cuts both sides, otherwise mostly the right one.', initialValue: false }),
     defineField({ name: 'glass', title: 'The laptop screen in the cover', type: 'string', group: 'media', description: 'Optional, for a cover that shows this website on a laptop. The project page then opens with the website and pulls back until it stands on that laptop. Eight numbers: the corners of the laptop screen from the top left, clockwise, each as left and top in percent of the photo. Example: 28.3, 27.4, 71.2, 27.4, 71, 63.5, 28.6, 63.3. Leave it empty and the website stands on the colour of the project.', validation: (r) => r.custom((value) => !value || !!toGlass(value) || 'Eight numbers from 0 to 100 with commas between them. Start at the top left corner and go clockwise.') }),
     defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, 1280 by 800, under 3 MB. It plays on the project page and when someone points at the project.' }),
-    defineField({ name: 'gallery', title: 'More pictures', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'The first one is large, the others stand two by two. Three look best. Use 2400 by 1550 pixels.' }),
-    defineField({ name: 'phones', title: 'More pictures, on a phone', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt] })], description: 'Optional. Screenshots of the same parts on a phone, standing up, at least 1080 pixels wide. Visitors on a phone see these as a row they can swipe. Without them they see the pictures above.' }),
+    defineField({ name: 'gallery', title: 'Details', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'Optional. Small places of the website, enlarged: its headline, a drawing, a button. The first one is large, the others stand two by two. Three look best. Use 2400 by 1550 pixels.' }),
+    defineField({ name: 'colours', title: 'Colours of the website', type: 'array', group: 'media', of: [defineArrayMember({ type: 'string', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, colourCode) })], description: 'Optional. Three colour codes like #081B26: the ground first, then two others. Our symbol is drawn with them, and its corner takes the transition colour.', validation: (r) => r.max(3) }),
+    defineField({ name: 'typefaces', title: 'Typefaces of the website', type: 'string', group: 'media', description: 'Optional. Their names, like “Noto Serif Display, Commissioner”.' }),
   ],
   preview: { select: { title: 'client', subtitle: 'title', media: 'cover' } },
 });

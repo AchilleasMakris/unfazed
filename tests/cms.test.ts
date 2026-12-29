@@ -6,7 +6,7 @@ import { evaluate, parse } from 'groq-js';
 import { createSchema, validateDocument } from 'sanity';
 import { localProjects } from '../src/content/projects';
 import { localSettings } from '../src/content/settings';
-import { toGlass, toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
+import { toGlass, toLook, toProject, toProjects, toSettings, type CmsProject, type CmsSettings } from '../src/sanity/map';
 import { fillRows } from '../src/content/rows';
 import { projectsQuery, settingsQuery } from '../src/sanity/queries';
 import { schemaTypes } from '../src/sanity/schema';
@@ -14,6 +14,13 @@ import { picturesOf, seedDocuments, seedFilms, seedPictures } from '../src/sanit
 
 type Doc = ReturnType<typeof seedDocuments>[number];
 type Link = { _key: string; _type: string; href: string };
+
+/** Adds a line with a link to the text of a project, and gives back the link. */
+const withLink = (doc: Doc) => {
+  const link: Link = { _type: 'link', _key: 'link', href: 'https://a.gr' };
+  (doc.body as object[]).push({ _type: 'block', _key: 'last', style: 'normal', markDefs: [link], children: [{ _type: 'span', _key: 'text', text: 'a.gr', marks: ['link'] }] });
+  return link;
+};
 
 // Stands in for the id that Sanity gives an uploaded picture.
 const assetId = (path: string) => `image-${path.replace(/\W/g, '')}-2400x1550-jpg`;
@@ -143,13 +150,24 @@ test('a project without its essentials is left out, and a deleted one does not b
 test('optional fields can be empty', () => {
   assert.deepEqual(plain(toProject(good)), {
     slug: 'x', title: 'X', client: 'X', cover: { src: '/x.jpg', alt: 'X', width: 2400, height: 1550 },
-    tags: '', span: 6, summary: '', body: [], gallery: [],
+    tags: '', span: 6, summary: '', body: [], parts: [], colours: [], gallery: [],
   });
 });
 
 test('a colour that is not a colour code is ignored', () => {
   assert.equal(toProject({ ...good, colour: '#23D5E8' })?.colour, '#23D5E8');
   for (const colour of ['red', '#fff', '#23D5E8;', 'url(x)', '', null]) assert.equal(toProject({ ...good, colour })?.colour, undefined, String(colour));
+});
+
+test('the circle on a picture becomes the place the camera moves to', () => {
+  assert.deepEqual(toLook({ x: 0.22, y: 0.455, width: 0.625, height: 0.4 }), [22, 45.5, 1.6]);
+  assert.deepEqual(toLook({ x: 0.5, y: 0.5, width: 0.01, height: 0.01 }), [50, 50, 1.6], 'never closer than that');
+  for (const still of [null, undefined, {}, { x: 0.5, y: 0.5, width: 1, height: 1 }, { x: 2, y: 0, width: 0.5, height: 0.5 }]) assert.equal(toLook(still), undefined);
+});
+
+test('a sentence needs its picture and a picture its sentence', () => {
+  const picture = { src: '/a.jpg' };
+  assert.deepEqual(toProject({ ...good, parts: [{ text: 'Both', picture }, { text: 'No picture' }, { picture }, null] })?.parts.map((p) => p.text), ['Both']);
 });
 
 test('the corners of a laptop screen are read from eight numbers, and anything else is ignored', () => {
@@ -163,11 +181,11 @@ test('a card takes between 1 and 12 whole columns', () => {
 
 test('only links to web pages and email addresses reach the page', async () => {
   const docs = documents();
-  const block = (find(docs, 'project-swish').body as { markDefs: Link[]; children: { text: string; marks: string[] }[] }[]).at(-1)!;
+  const link = withLink(find(docs, 'project-swish'));
   const through = async (href: string) => {
-    block.markDefs[0].href = href;
+    link.href = href;
     const last = (await load(docs))[0].body.at(-1)!;
-    assert.equal(last.children[0].text, 'swishwash.gr', 'the text always stays');
+    assert.equal(last.children[0].text, 'a.gr', 'the text always stays');
     return { links: last.markDefs?.length, marks: last.children[0].marks };
   };
   for (const href of ['https://a.gr', 'http://a.gr', 'mailto:a@b.gr']) assert.deepEqual(await through(href), { links: 1, marks: ['link'] }, href);
@@ -178,7 +196,7 @@ test('only links to web pages and email addresses reach the page', async () => {
 
 test('the editor accepts the same links, and no others', async () => {
   const swish = find(documents(), 'project-swish');
-  const [link] = (swish.body as { markDefs: Link[] }[]).at(-1)!.markDefs;
+  const link = withLink(swish);
   for (const href of ['https://a.gr', 'http://a.gr', 'mailto:a@b.gr']) {
     link.href = href;
     assert.deepEqual(await problems(swish), [], href);
