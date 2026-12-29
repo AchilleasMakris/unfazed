@@ -75,7 +75,7 @@ export default async function Case({ params }: Props) {
         <div className="next">
           <Link className="next__card" href={`/work/${next.slug}`} data-corner={next.colour}>
             <span className="next__text"><span className="t-body-l">Next project</span><span className="t-h1">{next.title}</span></span>
-            <span className="next__thumb"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 90vw, 312px" quality={85} /></span>
+            <span className="next__thumb"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 90vw, 400px" quality={85} /></span>
           </Link>
         </div>
       )}

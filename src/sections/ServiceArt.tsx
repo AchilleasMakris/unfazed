@@ -39,7 +39,7 @@ const Identity = () => (
 /** Three of our own sites. */
 const Web = () => (
   <div className="art__screens">
-    {SCREENS.map((src, i) => <div key={src} className="art__screen" style={order(i)}><Image src={src} alt="" fill quality={85} sizes="(max-width: 1199px) 80vw, 560px" /></div>)}
+    {SCREENS.map((src, i) => <div key={src} className="art__screen" style={order(i)}><Image src={src} alt="" fill quality={85} sizes="(max-width: 1199px) 90vw, 760px" /></div>)}
   </div>
 );
 
