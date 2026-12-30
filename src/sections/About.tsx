@@ -16,9 +16,9 @@ export async function About({ number = true }: { number?: boolean }) {
             <div className="about__facts">
               <h3 className="x-m">Based in {site.place}</h3>
               <p className="about__chip t-label"><span className="dot" />Next free slot: {availability}</p>
-              <p className="t-body c-muted">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>
+              <p className="x-xs c-muted">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>
             </div>
-            <div className="about__sign"><p className="t-body">{site.founder}</p><p className="t-label c-muted">{site.role}</p></div>
+            <div className="about__sign"><p className="x-xs">{site.founder}</p><p className="t-label c-muted">{site.role}</p></div>
           </div>
         </div>
     </section>

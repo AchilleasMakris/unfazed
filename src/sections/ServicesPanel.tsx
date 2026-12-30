@@ -27,11 +27,11 @@ export function ServicesPanel() {
           <div className="services__list" role="tablist" aria-label="Services" aria-orientation="vertical" onKeyDown={onKeyDown}>
             {services.map((s, i) => (
               <button
-                key={s.id} ref={(el) => { tabs.current[i] = el; }} id={`tab-${s.id}`} type="button" role="tab" className="services__tab x-m"
+                key={s.id} ref={(el) => { tabs.current[i] = el; }} id={`tab-${s.id}`} type="button" role="tab" className="services__tab"
                 aria-selected={i === active} aria-controls="services-details" tabIndex={i === active ? 0 : -1}
                 onPointerMove={(e) => { if (e.pointerType === 'mouse' && i !== active) setActive(i); }} onClick={() => setActive(i)}
               >
-                <span className="services__name">{s.name}</span>
+                <span className="services__name x-m">{s.name}</span>
               </button>
             ))}
           </div>
@@ -40,7 +40,7 @@ export function ServicesPanel() {
           </div>
           <div id="services-details" className="services__details" role="tabpanel" aria-labelledby={`tab-${id}`}>
             <div key={id} className="services__swap">
-              <p className="t-body">{short}</p>
+              <p className="x-xs">{short}</p>
               <ul className="services__chips t-label">{chips.map((c) => <li key={c}>{c}</li>)}</ul>
             </div>
             <div className="services__more"><Button href={`/services#${id}`}>Explore</Button></div>

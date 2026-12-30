@@ -18,7 +18,7 @@ export default function Studio() {
     <>
       <PageHero title="Studio" drawing={{ src: cat, alt: 'A cat asleep on a keyboard', name: 'cat' }}><p>Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
       <section className="g manifesto">
-        <p className="x-m" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
+        <p className="x-lead" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
       </section>
       <About number={false} />
       <section className="g rules" aria-labelledby="rules-title">

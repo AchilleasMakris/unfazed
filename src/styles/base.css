@@ -92,6 +92,7 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 ::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(nav) { animation: none; opacity: 0; }
 ::view-transition-new(nav) { height: auto; animation: none; opacity: 1; }
+#main { overflow-anchor: none; } /* heights are whole cells, nothing jumps. Chrome would keep an "anchor" instead of the place, and come back from a client's site up to 640px off */
 #curtain { position: fixed; inset: 0; z-index: 9; visibility: hidden; opacity: 0; } /* a tap on it goes nowhere */
 #curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue-deep); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
 .over-menu .nav { view-transition-name: none; } /* the open menu belongs to the old page, and the bar of the next one comes with it */

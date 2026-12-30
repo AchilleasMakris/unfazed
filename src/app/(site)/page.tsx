@@ -34,7 +34,7 @@ export default async function Home() {
         <Standing src={wheat} alt="Five ears of wheat from the plain of Larissa, leaning in the wind" name="wheat" />
         <div className="intro__text">
           <Title id="intro-title" className="x-xs">Studio</Title>
-          <p className="x-m" data-lines="">An independent studio building <span className="c-blue">{'brands\u00a0that\u00a0move.'}</span> We turn sharp strategy into identities, websites and motion that people remember.</p>
+          <p className="x-lead" data-lines="">An independent studio building <span className="c-blue">{'brands\u00a0that\u00a0move.'}</span> We turn sharp strategy into identities, websites and motion that people remember.</p>
           <div className="cells"><Button href="/contact">Get in touch</Button></div>
         </div>
       </section>

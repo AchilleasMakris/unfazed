@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Button } from '@/components/Button';
+import { Living } from '@/components/Living';
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import building from '@/drawings/hand-building.svg';
@@ -15,7 +16,7 @@ import { pageMetadata } from '../../RootShell';
 export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
 
 /** What each way of working looks like: an idea on paper, the whole thing put together, and a light that stays on. */
-const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the wind'], [building, 'A hand that puts the squares of a page in their place'], [candle, 'A candle that keeps burning in the wind']] as const;
+const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the wind', 'drawing'], [building, 'A hand that puts the squares of a page in their place', 'building'], [candle, 'A candle that keeps burning in the wind', 'candle']] as const;
 
 export default function Services() {
   return (
@@ -30,7 +31,7 @@ export default function Services() {
             <Title id={`${id}-title`} className="x-l">{name}</Title>
             <div className="service__image turned" data-settle=""><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
             <div className="service__text">
-              <div className="stack"><p className="x-m">{lead}</p><p className="x-xs c-muted">{text}</p></div>
+              <div className="stack" data-cells=""><p className="x-m">{lead}</p><p className="x-xs c-muted">{text}</p></div>
               <div>
                 <h3 className="t-label c-muted">What’s included</h3>
                 <ul className="service__list x-xs">{included.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -52,7 +53,7 @@ export default function Services() {
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (
             <li key={id} className={`way${i === 1 ? ' way--blue' : ''}`} data-rise="">
-              <div className="way__look"><Image src={LOOKS[i][0]} alt={LOOKS[i][1]} unoptimized loading="eager" fetchPriority="low" /></div>
+              <div className="way__look"><Living src={LOOKS[i][0]} alt={LOOKS[i][1]} name={LOOKS[i][2]} /></div>
               <div className="stack"><h3 className="t-label">{name}</h3><p className="x-m">{title}</p></div>
               <div className="way__foot">
                 <p className="x-xs c-muted">{text}</p>

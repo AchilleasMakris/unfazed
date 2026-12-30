@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="g footer">
       <div className="footer__base"><a className="text-link" href={`mailto:${site.email}`}>{site.email}</a><span>{site.coordinates}</span></div>
-      <div className="footer__top">
+      <div className="footer__top" data-cells="">
         <div className="footer__studio">
           <p className="x-m">Web design and development.<br /><span className="c-muted">From {site.place}.</span></p>
         </div>

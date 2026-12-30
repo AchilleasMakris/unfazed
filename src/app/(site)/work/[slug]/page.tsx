@@ -61,7 +61,7 @@ export default async function Case({ params }: Props) {
       <section className="g story" aria-label="Overview">
         <h2 className="story__label x-xs c-muted">Overview</h2>
         <div className="story__text">
-          <p className="x-m" data-lines="">{summary}</p>
+          <p className="x-lead" data-lines="">{summary}</p>
           <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>
       </section>
