@@ -5,12 +5,12 @@ import { steps } from '@/content/services';
 export function Process() {
   return (
     <section className="g process" aria-labelledby="process-title">
-      <div className="process__head">
-        <Title id="process-title" className="x-l">Studio Method</Title>
-        <p className="x-xs c-muted">Five clear stages, one small team. You always know what happens next and why.</p>
+      <div className="pair">
+        <div className="tile tile--fit"><Title id="process-title" className="x-l">Studio Method</Title></div>
+        <div className="tile"><p className="x-xs c-muted">Five clear stages, one small team. You always know what happens next and why.</p></div>
       </div>
       <ol className="process__list">
-        {steps.map(({ name, text, time }) => <li key={name} className="stage"><h3 className="x-s">{name}</h3><p className="x-xs c-muted">{text}</p><p className="t-label c-blue">{time}</p></li>)}
+        {steps.map(({ name, text, time }) => <li key={name} className="tile stage"><h3 className="x-s">{name}</h3><p className="x-xs c-muted">{text}</p><p className="t-label c-blue">{time}</p></li>)}
       </ol>
     </section>
   );

@@ -1,17 +1,15 @@
-/* A project opens with its title, the facts and the cover */
-.case { display: grid; padding-block: calc(var(--u) * 1.5) var(--u); }
-.case > p:first-child { display: flex; align-items: flex-end; height: calc(var(--u) * 0.5); }
-.case h1 { max-width: calc(var(--u) * 15); padding-bottom: var(--u); }
-.case__line { display: flex; align-items: flex-end; justify-content: space-between; }
+/* A project opens with its title, the facts and the cover, tile by tile */
+.case { padding-block: var(--u) 0; }
+.case__line { display: flex; align-items: flex-start; justify-content: space-between; padding-top: var(--u); }
 .case__line dl { display: flex; flex-wrap: wrap; }
-.case__line dl > div { width: calc(var(--u) * 4); }
+.case__line dl > div { flex: none; gap: max(0.875rem, calc(var(--u) * 0.17)); width: calc(var(--u) * 3); }
 .case__cover { height: calc(var(--u) * 9); }
 .case__cover img { object-fit: cover; object-position: 50% 34%; }
 
-.story { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 10); }
-.story__label { padding-top: calc(var(--u) - var(--lh)); }
-.story__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--u); }
-.prose { width: calc(var(--u) * 7); min-width: min(34rem, 100%); max-width: 100%; color: var(--muted); }
+.story { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 10); align-items: start; }
+.story__label { width: calc(var(--u) * 3); }
+.story > .tile { gap: calc(var(--u) * 0.75); }
+.prose { max-width: 40rem; margin-block: var(--trim); color: var(--muted); }
 .prose :is(h2, h3, strong) { color: var(--cream); }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > * + h2 { margin-top: calc(var(--u) * 0.75); }
@@ -23,10 +21,11 @@
 
 /* What the website does: each sentence under its picture, the first one across the page and the others in pairs */
 .parts { padding: calc(var(--u) * 2) 0 0; }
-.parts__head { padding: 0 var(--in) var(--u); }
+.parts__head { margin: 0 var(--in) var(--u); }
 .parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .part--wide { grid-column: 1 / -1; }
-.part p { min-height: calc(var(--u) * 2); padding: calc(var(--u) * 0.5) var(--u) calc(var(--u) * 0.5) var(--in); text-wrap: balance; }
+.part { display: flex; flex-direction: column; padding-bottom: var(--u); }
+.part > .tile { flex: 1; }
 .part__view { display: block; height: calc(var(--u) * 6); overflow: hidden; background: var(--panel); }
 .part--wide .part__view { height: calc(var(--u) * 11); }
 .part__view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
@@ -52,38 +51,35 @@
 
 /* The next project */
 .next { padding: 0; }
-.next__card { display: flex; justify-content: space-between; height: calc(var(--u) * 6); padding-left: var(--in); }
-.next__card .stack { align-content: start; gap: calc(var(--u) / 3); padding-top: calc(var(--u) * 4 / 3); max-width: calc(var(--u) * 8); }
+.next__card { display: flex; height: calc(var(--u) * 6); padding-left: var(--in); }
+.next__text { flex: 1; gap: calc(var(--u) * 0.45); }
+.next__text > :last-child { align-self: end; }
+.next__text { grid-template-rows: auto 1fr auto; align-content: stretch; }
 .next__picture { flex: none; width: calc(var(--u) * 8); height: 100%; }
 .next__picture img { object-fit: cover; }
 
 @media (max-width: 74.99em) {
-  .case__line { flex-wrap: wrap; gap: calc(var(--u) * 0.5); }
-  .case__line dl { row-gap: calc(var(--u) * 0.25); }
   .case__cover { height: calc(var(--u) * 7); }
-  .story { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 0.5); }
+  .story { grid-template-columns: minmax(0, 1fr); }
   .part__view { height: calc(var(--u) * 4); }
   .part--wide .part__view { height: calc(var(--u) * 8); }
   .phones__panel { --tall: calc(var(--u) * 6); height: calc(var(--u) * 8); }
   .gallery__image { height: calc(var(--u) * 4); }
   .gallery--row .gallery__image { height: calc(var(--u) * 5); }
   .next__card { height: calc(var(--u) * 5); }
-  .next__card .stack { max-width: calc(var(--u) * 5.5); }
   .next__picture { width: calc(var(--u) * 5); }
 }
-@media (min-width: 37.5em) and (max-width: 74.99em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 3); } .part p { padding-bottom: var(--u); } }
-@media (min-width: 37.5em) and (max-width: 74.99em) { .case h1.x-xl { --lh: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 0.5); } }
+@media (min-width: 37.5em) and (max-width: 74.99em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 3); } }
 /* A phone shows the parts as a phone does. See PHONE in sections/Parts.tsx */
 @media (max-width: 37.49em) {
-  .case { padding-top: var(--u); }
-  .case h1 { padding-top: calc(var(--u) * 0.5); }
-  .case__line dl { gap: calc(var(--u) * 0.25) 0; }
-  .case__line dl > div { width: calc(var(--u) * 2.75); }
-  .case__line .btn { margin-left: calc(var(--pad) * -1); }
+  .case__line { flex-wrap: wrap; justify-content: flex-start; }
+  .case__line dl { display: contents; }
+  .case__line .btn { width: calc(var(--u) * 3); }
+  .case__line { align-items: stretch; }
+  .case__line dl > div { padding-block: calc(var(--u) * 0.2); }
   .case__cover { height: calc(var(--u) * 5); }
   .prose h2 { font-size: 1.5rem; line-height: 1.75rem; }
   .parts__list { grid-template-columns: minmax(0, 1fr); }
-  .part p { min-height: calc(var(--u) * 3); padding: calc(var(--u) * 0.5) var(--pad) var(--u) var(--in); } /* nearer to its own picture than to the next */
   .part__view, .part--wide .part__view { height: calc(var(--u) * 4); }
   .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) calc(var(--u) * 0.9) 0; background: var(--raised); } /* so wide that the bar at the foot of a screen is cut off */
   .phones { display: none; }
@@ -92,11 +88,8 @@
   .gallery--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery--row .gallery__image:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   /* "Next project" stands above its picture, or the picture would be one more of the project before */
-  .next__card { flex-direction: column; justify-content: flex-start; height: auto; padding: 0 0 var(--u); }
-  .next__card .stack { display: contents; }
-  .next__card .stack > * { margin-inline: var(--pad); }
-  .next__card .stack > :first-child { height: calc(var(--u) * 2); padding-top: calc(var(--u) * 1.5 - var(--lh)); }
-  .next__card .stack > :nth-child(2) { order: 2; margin-top: calc(var(--u) * 0.5); }
-  .next__card .stack > :nth-child(3) { order: 3; margin-top: calc(var(--u) / 3); }
-  .next__picture { order: 1; width: 100%; height: calc(var(--u) * 4); }
+  .next { padding-top: var(--u); }
+  .next__card { flex-direction: column; height: auto; }
+  .next__text { flex: none; min-height: calc(var(--u) * 3); }
+  .next__picture { width: 100%; height: calc(var(--u) * 4); }
 }

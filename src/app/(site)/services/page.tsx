@@ -19,24 +19,24 @@ const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the 
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }}><p>Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
+      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day." />
       <nav className="g jump mount-block" aria-label="Jump to a service">
         <ul>{services.map(({ id, name }) => <li key={id}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
       </nav>
 
       {services.map(({ id, name, image, lead, text, included, timeline, idealFor, button }, i) => (
         <section key={id} id={id} className={`g service${i % 2 ? ' service--right' : ''}`} aria-labelledby={`${id}-title`}>
-            <Title id={`${id}-title`} className="x-l">{name}</Title>
+            <div className="tile tile--fit service__title"><Title id={`${id}-title`} className="x-l">{name}</Title></div>
             <div className="service__image turned" data-settle=""><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
             <div className="service__text">
-              <div className="stack" data-cells=""><p className="x-m">{lead}</p><p className="x-xs c-muted">{text}</p></div>
-              <div>
+              <div className="tile service__say"><p className="x-m">{lead}</p><p className="x-xs c-muted">{text}</p></div>
+              <div className="tile service__has">
                 <h3 className="t-label c-muted">What’s included</h3>
                 <ul className="service__list x-xs">{included.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
               <dl className="service__meta">
-                <div><dt className="t-label c-muted">Timeline</dt><dd className="x-xs">{timeline}</dd></div>
-                <div><dt className="t-label c-muted">Ideal for</dt><dd className="x-xs">{idealFor}</dd></div>
+                <div className="tile"><dt className="t-label c-muted">Timeline</dt><dd className="x-xs">{timeline}</dd></div>
+                <div className="tile"><dt className="t-label c-muted">Ideal for</dt><dd className="x-xs">{idealFor}</dd></div>
               </dl>
               <Button href={`/contact?need=${id}`}>{button}</Button>
             </div>
@@ -44,9 +44,9 @@ export default function Services() {
       ))}
 
       <section className="g ways" aria-labelledby="ways-title">
-        <div className="ways__head">
-          <Title id="ways-title" className="x-l">Pick your pace</Title>
-          <p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p>
+        <div className="pair">
+          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Pick your pace</Title></div>
+          <div className="tile"><p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p></div>
         </div>
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (

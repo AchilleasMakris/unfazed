@@ -31,9 +31,9 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
   const number = NUMBERS[projects.length];
   return (
     <section id="work" className="g sites" aria-labelledby="work-title">
-      <div className="sites__head">
+      <div className="sites__head"><div className="tile tile--fit">
         <h2 id="work-title" className="sites__title x-l" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2>
-      </div>
+      </div></div>
       <ul ref={row} className="sites__row" data-settle="">
         {projects.map(({ slug, client, tags, cover, screen, phone }, i) => (
           <li key={slug} className={`site${i === open ? ' is-open' : ''}`}>

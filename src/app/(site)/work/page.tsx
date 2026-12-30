@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Work() {
   return (
     <>
-      <PageHero title="Work" drawing={{ src: horses, alt: 'Three horses side by side, each with a mane of its own', name: 'horses' }}><p>Websites and web apps, each designed and built from scratch.</p></PageHero>
+      <PageHero title="Work" drawing={{ src: horses, alt: 'Three horses side by side, each with a mane of its own', name: 'horses' }} text="Websites and web apps, each designed and built from scratch." />
       <section className="g projects" aria-label="Projects"><ProjectGrid projects={await getProjects()} first={2} as="h2" /></section>
       <CallToAction />
     </>

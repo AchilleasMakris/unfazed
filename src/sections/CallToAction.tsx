@@ -6,7 +6,7 @@ import { Mountain } from './Mountain';
 export function CallToAction({ first = 'Let’s work', second = 'together.' }: { first?: string; second?: string }) {
   return (
     <section className="g end">
-      <h2 className="end__title x-xl" style={hang(first)} data-lines=""><span>{first}</span> <span>{second}</span></h2>
+      <div className="tile tile--fit"><h2 className="end__title x-xl" style={hang(first)} data-lines=""><span>{first}</span> <span>{second}</span></h2></div>
       <div className="end__foot"><Button href="/contact">Start a project</Button></div>
       <Mountain alt="A mountain that stands still while the clouds pass" />
     </section>

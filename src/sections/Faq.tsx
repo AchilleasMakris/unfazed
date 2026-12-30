@@ -8,8 +8,10 @@ export async function Faq() {
   return (
     <section className="g faq" aria-labelledby="faq-title">
       <div className="faq__side">
+        <div className="tile">
         <Title id="faq-title" className="x-l" mark="?">Need answers</Title>
         <p className="x-xs c-muted">Everything you need to know about working with Unfazed. Still curious? A real human replies within one working day.</p>
+        </div>
         <Button href="/contact">Ask a question</Button>
       </div>
       <Questions items={questions} />

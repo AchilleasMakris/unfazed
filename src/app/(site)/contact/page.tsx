@@ -15,8 +15,10 @@ export default async function Contact() {
   return (
     <section className="g contact">
       <div className="contact__side">
+        <div className="tile">
         <OnMount className="x-xl" text="Let’s talk" dot />
         <p className="x-s mount-block">Tell us about your project. We’ll reply within one working day with next steps, timing and a first estimate.</p>
+        </div>
         <dl className="contact__facts mount-block">
           {([['Email', email], ['Studio', site.place], ['Languages', <><span lang="el">Ελληνικά</span>, English</>], ['Availability', slots]] as const).map(([name, value]) => (
             <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>

@@ -19,7 +19,7 @@ export function Questions({ items }: { items: readonly Question[] }) {
                 <span className="faq__icon" aria-hidden="true" />
               </button>
             </h3>
-            <div id={`answer-${i}`} className="faq__answer" inert={ready && !on}><div><p className="x-xs c-muted" data-cells="">{a}</p></div></div>
+            <div id={`answer-${i}`} className="faq__answer" inert={ready && !on}><div><div className="faq__words"><p className="x-xs c-muted">{a}</p></div></div></div>
           </li>
         );
       })}

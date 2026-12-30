@@ -23,11 +23,11 @@ export function Yours() {
   const go = useRef<HTMLAnchorElement>(null);
   return (
     <section className="g end yours" lang="el" aria-labelledby="yours-title">
-      <h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Κάθε brand θέλει το\u00a0δικό του\u00a0site.'}</span> <span className="x-xl" style={hang('Τώρα')}>Τώρα, {'το\u00a0δικό\u00a0σου.'}</span></h2>
+      <div className="tile tile--fit"><h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Κάθε brand θέλει το\u00a0δικό του\u00a0site.'}</span> <span className="x-xl" style={hang('Τώρα')}>Τώρα, {'το\u00a0δικό\u00a0σου.'}</span></h2></div>
       <div className="end__foot" onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.target instanceof HTMLInputElement) go.current?.click(); }}>
-        <p className="yours__hello x-m">
+        <div className="tile yours__say"><p className="yours__hello x-m">
           Γεια, είμαι <Gap label="το όνομά σου" value={name} max={60} autoComplete="name" onChange={setName} /> και θέλω ένα site για <Gap label="το brand σου" value={company} max={60} autoComplete="organization" onChange={setCompany} />.
-        </p>
+        </p></div>
         <Link ref={go} href="/contact" className="btn btn--blue" onClick={() => { if (name.trim() || company.trim()) keepHello({ name: name.trim(), company: company.trim() }); }}><ButtonFace>Πάμε</ButtonFace></Link>
       </div>
       <Mountain alt="Ένα βουνό που μένει ακίνητο ενώ τα σύννεφα περνούν" />

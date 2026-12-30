@@ -50,17 +50,17 @@ export default async function Case({ params }: Props) {
   return (
     <>
       <header className="g case">
-        <p className="mount-block"><Link className="text-link x-xs" href="/work">← All work</Link></p>
-        <OnMount className="x-xl" text={title} dot />
+        <div className="tile tile--fit mount-block"><p className="x-xs"><Link className="text-link" href="/work">← All work</Link></p></div>
+        <div className="tile tile--fit"><OnMount className="x-xl" text={title} dot /></div>
         <div className="case__line mount-block">
-          <dl>{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
+          <dl>{facts.map(([name, value]) => <div key={name} className="tile"><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
           {url && <Button href={url} tone="cream" away>Visit site</Button>}
         </div>
       </header>
       <div className="case__cover turned mount-block"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="100vw" /></div>
       <section className="g story" aria-label="Overview">
-        <h2 className="story__label x-xs c-muted">Overview</h2>
-        <div className="story__text">
+        <div className="tile story__label"><h2 className="x-xs c-muted">Overview</h2></div>
+        <div className="tile">
           <p className="x-lead" data-lines="">{summary}</p>
           <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>
@@ -72,7 +72,7 @@ export default async function Case({ params }: Props) {
       {next && (
         <div className="g next" data-settle="">
           <Link className="next__card" href={`/work/${next.slug}`}>
-            <span className="stack"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.title}</span><span className="x-xs c-muted">{next.client}</span></span>
+            <span className="tile next__text"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.title}</span><span className="x-xs c-muted">{next.client}</span></span>
             <span className="next__picture turned"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
           </Link>
         </div>

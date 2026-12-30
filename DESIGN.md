@@ -8,11 +8,14 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 
 1. **One unit.** The page is 18 cells wide (24 on very wide windows, 12 on a tablet, 6 on a phone) and nothing is left
    over: the cell (`--u`) changes its size, never the count.
-2. **Every line of type stands on a line of the grid** or on its half or third. Capitals of a title are one cell high
-   (`x-xl`) or two (`x-xxl`). See "Type".
-3. **Every box is whole cells**, its place and its size. Text decides some heights, so `src/engine/cells.ts` gives a
-   text the rest of its last cell and moves what has an edge down to the next line.
-4. **One left edge.** Titles and texts start one cell in. In a box, text stands one small inset (`--pad`) from its edge.
+2. **Every text sits on a tile.** A tile (`.tile`) is a rectangle of whole cells that become one, as cells of a table do.
+   Its ground covers the lines inside, so none runs through a word, and a thin line marks its edge. Never put a text
+   straight on the grid, never put a tile in a tile.
+3. **Every box is whole cells**, its place and its size. Text decides some sizes, so `src/engine/cells.ts` gives a tile
+   the rest of its last cell in height (and in width: `.tile--fit`, for titles) and moves what has an edge down to the
+   next line.
+4. **One inset.** Tiles start one cell in, on a phone at the edge of the screen. What is written starts `--pad` from the
+   edges of its tile, the same at the top as at the left, measured from the capitals. A button is a tile of its own.
 5. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
 6. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
 7. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
@@ -43,20 +46,20 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 
 ## Type (`src/styles/grid.css`, `type.css`)
 
-A size is two numbers, `--fs` and `--lh`. The line height is one cell, its half or its third, so lines keep the beat.
-A browser puts the letters in the middle of their line, a little above the grid line. `--stand` moves them down by
-`lh / 2 - 0.365 * fs`, which comes from the measures of Inter Tight, and then they stand on it. A new size only needs
-the two numbers. In a row whose text is centred (buttons, questions, lists) the shift is off.
+A size is two numbers, `--fs` and `--lh`. A browser puts air above and below a line. `--trim` takes it away, so a text
+begins at the top of its capitals and ends on its last baseline: only then is the inset of a tile really the same on
+every side. The numbers in it come from the measures of Inter Tight. A new size only needs `--fs` and `--lh`.
 
 | Size | On a computer |
 |---|---|
-| `x-xxl` | Title of a page, capitals two cells high |
-| `x-xl` | The largest title in a page, capitals one cell high |
-| `x-l`, `x-lead` | Titles of parts, and the one sentence that is read first: a line in every cell |
-| `x-m`, `x-s`, `x-xs` | Two or three lines to a cell, and never smaller than a comfortable text |
+| `x-xxl` | Title of a page, in a tile of three cells |
+| `x-xl` | The largest title in a page, one line in two cells, two lines in three |
+| `x-l` | Titles of parts, one line in one cell |
+| `x-lead` | The one text that is read first |
+| `x-m`, `x-s`, `x-xs` | Everything else, never smaller than a comfortable text |
 
-A large title of two lines has them one and a half cells apart, so it reads as one. Every letter has its own air on the
-left: `src/components/hang.ts` takes it away, so the ink of a title starts on the line and not its box.
+Every letter has its own air on the
+left: `src/components/hang.ts` takes it away, so the ink of a title starts at the inset and not its box.
 
 `t-label` is Geist Mono in capitals. Phones and tablets have their own numbers for the same names.
 

@@ -96,17 +96,15 @@ export function Form({ sends }: { sends: boolean }) {
         </div>
       )}
       <div className="form__pair">
-        <label className="field"><span className="t-label c-muted">Your name *</span><input {...props('name')} type="text" autoComplete="name" maxLength={120} placeholder="Jane Doe" />{error('name')}</label>
-        <label className="field"><span className="t-label c-muted">Email *</span><input {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="jane@brand.com" />{error('email')}</label>
+        <label className="tile field"><span className="t-label c-muted">Your name *</span><input {...props('name')} type="text" autoComplete="name" maxLength={120} placeholder="Jane Doe" />{error('name')}</label>
+        <label className="tile field"><span className="t-label c-muted">Email *</span><input {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="jane@brand.com" />{error('email')}</label>
       </div>
-      <label className="field"><span className="t-label c-muted">Company / brand</span><input name="company" type="text" autoComplete="organization" maxLength={160} defaultValue={v.company} readOnly={sent} placeholder="Acme Studio" /></label>
-      <fieldset className="needs">
-        <legend className="t-label c-muted">What do you need?</legend>
-        <div className="needs__list">
-          {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
-        </div>
-      </fieldset>
-      <label className="field field--tall"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
+      <label className="tile field"><span className="t-label c-muted">Company / brand</span><input name="company" type="text" autoComplete="organization" maxLength={160} defaultValue={v.company} readOnly={sent} placeholder="Acme Studio" /></label>
+      <div className="needs" role="group" aria-labelledby="needs-title">
+        <div className="tile"><p id="needs-title" className="t-label c-muted">What do you need?</p></div>
+        {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
+      </div>
+      <label className="tile field field--tall"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
       <div className="form__trap" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <input ref={seconds} type="hidden" name="seconds" />
 
@@ -114,15 +112,15 @@ export function Form({ sends }: { sends: boolean }) {
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
           <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within a day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
         </button>
-        {!sent && <p className="t-caption c-muted">We reply within one working day.<br /><Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
+        {!sent && <div className="tile"><p className="x-xs c-muted">We reply within one working day. <Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p></div>}
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}
         {status === 'handed' && (
-          <p className="form__failed t-body">Your email app opens with your brief. Press send there. Nothing opened? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <div className="tile"><p className="form__failed x-xs">Your email app opens with your brief. Press send there. Nothing opened? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
         )}
         {status === 'failed' && !sending && (
-          <p className="form__failed t-body">Your brief was not sent. Press the button to try again, or <a href={toMailto(site.email, 'New project', v)}>open it in your email app</a>.</p>
+          <div className="tile"><p className="form__failed x-xs">Your brief was not sent. Press the button to try again, or <a href={toMailto(site.email, 'New project', v)}>open it in your email app</a>.</p></div>
         )}
       </div>
     </form>
