@@ -36,16 +36,20 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 
 .skip-link {
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
+  top: 0;
+  left: 0;
   z-index: 40;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  width: calc(var(--u) * 3); /* a tile over the symbol and the name */
+  height: var(--u);
+  padding: var(--pad);
   background: var(--blue);
   color: var(--ink);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
+.skip-link:focus-visible { outline-color: var(--ink); outline-offset: -5px; }
 
 .sr-only {
   position: absolute;

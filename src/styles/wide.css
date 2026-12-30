@@ -1,0 +1,19 @@
+/* From 2304 px the grid has 24 columns (grid.css): every row here adds up to 22 cells, one is free on each side. Comes after all others. */
+@media (min-width: 144em) {
+  .sites { --height: calc(var(--u) * 9); }
+  .intro__text { width: calc(var(--u) * 13); margin-left: calc(var(--u) * 9); }
+  .services__body { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 8) calc(var(--u) * 5); }
+  .about__cards { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 7) calc(var(--u) * 8); }
+  .about--two .about__cards { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 13); }
+  .process__list { grid-template-columns: repeat(4, calc(var(--u) * 4)) calc(var(--u) * 6); }
+  .stage p { max-width: calc(var(--u) * 3.5); }
+  .faq { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 13); }
+  .service { grid-template-columns: calc(var(--u) * 10) calc(var(--u) * 11); }
+  .service__image { height: calc(var(--u) * 11); }
+  .ways__cards, .rules__list { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 8) calc(var(--u) * 7); }
+  .way__look { height: calc(var(--u) * 5); }
+  .manifesto .x-lead { width: calc(var(--u) * 15); margin-left: calc(var(--u) * 7); }
+  .contact { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 16); }
+  .contact__card { padding-right: calc(var(--u) * 4); }
+  .story { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 13); }
+}

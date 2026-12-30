@@ -123,7 +123,7 @@
   .field { grid-template-rows: auto minmax(0, 1fr); gap: 0; min-height: var(--u); }
   .field input { height: auto; min-height: 2.75rem; padding-block: 0; }
   .field--tall { min-height: calc(var(--u) * 2); }
-  .field textarea { height: auto; min-height: calc(var(--u) * 2 - 1.5rem); padding-top: 0.75rem; }
+  .field textarea { height: auto; min-height: calc(var(--u) * 1.75 - 1.5rem); max-height: calc(var(--u) * 6); margin-top: calc(var(--u) * 0.25); padding-top: 0; field-sizing: content; } /* it grows with the message, where a browser can do that */
   .needs legend { display: flex; height: calc(var(--u) * 0.5); margin: 0; }
   .needs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(var(--u) * 0.5); padding: 0; }
   .need { min-height: 0; }
@@ -132,7 +132,8 @@
 /* Legal */
 .legal { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 8); padding-bottom: 0; }
 .legal:last-of-type { padding-bottom: calc(var(--u) * 2); }
-.legal__text { display: grid; }
+.legal__text { display: grid; align-content: start; }
+.legal__text > p { padding-bottom: calc(var(--u) * 0.5); }
 .legal__text > div { padding-bottom: calc(var(--u) * 2 / 3); }
 .legal__text h3.x-s { --lh: max(1.9rem, calc(var(--u) * 2 / 3)); margin-bottom: calc(var(--u) / 3); }
 
@@ -147,7 +148,7 @@
   .way { min-height: calc(var(--u) * 8); }
   .way__look { height: calc(var(--u) * 5); }
   .way__look img { object-fit: contain; object-position: 0 50%; }
-  .way:last-child .way__look img { object-fit: cover; }
+  .way:last-child .way__look .living--candle img { object-fit: cover; object-position: 50% 0; } /* the flame matters more than its dish */
   .manifesto .x-lead { width: auto; margin-left: 0; }
   .rules__list { grid-template-columns: minmax(0, 1fr); }
   .rules__list li { min-height: calc(var(--u) * 2); padding-bottom: calc(var(--u) * 0.35); }
@@ -158,6 +159,7 @@
   .contact__card { padding-top: var(--u); }
   .legal { grid-template-columns: minmax(0, 1fr); gap: var(--u); }
 }
+@media (min-width: 37.5em) and (max-width: 74.99em) { .service__image { width: calc(var(--u) * 7); } } /* upright, like the pictures */
 @media (max-width: 37.49em) {
   .jump ul { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; }
   .jump a { box-shadow: inset 0 1px 0 var(--hair); }

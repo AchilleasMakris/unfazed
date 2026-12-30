@@ -73,6 +73,7 @@ left: `src/components/hang.ts` takes it away, so the ink of a title starts on th
 | The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
 | The five websites beside each other | `src/sections/Sites.tsx` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
+| Screens from 2304 px, where the grid has 24 columns | `src/styles/wide.css` |
 | The other parts of the homepage | `ServicesPanel.tsx`, `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
 | The parts of a project | `Parts.tsx`, `Phones.tsx`, `Gallery.tsx` |
 | The opening and the end of the other pages | `PageHero.tsx`, `CallToAction.tsx` |

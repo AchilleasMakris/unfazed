@@ -71,6 +71,7 @@
   .next__card .stack { max-width: calc(var(--u) * 5.5); }
   .next__picture { width: calc(var(--u) * 5); }
 }
+@media (min-width: 37.5em) and (max-width: 74.99em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 3); } }
 @media (min-width: 37.5em) and (max-width: 74.99em) { .case h1.x-xl { --lh: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 0.5); } }
 /* A phone shows the parts as a phone does. See PHONE in sections/Parts.tsx */
 @media (max-width: 37.49em) {

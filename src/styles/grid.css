@@ -21,7 +21,7 @@
    on a line of the grid, as everything here stands on something. In this font the middle of a capital is the middle of its line, and
    the baseline is 0.365em below it. A capital is 0.7275em high, so a size of 1.3746 cells makes it one cell high, and 2.7491 two. */
 :is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m, .x-s, .x-xs) { position: relative; top: var(--stand); --stand: calc(var(--lh) / 2 - var(--fs) * 0.365); font-family: var(--font-sans), sans-serif; font-size: var(--fs); font-weight: 500; line-height: var(--lh); }
-.x-xxl { --fs: calc(var(--u) * 2.7491); --lh: calc(var(--u) * 3); margin-left: var(--hang); letter-spacing: -0.045em; }
+.x-xxl { --fs: calc(var(--u) * 2.7491); --lh: calc(var(--u) * 3); margin-left: var(--hang); letter-spacing: -0.02em; } /* no two letters touch */
 :is(.x-xl, .x-l, .page-hero__intro) { text-wrap: balance; } /* no word alone on the last line */
 .x-xl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 2); margin-left: var(--hang); letter-spacing: -0.035em; }
 .x-l { --fs: calc(var(--u) * 0.94); --lh: var(--u); margin-left: var(--hang); letter-spacing: -0.035em; }
@@ -68,10 +68,13 @@
 .btn--line { --bg: var(--ink); --fg: var(--cream); --over: var(--blue-deep); box-shadow: inset 0 0 0 1px rgb(138 164 255 / 0.7); }
 @media (hover: hover) { .btn:hover::before { transform: translate(50%, -50%); } .btn:hover .btn__tile svg { transform: rotate(-45deg); } }
 .btn:focus-visible .btn__tile svg { transform: rotate(-45deg); }
+/* The ring lies inside the tile: its neighbour would cover one outside. */
+.btn:focus-visible { outline-color: var(--ink); outline-offset: -5px; }
+:is(.btn--line, .btn--ink):focus-visible { outline-color: var(--blue); }
 .btn:active { filter: brightness(0.9); }
 
 /* A picture with one corner taken by a quarter turn of exactly one cell, and the corner filled, like the symbol. */
-.turned { --turn: var(--u); position: relative; overflow: hidden; background: var(--blue); }
+.turned { --turn: var(--u); position: relative; overflow: hidden; background: linear-gradient(var(--blue), var(--blue)) 100% 100% / var(--turn) var(--turn) no-repeat; } /* blue only under the corner: elsewhere it would show as a hair beside a picture of 478.3 px */
 .turned > img { border-radius: 0 0 var(--turn) 0; }
 
 /* A drawing: a picture, and then the same picture alive on top of it. See components/Living.tsx */
@@ -233,7 +236,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .site__view img { object-fit: cover; object-position: 50% 0; }
 .site__view--wide { width: calc((var(--cols) - 8) * var(--u)); }
 .site__view--tall { display: none; } /* only on a phone, below */
-.site__in::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(13 15 22 / 0.4) 0%, rgb(13 15 22 / 0.96) 58%); transition: opacity 0.5s var(--ease); }
+.site__in::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(13 15 22 / 0.4) 0%, rgb(13 15 22 / 0.96) 58%, rgb(13 15 22) 82%); transition: opacity 0.5s var(--ease); }
 .site.is-open .site__in::after { opacity: 0; }
 .site__link .site__name { position: absolute; top: auto; bottom: var(--pad); left: 50%; z-index: 3; white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); transition: opacity 0.3s var(--ease); }
 .site.is-open .site__name { opacity: 0; }
@@ -242,6 +245,15 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .site .card__tile { right: 0; bottom: 0; z-index: 3; width: calc(var(--u) * 0.34); height: calc(var(--u) * 0.34); border-radius: 0; background: none; color: var(--ink); opacity: 0; transition: opacity 0.2s var(--ease); }
 .site.is-open :is(.site__tags, .card__tile) { opacity: 1; transition-delay: 0.3s; }
 .motion .sites__row:not([data-settled]) .site.is-open :is(.site__tags, .card__tile) { opacity: 0; }
+/* On a computer the name has a row of its own below the open picture, so it covers nothing of the website. */
+@media (min-width: 75em) {
+  .sites__row { height: calc(var(--height) + var(--u)); }
+  .site__link { background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% var(--u) no-repeat, var(--blue); }
+  .site__in { transition: border-radius 0.6s var(--ease), bottom 0.5s var(--ease); }
+  .site.is-open .site__in { bottom: var(--u); }
+  .site__tags { width: 100%; }
+  .site .card__tile { bottom: var(--u); }
+}
 @media (hover: hover) { .site.is-open .site__link:hover .site__in { border-bottom-right-radius: calc(var(--u) * 1.6); } .site__link:hover .card__tile svg { transform: rotate(-45deg); } }
 :is(.site__link, .card__link) { outline: none; }
 :is(.site__link, .card__link):focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; } /* above the pictures, which would hide an outline */
@@ -249,11 +261,12 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .sites { --strip: var(--u); --height: calc(var(--u) * 7); }
   .sites__row { flex-direction: column; height: calc(var(--height) + 4 * var(--strip)); }
   .site__view, .site__view--wide { top: 50%; left: 0; width: 100%; transform: translateY(-50%); }
-  .site__in::after { background: linear-gradient(90deg, rgb(13 15 22 / 0.98) 60%, rgb(13 15 22 / 0.8) 100%); }
+  .site__in::after { background: var(--panel); box-shadow: inset 0 1px 0 rgb(241 242 245 / 0.1); } /* a closed one is a plain row with a name */
   .site__tags { top: 0; bottom: auto; }
   .site__link .site__name { top: 50%; bottom: auto; left: var(--pad); writing-mode: horizontal-tb; transform: translateY(-50%); }
 }
 @media (max-width: 37.49em) {
+  .sites { --height: calc(var(--u) * 8); }
   .sites__head { height: calc(var(--u) * 5); }
   .site__view--wide { display: none; }
   .site__view--tall { display: block; }
@@ -300,7 +313,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .services__list { grid-auto-rows: var(--u); padding-bottom: 0; }
   .services__tab { padding-left: var(--pad); }
   .services__name.x-m { --fs: calc(var(--u) * 0.42); }
-  .services__image { height: calc(var(--u) * 5); }
+  .services__image { height: calc(var(--u) * 7); } /* upright, like the pictures */
   .services__details { min-height: calc(var(--u) * 4); }
 }
 
