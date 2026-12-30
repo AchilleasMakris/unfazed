@@ -10,13 +10,14 @@ import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { initReveals } from './reveal';
-import { initScroll, jumpToHash, resetScroll, stay, startScroll, stopScroll } from './scroll';
+import { jumpToHash, resetScroll, stay } from './scroll';
 import { announce, finish, land, nearly, thaw } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
 export { finish, goAway, hold, menuGoes } from './turn';
 export { canHover, prefersReducedMotion } from './env';
+export { follow } from './follow';
 
 export type PageFn = () => void | (() => void);
 const pageFns = new Set<PageFn>();
@@ -69,7 +70,6 @@ export async function boot() {
   if (booted) return;
   booted = true;
   syncFlags();
-  initScroll();
   if (!prefersReducedMotion()) watchSpeed();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
@@ -79,9 +79,7 @@ export async function boot() {
 /** Someone goes to another page. The old one stays as it is until the next one is ready to come up. */
 export function leave(from: string) {
   change++;
-  startScroll(); // the page before this one may still be on its way in
   announce(from, (seen) => {
-    stopScroll();
     opened();
     if (seen) waiting = true; // enter() tears it down
     else cleanup();
@@ -118,6 +116,4 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (transition) await land();
   else finish();
   leaveIt?.();
-  if (mine !== change) return;
-  startScroll();
 }

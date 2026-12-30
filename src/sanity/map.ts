@@ -9,7 +9,7 @@ export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsP
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tour?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; colours?: (string | null)[] | null; typefaces?: string | null; gallery?: CmsPicture[] | null; arrange?: string | null;
+  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; gallery?: CmsPicture[] | null; arrange?: string | null;
 };
 
 export type CmsSettings = {
@@ -38,8 +38,6 @@ const toParts = (parts: CmsPart[] | null | undefined, alt: string) => list(parts
   const words = text(p.text), picture = toPicture(p.picture, alt);
   return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined }] : [];
 });
-
-const toColour = (value: unknown) => (/^#[0-9a-f]{6}$/i.test(text(value) ?? '') ? text(value)!.toLowerCase() : undefined);
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
@@ -84,8 +82,6 @@ export function toProject(p: CmsProject | null): Project | null {
     duration: text(p.duration),
     body: tidy(list(p.body)).map(safeLinks),
     parts: toParts(p.parts, client),
-    colours: (Array.isArray(p.colours) ? p.colours : []).flatMap((c) => toColour(c) ?? []).slice(0, 3),
-    typefaces: text(p.typefaces),
     gallery: toPictures(p.gallery, client),
     arrange: p.arrange === 'row' || p.arrange === 'full' ? p.arrange : undefined,
   };

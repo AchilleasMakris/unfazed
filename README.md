@@ -2,7 +2,7 @@
 
 The website of Unfazed, a small web design and development studio in Larissa, Greece.
 
-Next.js (App Router, TypeScript), Sanity, GSAP and Lenis. Plain CSS with design tokens.
+Next.js (App Router, TypeScript), Sanity and GSAP. Plain CSS with design tokens.
 
 ## Run it
 
@@ -50,6 +50,6 @@ npm run build
 | `src/sections` | The sections of the pages. DESIGN.md says which file is which |
 | `src/components` | Menu, footer, buttons, page openings, project cards |
 | `src/contact` | The contact form and how it is sent |
-| `src/engine`, `src/motion` | Smooth scroll, reveals and page changes |
+| `src/engine`, `src/motion` | Reveals, page changes and the way to a section |
 | `src/styles` | Colours, type and layout |
 | `DESIGN.md` | The design in short |

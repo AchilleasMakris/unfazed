@@ -10,7 +10,7 @@ import { gsap } from 'gsap';
 import { prefersReducedMotion } from './env';
 import { holdHeight } from './scroll';
 
-const SECONDS = 0.9;
+const SECONDS = 0.6;
 const EASE = 'cubic-bezier(0.5, 0.05, 0.1, 1)'; // in GSAP the same curve is called `turn`, see env.ts
 const TRAVEL = 0.3; // the next page travels this part of the way, so it does not rush through the window
 const WASH = 0.75; // how blue the old page gets, or the edge of a dark page could not be seen on a dark one
@@ -107,25 +107,22 @@ async function begin(change: Change) {
   rising = undefined;
   covers();
   page().classList.add('is-turning'); // nothing on the menu fades: it is at once as the next page needs it
-  const bar = document.querySelector('.nav')!.getBoundingClientRect().bottom > 0;
   view = document.startViewTransition(() => new Promise<void>((done) => {
     unpin();
     landed = done;
     swap();
   }));
-  view.ready.then(() => rise(bar)).catch(() => {}); // a window that is hidden has no transition
+  view.ready.then(() => rise()).catch(() => {}); // a window that is hidden has no transition
 }
 
-/** The next page comes up over the picture of the old one. `bar`: the menu had a ground there. It goes as the page below turns blue. */
-function rise(bar: boolean) {
+/** The next page comes up over the picture of the old one. */
+function rise() {
   const h = innerHeight, r = corner(), timing = { duration: SECONDS * 1000, easing: EASE, fill: 'both' } as const;
   rising = page().animate({
     transform: [`translateY(${TRAVEL * h}px)`, 'translateY(0px)'],
     clipPath: [`inset(${(1 - TRAVEL) * h}px 0px ${-r}px 0px round ${r}px 0px 0px 0px)`, 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'],
   }, { ...timing, pseudoElement: '::view-transition-new(root)' });
-  const wash = { ...timing, duration: SECONDS * 700 };
-  page().animate({ opacity: [1, 1 - WASH] }, { ...wash, pseudoElement: '::view-transition-old(root)' });
-  if (bar) page().animate({ opacity: [1, 0] }, { ...wash, pseudoElement: '::view-transition-old(nav)' });
+  page().animate({ opacity: [1, 1 - WASH] }, { ...timing, duration: SECONDS * 700, pseudoElement: '::view-transition-old(root)' });
 }
 
 /** An open menu goes with the old page and answers nobody. The bar of the next page does, from the moment it practically stands. */

@@ -139,17 +139,13 @@ test('a project without its essentials is left out, and a deleted one does not b
 test('optional fields can be empty', () => {
   assert.deepEqual(plain(toProject(good)), {
     slug: 'x', title: 'X', client: 'X', cover: { src: '/x.jpg', alt: 'X', width: 2400, height: 1550 },
-    tags: '', summary: '', body: [], parts: [], colours: [], gallery: [],
+    tags: '', summary: '', body: [], parts: [], gallery: [],
   });
 });
 
 test('the way the pictures stand is one that the page knows', () => {
   assert.equal(toProject({ ...good, arrange: 'row' })?.arrange, 'row');
   for (const arrange of ['wide', 'circle', '', null, undefined]) assert.equal(toProject({ ...good, arrange })?.arrange, undefined);
-});
-
-test('a colour that is not a colour code is ignored', () => {
-  assert.deepEqual(toProject({ ...good, colours: ['#23D5E8', 'red', '#fff', '#23D5E8;', 'url(x)', '', null] })?.colours, ['#23d5e8']);
 });
 
 test('a sentence needs its picture and a picture its sentence', () => {

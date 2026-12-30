@@ -16,12 +16,12 @@ export type Project = {
   tags: string;
   year?: string;
   cover: Picture;
-  /** The website itself from the top, without its menu, on a computer and on a phone. */
+  /** The website itself from the top, on a computer and on a phone. */
   screen?: Picture;
   phone?: Picture;
-  /** A short silent recording of the website (mp4). Its card plays it under a mouse. */
+  /** A short silent recording of the website (mp4). */
   film?: string;
-  /** A longer one that visits other pages of it, for the project itself. */
+  /** A longer one that visits other pages of it. It takes the place of the short one. */
   tour?: string;
   summary: string;
   services?: string;
@@ -29,10 +29,6 @@ export type Project = {
   body: PortableTextBlock[];
   /** What the website does, sentence by sentence. */
   parts: readonly Part[];
-  /** The colours of the website: its ground first, then two others. */
-  colours: readonly string[];
-  /** The names of its typefaces, like "Commissioner". */
-  typefaces?: string;
   /** Details of the design, enlarged, or photos of the client. */
   gallery: readonly Picture[];
   /** How they stand: upright side by side, or the first one across the page. Otherwise a wide one above two others. */

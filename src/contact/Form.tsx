@@ -69,7 +69,7 @@ export function Form({ sends }: { sends: boolean }) {
     name: f, defaultValue: v[f], required: true, onChange: check(f), readOnly: sent,
     'aria-invalid': wrong(f) || undefined, 'aria-describedby': wrong(f) ? `${f}-error` : undefined,
   });
-  const error = (f: Field) => wrong(f) && <span className="field__error t-label" id={`${f}-error`}>{f === 'email' && v.email ? 'This address looks incomplete. Please check it.' : ERRORS[f]}</span>;
+  const error = (f: Field) => wrong(f) && <span className="field__error t-caption" id={`${f}-error`}>{f === 'email' && v.email ? 'This address looks incomplete. Please check it.' : ERRORS[f]}</span>;
 
   return (
     <form
@@ -103,10 +103,10 @@ export function Form({ sends }: { sends: boolean }) {
       <input ref={seconds} type="hidden" name="seconds" />
 
       <div className="form__end">
-        <button type="submit" className={`btn btn--blue btn--send t-label${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
-          <ButtonFace>{sending ? 'Sending…' : sent ? 'Thank you — we’ll reply within a day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
+        <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
+          <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within a day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
         </button>
-        {!sent && <p className="t-label c-muted">We reply within one working day.<br /><Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
+        {!sent && <p className="t-caption c-muted">We reply within one working day.<br /><Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>}
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}

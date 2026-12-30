@@ -11,19 +11,17 @@ export default async function Contact() {
   const sends = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM); // see README, "The contact form"
   const email = <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <div>
-    <section className="contact">
-      <OnMount className="t-display" text="Let’s talk" dot />
-      <div className="contact__side mount-block">
-        <p className="t-h4">Tell us about your project. We’ll reply within one working day with next steps, timing and a first estimate.</p>
-        <dl className="list t-body-l">
+    <section className="section contact">
+      <div className="contact__side">
+        <div className="stack"><p className="t-label c-blue mount-block">[ Start a project ]</p><OnMount className="t-display" text="Let’s talk" dot /></div>
+        <p className="t-body-l mount-block">Tell us about your project. We’ll reply within one working day with next steps, timing and a first estimate.</p>
+        <dl className="contact__facts mount-block">
           {([['Email', email], ['Studio', site.place], ['Languages', <><span lang="el">Ελληνικά</span>, English</>], ['Availability', slots]] as const).map(([name, value]) => (
-            <div key={name}><dt className="c-muted">{name}</dt><dd>{value}</dd></div>
+            <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body">{value}</dd></div>
           ))}
         </dl>
       </div>
-      <div className="contact__card mount-block"><Form sends={sends} /></div>
+      <div className="contact__card panel mount-block"><Form sends={sends} /></div>
     </section>
-    </div>
   );
 }

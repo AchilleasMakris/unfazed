@@ -1,18 +1,18 @@
 import type { Metadata } from 'next';
+import Image, { getImageProps } from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
-import { Back, More } from '@/components/Button';
+import { Button } from '@/components/Button';
 import { Film } from '@/components/Film';
-import { Finale } from '@/sections/Finale';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
-import { ProjectPicture } from '@/components/ProjectPicture';
-import { Title } from '@/components/Title';
 import { site } from '@/content';
 import { getProject, getProjects } from '@/content/load';
-import { Look } from '@/sections/Look';
-import { NextProject } from '@/sections/NextProject';
-import { Tour } from '@/sections/Tour';
+import { CallToAction } from '@/sections/CallToAction';
+import { Gallery } from '@/sections/Gallery';
+import { Parts } from '@/sections/Parts';
+import { Phones } from '@/sections/Phones';
 import { pageMetadata } from '../../../RootShell';
 
 type Props = PageProps<'/work/[slug]'>;
@@ -43,41 +43,42 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, parts, film }, next } = found;
-  // The client and the kind of project stand under the title already.
-  const facts = [['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
+  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, cover, screen, phone, parts, film, tour, gallery, arrange }, next } = found;
+  const facts = [['Client', client], ['Project', tags], ['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
+  const moving = tour ?? film;
 
   return (
     <>
-      <div>
-        <header className="case">
-          <Back href="/work">All work</Back>
-          <OnMount className="t-h1" text={title} dot />
-          <div className="case__line mount-block">
-            <p><span className="t-h4">{client}</span><span className="t-body-l c-muted">{tags}</span></p>
-            {url && <More href={url} away>Visit site</More>}
-          </div>
-          <div className="case__view mount-block">
-            <ProjectPicture project={found.project} sizes="96vw" first />
-            {film && <Film src={film} label={`${client} website in use`} over />}
-          </div>
-        </header>
-        <div className="section grid">
-          <div className="side story__side">
-            <Title className="t-h2">Overview</Title>
-            {facts.length > 0 && <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body-l">{value}</dd></div>)}</dl>}
-          </div>
-          <div className="main story">
-            <p className="t-lead">{summary}</p>
-            <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
-          </div>
+      <header className="section case">
+        <p className="mount-block"><Link className="text-link t-label" href="/work">← All work</Link></p>
+        <OnMount className="t-h2" text={title} dot />
+        <div className="case__line mount-block">
+          <dl>{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body">{value}</dd></div>)}</dl>
+          {url && <Button href={url} away>Visit site</Button>}
         </div>
-        <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
-      </div>
-      {parts.length > 0 && <Tour parts={parts} />}
-      <Look project={found.project} />
-      {next && <NextProject project={next} />}
-      <Finale lines={['Your brand', 'is next']} long={11.4} />
+      </header>
+      <div className="wrap mount-block"><div className="case__cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="98vw" /></div></div>
+      <section className="section story" aria-label="Overview">
+        <h2 className="story__label t-label"><span className="dot" />Overview</h2>
+        <div className="story__text">
+          <p className="t-lead">{summary}</p>
+          <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
+        </div>
+      </section>
+      {moving && <div className="wrap"><Film src={moving} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 1440, height: 900, quality: 85 }).props.src} label={`${client} website in use`} /></div>}
+      {parts.length > 0 && <Parts parts={parts} />}
+      <Phones parts={parts} phone={phone} />
+      {gallery.length > 0 && <Gallery gallery={gallery} arrange={arrange} />}
+      {next && (
+        <div className="wrap next" data-rise="">
+          <Link className="next__card panel" href={`/work/${next.slug}`}>
+            <span className="stack"><span className="t-label c-blue">Next project</span><span className="t-h2">{next.title}</span><span className="t-body-l c-muted">{next.client}</span></span>
+            <span className="next__picture"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /></span>
+          </Link>
+        </div>
+      )}
+      <CallToAction label="[ Start a project ]" first="Got a brand" second="like this?" />
+      <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { PageHero } from '@/components/PageHero';
-import { Title } from '@/components/Title';
 import { site } from '@/content/site';
 import { legal } from '@/content/legal';
 import { pageMetadata } from '../../RootShell';
@@ -14,17 +13,17 @@ const withMail = (text: string) => {
 
 export default function Legal() {
   return (
-    <div>
-      <PageHero title="Legal"><p className="t-body-l">How we handle your information, and the terms for using this website.</p><p className="t-label c-muted">Updated December 2026</p></PageHero>
+    <>
+      <PageHero label="[ Privacy, terms & cookies ]" title="Legal" meta={['Updated December 2026']}><p className="t-body-l">How we handle your information, and the terms for using this website.</p></PageHero>
       {legal.map(({ id, title, intro, blocks }) => (
-        <section key={id} id={id} className="legal" aria-labelledby={`${id}-title`}>
-          <Title id={`${id}-title`} className="legal__title t-h2">{title}</Title>
+        <section key={id} id={id} className="section legal" aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`} className="legal__title t-h5">{title}</h2>
           <div className="legal__text">
             <p className="t-body-l">{intro}</p>
-            {blocks.map((b) => [<h3 key={b.title} className="t-h4">{b.title}</h3>, <p key={`${b.title}-text`} className="t-body-l c-muted">{withMail(b.text)}</p>])}
+            {blocks.map((b) => <div key={b.title}><h3 className="t-h6">{b.title}</h3><p className="t-body c-muted">{withMail(b.text)}</p></div>)}
           </div>
         </section>
       ))}
-    </div>
+    </>
   );
 }

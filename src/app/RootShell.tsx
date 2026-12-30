@@ -14,7 +14,7 @@ const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').ma
 export const viewport: Viewport = { themeColor: '#111318' };
 
 // Without scripts everything that a button would open is open.
-const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon{display:none!important}@media (max-width:809.98px){.nav__toggle{display:none!important}.nav__row .nav__links{display:flex!important;gap:1.125rem;padding-right:.5rem}.nav__side--end{flex:none}}@media (max-width:359.98px){.nav__logo .t-name{display:none}}`;
+const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon,.steps__arrow{display:none!important}@media (max-width:809.98px){.nav__toggle,.nav__end{display:none!important}.nav__row .nav__links{display:flex!important;gap:1.125rem}}@media (max-width:359.98px){.nav__logo .t-logo{display:none}}`;
 
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',

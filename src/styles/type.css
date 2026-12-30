@@ -1,32 +1,48 @@
-/* Until the title font is there, a font of the device stands in with the same widths and heights, so
-   that no title breaks into other lines when it arrives. */
-@font-face { font-family: 'Wide stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 900; size-adjust: 138%; ascent-override: 72.5%; descent-override: 21.7%; line-gap-override: 0%; }
-@font-face { font-family: 'Wide stand-in Android'; src: local('Roboto Bold'), local('Roboto-Bold'); font-weight: 900; size-adjust: 150%; ascent-override: 66.7%; descent-override: 20%; line-gap-override: 0%; }
+/* One typeface, Inter Tight, large and close together for titles. Small labels are Geist Mono in capitals.
+   Three sizes each: a computer from 1200, a tablet from 810, a phone below. */
+:is([class^='t-'], [class*=' t-']) { font-family: var(--font-sans), sans-serif; font-weight: 600; }
 
-/* One loud voice: TikTok Sans, wide and heavy, for the title of a page and the title of a section. Names,
-   text and labels are Inter Tight. Light text on a dark ground needs a little more air than dark on light. */
-:is([class^='t-'], [class*=' t-']) { font-family: var(--font-sans), sans-serif; font-weight: 500; }
+.t-display { font-size: 10.75rem; line-height: 0.95; letter-spacing: -0.052em; }
+.t-h1 { font-size: 6.75rem; line-height: 1; letter-spacing: -0.05em; }
+.t-hero { font-size: 5.375rem; line-height: 1; letter-spacing: -0.048em; text-wrap: balance; }
+.t-h2 { font-size: 5.375rem; line-height: 1.02; letter-spacing: -0.048em; text-wrap: balance; }
+.t-h3 { font-size: 4rem; line-height: 1.04; letter-spacing: -0.044em; text-wrap: balance; }
+.t-h4 { font-size: 3.5rem; line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
+.t-lead { font-size: 2.75rem; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
+.t-h5 { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+.t-h6 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+.t-body-l { font-size: 1.25rem; line-height: 1.5; letter-spacing: -0.015em; font-weight: 500; text-wrap: pretty; }
+.t-body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -0.005em; font-weight: 400; text-wrap: pretty; }
+.t-caption { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; font-weight: 400; }
+.t-label { font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.01em; font-weight: 400; text-transform: uppercase; }
+.t-logo { font-size: 1.375rem; line-height: 1; letter-spacing: -0.06em; font-weight: 700; }
 
-:is(.t-display, .t-hero, .t-h1, .t-h2, .t-name) {
-  font-family: var(--font-wide), 'Wide stand-in', 'Wide stand-in Android', 'Arial Black', sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+@media (max-width: 1199.98px) {
+  .t-display { font-size: 7.25rem; }
+  .t-h1 { font-size: 4.75rem; }
+  .t-hero, .t-h2 { font-size: 4rem; }
+  .t-h3 { font-size: 3.25rem; }
+  .t-h4 { font-size: 2.75rem; }
+  .t-lead { font-size: 2.25rem; }
+  .t-h5 { font-size: 2.125rem; }
+  .t-h6 { font-size: 1.625rem; }
+  .t-body-l { font-size: 1.1875rem; }
 }
-/* The headline of the homepage fills the width of the page with its longer line, and that is the size of every page title. */
-.t-display { font-size: var(--display); line-height: 0.96; letter-spacing: -0.03em; }
-.t-hero { font-size: min(var(--display), 16vh); line-height: 1; }
-.t-h1 { font-size: clamp(min(2.5rem, 10vw), 5.4vw, 5.75rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
-.t-h2 { font-size: clamp(1.875rem, 3.6vw, 3.5rem); line-height: 1.06; text-wrap: balance; }
-.t-name { font-size: 1.1875rem; line-height: 1; }
 
-.t-h3 { font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.2; letter-spacing: -0.014em; text-wrap: balance; }
-.t-h4 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.28; letter-spacing: -0.01em; text-wrap: balance; }
-.t-lead { font-size: clamp(1.5rem, 2.8vw, 2.625rem); line-height: 1.24; letter-spacing: -0.018em; text-wrap: balance; }
-.t-body-l { font-size: clamp(1.125rem, 1.32vw, 1.1875rem); line-height: 1.5; letter-spacing: -0.002em; text-wrap: pretty; }
-.t-body { font-size: 1.0625rem; line-height: 1.6; letter-spacing: 0; font-weight: 400; text-wrap: pretty; }
-.t-label { font-size: 0.9375rem; line-height: 1.45; letter-spacing: 0; }
+@media (max-width: 809.98px) {
+  .t-display { font-size: min(4.5rem, 19vw); }
+  .t-hero { font-size: min(2.875rem, 12.4vw); line-height: 1.02; }
+  .t-h1, .t-h2 { font-size: 2.625rem; }
+  .t-h3 { font-size: 2.25rem; }
+  .t-h4 { font-size: 2rem; }
+  .t-lead { font-size: 1.75rem; }
+  .t-h5 { font-size: 1.75rem; }
+  .t-h6 { font-size: 1.375rem; }
+  .t-body-l { font-size: 1.125rem; }
+  .t-label { font-size: 0.75rem; }
+  .t-logo { font-size: 1.25rem; }
+}
 
 .title__end { display: inline-block; white-space: nowrap; }
-
-.c-accent { margin-left: 0.035em; color: var(--accent); } /* the full stop stands as far from the last letter as the letters from each other */
+.c-blue { color: var(--blue); }
 .c-muted { color: var(--muted); }

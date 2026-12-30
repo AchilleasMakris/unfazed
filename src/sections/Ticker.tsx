@@ -1,0 +1,35 @@
+'use client';
+import { useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { canHover, prefersReducedMotion } from '@/engine';
+import { usePage } from '@/engine/next';
+
+const SPEED = 40; // pixels a second
+
+/** Client names that move slowly from right to left. They stop under the pointer. */
+export function Ticker({ names }: { names: readonly string[] }) {
+  const root = useRef<HTMLDivElement>(null);
+
+  usePage(() => {
+    const el = root.current, track = el?.firstElementChild as HTMLElement | null;
+    if (!el || !track || prefersReducedMotion()) return;
+    // The list is in the page four times, so a quarter of the track is one full round.
+    const run = gsap.fromTo(track, { xPercent: 0 }, { xPercent: -25, duration: track.scrollWidth / 4 / SPEED, ease: 'none', repeat: -1 });
+    ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: ({ isActive }) => run.paused(!isActive) });
+    if (!canHover()) return;
+    const pace = (v: number) => () => gsap.to(run, { timeScale: v, duration: 0.6, ease: 'soft', overwrite: true });
+    const slow = pace(0), full = pace(1);
+    el.addEventListener('pointerenter', slow);
+    el.addEventListener('pointerleave', full);
+    return () => { el.removeEventListener('pointerenter', slow); el.removeEventListener('pointerleave', full); };
+  });
+
+  return (
+    <div ref={root} className="ticker">
+      <div className="ticker__track">
+        {[0, 1, 2, 3].map((i) => <ul key={i} className="ticker__list t-logo" aria-hidden={i > 0 || undefined}>{names.map((n) => <li key={n}>{n}</li>)}</ul>)}
+      </div>
+    </div>
+  );
+}

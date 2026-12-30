@@ -23,7 +23,7 @@ export function Nav() {
   const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 
   // It moves out of the way while someone reads on, and comes back when they scroll up. It stays for
-  // someone who moves through it with the keyboard. At the top of a page it has no ground of its own.
+  // someone who moves through it with the keyboard.
   // Only a visitor who scrolls moves it, not a page that is measured again or an answer that opens.
   usePage(() => {
     const el = root.current;
@@ -34,14 +34,12 @@ export function Nav() {
       if (away) setOpen(false);
     };
     const show = () => hide(false);
-    const rest = (y: number) => el.classList.toggle('is-top', y < 8);
     let turned = scrollY, last = scrollY, direction = 0, height = 0, measuring = false;
     const from = (y: number) => { turned = last = y; };
     const measure = () => { measuring = true; }; // GSAP scrolls to 0 and back while it measures
     const measured = () => { measuring = false; from(scrollY); };
     ScrollTrigger.addEventListener('refreshInit', measure);
     ScrollTrigger.addEventListener('refresh', measured);
-    rest(scrollY);
     ScrollTrigger.create({
       start: 0,
       end: 'max',
@@ -51,7 +49,6 @@ export function Nav() {
         if (tall !== height) { height = tall; from(y); } // the page grew or shrank around the visitor
         if (self.direction !== direction) { direction = self.direction; turned = last; }
         last = y;
-        rest(y);
         if (y < TOP) show();
         else if (Math.abs(y - turned) > SLACK) hide(direction > 0);
       },
@@ -108,10 +105,10 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header ref={root} className="nav is-top">
+    <header ref={root} className="nav">
       <nav className={`nav__bar${open ? ' is-open' : ''}${path === '/contact' ? ' is-contact' : ''}`} aria-label="Main">
         <div className="nav__row">
-          <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpen(false); else setGoing(''); }}><Logo /><span className="t-name">{site.name}</span></Link>
+          <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpen(false); else setGoing(''); }}><Logo /><span className="t-logo">{site.name}</span></Link>
           <ul className="nav__links t-label">
             {links.slice(0, 3).map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
           </ul>
@@ -123,9 +120,9 @@ export function Nav() {
         </div>
         <div id="menu" className="nav__panel">
           {/* a link to the page that is open only closes the menu */}
-          <ul className={`nav__list t-h3${open && going ? ' is-leaving' : ''}`} onClick={(e) => { const to = (e.target as Element).closest('a')?.pathname; if (to === path) setOpen(false); else if (to && e.defaultPrevented) setGoing(to); /* a page change: the engine has taken the click. Not an email address, not a new tab */ }}>
+          <ul className={`nav__list t-h5${open && going ? ' is-leaving' : ''}`} onClick={(e) => { const to = (e.target as Element).closest('a')?.pathname; if (to === path) setOpen(false); else if (to && e.defaultPrevented) setGoing(to); /* a page change: the engine has taken the click. Not an email address, not a new tab */ }}>
             {links.map(([name, href]) => <li key={href}><Link className={`nav__link${open && going === href ? ' is-going' : ''}`} href={href} aria-current={current(href)}>{name}</Link></li>)}
-            <li className="nav__last"><a className="nav__mail text-link t-body-l" href={`mailto:${site.email}`}>{site.email}</a><Button href="/contact">Start a project</Button></li>
+            <li className="nav__last"><a className="text-link t-body" href={`mailto:${site.email}`}>{site.email}</a><Button href="/contact">Start a project</Button></li>
           </ul>
         </div>
       </nav>

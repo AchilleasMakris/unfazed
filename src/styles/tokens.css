@@ -1,61 +1,33 @@
 /* The Night palette, curves and sizes. */
 :root {
   --ink: #111318; /* the ground */
-  --surface: #1e222b; /* panels */
+  --panel: #1a1e27;
+  --raised: #252a35; /* a card on a panel */
   --cream: #f1f2f5;
   --blue: #8aa4ff;
   --blue-light: #a9bcff;
   --blue-press: #6f8cf0;
   --blue-deep: #3452c7;
 
-  /* These change inside blue and light panels, see .on-blue and .on-light in base.css. */
-  --text: var(--cream);
   --muted: #a3a7b3;
-  --line: #2c313c;
-  --accent: var(--blue);
-
+  --line: #2e333f;
   --field-line: #7c8291;
-  --wrong: #ff8f8f;
+  --wrong: #ff9a9a;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* A spring without a bounce. Browsers without linear() get the nearest plain curve. */
-  --spring-0: cubic-bezier(0.22, 1, 0.36, 1);
-
   --clip: hidden; /* `clip` where it exists: then nothing can scroll such a box from inside, the keyboard for example */
 
-  --page: 90rem; /* 1440, and wider on large screens */
-  --gutter: 2.5rem;
-  --side: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); /* for sections that run to the edges of the window */
-  --gap: 1.5rem; /* between the columns of the grid */
-  --space: clamp(4.5rem, 8.6vw, 8rem); /* between two sections */
-  --display: calc((100vw - 2 * var(--side)) / 11.2); /* the size at which the longer line of the headline, 11.1em, fills the page */
-  --radius: 1rem; /* pictures and panels */
-  --curve: clamp(3rem, 8.4vw, 9rem); /* the round corner of a light or a blue section */
+  --page: 90rem; /* the whole layout, panels included */
+  --edge: 0.75rem; /* from the window to a panel */
+  --gutter: 2.5rem; /* from the window to a text */
+  --space: 10rem; /* above and below a section on the plain ground */
+  --radius: 1.5rem;
 }
 
-@media (max-width: 1199.98px) {
-  :root { --gutter: 1.5rem; }
-}
-
-@media (max-width: 809.98px) {
-  :root { --gutter: 1rem; --gap: 1rem; --radius: 0.75rem; }
-}
-
-@media (max-width: 599.98px) and (min-height: 520.02px) {
-  :root { --display: calc((100vw - 2 * var(--side)) / 7.25); } /* four lines, the longest is 7.2em */
-}
+@media (max-width: 1199.98px) { :root { --gutter: 1.5rem; --space: 7rem; } }
+@media (max-width: 809.98px) { :root { --gutter: 1rem; --space: 5.5rem; --radius: 1.25rem; } }
 
 /* Everything is measured in rem, so on large screens the whole layout grows with the window, half as fast. */
-@media (min-width: 1441px) {
-  :root { --page: min(100vw, 116rem); font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); } /* the columns open up to the edges, as on a smaller window */
-}
+@media (min-width: 1441px) { :root { font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); } }
 
-@supports (transition-timing-function: linear(0, 1)) {
-  :root {
-    --spring-0: linear(0, 0.058, 0.18, 0.321, 0.455, 0.573, 0.671, 0.75, 0.812, 0.86, 0.897, 0.924, 0.944, 0.96, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
-  }
-}
-
-@supports (overflow: clip) {
-  :root { --clip: clip; }
-}
+@supports (overflow: clip) { :root { --clip: clip; } }

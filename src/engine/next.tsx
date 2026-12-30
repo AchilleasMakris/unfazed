@@ -48,7 +48,7 @@ export function Engine() {
         const go = () => { if (url.hash) jumpToHash(true); else scrollToY(0); };
         if (!turning) { go(); return; }
         leaving.current = below.current = false;
-        enter({ transition: false, scrollTop: false }).then(go); // once the page stands again and may scroll
+        enter({ transition: false, scrollTop: false }).then(() => requestAnimationFrame(go)); // after the page is measured in the same frame, which would stop the glide
         return;
       }
       e.preventDefault(); // next/link sees this and stands down

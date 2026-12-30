@@ -2,9 +2,9 @@
 
 html {
   background: var(--ink);
-  color: var(--text);
+  color: var(--cream);
   color-scheme: dark;
-  scroll-padding-block: 6.5rem 2rem; /* what the keyboard reaches stays clear of the menu */
+  scroll-padding-block: 7rem 2rem; /* what the keyboard reaches stays clear of the menu */
   -webkit-tap-highlight-color: transparent; /* buttons answer by themselves */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -28,13 +28,8 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 main:focus, main [tabindex='-1']:focus { outline: none; }
 main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 
-/* Sections that are not Night. */
-.on-blue { --ground: var(--blue); --text: var(--ink); --muted: rgb(17 19 24 / 0.78); --line: rgb(17 19 24 / 0.24); --accent: var(--cream); background: var(--blue); color: var(--text); }
-.on-surface { --ground: var(--surface); --line: #3a404e; background: var(--surface); }
-.on-light { --ground: var(--cream); --text: var(--ink); --muted: #5a5f6c; --line: #d3d6dd; --accent: var(--blue-deep); background: var(--cream); color: var(--text); }
-
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-:is(.on-blue, .on-light) :focus-visible { outline-color: var(--ink); }
+.way--blue :focus-visible { outline-color: var(--ink); }
 
 ::selection { background: var(--blue); color: var(--ink); }
 
@@ -61,51 +56,42 @@ main [id] { scroll-margin-top: 100px; } /* room for the menu above a section */
 }
 
 /* A larger area to tap around small links. */
-:is(.nav__link, .footer__link, .footer__mail, .text-link) { position: relative; }
-:is(.nav__link, .footer__link, .footer__mail, .text-link)::after { content: ''; position: absolute; inset: -5px -4px; }
+:is(.nav__link, .footer__link, .text-link) { position: relative; transition: color 0.25s var(--ease); }
+:is(.nav__link, .footer__link, .text-link)::after { content: ''; position: absolute; inset: -5px -4px; }
 .nav__links .nav__link::after { inset: -14px -12px; }
+.text-link:not(.t-label) { text-decoration: underline; text-decoration-color: rgb(241 242 245 / 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+@media (hover: hover) { :is(.nav__link, .footer__link, .text-link):hover { color: var(--blue); } }
 
 /* Clear until the script takes over, only when scripts and motion are both on. Not hidden, so the
    keyboard and screen readers still find what is inside. */
-.motion [data-text] { opacity: 0; }
+.motion [data-rise] { opacity: 0; }
 
-/* The page is a stack of sections, each on its own ground. They scroll as they are. Everything stands on
-   twelve columns, and starts on the first, the fifth, the seventh or the ninth of them. */
-main > * { position: relative; background: var(--ground, var(--ink)); }
-.section { padding: var(--space) var(--side); }
-main > :not([class*='on-']) + .section:not([class*='on-']) { padding-top: 0; } /* on the same ground one space is enough */
-.grid, .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem var(--gap); align-items: start; }
-.side { grid-column: 1 / span 4; }
-.main { grid-column: 5 / -1; }
-/* A section starts with its title, and a note on the ninth column. It ends with the link that leads on. */
-.head { align-items: end; align-items: last baseline; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.head > :first-child { grid-column: 1 / span 8; }
-.head__note { grid-column: 9 / -1; }
-.section__end { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
-@media (max-width: 1199.98px) { .side, .main, .head > :first-child, .head__note { grid-column: 1 / -1; } .head { row-gap: 1.25rem; } .head__note { max-width: 34rem; } }
-
-/* A light or a blue section starts with one round corner, the bend of the symbol. The corner shows the
-   ground of the section above it. */
-main > :is(.on-light, .on-blue):not(:first-child)::before { content: ''; position: absolute; top: 0; left: 0; width: var(--curve); height: var(--curve); background: radial-gradient(circle at 100% 100%, transparent calc(var(--curve) - 0.5px), var(--above, var(--ink)) calc(var(--curve) + 0.5px)); pointer-events: none; }
-main > .on-surface + * { --above: var(--surface); }
-main > .on-light + * { --above: var(--cream); }
+/* The page is one ground. A section stands on it with its text on the gutter, and a panel runs almost to
+   the edges of the window. Both end on the same width. */
+.section, .wrap { max-width: var(--page); margin-inline: auto; }
+.section { padding: var(--space) var(--gutter); }
+.wrap { padding-inline: var(--edge); }
+.wrap + .wrap { margin-top: 0.75rem; }
+.panel { border-radius: var(--radius); background: var(--panel); }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; }
+.dot { display: inline-block; flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--blue); }
 
 /* A page change, see engine/turn.ts. */
-::view-transition { background: var(--blue); pointer-events: none; } /* the old page takes our blue while it is covered, so the edge of a dark sheet can be seen on a dark page */
+::view-transition { background: var(--blue-deep); pointer-events: none; } /* the old page takes our blue while it is covered, so the edge of a dark sheet can be seen on a dark page */
 ::view-transition-image-pair(root) { isolation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
 /* The menu itself, not two pictures of it that fade: an open one rolls up over its own words. */
-::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-::view-transition-old(nav) { animation: none; opacity: 0; } /* its ground leaves slowly, see rise() */
+::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(nav) { animation: none; opacity: 0; }
 ::view-transition-new(nav) { height: auto; animation: none; opacity: 1; }
 #curtain { position: fixed; inset: 0; z-index: 9; visibility: hidden; opacity: 0; } /* a tap on it goes nowhere */
-#curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
+#curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue-deep); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
 .over-menu .nav { view-transition-name: none; } /* the open menu belongs to the old page, and the bar of the next one comes with it */
 .over-menu #curtain { z-index: 11; }
 .over-menu.is-turning #curtain { pointer-events: none; }
 #curtain > div { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
 .is-loading { cursor: progress; }
-.is-loading .nav.is-away { translate: none; }
+.is-loading .nav.is-away { transform: none; }
 .is-loading .nav__bar::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--blue); transform-origin: 0 50%; animation: load 1.4s var(--ease) infinite; }
 @keyframes load { from { transform: scaleX(0); } 70%, to { transform: none; opacity: 0; } }
 
@@ -113,17 +99,9 @@ main > .on-light + * { --above: var(--cream); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: clip; }
-
-/* Stacks never grow wider than their place. */
-.form { grid-template-columns: minmax(0, 1fr); }
-
 /* On paper every title is there, all text is dark, and what only helps on a screen is not printed. */
 @media print {
   * { color: #111318 !important; }
-  .motion [data-text] { opacity: 1 !important; transform: none !important; }
+  .motion [data-rise] { opacity: 1 !important; transform: none !important; }
   .nav, .skip-link { display: none; }
 }

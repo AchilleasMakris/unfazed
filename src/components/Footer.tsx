@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import { site } from '@/content/site';
-import { Clock } from './Clock';
-import { Name } from './Name';
 
 const columns = [
   ['Site', [['Home', '/'], ['Work', '/work'], ['Services', '/services'], ['Studio', '/studio'], ['Contact', '/contact']]],
@@ -10,24 +8,22 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer__top">
-        <div className="footer__studio">
-          <p className="t-body-l c-muted">Web design and development.<br />From {site.place}, for brands everywhere.</p>
-          <p className="t-lead"><a className="footer__mail" href={`mailto:${site.email}`}>{site.email}</a></p>
+    <footer className="footer wrap">
+      <div className="footer__panel">
+        <div className="footer__top">
+          <div className="footer__studio">
+            <p className="t-h5">Web design and development.<br /><span className="c-muted">From {site.place}.</span></p>
+            <p className="t-body-l"><a className="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          {columns.map(([title, links]) => (
+            <nav key={title} className="footer__column" aria-label={title}>
+              <p className="t-label c-muted">{title}</p>
+              <ul className="t-body">{links.map(([name, href]) => <li key={href}><Link className="footer__link" href={href}>{name}</Link></li>)}</ul>
+            </nav>
+          ))}
         </div>
-        {columns.map(([title, links]) => (
-          <nav key={title} className="footer__column" aria-label={title}>
-            <p className="t-label c-muted">{title}</p>
-            <ul className="t-body-l">{links.map(([name, href]) => <li key={href}><Link className="footer__link" href={href}>{name}</Link></li>)}</ul>
-          </nav>
-        ))}
-      </div>
-      <Name text={site.name} />
-      <div className="footer__bar t-label c-muted">
-        <p>© {site.founded} {site.name}</p>
-        <p><Clock /> in Larissa</p>
-        <p>{site.coordinates}</p>
+        <p className="footer__name" aria-hidden="true">{site.name}</p>
+        <div className="footer__bar t-label c-muted"><p>© {site.founded} {site.name}</p><p>{site.coordinates}</p></div>
       </div>
     </footer>
   );

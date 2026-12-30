@@ -1,3 +1,5 @@
+import type { Picture } from './types';
+
 export type Service = {
   id: string;
   name: string;
@@ -6,6 +8,7 @@ export type Service = {
   /** One line, for the panel on the homepage. */
   short: string;
   chips: readonly string[];
+  image: Picture;
   lead: string;
   text: string;
   included: readonly string[];
@@ -21,6 +24,7 @@ export const services: readonly Service[] = [
     need: 'Website',
     short: 'Award-ready Framer sites with motion baked\u00a0in. Your team edits everything after launch.',
     chips: ['UX', 'UI', 'Framer', 'CMS', 'SEO'],
+    image: { src: '/services/websites.jpg', alt: 'A wall of websites we made, on phone and computer screens', width: 1200, height: 1425 },
     lead: 'Award-ready Framer sites with motion baked\u00a0in, plus a tidy CMS your team edits after launch.',
     text: 'We design and build fast, accessible websites in Framer. Every page is made from reusable components and styles, so your team can publish updates confidently long after we hand over.',
     included: ['UX strategy and sitemap', 'Wireframes and UI design', 'Framer build and interactions', 'CMS setup and content structure', 'SEO and performance basics', 'Handover training'],
@@ -34,6 +38,7 @@ export const services: readonly Service[] = [
     need: 'Brand strategy',
     short: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
     chips: ['Research', 'Positioning', 'Naming', 'Platform'],
+    image: { src: '/services/brand-strategy.jpg', alt: 'An open gift box with folded cards inside, on satin', width: 904, height: 1200 },
     lead: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
     text: 'Every strong brand starts with a clear point of view. We run workshops with your team, talk to your customers and audit the market honestly, then distil everything into one idea your brand can own.',
     included: ['Stakeholder workshops', 'Customer and market research', 'Positioning and brand idea', 'Naming direction', 'Messaging and tone of voice', 'Brand platform document'],
@@ -47,6 +52,7 @@ export const services: readonly Service[] = [
     need: 'Visual identity',
     short: 'Logo, type, colour and image language, built as a living system and delivered as a toolkit.',
     chips: ['Logo', 'Typography', 'Colour', 'Guidelines', 'Toolkit'],
+    image: { src: '/services/visual-identity.jpg', alt: 'Snack packets with large Asian lettering, side by side', width: 904, height: 1200 },
     lead: 'Logo, type, colour and image language, built as a living system your team can actually use.',
     text: 'We turn the strategy into a visual system that works everywhere, from a favicon to a billboard. Two bold routes, one chosen and pushed hard, then delivered as a toolkit rather than a PDF nobody opens.',
     included: ['Logo and mark system', 'Typography and colour palette', 'Art direction and imagery', 'Iconography and graphic devices', 'Brand guidelines', 'Ready-to-use templates'],
@@ -60,6 +66,7 @@ export const services: readonly Service[] = [
     need: 'Motion',
     short: 'Motion principles, launch films and social kits that make the brand feel alive everywhere.',
     chips: ['Motion Identity', 'Launch Film', 'Social Kit'],
+    image: { src: '/services/motion-systems.jpg', alt: 'Light trails of traffic on a curved road at night', width: 800, height: 1200 },
     lead: 'Motion principles, launch films and social kits that make the brand feel alive on every screen.',
     text: 'Motion is often the first thing people notice. We define how your brand moves in plain rules, then build the films, templates and UI specs that keep every screen consistent.',
     included: ['Motion principles', 'Animated logo', 'Launch film', 'Social and ad templates', 'UI motion specs', 'After Effects and Framer libraries'],

@@ -39,8 +39,6 @@ export const localProjects: readonly Project[] = [
       ['The contact form asks for the subject first, and sits next to a map and the studio’s details.', 'Marios Chadoulos contact page in Greek, with a form and a map', 'Marios Chadoulos contact form in Greek, on a phone'],
       ['The site is available in Greek and English.', 'The same contact page in English', 'Marios Chadoulos contact form in English, on a phone'],
     ),
-    colours: ['#0c0c0b', '#ece8e0', '#98948b'],
-    typefaces: 'EB Garamond, Commissioner',
     arrange: 'row',
     gallery: ['A hallway with lines of light in the floor and two slim figures at its end', 'An office with wooden walls, a dark desk and a tall plant', 'A waiting room with a white sofa, two mirrors and a brass table', 'An office with two wooden chairs on a herringbone floor']
       .map((alt, i) => picture('marios-chadoulos', `room-${i + 1}`, alt, 1080, 1839)),
@@ -66,8 +64,6 @@ export const localProjects: readonly Project[] = [
       ['Directions, reviews and common questions are all on the home page.', 'The common questions of Swish in a list', 'The common questions of Swish on a phone'],
       ['A separate franchise page collects enquiries from investors.', 'Swish franchise page with an enquiry form', 'Swish franchise page on a phone'],
     ),
-    colours: ['#081b26', '#00edff', '#ffffff'],
-    typefaces: 'Commissioner',
     arrange: 'full',
     gallery: [
       picture('swish', 'night', 'The car wash from above at dusk, with blue light around its four bays', 1920, 1080),
@@ -93,8 +89,6 @@ export const localProjects: readonly Project[] = [
       ['Pencil-style drawings, cream paper and burgundy replace the usual stock photos of wine.', 'ALLIÉ equipment and new projects chapter beside drawings of barrels', 'ALLIÉ drawing of barrels on a phone'],
       ['Service chapters end with a way to get in touch about that exact service.', 'ALLIÉ yearly planning chapter with a link to talk about it, beside drawings of wine bottles', 'ALLIÉ chapter on yearly planning, on a phone'],
     ),
-    colours: ['#f2ead9', '#6d1526', '#74592d'],
-    typefaces: 'Noto Serif Display, Commissioner',
     gallery: [
       picture('allie-wine-office', 'bottles', 'A pencil drawing of wine bottles on a round table, in front of a vineyard', 2400, 1170),
       detail('allie-wine-office', 'detail-2', 'A pencil drawing of a wine tank with its ladder'),
@@ -120,8 +114,6 @@ export const localProjects: readonly Project[] = [
       ['The full menu is split into courses, from antipasti to dolci, with a description and price for each dish.', 'Nonna Rossa menu page with pizzas, descriptions and prices', 'Nonna Rossa pizza menu on a phone'],
       ['The booking form asks for party size, date and time, and the restaurant calls back to confirm. On a phone, its button stays within reach at the top.', 'Nonna Rossa booking page with party size, date and time', 'Nonna Rossa booking form on a phone'],
     ),
-    colours: ['#0a0b0a', '#efe7d2'],
-    typefaces: 'GFS Didot, Manrope',
     arrange: 'row',
     gallery: ['A hand slides a pizza into the oven', 'A table lamp and a menu bound like a book, in the dining room at night', 'The red charcoal oven of the kitchen']
       .map((alt, i) => picture('nonna-rossa', `photo-${i + 1}`, alt, 1080, 1440)),
@@ -146,8 +138,6 @@ export const localProjects: readonly Project[] = [
       ['Each finished session earns experience towards 100 levels, with daily and weekly quests and streaks.', 'Study Saga section on levels, quests and statistics', 'The six stages of Study Saga on a phone, from level 1 to level 100'],
       ['People pick a character, and each one earns in its own way.', 'Study Saga section where people pick a character', 'Study Saga characters on a phone'],
     ),
-    colours: ['#0a0a0f', '#ffffff', '#c7d2fe'],
-    typefaces: 'Inter, Instrument Serif',
     gallery: [
       detail('study-saga', 'detail-2', 'The global chat of Study Saga'),
       detail('study-saga', 'levels', 'Two of the levels of Study Saga, each with its own sign'),

@@ -14,7 +14,7 @@ export function OnMount({ text, dot = false, className, lang }: { text: string; 
       {words.map((word, i) => (
         <span key={i}>
           {i > 0 && ' '}
-          <span className="mount__word" style={{ '--i': i } as CSSProperties}>{word}{dot && i === words.length - 1 && <span className="c-accent">.</span>}</span>
+          <span className="mount__word" style={{ '--i': i } as CSSProperties}>{word}{dot && i === words.length - 1 && <span className="c-blue">.</span>}</span>
         </span>
       ))}
     </h1>

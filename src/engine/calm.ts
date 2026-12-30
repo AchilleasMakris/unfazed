@@ -1,8 +1,7 @@
-// A safety net for old computers. The first scrolls are measured, and where the browser cannot keep
-// up, the site gets lighter: normal scrolling, no blur, no films under the pointer.
+// A safety net for old computers. The first scrolls are measured, and where the browser cannot keep up
+// the site gets lighter: no shadow under the menu, no light in the symbol, and films wait for a click.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { endSmoothScroll } from './scroll';
 
 const FRAMES = 50, TOO_SLOW = 27; // milliseconds: under about 37 frames a second
 
@@ -20,8 +19,6 @@ export function watchSpeed() {
     if (middle < TOO_SLOW) return;
     gsap.ticker.remove(measure);
     document.documentElement.classList.add('is-calm');
-    endSmoothScroll();
-    ScrollTrigger.refresh(true); // once the scroll has ended
   };
   gsap.ticker.add(measure);
 }

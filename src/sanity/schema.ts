@@ -9,8 +9,6 @@ const wide = (value: unknown) => {
   return width >= 2000 || `This picture is ${width} pixels wide and can look blurry. Use one of at least 2400.`;
 };
 
-const colourCode = { name: 'colour code' };
-
 const start = (key: string, style: string, text: string) => ({ _type: 'block', _key: key, style, markDefs: [], children: [{ _type: 'span', _key: 'text', text, marks: [] }] });
 
 // Fields of an earlier design. Older projects still have them, so the editor has to know them. Nothing shows them.
@@ -19,6 +17,8 @@ const retired = [
   defineField({ name: 'centred', type: 'boolean', hidden: true }),
   defineField({ name: 'glass', type: 'string', hidden: true }),
   defineField({ name: 'opening', type: 'file', hidden: true }),
+  defineField({ name: 'colours', type: 'array', of: [defineArrayMember({ type: 'string' })], hidden: true }),
+  defineField({ name: 'typefaces', type: 'string', hidden: true }),
 ];
 
 // The same fields as the Projects collection in Framer.
@@ -64,11 +64,11 @@ const project = defineType({
         preview: { select: { title: 'text', media: 'picture' } },
       })],
     }),
-    defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: photos, fields: [alt], description: 'At least 2400 pixels wide, lying down. It is the picture of links that people share, and it stands in for “The website on a computer” when that one is missing.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
-    defineField({ name: 'screen', title: 'The website on a computer', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional, but the project looks best with it: a screenshot from the top of the page, taken in a window of 1280 by 800 at double size, so 2560 by 1600 pixels. It is the picture on the homepage, on the Work page and at the top of the project. Without it the cover is used.', validation: (r) => r.custom(wide).warning() }),
-    defineField({ name: 'phone', title: 'The website on a phone', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional. The same on a phone, 1080 pixels wide and at least 1440 high. Visitors on a phone see this one.' }),
-    defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, under 3 MB. Record it in a window of 1280 by 800, the same as for “The website on a computer”, and start at the top of the page, because it begins on that picture. It plays when someone points at the project with a mouse, and at the top of the project page.' }),
-    defineField({ name: 'tour', title: 'A longer film for the project page', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. 10 to 15 seconds that visit other pages of the website, 1280 by 800, under 3 MB. It stands further down the project page.' }),
+    defineField({ name: 'cover', title: 'Cover', type: 'image', group: 'media', options: photos, fields: [alt], description: 'At least 2400 pixels wide, lying down: the website on a laptop, in a dark room in the blue of the studio. It is the picture on the homepage, on the Work page, at the top of the project and of links that people share. Keep the laptop in the middle, because the cards cut the sides.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
+    defineField({ name: 'screen', title: 'The website on a computer', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional. A screenshot from the top of the page, taken in a window of 1280 by 800 at double size, so 2560 by 1600 pixels. It stands in the place of the film until the film plays.', validation: (r) => r.custom(wide).warning() }),
+    defineField({ name: 'phone', title: 'The website on a phone', type: 'image', group: 'media', options: photos, fields: [alt], description: 'Optional. The same on a phone, 1080 by 2337 pixels, standing up. It is shown beside the phone pictures of the parts when there are only one or two of those.' }),
+    defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, under 3 MB. Record it in a window of 1280 by 800, the same as for “The website on a computer”, and start at the top of the page. It plays on the project page.' }),
+    defineField({ name: 'tour', title: 'A longer film for the project page', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. 10 to 15 seconds that visit other pages of the website, 1280 by 800, under 3 MB. The project page then shows this one instead of the short film.' }),
     defineField({ name: 'gallery', title: 'Details and photos', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'Optional. Small places of the website, enlarged, or photos of the client. Choose below how they stand.' }),
     defineField({
       name: 'arrange', title: 'How they stand', type: 'string', group: 'media', initialValue: 'wide',
@@ -79,8 +79,6 @@ const project = defineType({
         { title: 'The first one across the page, two others below. The first 2400 by 1350', value: 'full' },
       ] },
     }),
-    defineField({ name: 'colours', title: 'Colours of the website', type: 'array', group: 'media', of: [defineArrayMember({ type: 'string', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, colourCode) })], description: 'Optional. Three colour codes like #081B26: the ground first, then two others. They are shown as small samples.', validation: (r) => r.max(3) }),
-    defineField({ name: 'typefaces', title: 'Typefaces of the website', type: 'string', group: 'media', description: 'Optional. Their names, like “Noto Serif Display, Commissioner”.' }),
     ...retired,
   ],
   preview: { select: { title: 'client', subtitle: 'title', media: 'cover' } },
