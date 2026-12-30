@@ -22,6 +22,13 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .page-hero__intro .btn { margin-top: calc(var(--u) * 0.5); }
 @media (max-width: 74.99em) { .page-hero { height: calc(var(--u) * 8); } .page-hero > .page-hero__intro { width: calc(var(--u) * 6); } .page-hero--drawn { height: calc(var(--u) * 10); } .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 4); } .page-hero > .stand { width: calc(var(--u) * 7); height: calc(var(--u) * 5.5); } }
 @media (max-width: 37.49em) { .page-hero { height: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.5); } .page-hero > .page-hero__intro { position: relative; bottom: auto; width: calc(var(--u) * 5.5); margin-top: calc(var(--u) * 0.5); } .page-hero--drawn { height: calc(var(--u) * 11); } .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 5.5); } .page-hero > .stand { width: 100%; height: calc(var(--u) * 5); } .page-hero__intro .btn { margin-left: calc(var(--pad) * -1); } }
+/* A phone on its side: the word, the text and the drawing on one screen */
+@media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) and (min-aspect-ratio: 1/1) {
+  .page-hero.page-hero { height: calc(var(--u) * 5); padding-top: var(--u); }
+  .page-hero .x-xxl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 1.5); }
+  .page-hero.page-hero > .page-hero__intro { bottom: calc(var(--u) * 0.25); width: calc(var(--u) * 5); }
+  .page-hero.page-hero > .stand { width: calc(var(--u) * 5); height: calc(var(--u) * 4); }
+}
 
 /* Projects: a picture and a row of cells below it */
 .projects { padding: 0; }

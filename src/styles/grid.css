@@ -130,9 +130,9 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .nav__row .btn:focus-visible { outline-color: var(--ink); }
 :is(.nav__symbol, .nav__name) { transition: background-color 0.25s var(--ease); }
 @media (hover: hover) { .nav__logo:hover :is(.nav__symbol, .nav__name) { background: var(--blue-deep); } }
+@media (max-width: 74.99em) { .nav__logo, .nav__name { flex: 1; } } /* the bar is closed: nothing slides through between its cells */
 @media (max-width: 50.62em) {
   .nav__links, .nav__row .btn, .nav__end .nav__link { display: none; }
-  .nav__logo, .nav__name { flex: 1; } /* the bar is closed: nothing slides through between its cells */
   .nav__toggle { position: relative; display: block; width: var(--u); height: var(--u); background: var(--blue); }
   .nav__toggle span { position: absolute; top: calc(50% - 5px); left: calc(50% - 10px); width: 20px; height: 2px; background: var(--ink); transition: transform 0.35s var(--ease); }
   .nav__toggle span + span { top: calc(50% + 3px); }
@@ -231,9 +231,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 /* A picture keeps the size it has when it is open: the frame moves over it, and nothing is stretched. */
 .site__view { position: absolute; top: 0; left: 50%; height: var(--height); transform: translateX(-50%); }
 .site__view img { object-fit: cover; object-position: 50% 0; }
-.site__view--wide { width: calc((var(--cols) - 8) * var(--u)); z-index: 1; opacity: 0; transition: opacity 0.5s var(--ease); }
-.site.is-open .site__view--wide { opacity: 1; }
-.site__view--tall { width: calc(var(--u) * 4.5); }
+.site__view--wide { width: calc((var(--cols) - 8) * var(--u)); }
+.site__view--tall { display: none; } /* only on a phone, below */
 .site__in::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(13 15 22 / 0.4) 0%, rgb(13 15 22 / 0.96) 58%); transition: opacity 0.5s var(--ease); }
 .site.is-open .site__in::after { opacity: 0; }
 .site__link .site__name { position: absolute; top: auto; bottom: var(--pad); left: 50%; z-index: 3; white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); transition: opacity 0.3s var(--ease); }
@@ -249,8 +248,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 @media (max-width: 74.99em) {
   .sites { --strip: var(--u); --height: calc(var(--u) * 7); }
   .sites__row { flex-direction: column; height: calc(var(--height) + 4 * var(--strip)); }
-  .site__view, .site__view--wide { top: 50%; left: 0; width: 100%; opacity: 1; transform: translateY(-50%); }
-  .site__view--tall { display: none; }
+  .site__view, .site__view--wide { top: 50%; left: 0; width: 100%; transform: translateY(-50%); }
   .site__in::after { background: linear-gradient(90deg, rgb(13 15 22 / 0.98) 60%, rgb(13 15 22 / 0.8) 100%); }
   .site__tags { top: 0; bottom: auto; }
   .site__link .site__name { top: 50%; bottom: auto; left: var(--pad); writing-mode: horizontal-tb; transform: translateY(-50%); }

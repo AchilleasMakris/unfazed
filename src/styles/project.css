@@ -59,6 +59,7 @@
 
 @media (max-width: 74.99em) {
   .case__line { flex-wrap: wrap; gap: calc(var(--u) * 0.5); }
+  .case__line dl { row-gap: calc(var(--u) * 0.25); }
   .case__cover { height: calc(var(--u) * 7); }
   .story { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 0.5); }
   .part__view { height: calc(var(--u) * 4); }
@@ -70,6 +71,7 @@
   .next__card .stack { max-width: calc(var(--u) * 5.5); }
   .next__picture { width: calc(var(--u) * 5); }
 }
+@media (min-width: 37.5em) and (max-width: 74.99em) { .case h1.x-xl { --lh: calc(var(--u) * 1.5); padding-top: calc(var(--u) * 0.5); } }
 /* A phone shows the parts as a phone does. See PHONE in sections/Parts.tsx */
 @media (max-width: 37.49em) {
   .case { padding-top: var(--u); }
@@ -80,9 +82,9 @@
   .case__cover { height: calc(var(--u) * 5); }
   .prose h2 { font-size: 1.5rem; line-height: 1.75rem; }
   .parts__list { grid-template-columns: minmax(0, 1fr); }
-  .part p { padding-right: var(--pad); }
+  .part p { min-height: calc(var(--u) * 3); padding: calc(var(--u) * 0.5) var(--pad) var(--u) var(--in); } /* nearer to its own picture than to the next */
   .part__view, .part--wide .part__view { height: calc(var(--u) * 4); }
-  .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) var(--u) 0; background: var(--blue-deep); }
+  .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) calc(var(--u) * 0.9) 0; background: var(--blue-deep); } /* so wide that the bar at the foot of a screen is cut off */
   .phones { display: none; }
   .gallery:not(.gallery--row) { grid-template-columns: minmax(0, 1fr); }
   .gallery .gallery__image.gallery__image { height: calc(var(--u) * 4); }

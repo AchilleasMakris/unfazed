@@ -55,6 +55,9 @@ the two numbers. In a row whose text is centred (buttons, questions, lists) the 
 | `x-l`, `x-lead` | Titles of parts, and the one sentence that is read first: a line in every cell |
 | `x-m`, `x-s`, `x-xs` | Two or three lines to a cell, and never smaller than a comfortable text |
 
+A large title of two lines has them one and a half cells apart, so it reads as one. Every letter has its own air on the
+left: `src/components/hang.ts` takes it away, so the ink of a title starts on the line and not its box.
+
 `t-label` is Geist Mono in capitals. Phones and tablets have their own numbers for the same names.
 
 ## Where things are
