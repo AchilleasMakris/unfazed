@@ -18,7 +18,8 @@ The symbol opens the homepage, the work follows, and everything else is large pl
 6. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in
    the same blue night.
 7. **The symbol stands in two places:** in the menu and, large, in the opening. The footer ends on the name.
-8. **Pages scroll as they are.** The browser does it, at the pace that a visitor knows from their own computer.
+8. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll (`src/engine/scroll.ts`),
+   quicker than most studio sites. Phones, slow computers and "reduce motion" keep the scroll of the browser.
    No section sticks, slides over another one, zooms or changes colour.
 9. **One page change, one reveal.** A new effect has to replace one.
 

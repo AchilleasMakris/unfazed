@@ -10,7 +10,7 @@ import { watchSpeed } from './calm';
 import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { initReveals } from './reveal';
-import { jumpToHash, resetScroll, stay } from './scroll';
+import { endGlide, jumpToHash, resetScroll, startSmooth, stay } from './scroll';
 import { announce, finish, land, nearly, thaw } from './turn';
 
 export { isCalm } from './calm';
@@ -70,6 +70,7 @@ export async function boot() {
   if (booted) return;
   booted = true;
   syncFlags();
+  startSmooth();
   if (!prefersReducedMotion()) watchSpeed();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
@@ -81,6 +82,7 @@ export function leave(from: string) {
   change++;
   announce(from, (seen) => {
     opened();
+    endGlide();
     if (seen) waiting = true; // enter() tears it down
     else cleanup();
   });
@@ -101,6 +103,7 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   const mine = ++change;
   cleanup();
   if (!transition) thaw();
+  if (!scrollTop) endGlide(); // a page that comes back stands where it was
   if (scrollTop) await nearly();
   else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
   if (mine !== change) return;
@@ -110,9 +113,10 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
     resetScroll();
     jumpToHash();
   }
+  const at = scrollY; // before anybody can scroll
   initPage(true);
   if (scrollTop) ScrollTrigger.refresh(); // measured before it can be seen
-  const leaveIt = scrollTop ? stay(scrollY, () => mine === change && !waiting) : undefined; // not when "back" already brings the old page to its place
+  const leaveIt = scrollTop ? stay(at, () => mine === change && !waiting) : undefined; // not when "back" already brings the old page to its place
   if (transition) await land();
   else finish();
   leaveIt?.();
