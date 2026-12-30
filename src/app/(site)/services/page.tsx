@@ -9,8 +9,6 @@ import drawing from '@/drawings/hand-drawing.svg';
 import front from '@/drawings/horse-front.svg';
 import { services, ways } from '@/content/services';
 import { CallToAction } from '@/sections/CallToAction';
-import { Faq } from '@/sections/Faq';
-import { Process } from '@/sections/Process';
 import { pageMetadata } from '../../RootShell';
 
 export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
@@ -64,8 +62,6 @@ export default function Services() {
         </ul>
       </section>
 
-      <Process />
-      <Faq />
       <CallToAction />
     </>
   );

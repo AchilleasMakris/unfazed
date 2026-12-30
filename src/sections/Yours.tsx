@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ButtonFace } from '@/components/Button';
+import { hang } from '@/components/hang';
 import { keepHello } from '@/contact/hello';
 import { Mountain } from './Mountain';
 
@@ -22,7 +23,7 @@ export function Yours() {
   const go = useRef<HTMLAnchorElement>(null);
   return (
     <section className="g end yours" lang="el" aria-labelledby="yours-title">
-      <h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Κάθε brand θέλει το\u00a0δικό του\u00a0site.'}</span> <span className="x-xl">Τώρα, {'το\u00a0δικό\u00a0σου.'}</span></h2>
+      <h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Κάθε brand θέλει το\u00a0δικό του\u00a0site.'}</span> <span className="x-xl" style={hang('Τώρα')}>Τώρα, {'το\u00a0δικό\u00a0σου.'}</span></h2>
       <div className="end__foot" onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.target instanceof HTMLInputElement) go.current?.click(); }}>
         <p className="yours__hello x-m">
           Γεια, είμαι <Gap label="το όνομά σου" value={name} max={60} autoComplete="name" onChange={setName} /> και θέλω ένα site για <Gap label="το brand σου" value={company} max={60} autoComplete="organization" onChange={setCompany} />.

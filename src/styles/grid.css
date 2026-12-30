@@ -117,6 +117,8 @@
 .nav__symbol svg { width: 54%; height: auto; }
 .nav__name { display: flex; align-items: flex-end; width: calc(var(--u) * 2); padding: var(--pad); background: var(--raised); font: 600 max(1.125rem, calc(var(--u) * 0.26))/1 var(--font-sans), sans-serif; letter-spacing: -0.035em; }
 .nav__links { display: flex; margin-left: auto; }
+/* On a computer the cells between the name and the links are closed too, with the same grid: what is under the menu ends at its edge. */
+@media (min-width: 75em) { .nav__bar:not(.is-contact) .nav__links { flex: 1; justify-content: flex-end; background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), var(--ink); } }
 .nav__link { position: relative; display: flex; align-items: flex-end; width: calc(var(--u) * 2); height: var(--u); padding: var(--pad); background: var(--panel); box-shadow: inset 1px 0 0 var(--hair); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
 .nav__link::before { content: ''; position: absolute; top: var(--pad); right: var(--pad); width: calc(var(--u) * 0.14); height: calc(var(--u) * 0.14); background: var(--blue); border-radius: 0 0 100% 0; transform: scale(0); transform-origin: 0 0; transition: transform 0.35s var(--ease); }
 .nav__link:is([aria-current], .is-going, :focus-visible)::before { transform: none; }
@@ -255,6 +257,12 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .site .card__tile { bottom: var(--u); }
 }
 @media (hover: hover) { .site.is-open .site__link:hover .site__in { border-bottom-right-radius: calc(var(--u) * 1.6); } .site__link:hover .card__tile svg { transform: rotate(-45deg); } }
+/* For a finger the arrow is a whole cell beside the name: a second tap opens the project. */
+@media (hover: none) and (max-width: 74.99em) {
+  .site .card__tile { top: 0; bottom: auto; width: var(--u); height: var(--u); background: var(--blue); }
+  .site .card__tile svg { width: 1.25rem; height: auto; }
+  .site.is-open .site__in { border-radius: 0; }
+}
 :is(.site__link, .card__link) { outline: none; }
 :is(.site__link, .card__link):focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; } /* above the pictures, which would hide an outline */
 @media (max-width: 74.99em) {
@@ -392,9 +400,10 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 @media (max-width: 37.49em) { .yours .end__title { top: calc(var(--u) * 0.2409); } .yours .end__title .x-xl { --fs: calc(var(--u) * 0.86); margin-block: calc(var(--u) * -0.0548) calc(var(--u) * 0.0548); } .yours__hello.x-m { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.6); min-height: calc(var(--u) * 2); } }
 .gap { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }
 .gap span { display: block; overflow: hidden; min-width: 2ch; white-space: pre; visibility: hidden; }
-.gap input { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; outline: 0; }
+.gap input { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; box-shadow: inset 0 -2px 0 currentColor; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; outline: 0; }
 .gap input::placeholder { color: var(--blue); opacity: 1; }
-.gap input:focus { border-bottom-width: 4px; }
+.gap input:focus { box-shadow: inset 0 -4px 0 currentColor; }
+@media (min-width: 37.5em) { .yours .end__foot { height: var(--u); } } /* a longer sentence grows upwards, and the button stays in its cell */
 @media (max-width: 37.49em) { .yours .end__foot { display: grid; align-content: start; gap: calc(var(--u) * 0.5); } .end__foot { margin-top: calc(var(--u) * 0.5); } .end__foot .btn { margin-left: calc(var(--pad) * -1); } }
 
 /* Room for a finger */

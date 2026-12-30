@@ -159,6 +159,7 @@
   .contact__card { padding-top: var(--u); }
   .legal { grid-template-columns: minmax(0, 1fr); gap: var(--u); }
 }
+@media (max-width: 74.99em) { .service__list li { padding-block: calc((var(--u) * 0.5 - var(--lh)) / 2); } .service__meta dd { --lh: calc(var(--u) * 0.5); } } /* two rows to a cell */
 @media (min-width: 37.5em) and (max-width: 74.99em) { .service__image { width: calc(var(--u) * 7); } } /* upright, like the pictures */
 @media (max-width: 37.49em) {
   .jump ul { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; }
