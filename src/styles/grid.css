@@ -14,13 +14,17 @@
 }
 .g > * { position: relative; }
 
+/* The first letter of a title stands on the line on its left. How far a letter is from its own edge, see components/hang.ts. */
+:root { --hang: -0.058em; }
+
 /* Type, measured in cells. A line of it is one, a half or a third of a cell high, and its letters stand on the lower edge of that row:
    on a line of the grid, as everything here stands on something. In this font the middle of a capital is the middle of its line, and
    the baseline is 0.365em below it. A capital is 0.7275em high, so a size of 1.3746 cells makes it one cell high, and 2.7491 two. */
 :is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m, .x-s, .x-xs) { position: relative; top: var(--stand); --stand: calc(var(--lh) / 2 - var(--fs) * 0.365); font-family: var(--font-sans), sans-serif; font-size: var(--fs); font-weight: 500; line-height: var(--lh); }
-.x-xxl { --fs: calc(var(--u) * 2.7491); --lh: calc(var(--u) * 3); margin-left: -0.05em; letter-spacing: -0.045em; }
-.x-xl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 2); margin-left: -0.045em; letter-spacing: -0.035em; }
-.x-l { --fs: calc(var(--u) * 0.94); --lh: var(--u); margin-left: -0.045em; letter-spacing: -0.035em; }
+.x-xxl { --fs: calc(var(--u) * 2.7491); --lh: calc(var(--u) * 3); margin-left: var(--hang); letter-spacing: -0.045em; }
+:is(.x-xl, .x-l, .page-hero__intro) { text-wrap: balance; } /* no word alone on the last line */
+.x-xl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 2); margin-left: var(--hang); letter-spacing: -0.035em; }
+.x-l { --fs: calc(var(--u) * 0.94); --lh: var(--u); margin-left: var(--hang); letter-spacing: -0.035em; }
 .x-lead { --fs: calc(var(--u) * 0.72); --lh: var(--u); letter-spacing: -0.03em; }
 .x-m { --fs: calc(var(--u) * 0.46); --lh: calc(var(--u) * 0.5); letter-spacing: -0.03em; }
 .x-s { --fs: max(1.25rem, calc(var(--u) * 0.3)); --lh: max(1.7rem, calc(var(--u) * 0.5)); letter-spacing: -0.015em; }
@@ -93,6 +97,7 @@
 .yours .end__title > span, .yours .line > span { top: 0; display: block; }
 .yours .end__title .x-xl { margin-block: calc(var(--u) * 0.3414) calc(var(--u) * -0.3414); }
 @media (max-width: 74.99em) { .end__title > span { display: block; } }
+@media (min-width: 37.5em) and (max-width: 74.99em) { .end__title.x-xl { --lh: calc(var(--u) * 1.5); } }
 .end__foot { z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; margin-top: var(--u); }
 .mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--cols) * var(--u) * 0.4242); margin: auto calc(var(--in) * -1) 0; }
 .mountain img { object-fit: cover; object-position: 0 100%; }
@@ -147,8 +152,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 /* 1 The promise. A horse in the wind stands on a blue base, --base rows down, and what we say stands beside it. */
 .hero { --base: min(8, var(--rows, 10) - 1); --start: calc(var(--rows, 10) - 1 - var(--base)); --tall: calc(var(--u) * (var(--base) - 2)); height: calc(var(--u) * var(--rows, 10)); padding: 0; overflow: var(--clip); }
 .hero > * { position: absolute; }
-.hero__title { top: calc(var(--u) * (var(--base) - 6 + var(--start))); left: var(--in); }
-.hero__title .x-xl { width: calc(var(--u) * 11); }
+.hero__title { top: calc(var(--u) * (var(--base) - 5 + var(--start))); left: var(--in); }
+.hero__title .x-xl { --lh: calc(var(--u) * 1.5); width: calc(var(--u) * 11); } /* one block: the last line stands on a line, the first on a half */
 .hero > .hero__text { position: absolute; top: calc(var(--u) * (var(--base) - 1.5 + var(--start)) + var(--stand)); left: var(--in); width: calc(var(--u) * 6); }
 .hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--in); }
 .horse { top: calc(var(--u) * (2 + var(--start))); right: 0; width: calc(var(--tall) * 4 / 3); height: var(--tall); }
@@ -169,8 +174,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 /* a tablet that stands up: the horse has the whole width below the words */
 @media (min-width: 37.5em) and (max-width: 74.99em) and (max-aspect-ratio: 999/1000) {
   .hero { --base: max(13, var(--rows, 15) - 2); --start: 0; --tall: calc(var(--u) * 6); height: calc(var(--u) * (var(--base) + 2)); }
-  .hero__title { top: calc(var(--u) * (var(--base) - 12)); }
-  .hero__title .x-xl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 2); width: calc(var(--u) * 11); }
+  .hero__title { top: calc(var(--u) * (var(--base) - 11)); }
+  .hero__title .x-xl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 1.5); width: calc(var(--u) * 11); }
   .hero > .hero__text { top: calc(var(--u) * (var(--base) - 7.5) + var(--stand)); width: calc(var(--u) * 6); }
   .hero__go { top: calc(var(--u) * (var(--base) + 1)); left: 0; }
   .hero__go .btn { width: calc(var(--u) * 6); }
@@ -268,13 +273,13 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .services { padding-block: 0 calc(var(--u) * 2); }
 .services__head { padding-top: calc(var(--u) * 2); padding-bottom: var(--u); }
 .services__body { display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 3); }
-.services__list { display: grid; grid-auto-rows: calc(var(--u) * 1.5); }
+.services__list { display: grid; grid-auto-rows: calc(var(--u) * 2); }
 .services__tab { position: relative; display: flex; align-items: flex-start; color: var(--muted); white-space: nowrap; box-shadow: inset 0 1px 0 rgb(241 242 245 / 0.16); transition: color 0.25s var(--ease); }
 .services__name.x-m { --fs: calc(var(--u) * 0.62); --lh: var(--u); }
 .services__tab[aria-selected='true'] { color: var(--cream); }
 .services__tab::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease); }
 .services__tab[aria-selected='true']::before { transform: none; }
-.services__image { height: calc(var(--u) * 6); }
+.services__image { height: calc(var(--u) * 8); }
 .services__image img { object-fit: cover; opacity: 0; transition: opacity 0.4s var(--ease); }
 .services__image img.is-on { opacity: 1; }
 .services__details { display: flex; flex-direction: column; justify-content: space-between; background: var(--panel); }
@@ -285,6 +290,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 @media (max-width: 74.99em) {
   .services__head { padding-top: calc(var(--u) * 1); }
   .services__body { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 4); }
+  .services__image { height: calc(var(--u) * 6); }
   .services__list { grid-column: 1 / -1; grid-auto-rows: var(--u); padding-bottom: var(--u); }
   .services__tab .services__name { --fs: calc(var(--u) * 0.5); top: 0; } /* in the middle of its row */
 }
@@ -298,7 +304,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 }
 
 /* 5 The studio: a number, the founder, the facts */
-.about { padding-block: var(--u); }
+.about { padding-block: var(--u) calc(var(--u) * 2); }
 .about__head { padding-bottom: var(--u); }
 .about__cards { display: grid; grid-template-columns: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 6); grid-auto-rows: calc(var(--u) * 6); }
 .about--two .about__cards { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 9); }
@@ -334,12 +340,14 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .process__head { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--in) var(--u); }
 .process__head .x-xs { width: calc(var(--u) * 5); margin-right: var(--u); }
 .process__list { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 3)) calc(var(--u) * 4); margin-left: var(--in); }
+.stage p { max-width: calc(var(--u) * 2.5); }
 .stage { display: grid; grid-template-rows: auto 1fr auto; gap: calc(var(--u) / 3); height: calc(var(--u) * 4); padding: calc(var(--u) * 0.5) calc(var(--u) * 0.25) 0 0; box-shadow: inset 0 1px 0 rgb(241 242 245 / 0.16); }
 @media (max-width: 74.99em) {
   .process__head { display: grid; gap: calc(var(--u) * 2 / 3); }
   .process__head .x-xs { width: calc(var(--u) * 7); }
   .process__list { grid-template-columns: minmax(0, 1fr); margin-right: var(--in); }
   .stage > * { position: relative; top: calc(var(--u) * 0.13); } /* on one line, whatever their size */
+  .stage p { max-width: none; }
   .stage { grid-template: auto / calc(var(--u) * 3) 1fr auto; align-items: baseline; height: auto; min-height: calc(var(--u) * 1.5); padding: calc(var(--u) * 0.5) 0 calc(var(--u) * 0.25); box-shadow: inset 0 1px 0 rgb(241 242 245 / 0.16); }
 }
 @media (max-width: 37.49em) { .process__head .x-xs { width: auto; } .stage { grid-template: auto auto / 1fr auto; align-content: start; } .stage p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }

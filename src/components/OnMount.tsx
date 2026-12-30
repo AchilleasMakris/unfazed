@@ -1,3 +1,4 @@
+import { hang } from './hang';
 import type { CSSProperties } from 'react';
 import { Gate } from '@/engine/next';
 
@@ -9,7 +10,7 @@ import { Gate } from '@/engine/next';
 export function OnMount({ text, dot = false, className, lang }: { text: string; dot?: boolean; className: string; lang?: string }) {
   const words = text.split(' ');
   return (
-    <h1 className={className} lang={lang}>
+    <h1 className={className} lang={lang} style={hang(text)}>
       <Gate />
       {words.map((word, i) => (
         <span key={i}>

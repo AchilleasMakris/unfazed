@@ -3,7 +3,7 @@
 export const cellSize = () => document.documentElement.clientWidth / Number(getComputedStyle(document.documentElement).getPropertyValue('--cols'));
 
 /** Texts, and boxes that are as high as their text. */
-const WHOLE = '[data-cells], .stage, .way, .part p, .about__info, .services__details, .faq__q button, .end__foot, .card__text';
+const WHOLE = '[data-cells], .stage, .way, .part p, .about__info, .services__details, .faq__q button, .end__foot, .card__text, .legal__text > p';
 /** What has an edge, and is not always the first thing in its part of the page. */
 const EDGES = '.g .btn, .service__image, .ways__cards, .about__cards, .faq__list, .process__list, .part__view, .contact__card, .services__body';
 

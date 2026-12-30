@@ -24,7 +24,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (max-width: 37.49em) { .page-hero { height: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.5); } .page-hero > .page-hero__intro { position: relative; bottom: auto; width: calc(var(--u) * 5.5); margin-top: calc(var(--u) * 0.5); } .page-hero--drawn { height: calc(var(--u) * 11); } .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 5.5); } .page-hero > .stand { width: 100%; height: calc(var(--u) * 5); } .page-hero__intro .btn { margin-left: calc(var(--pad) * -1); } }
 
 /* Projects: a picture and a row of cells below it */
-.projects { padding: 0 0 var(--u); }
+.projects { padding: 0; }
 .cards { display: flex; flex-wrap: wrap; }
 .card { width: calc((var(--cols) / 2 - 1) * var(--u)); }
 .card--more { width: calc((var(--cols) / 2 + 1) * var(--u)); }

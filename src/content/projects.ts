@@ -138,9 +138,6 @@ export const localProjects: readonly Project[] = [
       ['Each finished session earns experience towards 100 levels, with daily and weekly quests and streaks.', 'Study Saga section on levels, quests and statistics', 'The six stages of Study Saga on a phone, from level 1 to level 100'],
       ['People pick a character, and each one earns in its own way.', 'Study Saga section where people pick a character', 'Study Saga characters on a phone'],
     ),
-    gallery: [
-      detail('study-saga', 'detail-2', 'The global chat of Study Saga'),
-      detail('study-saga', 'levels', 'Two of the levels of Study Saga, each with its own sign'),
-    ],
+    gallery: [],
   },
 ];
