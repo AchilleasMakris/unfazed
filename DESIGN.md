@@ -134,3 +134,6 @@ from a client's website would stand somewhere else.
 - On a phone the contact form comes right after its introduction, and the facts of the studio after the form.
 - An arrow that points up and to the right leaves this website. Every other one points down and to the right, and turns to the right under the pointer.
 - A text that rises line by line breaks where the browser breaks it, after a hyphen too. `keepHyphens` keeps a word like "wood-fired" whole.
+- On the Work page a laptop wakes up under a mouse that rests on it: the film lies on its screen, in the light of the photo. The corners of the screens are in `src/content/laptops.ts`, and they are right for the five photos of today alone. A cover of another size stays a photo.
+- What is said about a picture of a project begins one cell into that picture, so at the left it stands under the titles.
+- On a phone the film of a website stands on a grey sheet, like the other phones. From edge to edge it looks like a page one can use.

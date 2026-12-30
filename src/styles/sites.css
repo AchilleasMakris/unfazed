@@ -22,8 +22,7 @@
 .sheet__view { --turn: calc(var(--u) * 0.5); position: relative; height: calc(var(--sheet) - var(--u)); background: linear-gradient(var(--blue), var(--blue)) 100% 100% / calc(var(--u) * 1.2) calc(var(--u) * 1.2) no-repeat; }
 .sheet__site { position: absolute; inset: 0; overflow: hidden; background: var(--panel); clip-path: inset(0 0 0 0 round 0 0 var(--turn) 0); transition: clip-path 0.5s var(--ease); }
 .sheet__site > :is(img, video) { object-fit: cover; object-position: 50% 0; }
-.sheet__film { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s linear; } /* until it really plays */
-.sheet__film.is-on { opacity: 1; }
+.sheet__film { width: 100%; height: 100%; }
 /* In a window that is lower, the picture goes up by the free space over its headline. So its lower edge falls between two lines, not
    through a button: the first screen of these websites ends at 0.574 of the width, and over the headline 0.078 are free. */
 .sheet__site > :is(.sheet__wide, .sheet__film) { object-position: 50% max(calc(var(--wide) * -0.078), min(0px, calc(var(--sheet) - var(--u) - var(--wide) * 0.574))); }

@@ -72,6 +72,12 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (max-width: 74.99em) { .card__text { display: grid; align-content: space-between; min-height: calc(var(--u) * 2); } .card__text .t-label { text-align: left; } .card__view { height: calc(var(--u) * 5); } .card--full .card__view { height: calc(var(--u) * 7); } }
 @media (max-width: 37.49em) { .card, .card--more { width: 100%; } .card__view, .card--full .card__view { height: calc(var(--u) * 6); } } /* a square: it cuts the room at the sides, and the laptop is larger */
 
+/* A film that plays under a mouse: it cannot be seen until it really plays */
+.hover-film { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.35s linear; }
+.hover-film.is-on { opacity: 1; }
+.card__film { max-width: none; transform-origin: 0 0; } /* on the screen of the laptop, see HoverFilm.tsx */
+@media (max-width: 37.49em) { .card__film { display: none; } }
+
 /* A silent recording of a website */
 .film { height: calc(var(--u) * 11); }
 .film :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0 0 var(--turn) 0; }
@@ -80,7 +86,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (hover: hover) { .film__button:hover { background: var(--cream); } }
 @media (max-width: 74.99em) { .film { height: calc(var(--u) * 7); } }
 .film__tall { display: none; }
-@media (max-width: 37.49em) { .film { height: calc(var(--u) * 4); } .film--phone { height: calc(var(--u) * 9); } .film--phone .film__wide { display: none; } .film--phone .film__tall { display: block; } }
+@media (max-width: 37.49em) { .film { height: calc(var(--u) * 4); } .film--phone { height: calc(var(--u) * 9); background: var(--raised); } .film--phone :is(video, img) { inset: var(--u) calc(var(--u) * 0.9) 0; width: calc(var(--u) * 4.2); height: calc(var(--u) * 8); border-radius: 0; } .film--phone .film__wide { display: none; } .film--phone .film__tall { display: block; } /* on a sheet, like the phones under it: from edge to edge it looks like a page one can use */ }
 
 /* Footer: the title block of a drawing. Tiles from edge to edge, and the name fills the last of them. */
 .footer { --ground: var(--panel); overflow: var(--clip); padding: 0; background-color: var(--panel); }

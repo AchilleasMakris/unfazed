@@ -1,13 +1,14 @@
 'use client';
-import { useRef, type PointerEvent } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Arrow } from '@/components/Button';
+import { HoverFilm } from '@/components/HoverFilm';
 import { hang } from '@/components/hang';
 import type { Project } from '@/content/types';
-import { focusRing, isCalm, prefersReducedMotion, scrollToY } from '@/engine';
+import { focusRing, isCalm, scrollToY } from '@/engine';
 import { cellSize } from '@/engine/cells';
 import { usePage } from '@/engine/next';
 
@@ -15,8 +16,6 @@ const NUMBERS = ['', 'Ένα', 'Δύο', 'Τρία', 'Τέσσερα', 'Πέντ
 const CURVE = 0.6; // of the shorter side of a sheet, as in a page change (engine/turn.ts)
 const SMALL = 0.25; // where two sheets are in the window at once, so the corner leaves the headline of the next one alone
 const SHADE = 0.25; // how dark a sheet is once the next one covers it
-
-const REST = 450; // milliseconds a mouse is over a website that stands still, before its film is asked for
 
 const sticks = (sheet: Element) => getComputedStyle(sheet).position.endsWith('sticky');
 
@@ -28,28 +27,6 @@ const sticks = (sheet: Element) => getComputedStyle(sheet).position.endsWith('st
  */
 export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 'client' | 'title' | 'tags' | 'cover' | 'screen' | 'phone' | 'film'>[] }) {
   const list = useRef<HTMLUListElement>(null);
-
-  const wait = useRef(0);
-  const stop = (sheet: Element) => {
-    clearTimeout(wait.current);
-    const film = sheet.querySelector('video');
-    if (!film || !film.classList.contains('is-on')) return film?.pause();
-    film.classList.remove('is-on'); // the picture comes back, and then the film goes to its beginning
-    setTimeout(() => { if (!film.classList.contains('is-on')) { film.pause(); film.currentTime = 0; } }, 400);
-  };
-  const enter = (e: PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse' || isCalm() || prefersReducedMotion() || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-    const sheet = e.currentTarget;
-    clearTimeout(wait.current);
-    let last = NaN;
-    const look = () => {
-      const { top } = sheet.getBoundingClientRect(), here = Math.abs(top - last) < 1 && top < innerHeight * 0.2;
-      last = top;
-      if (here) sheet.querySelector('video')?.play().catch(() => {}); // a browser that saves power may refuse
-      else wait.current = window.setTimeout(look, REST);
-    };
-    look();
-  };
 
   usePage(() => {
     const ul = list.current;
@@ -77,7 +54,6 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
     ScrollTrigger.create({ trigger: ul, start: 'top bottom', end: 'bottom top', onUpdate: draw, onToggle: draw, onRefresh: () => { measure(); draw(); } });
     measure();
     draw();
-    return () => sheets.forEach(stop);
   });
 
   /** Where a sheet stands before it sticks. For the browser a covered one is in the window already. */
@@ -107,11 +83,11 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
           const wide = screen ?? cover;
           const whole = wide.width / wide.height > 1.5; // one screen, whose headline may stand low: in a low window it keeps its lower edge. A longer page begins at its top
           return (
-            <li key={slug} id={`site-${slug}`} className="sheet" onPointerEnter={enter} onPointerLeave={(e) => stop(e.currentTarget)} onFocus={(e) => { if (e.target.matches(focusRing())) goTo(i); }}>
+            <li key={slug} id={`site-${slug}`} className="sheet" onFocus={(e) => { if (e.target.matches(focusRing())) goTo(i); }}>
               <Link href={`/work/${slug}`} className="sheet__link">
                 <div className={`sheet__view${whole ? ' sheet__view--whole' : ''}`}><div className="sheet__site">
                   <Image className="sheet__wide" src={wide.src} alt="" fill quality={85} sizes="(max-width: 599px) 1px, 90vw" />
-                  {film && <video className="sheet__film" src={film} preload="none" muted playsInline aria-hidden="true" tabIndex={-1} onPlaying={(e) => e.currentTarget.classList.add('is-on')} onEnded={(e) => stop(e.currentTarget.closest('.sheet')!)} />}
+                  {film && <HoverFilm className="sheet__film" src={film} of=".sheet" reach={0.2} />}
                   <Image className="sheet__tall" src={(phone ?? wide).src} alt="" fill quality={85} sizes="(max-width: 599px) 100vw, 1px" />
                 </div></div>
                 <div className="sheet__bar">

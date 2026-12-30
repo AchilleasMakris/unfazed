@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { laptopOf } from '../src/content/laptops';
 import { localProjects } from '../src/content/projects';
 
 const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(join(dir, f.name)) : join(dir, f.name)));
@@ -20,4 +21,10 @@ test('every picture and film of the projects is there, and every file belongs to
   localProjects.forEach(({ slug }) => used.add(`/work/${slug}/share.jpg`)); // for shared links
   used.forEach(there);
   assert.deepEqual(files('public/work').map((f) => f.replace(/^public/, '')).filter((f) => !f.includes('/.') && !used.has(f)), []);
+});
+
+test('every laptop of a cover has its film, and another cover has none', () => {
+  localProjects.forEach(({ slug, cover }) => there(laptopOf(slug, cover)!.film));
+  assert.equal(laptopOf('swish', { ...localProjects[1].cover, height: 1 }), undefined);
+  assert.equal(laptopOf('constructor', localProjects[0].cover), undefined);
 });
