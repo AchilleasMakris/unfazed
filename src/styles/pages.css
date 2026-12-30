@@ -2,6 +2,8 @@
 .jump { padding: 0; }
 .jump ul { display: grid; grid-template-columns: repeat(4, 1fr); width: calc((var(--cols) - 2) * var(--u)); margin-left: var(--u); }
 .jump a { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 1); padding: var(--pad); background: var(--panel); box-shadow: inset 1px 0 0 var(--hair); transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+.jump__ways { display: none; } /* on a phone the page is long, and this one is at its end */
+@media (max-width: 37.49em) { .jump__ways { display: block; } }
 .jump li:first-child a { padding-left: var(--pad); }
 .jump svg { flex: none; color: var(--blue); transition: transform 0.3s var(--ease); }
 @media (hover: hover) { .jump a:hover { background: var(--blue-deep); } .jump a:hover svg { color: inherit; transform: translateY(4px); } }

@@ -41,6 +41,8 @@ export function Polaroid() {
           </span>
         </span>
       </button>
+      {/* the words do the same for a mouse or a finger. The button above says it to everyone else */}
+      <button type="button" className="polaroid__turn t-label" tabIndex={-1} aria-hidden="true" onClick={() => setFlipped(!flipped)}>{flipped ? '[ Turn it back ]' : '[ Turn it over ]'}</button>
       <p className="sr-only" aria-live="polite">{flipped ? site.note.join(' ') : ''}</p>
     </>
   );

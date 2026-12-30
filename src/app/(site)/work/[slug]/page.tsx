@@ -72,7 +72,7 @@ export default async function Case({ params }: Props) {
       {next && (
         <div className="g next" data-settle="">
           <Link className="next__card" href={`/work/${next.slug}`}>
-            <span className="tile next__text"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.title}</span><span className="x-xs c-muted">{next.client}</span></span>
+            <span className="tile next__text"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.client}</span><span className="x-xs c-muted">{next.title}</span></span>
             <span className="next__picture turned"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
           </Link>
         </div>

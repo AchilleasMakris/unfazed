@@ -16,6 +16,14 @@ const onItsWay = (el: Element) => {
 };
 const next = (px: number, u: number) => Math.ceil(px / u - 0.005) * u;
 
+/** How wide a tile has to be for its longest line. A tile whose title wraps is otherwise as wide as it may be. */
+const writtenWidth = (el: HTMLElement) => {
+  const range = document.createRange(), texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let right = 0; // the texts only: a title is a block, and as wide as its tile
+  while (texts.nextNode()) { range.selectNodeContents(texts.currentNode); for (const box of range.getClientRects()) right = Math.max(right, box.right); }
+  return right - el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingRight);
+};
+
 export function wholeCells() {
   const whole = (selector: string, u: number) => {
     const all = [...document.querySelectorAll<HTMLElement>(selector)];
@@ -29,7 +37,7 @@ export function wholeCells() {
     const fits = [...document.querySelectorAll<HTMLElement>(FIT)];
     fits.forEach((el) => { el.style.width = ''; });
     edges.forEach((el) => { el.style.marginTop = ''; });
-    const widths = fits.map((el) => Math.ceil(el.getBoundingClientRect().width / u - 0.0002) * u); // too narrow by a hair, and the last word would wrap
+    const widths = fits.map((el) => Math.ceil(Math.min(el.getBoundingClientRect().width, writtenWidth(el)) / u - 0.0002) * u); // too narrow by a hair, and the last word would wrap
     fits.forEach((el, i) => { el.style.width = `${widths[i]}px`; });
     whole(WHOLE, u);
     // One after another, because each one moves those below it.

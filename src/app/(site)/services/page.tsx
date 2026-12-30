@@ -21,7 +21,7 @@ export default function Services() {
     <>
       <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day." />
       <nav className="g jump mount-block" aria-label="Jump to a service">
-        <ul>{services.map(({ id, name }) => <li key={id}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
+        <ul>{[...services, { id: 'ways', name: 'Pick your pace' }].map(({ id, name }) => <li key={id} className={`jump__${id}`}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
       </nav>
 
       {services.map(({ id, name, image, lead, text, included, timeline, idealFor, button }, i) => (
@@ -43,7 +43,7 @@ export default function Services() {
         </section>
       ))}
 
-      <section className="g ways" aria-labelledby="ways-title">
+      <section id="ways" className="g ways" aria-labelledby="ways-title">
         <div className="pair">
           <div className="tile tile--fit"><Title id="ways-title" className="x-l">Pick your pace</Title></div>
           <div className="tile"><p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p></div>

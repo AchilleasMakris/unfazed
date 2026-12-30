@@ -11,7 +11,7 @@ export async function About({ number = true }: { number?: boolean }) {
         <div className="about__head"><div className="tile tile--fit"><Title id="about-title" className="x-l">{'Small\u00a0team. Big\u00a0footprint'}</Title></div></div>
         <div className="about__cards">
           {number && <div className="about__card about__number" data-rise=""><p className="t-label c-muted">Brands launched</p><p className="about__big">{launched}</p></div>}
-          <div className="about__card about__photo" data-rise=""><Polaroid /><p className="t-label c-muted" aria-hidden="true">[ Turn it over ]</p></div>
+          <div className="about__card about__photo" data-rise=""><Polaroid /></div>
           <div className="about__card about__info" data-rise="">
             <div className="about__facts">
               <h3 className="x-m">Based in {site.place}</h3>
