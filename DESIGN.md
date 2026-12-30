@@ -1,54 +1,71 @@
 # Unfazed: the design
 
-**The idea.** One grid, and a path that runs through it. The path is laid with one tile, our symbol in a square: two
-lanes that make a quarter turn. It starts at "Start a project" in the menu, leads past the work and the studio, and
-ends at the last button. Touch it and its cells turn away, then calmly find their way back. That is what the name means.
+**The idea.** One visible grid, and calm. The first thing you see is a horse that stands in the wind and is not bothered.
+That is what the name means. Every page has one drawing of that kind: they are alive, in small movements, the wind
+always blows to the right, and most pages end at Mount Olympus, which you can see from Larissa.
 
 ## Rules
 
 1. **One unit.** The page is 18 cells wide (24 on very wide windows, 12 on a tablet, 6 on a phone) and nothing is left
    over: the cell (`--u`) changes its size, never the count.
-2. **Every box is whole cells**, its place and its size. Text decides some heights, so `src/engine/cells.ts` gives a
+2. **Every line of type stands on a line of the grid** or on its half or third. Capitals of a title are one cell high
+   (`x-xl`) or two (`x-xxl`). See "Type".
+3. **Every box is whole cells**, its place and its size. Text decides some heights, so `src/engine/cells.ts` gives a
    text the rest of its last cell and moves what has an edge down to the next line.
-3. **One left edge.** Titles and texts start one cell in. In a box, text stands one small inset (`--pad`) from its edge.
-4. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
-5. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
-6. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
+4. **One left edge.** Titles and texts start one cell in. In a box, text stands one small inset (`--pad`) from its edge.
+5. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
+6. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
+7. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
    handwriting stands on the back of the founder's photo and nowhere else.
-7. **Blue means: go.** The button that matters, the page we are on, the corner of a turn. A whole part of a page is
-   blue only once, at the end.
-8. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in the
+8. **Blue means: go.** The button that matters, the page we are on. The deep blue is the ground a drawing stands on.
+9. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in the
    same blue night.
-9. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
+10. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
    picture opens its corner, the arrow turns. The box itself stays where it is.
-10. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
+11. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
     the page comes to rest on a whole cell (`src/engine/scroll.ts`). Phones, slow computers and "reduce motion" keep the scroll of the
     browser. No section sticks, zooms or slides over another.
-11. **One page change, one path.** A new effect has to replace one.
+12. **One page change.** A new effect has to replace one.
+
+13. **One drawing at a time.** Two large moving drawings never share a window. A drawing stands on the blue base, on a
+    line. There is no pattern and nothing that is only there to fill cells.
 
 ## Colours (`src/styles/tokens.css`)
 
 | Name | Value | Used for |
 |---|---|---|
 | Ink | `#111318` | The ground of the site |
-| Panel | `#1a1e27` | The menu, the footer, the form, quiet cells beside the path |
+| Panel | `#1a1e27` | The menu, the footer, the form, the services |
 | Raised | `#252a35` | A card beside a panel |
-| Cream | `#f1f2f5` | Text, the lanes of the path, the second button |
-| Blue | `#8aa4ff` | The first button, the corners of the path, the last part of a page |
-| Deep blue | `#3452c7` | Single cells, the ground under phones, the old page during a page change |
+| Cream | `#f1f2f5` | Text, light in the drawings, the second button |
+| Blue | `#8aa4ff` | The first button, the drawings |
+| Deep blue | `#3452c7` | The base under a drawing, its shadows, the ground under phones, the old page during a page change |
 
 ## Type (`src/styles/grid.css`, `type.css`)
 
-`x-xxl` (the title of a page), `x-xl`, `x-l`, `x-m` grow with the cell. `x-s` and `x-xs` never get smaller than a
-comfortable text. `t-label` is Geist Mono in capitals.
+A size is two numbers, `--fs` and `--lh`. The line height is one cell, its half or its third, so lines keep the beat.
+A browser puts the letters in the middle of their line, a little above the grid line. `--stand` moves them down by
+`lh / 2 - 0.365 * fs`, which comes from the measures of Inter Tight, and then they stand on it. A new size only needs
+the two numbers. In a row whose text is centred (buttons, questions, lists) the shift is off.
+
+| Size | On a computer |
+|---|---|
+| `x-xxl` | Title of a page, capitals two cells high |
+| `x-xl` | The largest title in a page, capitals one cell high |
+| `x-l`, `x-lead` | Titles of parts, and the one sentence that is read first: a line in every cell |
+| `x-m`, `x-s`, `x-xs` | Two or three lines to a cell, and never smaller than a comfortable text |
+
+`t-label` is Geist Mono in capitals. Phones and tablets have their own numbers for the same names.
 
 ## Where things are
 
 | Part | File |
 |---|---|
-| The tile, and how a path is walked | `src/components/tiles.ts` |
-| The path with its entrance and its answer to a touch | `src/components/Road.tsx` |
-| Where it runs, for each part of a page and each size | `src/content/roads.ts` |
+| The drawings | `src/drawings/*.svg` |
+| A drawing on a page: first the picture, then the living one in its place | `src/components/Living.tsx` |
+| A drawing on its base | `src/components/Standing.tsx` |
+| How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `still-life.ts` (the others) |
+| The wind, and when a drawing may move | `src/sections/wind.ts` |
 | The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
 | The five websites beside each other | `src/sections/Sites.tsx` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
@@ -69,7 +86,8 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
 - **The reveal** (`src/engine/reveal.ts`), once, when something enters the window: the lines of a title rise
   (`data-lines`), a picture settles (`data-settle`), a card opens along a quarter circle (`data-rise`). What someone
   scrolls past quickly is simply there.
-- **The path** lays itself cell by cell when its part of the page comes into view.
+- **The drawings** bend point by point, they are not pieces that slide. They move only while they are on the screen,
+  the pointer and a click make a little more wind, and a slow computer gets half the frames, then a still picture.
 - **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).
 - **The menu** moves away on the way down and comes back on the way up. Only a visitor who scrolls moves it, not an
   answer that opens or a page that is measured again. On a phone the open menu stays while the next page loads,
@@ -90,4 +108,5 @@ as if nothing was held by `position: sticky`.
 The list is under `browserslist` in `package.json`. Older ones get the plain version of every page, as with
 "reduce motion". A computer that cannot keep up gets a lighter version while it runs (`src/engine/calm.ts`).
 Newer CSS has a plain line before it. A line that contains `var()` is never skipped by an old browser, so those
-need `@supports`.
+need `@supports`. `overflow-anchor` is off in `#main`: Chrome keeps the anchor of a page it leaves, and someone who comes back
+from a client's website would stand somewhere else.
