@@ -2,7 +2,7 @@
    A sheet is a website and one row of cells with its name, one cell in from each side, so the grid stays in sight around it. On a common
    computer the picture is 16 by 10 cells, which is the shape of a website: nothing is cut. A sheet stays at the upper edge while the next
    one comes up over it. The free cells between two of them are how long each one rests. */
-.sites { --high: min(var(--rows, 11), 11); --sheet: calc(var(--u) * var(--high)); padding: 0 var(--in) var(--u); }
+.sites { --wide: calc(var(--u) * 16); --high: min(var(--rows, 11), 11); --sheet: calc(var(--u) * var(--high)); padding: 0 var(--in) var(--u); }
 .sites__head { display: flex; align-items: flex-start; justify-content: space-between; padding: calc(var(--u) * 2) 0 var(--u); }
 .sites__title span { display: block; }
 /* The five names: each goes to its sheet */
@@ -22,7 +22,10 @@
 .sheet__view { --turn: calc(var(--u) * 0.5); position: relative; height: calc(var(--sheet) - var(--u)); background: linear-gradient(var(--blue), var(--blue)) 100% 100% / calc(var(--u) * 1.2) calc(var(--u) * 1.2) no-repeat; }
 .sheet__site { position: absolute; inset: 0; overflow: hidden; background: var(--panel); clip-path: inset(0 0 0 0 round 0 0 var(--turn) 0); transition: clip-path 0.5s var(--ease); }
 .sheet__site > img { object-fit: cover; object-position: 50% 0; }
-.sheet__view--whole .sheet__wide { object-position: 50% 100%; }
+/* In a window that is lower, the picture goes up by the free space over its headline. So its lower edge falls between two lines, not
+   through a button: the first screen of these websites ends at 0.574 of the width, and over the headline 0.078 are free. */
+.sheet__site > .sheet__wide { object-position: 50% max(calc(var(--wide) * -0.078), min(0px, calc(var(--sheet) - var(--u) - var(--wide) * 0.574))); }
+.sheet__view--whole .sheet__site > .sheet__wide { object-position: 50% 100%; }
 .sheet__site > .sheet__tall { display: none; }
 
 .sheet__bar { position: relative; display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 5) calc(var(--u) * 3) var(--u); height: calc(var(--u) + 1px); margin-top: -1px; background: var(--panel); overflow: hidden; isolation: isolate; } /* one pixel over the picture: where a cell is not whole pixels, a hair of blue would show between them */
@@ -46,12 +49,12 @@
 .sheet__link:focus-visible::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; }
 
 /* A very large screen: 22 cells wide, and as high as the window lets it be */
-@media (min-width: 144em) { .sites { --high: 12; } .sheet__bar { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 7) calc(var(--u) * 5) var(--u); } }
+@media (min-width: 144em) { .sites { --wide: calc(var(--u) * 22); --high: 12; } .sheet__bar { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 7) calc(var(--u) * 5) var(--u); } }
 @media (min-width: 144em) and (max-aspect-ratio: 24/13) { .sites { --high: 13; } }
 @media (min-width: 144em) and (max-aspect-ratio: 24/14) { .sites { --high: 14; } }
 @media (max-width: 74.99em) {
   .sites__index { display: none; }
-  .sites { --high: 7; }
+  .sites { --wide: calc(var(--u) * 10); --high: 7; }
   .sheet__bar { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 3) var(--u); }
   .sheet__title { display: none; }
   .sheet__bar > .sheet__name { --fs: calc(var(--u) * 0.56); }
@@ -60,10 +63,10 @@
 @media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) and (min-aspect-ratio: 1/1) { .sites { --high: 6; } }
 /* A phone: the website as a phone shows it, from edge to edge */
 @media (max-width: 37.49em) {
-  .sites { --high: 11; }
+  .sites { --high: 10; }
   .sheet + .sheet { margin-top: var(--u); }
   .sheet__wide { display: none; }
-  .sheet__site > .sheet__tall { display: block; }
+  .sheet__site > .sheet__tall { display: block; object-position: 50% calc(var(--u) * -0.56); }
   .sheet__bar { grid-template-columns: calc(var(--u) * 5) var(--u); }
   .sheet__bar > .sheet__name { --fs: calc(var(--u) * 0.36); --lh: calc(var(--u) * 0.4); grid-area: 1 / 1; align-self: start; margin-top: calc(var(--pad) * 0.8 + var(--trim)); }
   .sheet__bar > .sheet__tags { grid-area: 1 / 1; margin-bottom: calc(var(--pad) * 0.8 - 0.34em); }
