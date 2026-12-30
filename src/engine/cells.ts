@@ -7,6 +7,11 @@ const WHOLE = '[data-cells], .stage, .way, .part p, .about__info, .services__det
 /** What has an edge, and is not always the first thing in its part of the page. */
 const EDGES = '.g .btn, .service__image, .ways__cards, .about__cards, .faq__list, .process__list, .part__view, .contact__card, .services__body';
 
+/** How far down it still is while its page opens. It counts as if it were in its place. */
+const onItsWay = (el: Element) => {
+  const moving = el.closest('.mount-block');
+  return moving ? new DOMMatrixReadOnly(getComputedStyle(moving).transform).m42 : 0;
+};
 const next = (px: number, u: number) => Math.ceil(px / u - 0.005) * u;
 
 export function wholeCells() {
@@ -25,7 +30,7 @@ export function wholeCells() {
     for (const el of edges) {
       const part = el.closest('.g');
       if (!part || !el.offsetWidth) continue;
-      const top = el.getBoundingClientRect().top - part.getBoundingClientRect().top;
+      const top = el.getBoundingClientRect().top - part.getBoundingClientRect().top - onItsWay(el);
       const rest = next(top, u) - top;
       if (rest > 0.5) el.style.marginTop = `${parseFloat(getComputedStyle(el).marginTop) + rest}px`;
     }

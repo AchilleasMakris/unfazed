@@ -21,7 +21,7 @@ export default async function Contact() {
           ))}
         </dl>
       </div>
-      <div className="contact__card panel mount-block"><Form sends={sends} /></div>
+      <div className="contact__card mount-block"><Form sends={sends} /></div>
     </section>
   );
 }

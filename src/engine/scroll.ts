@@ -29,10 +29,12 @@ export function startSmooth() {
     prevent: (el) => el.matches('textarea, .nav__list') && el.scrollHeight > el.clientHeight, // they scroll by themselves
   });
   lenis.on('scroll', ScrollTrigger.update);
-  // The page comes to rest on a whole cell, so its lines meet the menu. Only after a wheel or a trackpad, and never by more than half a cell.
+  // The page comes to rest on a whole cell, so its lines meet the menu. Only after the step of a mouse wheel,
+  // while the page still glides: a trackpad ends in small steps, and there the page stays where the fingers left it.
   let rest = 0;
-  lenis.on('virtual-scroll', () => {
+  lenis.on('virtual-scroll', ({ deltaY }) => {
     clearTimeout(rest);
+    if (Math.abs(deltaY) < 40) return;
     rest = window.setTimeout(() => {
       if (!lenis || document.documentElement.classList.contains('is-turning')) return;
       const u = cellSize(), y = Math.round(lenis.targetScroll / u) * u;

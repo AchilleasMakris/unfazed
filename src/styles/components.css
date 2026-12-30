@@ -4,7 +4,7 @@
 .motion .mount__word > span { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.04s) both; }
 .motion .mount-block { animation: settle 0.6s var(--ease) 0.12s both; }
 /* Every page after it comes up complete, on the sheet of the page change. */
-html.has-opened :is(.mount__word > span, .mount-block, .lanes__draw, .lanes__trail) { animation: none; }
+html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 
 @keyframes rise { from { transform: translateY(130%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(1rem); } }

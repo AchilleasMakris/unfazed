@@ -1,76 +1,63 @@
 # Unfazed: the design
 
-**The idea.** The design of our Framer site, in the colours of our Night brand board: dark, calm and exact.
-The symbol opens the homepage, the work follows, and everything else is large plain type with a lot of room.
+**The idea.** One grid, and a path that runs through it. The path is laid with one tile, our symbol in a square: two
+lanes that make a quarter turn. It starts at "Start a project" in the menu, leads past the work and the studio, and
+ends at the last button. Touch it and its cells turn away, then calmly find their way back. That is what the name means.
 
 ## Rules
 
-1. **One typeface for words, one for small facts.** Inter Tight says everything. Geist Mono, in capitals, is for
-   labels, facts and buttons. The handwriting stands on the back of the founder's photo and nowhere else.
-2. **A section starts the same way:** a label in brackets, a large title that ends in a blue mark, and sometimes a
-   note on the right.
-3. **Two buttons.** Blue is the one step we want a visitor to take. Cream is every other one. On a blue card the
-   button is ink. All of them are `Button` in `src/components/Button.tsx`.
-4. **Three grounds.** The page is ink, a part that belongs together is a panel, and a card on a panel is raised.
-   The step from one to the next is small, and there are no lines around them.
-5. **Blue is light.** It falls on the ground (the opening, the steps, the footer) or marks one word. A whole area
-   is blue only once on a page.
-6. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in
-   the same blue night.
-7. **The symbol stands in two places:** in the menu and, large, in the opening. The footer ends on the name.
-8. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll (`src/engine/scroll.ts`),
-   quicker than most studio sites. Phones, slow computers and "reduce motion" keep the scroll of the browser.
-   No section sticks, slides over another one, zooms or changes colour.
-9. **One page change, one reveal.** A new effect has to replace one.
+1. **One unit.** The page is 18 cells wide (24 on very wide windows, 12 on a tablet, 6 on a phone) and nothing is left
+   over: the cell (`--u`) changes its size, never the count.
+2. **Every box is whole cells**, its place and its size. Text decides some heights, so `src/engine/cells.ts` gives a
+   text the rest of its last cell and moves what has an edge down to the next line.
+3. **One left edge.** Titles and texts start one cell in. In a box, text stands one small inset (`--pad`) from its edge.
+4. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
+5. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
+6. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
+   handwriting stands on the back of the founder's photo and nowhere else.
+7. **Blue means: go.** The button that matters, the page we are on, the corner of a turn. A whole part of a page is
+   blue only once, at the end.
+8. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in the
+   same blue night.
+9. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
+   picture opens its corner, the arrow turns. The box itself stays where it is.
+10. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
+    the page comes to rest on a whole cell (`src/engine/scroll.ts`). Phones, slow computers and "reduce motion" keep the scroll of the
+    browser. No section sticks, zooms or slides over another.
+11. **One page change, one path.** A new effect has to replace one.
 
 ## Colours (`src/styles/tokens.css`)
 
 | Name | Value | Used for |
 |---|---|---|
 | Ink | `#111318` | The ground of the site |
-| Panel | `#1a1e27` | The opening, the services, the studio, the footer, the form |
-| Raised | `#252a35` | A card on a panel |
-| Cream | `#f1f2f5` | Text and the second button |
-| Blue | `#8aa4ff` | The first button, the mark of a title, the page we are on |
-| Deep blue | `#3452c7` | The light that falls on a ground, and the old page during a page change |
+| Panel | `#1a1e27` | The menu, the footer, the form, quiet cells beside the path |
+| Raised | `#252a35` | A card beside a panel |
+| Cream | `#f1f2f5` | Text, the lanes of the path, the second button |
+| Blue | `#8aa4ff` | The first button, the corners of the path, the last part of a page |
+| Deep blue | `#3452c7` | Single cells, the ground under phones, the old page during a page change |
 
-## Type (`src/styles/type.css`)
+## Type (`src/styles/grid.css`, `type.css`)
 
-| Class | Used for |
+`x-xxl` (the title of a page), `x-xl`, `x-l`, `x-m` grow with the cell. `x-s` and `x-xs` never get smaller than a
+comfortable text. `t-label` is Geist Mono in capitals.
+
+## Where things are
+
+| Part | File |
 |---|---|
-| `t-hero` | The headline of the homepage |
-| `t-display` | The title of a page |
-| `t-h1` to `t-h6` | Titles, from a section down to a row |
-| `t-lead`, `t-body-l`, `t-body`, `t-caption` | Text, from large to small |
-| `t-label` | Geist Mono in capitals |
+| The tile, and how a path is walked | `src/components/tiles.ts` |
+| The path with its entrance and its answer to a touch | `src/components/Road.tsx` |
+| Where it runs, for each part of a page and each size | `src/content/roads.ts` |
+| The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
+| The five websites beside each other | `src/sections/Sites.tsx` |
+| The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
+| The other parts of the homepage | `ServicesPanel.tsx`, `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
+| The parts of a project | `Parts.tsx`, `Phones.tsx`, `Gallery.tsx` |
+| The opening and the end of the other pages | `PageHero.tsx`, `CallToAction.tsx` |
 
-## Layout (`src/styles/base.css`)
-
-- `section` gives a part of a page its space and its sides (`--space`, `--gutter`). `wrap` holds a panel, close to
-  the edge of the window (`--edge`). `stack` puts a label and a title above each other.
-- The project cards share twelve columns, 7 and 5, then 5 and 7. A last one alone takes the whole row.
-- Panels, cards and pictures have round corners from one family (`--radius`).
-
-Everything is in rem. The layout is 1440 wide, and on larger windows it grows with them, half as fast. Layouts
-change at 1200 and at 810 pixels.
-
-## Sections
-
-| Section | File |
-|---|---|
-| The symbol in the opening, with light running through it | `src/sections/Lanes.tsx` |
-| The names of the clients | `Ticker.tsx` |
-| The services on the homepage, one at a time | `ServicesPanel.tsx` |
-| The number, the founder and the place | `About.tsx`, `Polaroid.tsx` |
-| The five steps of the method | `Process.tsx`, `Steps.tsx` |
-| Questions | `Faq.tsx`, `Questions.tsx` |
-| The two lines that end a page | `CallToAction.tsx` |
-| What a client's website does | `Parts.tsx` |
-| That website on phones | `Phones.tsx` |
-| Its details and photos | `Gallery.tsx` |
-
-A project looks the same wherever it is linked: `src/components/ProjectCard.tsx`. Other pages open with
-`src/components/PageHero.tsx`.
+A new part of a page is a `<section className="g">`. It brings the lines and the space, and ends on a whole cell.
+Widths and heights in it are written as `calc(var(--u) * 3)`.
 
 ## Motion
 
@@ -79,11 +66,11 @@ A project looks the same wherever it is linked: `src/components/ProjectCard.tsx`
   Browsers without view transitions get a dark sheet of the same shape, and the page comes out of it. It waits
   until the next page has arrived: the title of every page (`OnMount.tsx`) holds the gate, so a new kind of page
   starts with that title.
-- **The reveal** (`src/engine/reveal.ts`): `data-rise` lets something fade in and rise a little when it enters
-  the window, once. What someone scrolls past quickly is simply there.
-- **The first page of a visit** opens once: the symbol draws itself, and the title rises.
-- **Under the pointer** the arrow of a button turns, a cover comes a little closer, and the founder's photo leans.
-  Springs (`src/engine/follow.ts`) are for that photo and for the light in the symbol.
+- **The reveal** (`src/engine/reveal.ts`), once, when something enters the window: the lines of a title rise
+  (`data-lines`), a picture settles (`data-settle`), a card opens along a quarter circle (`data-rise`). What someone
+  scrolls past quickly is simply there.
+- **The path** lays itself cell by cell when its part of the page comes into view.
+- **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).
 - **The menu** moves away on the way down and comes back on the way up. Only a visitor who scrolls moves it, not an
   answer that opens or a page that is measured again. On a phone the open menu stays while the next page loads,
   and the page comes up over it.
@@ -96,7 +83,7 @@ starts after the measuring, see `onClick` in `src/engine/next.tsx`.
 
 Safari on an iPhone shows a scroll at once, even while it holds the picture of the old page. So in `enter()`
 nothing may wait between the jump to the top and the moment the next page is shown. Firefox takes the picture
-as if nothing was held by `position: sticky`, see `pin()` in `turn.ts`.
+as if nothing was held by `position: sticky`.
 
 ## Browsers
 
