@@ -1,4 +1,5 @@
 import { getImageProps } from 'next/image';
+import { keepHyphens } from '@/components/hang';
 import { Title } from '@/components/Title';
 import type { Part, Picture, Project } from '@/content/types';
 
@@ -25,8 +26,7 @@ export function Parts({ parts }: Pick<Project, 'parts'>) {
       <ol className="parts__list">
         {parts.map((part, i) => {
           const wide = parts.length !== 2 && (i === 0 || (i === parts.length - 1 && i % 2 === 1)); // alone in its row
-          // The invisible sign after a hyphen keeps "two-by-two" on one line.
-          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><div className="tile"><p className="x-s">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></div></li>;
+          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><div className="tile"><p className="x-s">{keepHyphens(part.text)}</p></div></li>;
         })}
       </ol>
     </section>

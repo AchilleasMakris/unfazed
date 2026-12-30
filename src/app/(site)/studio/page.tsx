@@ -20,7 +20,7 @@ export default function Studio() {
       <section className="g manifesto">
         <div className="tile"><p className="x-lead" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p></div>
       </section>
-      <About number={false} />
+      <About founder />
       <section className="g rules" aria-labelledby="rules-title">
         <div className="tile tile--fit"><Title id="rules-title" className="x-l">Three rules we never break</Title></div>
         <ul className="rules__list">{RULES.map(([title, text]) => <li key={title} className="tile" data-rise=""><h3 className="x-s">{title}</h3><p className="x-xs c-muted">{text}</p></li>)}</ul>

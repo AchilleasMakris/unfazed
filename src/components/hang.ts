@@ -7,3 +7,6 @@ export function hang(text: string) {
   const own = NEAR.find(([letters]) => letters.includes(text.trim()[0]))?.[1];
   return own ? { '--hang': own } as CSSProperties : undefined;
 }
+
+/** An invisible sign after a hyphen keeps "wood-fired" on one line. */
+export const keepHyphens = (text: string) => text.replace(/-(?=\S)/g, '-\u2060');

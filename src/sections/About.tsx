@@ -3,21 +3,21 @@ import { getSettings } from '@/content/load';
 import { site } from '@/content/site';
 import { Polaroid } from './Polaroid';
 
-/** The panel about the studio: a number, the founder and the facts. The studio page shows it without the number. */
-export async function About({ number = true }: { number?: boolean }) {
+/** The panel about the studio: a number, the founder and the facts. The studio page has said the facts already: there the note from the back of the photo stands open. */
+export async function About({ founder = false }: { founder?: boolean }) {
   const { availability, launched } = await getSettings();
   return (
-    <section className={`g about${number ? '' : ' about--two'}`} aria-labelledby="about-title">
-        <div className="about__head"><div className="tile tile--fit"><Title id="about-title" className="x-l">{'Small\u00a0team. Big\u00a0footprint'}</Title></div></div>
+    <section className={`g about${founder ? ' about--two' : ''}`} aria-labelledby="about-title">
+        <div className="about__head"><div className="tile tile--fit"><Title id="about-title" className="x-l">{founder ? 'Who you’ll\u00a0meet' : 'Small\u00a0team. Big\u00a0footprint'}</Title></div></div>
         <div className="about__cards">
-          {number && <div className="about__card about__number" data-rise=""><p className="t-label c-muted">Brands launched</p><p className="about__big">{launched}</p></div>}
-          <div className="about__card about__photo" data-rise=""><Polaroid /></div>
+          {!founder && <div className="about__card about__number" data-rise=""><p className="t-label c-muted">Brands launched</p><p className="about__big">{launched}</p></div>}
+          <div className="about__card about__photo" data-rise=""><Polaroid turns={!founder} /></div>
           <div className="about__card about__info" data-rise="">
-            <div className="about__facts">
+            {founder ? <div className="about__note">{site.note.map((line, i) => <p key={line} className={i ? 'x-s' : 'x-m c-blue'}>{line}</p>)}</div> : <div className="about__facts">
               <h3 className="x-m">Based in {site.place}</h3>
               <p className="about__chip t-label"><span className="dot" />Next free slot: {availability}</p>
               <p className="x-xs c-muted">We’re a small team of designers and developers in Larissa. No handoffs: the people you meet are the people who do the work.</p>
-            </div>
+            </div>}
             <div className="about__sign"><p className="x-xs">{site.founder}</p><p className="t-label c-muted">{site.role}</p></div>
           </div>
         </div>

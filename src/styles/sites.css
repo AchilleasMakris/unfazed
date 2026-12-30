@@ -67,7 +67,7 @@
 /* A phone: the website as a phone shows it, from edge to edge */
 @media (max-width: 37.49em) {
   .sites { --high: 10; }
-  .sheet + .sheet { margin-top: var(--u); }
+  .sheet + .sheet { margin-top: calc(var(--u) * 3); } /* the name of a website stays free for a while before the next one covers it */
   .sheet__wide, .sheet__film { display: none; }
   .sheet__site > .sheet__tall { display: block; object-position: 50% calc(var(--u) * -0.56); }
   .sheet__bar { grid-template-columns: calc(var(--u) * 5) var(--u); }

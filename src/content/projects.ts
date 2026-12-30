@@ -36,7 +36,7 @@ export const localProjects: readonly Project[] = [
       p('The studio works on architecture, interior design and 3D visualisation. For a studio like this the work is the pitch, so the photography fills the screen before a word of copy appears.'),
     ),
     parts: parts('marios-chadoulos',
-      ['Tall panels show the interiors edge to edge, and the one under the pointer lights up. On a phone they become a two-by-two grid.', 'A closer look at the Marios Chadoulos home page: the photo of the waiting room is lit up, the ones beside it are dimmed', 'Marios Chadoulos home page on a phone, with four photos in a grid'],
+      ['Tall panels show the interiors edge to edge, and the one under the pointer lights up. On a phone they become a two-by-two grid.', 'Marios Chadoulos home page: the photo of the hallway is lit up, the three beside it are dimmed', 'Marios Chadoulos home page on a phone, with four photos in a grid'],
       ['The contact form asks for the subject first, and sits next to a map and the studio’s details.', 'Marios Chadoulos contact page in Greek, with a form and a map', 'Marios Chadoulos contact form in Greek, on a phone'],
       ['The site is available in Greek and English.', 'The same contact page in English', 'Marios Chadoulos contact form in English, on a phone'],
     ),
@@ -91,9 +91,9 @@ export const localProjects: readonly Project[] = [
       ['Service chapters end with a way to get in touch about that exact service.', 'ALLIÉ yearly planning chapter with a link to talk about it, beside drawings of wine bottles', 'ALLIÉ chapter on yearly planning, on a phone'],
     ),
     gallery: [
-      picture('allie-wine-office', 'bottles', 'A pencil drawing of wine bottles on a round table, in front of a vineyard', 2400, 1170),
-      detail('allie-wine-office', 'detail-2', 'A pencil drawing of a wine tank with its ladder'),
-      detail('allie-wine-office', 'detail-3', 'A pencil drawing of a wine barrel, with a row of others behind it'),
+      picture('allie-wine-office', 'winery', 'A pencil drawing of a long winery with a stone wall, between trees and rows of vines', 2400, 1170),
+      detail('allie-wine-office', 'press', 'A pencil drawing of a wooden wine press at the edge of a vineyard'),
+      detail('allie-wine-office', 'vineyard', 'A pencil drawing of a vineyard from above, with the winery at its end'),
     ],
   },
   {

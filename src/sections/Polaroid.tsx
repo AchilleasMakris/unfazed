@@ -7,8 +7,8 @@ import { site } from '@/content/site';
 
 const TILT = 12; // degrees
 
-/** The founder's photo. It leans towards the pointer, and a click turns it over to a note. */
-export function Polaroid() {
+/** The founder's photo. It leans towards the pointer, and a click turns it over to a note. `turns={false}`: the note stands beside it, and it is only a photo. */
+export function Polaroid({ turns = true }: { turns?: boolean }) {
   const root = useRef<HTMLButtonElement>(null);
   const tilt = useRef<HTMLSpanElement>(null);
   const [flipped, setFlipped] = useState(false);
@@ -27,6 +27,14 @@ export function Polaroid() {
     return () => { stop(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', rest); };
   });
 
+  if (!turns) return (
+    <div className="polaroid">
+      <span className="polaroid__face">
+        <span className="polaroid__photo"><Image src="/founder-portrait.jpg" alt={`Portrait of ${site.founder}`} fill sizes="(max-width: 809px) 300px, 24vw" quality={85} draggable={false} /></span>
+        <span className="polaroid__caption t-body" aria-hidden="true">{site.founder}</span>
+      </span>
+    </div>
+  );
   return (
     <>
       <button ref={root} type="button" className={`polaroid${flipped ? ' is-flipped' : ''}`} onClick={() => setFlipped(!flipped)} aria-pressed={flipped}>

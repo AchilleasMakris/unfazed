@@ -14,12 +14,12 @@ const there = (all: Element[]) => { if (all.length) gsap.set(all, { opacity: 1 }
 const open = (all: Element[]) => all.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${i * 0.07}s`; el.setAttribute('data-risen', ''); });
 const settle = (all: Element[]) => all.forEach((el) => el.setAttribute('data-settled', ''));
 
-/** The lines of a text as the browser broke them. (SplitText measures every word as a block, and then a balanced text breaks elsewhere.) */
+/** The lines of a text as the browser broke them, at a space or after a hyphen. (SplitText measures every word as a block, and then a balanced text breaks elsewhere.) */
 function linesOf(el: Element) {
   const words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), starts: [Node, number][] = [], range = document.createRange();
   let middle = -Infinity;
   for (let node = words.nextNode() as Text | null; node; node = words.nextNode() as Text | null) {
-    for (const word of node.data.matchAll(/\S+/g)) {
+    for (const word of node.data.matchAll(/[^\s\u2060-]*-|[^\s\u2060-]+/g)) {
       range.setStart(node, word.index);
       range.setEnd(node, word.index + 1);
       const box = range.getBoundingClientRect();

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { Arrow, Button } from '@/components/Button';
 import { Film } from '@/components/Film';
+import { keepHyphens } from '@/components/hang';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { site } from '@/content';
@@ -61,7 +62,7 @@ export default async function Case({ params }: Props) {
       <section className="g story" aria-label="Overview">
         <div className="tile story__label"><h2 className="x-xs c-muted">Overview</h2></div>
         <div className="tile">
-          <p className="x-lead" data-lines="">{summary}</p>
+          <p className="x-lead" data-lines="">{keepHyphens(summary)}</p>
           <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>
       </section>

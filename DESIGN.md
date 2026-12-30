@@ -127,3 +127,10 @@ The list is under `browserslist` in `package.json`. Older ones get the plain ver
 Newer CSS has a plain line before it. A line that contains `var()` is never skipped by an old browser, so those
 need `@supports`. `overflow-anchor` is off in `#main`: Chrome keeps the anchor of a page it leaves, and someone who comes back
 from a client's website would stand somewhere else.
+
+## Small windows and links out
+
+- In a window under 75em the services open under their own row, like the questions, and only by a tap or a click: the rows move, so a pointer that passes over them changes nothing.
+- On a phone the contact form comes right after its introduction, and the facts of the studio after the form.
+- An arrow that points up and to the right leaves this website. Every other one points down and to the right, and turns to the right under the pointer.
+- A text that rises line by line breaks where the browser breaks it, after a hyphen too. `keepHyphens` keeps a word like "wood-fired" whole.
