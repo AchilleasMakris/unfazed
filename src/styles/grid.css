@@ -381,3 +381,4 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 }
 @media (max-width: 23.99em) { .nav__last .btn { width: calc(var(--u) * 2); } } /* no room for the address and three cells */
 @media (max-width: 22em) { .btn__label { font-size: 0.875rem; } .btn__tile svg { width: 0.625rem; } }
+@media (max-width: 37.49em) { .hero__base span + span { display: none; } } /* it stands under the first screen, where whoever reads it has scrolled already */
