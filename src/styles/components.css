@@ -29,18 +29,22 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card { width: calc((var(--cols) / 2 - 1) * var(--u)); }
 .card--more { width: calc((var(--cols) / 2 + 1) * var(--u)); }
 .card--full { width: 100%; }
-.card__link, .card__view { display: block; }
+.card__link, .card__view, .card__title { display: block; }
+.card__link { position: relative; }
 .card__view { height: calc(var(--u) * 7); }
 .card--full .card__view { height: calc(var(--u) * 9); }
 .card__cover { object-fit: cover; }
 .card__tile { position: absolute; right: 0; bottom: 0; z-index: 1; display: grid; place-items: center; width: calc(var(--u) * 0.34); height: calc(var(--u) * 0.34); color: var(--ink); }
 .card__tile svg { width: 56%; height: auto; transition: transform 0.4s var(--ease); }
-.card__text { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: calc(var(--u) * 2); padding: calc(var(--u) * 0.25) var(--pad); }
+.card__text { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: calc(var(--u) * 2); padding: calc(var(--u) * 0.25) var(--pad); }
 .card__text .t-label { flex: none; text-align: right; }
 .turned > img { transition: border-radius 0.5s var(--ease), transform 1.1s var(--ease); }
 @media (hover: hover) { :is(.card__link, .next__card):hover .turned > img { border-bottom-right-radius: calc(var(--turn) * 1.6) !important; } :is(.card__link, .next__card):hover .card__tile svg { transform: rotate(-45deg); } }
 :is(.card__link, .next__card):focus-visible .card__tile svg { transform: rotate(-45deg); }
-.card__link:focus-visible { outline-offset: -4px; }
+/* The words answer like a button: the colour grows out of the corner. */
+.card__text::before { content: ''; position: absolute; top: 0; right: 0; z-index: -1; width: 220%; padding-top: 220%; border-radius: 50%; background: var(--blue-deep); transform: translate(50%, -50%) scale(0); transition: transform 0.6s var(--ease); }
+.card__text .c-muted { transition: color 0.25s var(--ease); }
+@media (hover: hover) { .card__link:hover .card__text::before { transform: translate(50%, -50%); } .card__link:hover .card__text .c-muted { color: var(--cream); } }
 @media (max-width: 74.99em) { .card__view { height: calc(var(--u) * 5); } .card--full .card__view { height: calc(var(--u) * 7); } }
 @media (max-width: 37.49em) { .card, .card--more { width: 100%; } .card__view, .card--full .card__view { height: calc(var(--u) * 5); } }
 
@@ -64,10 +68,10 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .footer__studio { display: grid; gap: calc(var(--u) * 0.5); align-content: start; }
 .footer__column ul { display: grid; margin-top: calc(var(--u) * 0.333); }
 .footer__link { display: inline-block; }
-.footer__name { margin: var(--u) 0 0 -0.052em; font-size: calc((var(--cols) - 2) * var(--u) / 3.31); font-weight: 500; line-height: 0.95; letter-spacing: -0.052em; white-space: nowrap; }
+.footer__name { margin: var(--u) 0 0 -0.058em; font-size: calc((var(--cols) - 2) * var(--u) / 3.39); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; }
 .footer__bar { display: flex; align-items: center; justify-content: space-between; height: var(--u); }
 @media (max-width: 74.99em) { .footer__top { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 2) calc(var(--u) * 2); } }
-@media (max-width: 37.49em) { .footer__top { grid-template-columns: calc(var(--u) * 3) 1fr; gap: calc(var(--u) * 0.75) 0; } .footer__studio { grid-column: 1 / -1; } .footer__name { font-size: calc((var(--w, 100vw) - 2 * var(--pad)) / 3.31); } .footer__column li + li { margin-top: 0.5rem; } }
+@media (max-width: 37.49em) { .footer__top { grid-template-columns: calc(var(--u) * 3) 1fr; gap: calc(var(--u) * 0.75) 0; } .footer__studio { grid-column: 1 / -1; } .footer__name { font-size: calc((var(--w, 100vw) - 2 * var(--pad)) / 3.39); } }
 
 /* An old computer that cannot keep up, see engine/calm.ts */
 .is-calm :is(.turned > img, [data-settle] img, [data-rise]) { transition: none; }

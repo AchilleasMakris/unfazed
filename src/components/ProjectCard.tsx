@@ -14,7 +14,7 @@ export function ProjectGrid({ projects, first = 0, as: Name = 'h3' }: { projects
         <li key={slug} className={`card card--${widthOf(i, projects.length)}`} data-settle="">
           <Link className="card__link" href={`/work/${slug}`}>
             <span className="card__view turned"><Image className="card__cover" src={cover.src} alt={cover.alt} fill quality={85} loading={i < first ? 'eager' : 'lazy'} sizes="(max-width: 599px) 100vw, 66vw" /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
-            <span className="card__text"><Name className="x-s">{title}</Name><span className="t-label c-muted">{client}<br />{tags}</span></span>
+            <span className="card__text"><span><Name className="x-s">{client}</Name><span className="card__title x-xs c-muted">{title}</span></span><span className="t-label c-muted">{tags}</span></span>
           </Link>
         </li>
       ))}

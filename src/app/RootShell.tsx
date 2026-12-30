@@ -10,14 +10,14 @@ import '@/styles/index.css';
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
 // Old browsers and pages whose script does not arrive get the plain version, which is complete.
 // A cell is an equal part of the window (grid.css). The real width, because 100vw counts the scroll bar too, and how many whole cells
-// the opening is high. A phone changes its height as its bars come and go: only a new width counts there.
-const measure = `(function(h){var w=0,q=function(s){return matchMedia(s).matches},g=function(){var n=h.clientWidth;if(n===w&&q('(hover: none)'))return;w=n;var c=q('(min-width: 144em)')?24:q('(min-width: 75em)')?18:q('(min-width: 37.5em)')?12:6;h.style.setProperty('--w',w+'px');h.style.setProperty('--rows',Math.max(c===6?12:c===12?9:8,Math.min(c===12?16:12,Math.floor(innerHeight/(w/c)))))};g();addEventListener('resize',g)})(document.documentElement);`;
+// the opening is high. The scroll bar comes after this script has run, and tells nobody but the observer. A phone changes its height as its bars come and go: only a new width counts there.
+const measure = `(function(h){var w=0,q=function(s){return matchMedia(s).matches},g=function(){var n=h.clientWidth;if(n===w&&q('(hover: none)'))return;w=n;var c=q('(min-width: 144em)')?24:q('(min-width: 75em)')?18:q('(min-width: 37.5em)')?12:6;h.style.setProperty('--w',w+'px');h.style.setProperty('--rows',Math.max(c===6?12:c===12?9:8,Math.min(c===12?16:12,Math.floor(innerHeight/(w/c)))))};g();addEventListener('resize',g);new ResizeObserver(function(){if(h.clientWidth!==w)g()}).observe(h)})(document.documentElement);`;
 const flags = `${measure}(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!('ready' in h.dataset))h.classList.remove('motion')},true)})(document.documentElement)`;
 
 export const viewport: Viewport = { themeColor: '#111318' };
 
 // Without scripts everything that a button would open is open.
-const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon,.steps__arrow{display:none!important}@media (max-width:809.98px){.nav__toggle,.nav__end{display:none!important}.nav__row .nav__links{display:flex!important;gap:1.125rem}}@media (max-width:359.98px){.nav__logo .t-logo{display:none}}`;
+const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon,.steps__arrow{display:none!important}@media (max-width:809.98px){.nav__toggle,.nav__end{display:none!important}.nav__name{display:none!important}.nav__logo{flex:none!important}.nav__row .nav__links{display:flex!important;flex:1;margin:0}.nav__row .nav__links>li{flex:1}.nav__row .nav__link{width:100%!important}}`;
 
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',

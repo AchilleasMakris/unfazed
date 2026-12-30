@@ -22,6 +22,7 @@ let landed: (() => void) | undefined; // tells the browser that the next page is
 let view: ViewTransition | undefined;
 let rising: Animation | undefined;
 let slow = 0;
+let hidden = false; // the menu was away on the old page, so it comes in with the next one
 
 const page = () => document.documentElement;
 const curtain = () => document.getElementById('curtain')!; // washes the old page blue; its child is the sheet
@@ -92,6 +93,7 @@ async function begin(change: Change) {
     return;
   }
   rising = undefined;
+  hidden = !!document.querySelector('.nav.is-away');
   covers();
   page().classList.add('is-turning'); // nothing on the menu fades: it is at once as the next page needs it
   view = document.startViewTransition(() => new Promise<void>((done) => {
@@ -109,6 +111,7 @@ function rise() {
     clipPath: [`inset(${(1 - TRAVEL) * h}px 0px ${-r}px 0px round ${r}px 0px 0px 0px)`, 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'],
   }, { ...timing, pseudoElement: '::view-transition-new(root)' });
   page().animate({ opacity: [1, 1 - WASH] }, { ...timing, duration: SECONDS * 700, pseudoElement: '::view-transition-old(root)' });
+  if (hidden) page().animate({ transform: ['translateY(-100%)', 'none'] }, { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both', pseudoElement: '::view-transition-new(nav)' });
 }
 
 /** An open menu goes with the old page and answers nobody. The bar of the next page does, from the moment it practically stands. */

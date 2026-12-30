@@ -28,7 +28,15 @@ function linesOf(el: Element) {
   return starts.map((start, i) => {
     range.setStart(...start);
     if (starts[i + 1]) range.setEnd(...starts[i + 1]); else range.setEnd(el, el.childNodes.length);
-    return range.cloneContents();
+    // A line inside one coloured phrase comes without the element that colours it, so that is put around it again.
+    let line: Node = range.cloneContents();
+    for (let up: Node | null = range.commonAncestorContainer; up && up !== el; up = up.parentNode) {
+      if (up.nodeType !== Node.ELEMENT_NODE) continue;
+      const around = up.cloneNode(false);
+      around.appendChild(line);
+      line = around;
+    }
+    return line;
   });
 }
 

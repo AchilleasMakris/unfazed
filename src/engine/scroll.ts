@@ -31,14 +31,18 @@ export function startSmooth() {
   lenis.on('scroll', ScrollTrigger.update);
   // The page comes to rest on a whole cell, so its lines meet the menu. Only after the step of a mouse wheel,
   // while the page still glides: a trackpad ends in small steps, and there the page stays where the fingers left it.
-  let rest = 0;
+  let rest = 0, began: number | undefined;
   lenis.on('virtual-scroll', ({ deltaY }) => {
     clearTimeout(rest);
-    if (Math.abs(deltaY) < 40) return;
+    if (Math.abs(deltaY) < 40) { began = undefined; return; }
+    began ??= scrollY;
     rest = window.setTimeout(() => {
       if (!lenis || document.documentElement.classList.contains('is-turning')) return;
-      const u = cellSize(), y = Math.round(lenis.targetScroll / u) * u;
-      if (y < lenis.limit && Math.abs(y - lenis.targetScroll) > 1) lenis.scrollTo(y, { lerp: PACE });
+      const u = cellSize(), way = Math.sign(deltaY);
+      let y = Math.round(lenis.targetScroll / u) * u;
+      if ((y - began!) * way < 2) y += way * u; // one small step on a wide window goes on to the next line, and never back
+      began = undefined;
+      if (y >= 0 && y < lenis.limit && Math.abs(y - lenis.targetScroll) > 1) lenis.scrollTo(y, { lerp: PACE });
     }, 110);
   });
   addEventListener('keydown', endGlide, true); // the last bit of a glide cannot be seen, and would hold on to the page when someone presses Home

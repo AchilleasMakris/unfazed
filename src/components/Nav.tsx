@@ -114,8 +114,7 @@ export function Nav() {
             {links.slice(0, 3).map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
           </ul>
           <div className="nav__end">
-            {/* not where the form is already open, see components.css */}
-            <Button href="/contact">Start a project</Button>
+            {path === '/contact' ? <Link className="nav__link" href="/contact" aria-current="page">Contact</Link> : <Button href="/contact">Start a project</Button>}
             <button id="menu-button" type="button" className="nav__toggle" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => { setGoing(''); setOpen(!open); }}><span /><span /></button>
           </div>
         </div>

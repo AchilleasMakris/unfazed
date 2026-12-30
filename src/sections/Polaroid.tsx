@@ -34,7 +34,7 @@ export function Polaroid() {
         <span ref={tilt} className="polaroid__tilt" aria-hidden="true">
           <span className="polaroid__flip">
             <span className="polaroid__face">
-              <span className="polaroid__photo"><Image src="/founder-portrait.jpg" alt="" fill sizes="(max-width: 809px) 300px, 24vw" quality={85} draggable={false} /></span>
+              <span className="polaroid__photo"><Image src="/founder-portrait.jpg" alt="" fill sizes="(max-width: 809px) 300px, 24vw" quality={85} loading="eager" fetchPriority="low" draggable={false} /></span>
               <span className="polaroid__caption t-body">{site.founder}</span>
             </span>
             <span className="polaroid__face polaroid__face--back">{site.note.map((line) => <span key={line} className="polaroid__note">{line}</span>)}</span>

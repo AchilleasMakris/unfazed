@@ -13,7 +13,7 @@ export function Process() {
       </div>
       <div className="process__line"><Road lays={processRoad} /></div>
       <ol className="process__list">
-        {steps.map(({ name, text, time }) => <li key={name} className="stage" data-rise=""><h3 className="x-s">{name}</h3><p className="x-xs c-muted">{text}</p><p className="t-label c-blue">{time}</p></li>)}
+        {steps.map(({ name, text, time }) => <li key={name} className="stage"><h3 className="x-s">{name}</h3><p className="x-xs c-muted">{text}</p><p className="t-label c-blue">{time}</p></li>)}
       </ol>
     </section>
   );

@@ -13,7 +13,7 @@ export function Film({ src, poster, label }: { src: string; poster: string; labe
   useEffect(() => {
     const el = video.current;
     if (!el) return;
-    stopped.current = prefersReducedMotion();
+    stopped.current = prefersReducedMotion() || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     const near = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) el.pause();
       else if (!stopped.current && !isCalm()) el.play().catch(() => {}); // a browser that saves power may refuse

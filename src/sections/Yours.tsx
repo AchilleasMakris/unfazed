@@ -9,10 +9,10 @@ import { keepHello } from '@/contact/hello';
 /** A gap in the sentence, as wide as what is written in it. It is no form: what is written goes along inside the browser (contact/hello.ts), never in an address. */
 function Gap({ label, value, max, autoComplete, onChange }: { label: string; value: string; max: number; autoComplete: string; onChange: (value: string) => void }) {
   return (
-    <span className="gap">
+    <label className="gap">
       <span aria-hidden="true">{value || label}</span>
       <input type="text" aria-label={label} placeholder={label} value={value} maxLength={max} autoComplete={autoComplete} enterKeyHint="go" onChange={(e) => onChange(e.target.value)} />
-    </span>
+    </label>
   );
 }
 

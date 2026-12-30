@@ -5,8 +5,8 @@ import type { Lay } from '@/components/Road';
 
 /** Beside the title of the five websites, and then below them. */
 export const sitesRoad: readonly Lay[] = [
-  { on: 'is-wide', cols: 18, rows: 8, road: walk(0, 16, 'U', 'D2 L2 D1 L2 D3 R3 U2 R2 D4'), fills: [[1, 14, 'raised'], [3, 16, 'deep'], [5, 13, 'raised'], [7, 13, 'raised']] },
-  { on: 'is-mid is-tall', cols: 12, rows: 8, road: walk(0, 10, 'U', 'D3 R1 D5'), fills: [[3, 9, 'raised'], [5, 10, 'deep']] },
+  { on: 'is-wide', cols: 18, rows: 6, road: walk(0, 16, 'U', 'D1 L3 D3 R4 D2'), fills: [[0, 14, 'raised'], [2, 15, 'deep'], [5, 14, 'raised']] },
+  { on: 'is-mid is-tall', cols: 12, rows: 6, road: walk(0, 10, 'U', 'D2 R1 D4'), fills: [[2, 9, 'raised'], [4, 10, 'deep']] },
   { on: 'is-small', cols: 6, rows: 4, road: walk(0, 4, 'U', 'R1 D4') },
 ];
 

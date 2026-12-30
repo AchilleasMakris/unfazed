@@ -37,9 +37,10 @@ export function wholeCells() {
     whole('.g', u);
   };
   all();
-  let width = innerWidth, here = true;
-  const again = () => { if (innerWidth !== width) { width = innerWidth; all(); } };
+  let width = innerWidth, here = true, rest = 0;
+  // Once the window rests: measuring every text at each step of the way made an old computer stutter. ScrollTrigger measures after 200.
+  const again = () => { if (innerWidth === width) return; width = innerWidth; clearTimeout(rest); rest = window.setTimeout(all, 120); };
   document.fonts?.ready.then(() => { if (here) all(); });
   addEventListener('resize', again);
-  return () => { here = false; removeEventListener('resize', again); };
+  return () => { here = false; clearTimeout(rest); removeEventListener('resize', again); };
 }

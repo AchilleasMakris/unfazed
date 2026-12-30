@@ -30,6 +30,10 @@
 .part--wide .part__view { height: calc(var(--u) * 11); }
 .part__view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 
+/* two websites beside each other stand apart */
+@media (min-width: 75em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 5); } }
+@media (min-width: 144em) { .part:not(.part--wide) .part__view { height: calc(var(--u) * 7); } }
+
 /* The website on a phone */
 .phones { padding: 0; }
 .phones__panel { --tall: calc(var(--u) * 7); display: flex; align-items: center; justify-content: center; gap: var(--u); height: calc(var(--u) * 9); background: var(--blue-deep); }
