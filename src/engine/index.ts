@@ -10,6 +10,7 @@ import { watchSpeed } from './calm';
 import { wholeCells } from './cells';
 import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
+import { measure } from './measure';
 import { initReveals } from './reveal';
 import { endGlide, jumpToHash, resetScroll, startSmooth, stay } from './scroll';
 import { announce, finish, land, nearly, thaw } from './turn';
@@ -59,6 +60,7 @@ const syncFlags = () => document.documentElement.classList.toggle('motion', !pre
 function initPage(complete = false) {
   syncFlags();
   ctx = gsap.context(() => initReveals(complete));
+  runPageFn(measure);
   runPageFn(wholeCells);
   runPageFn(() => watchHeight([...document.getElementById('main')!.children] as HTMLElement[]));
   ready = true;

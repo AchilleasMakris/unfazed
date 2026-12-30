@@ -6,6 +6,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './env';
+import { dimension } from './measure';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,7 +74,7 @@ export function initReveals(complete = false) {
     document.documentElement.classList.remove('is-placing');
   }
 
-  lines.rest.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => (onScreen(el) ? rise(el) : there([el])) }));
+  lines.rest.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => { if (!onScreen(el)) { there([el]); return; } rise(el); dimension(el); } }));
   if (pictures.rest.length) ScrollTrigger.batch(pictures.rest, { start: 'top 92%', once: true, onEnter: settle });
   if (cards.rest.length) ScrollTrigger.batch(cards.rest, { start: 'top 88%', once: true, onEnter: open });
 }

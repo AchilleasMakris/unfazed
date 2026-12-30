@@ -1,0 +1,39 @@
+/* What engine/measure.ts draws: a frame around a word, the corners of a button, the size of a title. It lies over the page and under the menu. */
+.measure { position: absolute; top: 0; left: 0; z-index: 9; width: 0; height: 0; color: var(--blue); font: 400 0.75rem/1 var(--font-mono), ui-monospace, Menlo, monospace; pointer-events: none; }
+.measure > * { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; }
+.measure i { position: absolute; display: block; font-style: normal; }
+:is(.measure .say, .measure__where) { padding: 0.25rem 0.3125rem; background: var(--ink); } /* readable over the letters too */
+.measure .say { bottom: calc(100% + 0.375rem); left: 0; }
+
+.measure__word :is(.t, .b) { left: 0; width: 100%; height: 1px; background: currentColor; transform-origin: 0 0; }
+.measure__word :is(.l, .r) { top: 0; width: 1px; height: 100%; background: currentColor; transform-origin: 0 0; }
+.measure__word .t { top: 0; } .measure__word .b { bottom: 0; } .measure__word .l { left: 0; } .measure__word .r { right: 0; }
+/* a small cross on every corner */
+.measure__word :is(.tl, .tr, .bl, .br) { width: 11px; height: 11px; background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 1px 100% no-repeat; }
+.measure__word :is(.tl, .tr) { top: -5px; } .measure__word :is(.bl, .br) { bottom: -5px; }
+.measure__word :is(.tl, .bl) { left: -5px; } .measure__word :is(.tr, .br) { right: -5px; }
+
+.measure__box :is(.tl, .tr, .bl, .br) { width: 12px; height: 12px; border: 0 solid currentColor; }
+.measure__box .tl { top: -6px; left: -6px; border-width: 1.5px 0 0 1.5px; } .measure__box .tr { top: -6px; right: -6px; border-width: 1.5px 1.5px 0 0; }
+.measure__box .bl { bottom: -6px; left: -6px; border-width: 0 0 1.5px 1.5px; } .measure__box .br { right: -6px; bottom: -6px; border-width: 0 1.5px 1.5px 0; }
+.measure__box .say { bottom: calc(100% + 0.5rem); left: -6px; }
+
+.measure .measure__size { visibility: visible; }
+.measure__size .wide { bottom: calc(100% + 0.875rem); left: 0; width: 100%; height: 11px; }
+.measure__size .high { top: 0; right: calc(100% + 0.875rem); width: 11px; height: 100%; }
+.measure__size u { position: absolute; inset: 0; transform-origin: 0 0; }
+.measure__size .wide u { background: linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) 0 0 / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / 1px 100% no-repeat; }
+.measure__size .high u { background: linear-gradient(currentColor, currentColor) 50% 0 / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) 0 0 / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.measure__size b { position: absolute; font-weight: 400; }
+.measure__size .wide b { bottom: calc(100% + 0.25rem); left: 50%; transform: translateX(-50%); }
+.measure__size .high b { top: 50%; right: calc(100% + 0.375rem); transform: translateY(-50%); }
+
+::highlight(word) { color: #8aa4ff; }
+::highlight(word-on-blue) { color: #f1f2f5; }
+
+/* the pointer over a title, with an open middle. A browser that cannot draw it takes the plain cross. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27'%3E%3Cpath d='M13.5 0v9m0 9v9M0 13.5h9m9 0h9' stroke='%238aa4ff' stroke-width='1.5'/%3E%3C/svg%3E") 13 13, crosshair; }
+  :is(a, button, label) :is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m) { cursor: inherit; }
+}
+@media print { .measure { display: none; } }
