@@ -61,10 +61,11 @@ the two numbers. In a row whose text is centred (buttons, questions, lists) the 
 
 | Part | File |
 |---|---|
-| The drawings | `src/drawings/*.svg` |
+| The drawings. A file shows the first moment of its movement, so nobody sees the change | `src/drawings/*.svg` |
 | A drawing on a page: first the picture, then the living one in its place | `src/components/Living.tsx` |
 | A drawing on its base | `src/components/Standing.tsx` |
-| How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `still-life.ts` (the others) |
+| How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `scene-life.ts` (the two hands, the candle, the stork), `still-life.ts` (the others) |
+| How a shape bends without coming apart | `src/sections/bend.ts` |
 | The wind, and when a drawing may move | `src/sections/wind.ts` |
 | The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
 | The five websites beside each other | `src/sections/Sites.tsx` |

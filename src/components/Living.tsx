@@ -8,6 +8,7 @@ import { usePage } from '@/engine/next';
 const LIFE: Record<string, () => Promise<(svg: SVGSVGElement) => () => void>> = {
   horse: () => import('@/sections/horse-life').then((m) => m.live),
   mountain: () => import('@/sections/sky-life').then((m) => m.blow),
+  ...Object.fromEntries(['building', 'drawing', 'candle', 'stork'].map((name) => [name, () => import('@/sections/scene-life').then((m) => (svg: SVGSVGElement) => m.play(svg, name))])),
 };
 
 /** Where the picture lies in its frame, said the way a drawing says it. */
