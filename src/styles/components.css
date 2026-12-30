@@ -59,6 +59,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 /* Footer: the name fills it from edge to edge */
 .footer { --hair: rgb(241 242 245 / 0.06); overflow: var(--clip); padding-block: 0; background-color: var(--panel); }
 .footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); margin-inline: calc(var(--in) * -1); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+@media (max-width: 22.49em) { .footer__base span { display: none; } } /* no room for both */
 .footer__top { padding-top: calc(var(--u) * 1.5); display: grid; grid-template-columns: calc(var(--u) * 10) calc(var(--u) * 3) calc(var(--u) * 3); }
 .footer__studio { display: grid; gap: calc(var(--u) * 0.5); align-content: start; }
 .footer__column ul { display: grid; margin-top: calc(var(--u) * 0.333); }
