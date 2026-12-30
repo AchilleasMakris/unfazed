@@ -106,7 +106,7 @@ export function Form({ sends }: { sends: boolean }) {
           {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
         </div>
       </fieldset>
-      <label className="field"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
+      <label className="field field--tall"><span className="t-label c-muted">Tell us about the project *</span><textarea {...props('message')} maxLength={5000} placeholder="Goals, timing, anything we should know" />{error('message')}</label>
       <div className="form__trap" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <input ref={seconds} type="hidden" name="seconds" />
 
