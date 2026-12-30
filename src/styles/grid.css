@@ -154,6 +154,9 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .hero > * { position: absolute; }
 .hero__title { top: calc(var(--u) * (var(--base) - 5 + var(--start))); left: var(--in); }
 .hero__title .x-xl { --lh: calc(var(--u) * 1.5); width: calc(var(--u) * 11); } /* one block: the last line stands on a line, the first on a half */
+/* A line that begins with a "τ", which has no air on its left: "το δικό", and on a phone "του site" */
+@media (min-width: 37.5em) { .hero__title h1 > span:nth-last-child(2) .mount__word { margin-left: 0.058em; } }
+@media (max-width: 37.49em) { .hero__title h1 > span:last-child .mount__word { margin-left: 0.058em; } }
 .hero > .hero__text { position: absolute; top: calc(var(--u) * (var(--base) - 1.5 + var(--start)) + var(--stand)); left: var(--in); width: calc(var(--u) * 6); }
 .hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--in); }
 .horse { top: calc(var(--u) * (2 + var(--start))); right: 0; width: calc(var(--tall) * 4 / 3); height: var(--tall); }
