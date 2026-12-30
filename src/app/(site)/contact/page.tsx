@@ -1,6 +1,8 @@
 import { OnMount } from '@/components/OnMount';
 import { Form } from '@/contact/Form';
 import { site } from '@/content';
+import { Standing } from '@/components/Standing';
+import stork from '@/drawings/stork.svg';
 import { getSettings } from '@/content/load';
 import { pageMetadata } from '../../RootShell';
 
@@ -22,6 +24,7 @@ export default async function Contact() {
         </dl>
       </div>
       <div className="contact__card mount-block"><Form sends={sends} /></div>
+      <Standing src={stork} alt="A stork with a letter in its beak" name="stork" />
     </section>
   );
 }

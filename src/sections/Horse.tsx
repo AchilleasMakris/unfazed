@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { useRef } from 'react';
 import { isCalm, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
-import drawing from './horse.svg';
+import drawing from '@/drawings/horse.svg';
 
 /** The horse of the opening. It is a picture first, for everybody. Then the same file is read again and starts to live, see horse-life.ts. */
 export function Horse() {

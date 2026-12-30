@@ -2,7 +2,10 @@ import Image from 'next/image';
 import { Button } from '@/components/Button';
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
-import { servicesPageRoad } from '@/content/roads';
+import building from '@/drawings/hand-building.svg';
+import candle from '@/drawings/candle.svg';
+import drawing from '@/drawings/hand-drawing.svg';
+import front from '@/drawings/horse-front.svg';
 import { services, ways } from '@/content/services';
 import { CallToAction } from '@/sections/CallToAction';
 import { Faq } from '@/sections/Faq';
@@ -11,10 +14,13 @@ import { pageMetadata } from '../../RootShell';
 
 export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
 
+/** What each way of working looks like: an idea on paper, the whole thing put together, and a light that stays on. */
+const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the wind'], [building, 'A hand that puts the squares of a page in their place'], [candle, 'A candle that keeps burning in the wind']] as const;
+
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" road={servicesPageRoad}><p>Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
+      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }}><p>Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day.</p></PageHero>
       <nav className="g jump mount-block" aria-label="Jump to a service">
         <ul>{services.map(({ id, name }) => <li key={id}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
       </nav>
@@ -46,6 +52,7 @@ export default function Services() {
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (
             <li key={id} className={`way${i === 1 ? ' way--blue' : ''}`} data-rise="">
+              <div className="way__look"><Image src={LOOKS[i][0]} alt={LOOKS[i][1]} unoptimized loading="eager" fetchPriority="low" /></div>
               <div className="stack"><h3 className="t-label">{name}</h3><p className="x-m">{title}</p></div>
               <div className="way__foot">
                 <p className="x-xs c-muted">{text}</p>

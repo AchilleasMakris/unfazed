@@ -1,5 +1,5 @@
 // The horse of the opening is alive: wind in its mane, breath, a nod, ears that turn, and an eye that opens for a moment
-// and closes again. Unfazed. Every point of the drawing (horse.svg, 1152 x 864) knows how much each movement pulls on it.
+// and closes again. Unfazed. Every point of the drawing (drawings/horse.svg, 1152 x 864) knows how much each movement pulls on it.
 import { gsap } from 'gsap';
 import { canHover, isCalm } from '@/engine';
 

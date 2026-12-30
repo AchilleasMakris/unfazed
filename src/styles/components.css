@@ -16,12 +16,12 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 /* Opening of the inner pages */
 .x-xxl { margin-left: -0.05em; font-family: var(--font-sans), sans-serif; font-size: calc(var(--u) * 2.7); font-weight: 500; line-height: calc(var(--u) * 3); letter-spacing: -0.045em; }
 .page-hero { height: calc(var(--u) * 9); padding-block: calc(var(--u) * 2) 0; }
-.page-hero > .road { inset: 0 0 auto; }
-.page-hero > .road svg { top: 0; bottom: auto; }
+@media (min-width: 144em) { .page-hero .stand { width: calc(var(--u) * 11); } }
+.page-hero > .stand--asleep { width: calc(var(--u) * 11); padding: 0; background: none; } /* it lies on the base of the footer */
 .page-hero > .page-hero__intro { position: absolute; bottom: var(--u); width: calc(var(--u) * 8); }
 .page-hero__intro .btn { margin-top: calc(var(--u) * 0.5); }
-@media (max-width: 74.99em) { .x-xxl { font-size: calc(var(--u) * 2.2); line-height: calc(var(--u) * 2.5); } .page-hero { height: calc(var(--u) * 8); } .page-hero > .page-hero__intro { width: calc(var(--u) * 6); } }
-@media (max-width: 37.49em) { .x-xxl { font-size: calc(var(--u) * 1.28); line-height: calc(var(--u) * 1.5); } .page-hero { height: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.5); } .page-hero > .page-hero__intro { position: relative; bottom: auto; width: calc(var(--u) * 5); margin-top: calc(var(--u) * 0.25); } .page-hero--tall { height: calc(var(--u) * 9); } .page-hero__intro .btn { margin-left: calc(var(--pad) * -1); } }
+@media (max-width: 74.99em) { .x-xxl { font-size: calc(var(--u) * 2.2); line-height: calc(var(--u) * 2.5); } .page-hero { height: calc(var(--u) * 8); } .page-hero > .page-hero__intro { width: calc(var(--u) * 6); } .page-hero--drawn { height: calc(var(--u) * 10); } .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 4); } .page-hero > .stand { width: calc(var(--u) * 7); height: calc(var(--u) * 5.5); } }
+@media (max-width: 37.49em) { .x-xxl { font-size: calc(var(--u) * 1.28); line-height: calc(var(--u) * 1.5); } .page-hero { height: calc(var(--u) * 8); padding-top: calc(var(--u) * 1.5); } .page-hero > .page-hero__intro { position: relative; bottom: auto; width: calc(var(--u) * 5); margin-top: calc(var(--u) * 0.25); } .page-hero--drawn { height: calc(var(--u) * 11); } .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 5); } .page-hero > .stand { width: 100%; height: calc(var(--u) * 5); } .page-hero__intro .btn { margin-left: calc(var(--pad) * -1); } }
 
 /* Projects: a picture and a row of cells below it */
 .projects { padding: 0 0 var(--u); }
@@ -56,15 +56,10 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (max-width: 74.99em) { .film { height: calc(var(--u) * 7); } }
 @media (max-width: 37.49em) { .film { height: calc(var(--u) * 4); } }
 
-/* Closing invitation */
-.cta { height: calc(var(--u) * 8); }
-.cta__title > span { display: block; }
-.cta__go { position: absolute !important; right: var(--in); bottom: var(--u); }
-@media (max-width: 37.49em) { .cta { height: calc(var(--u) * 6); padding-top: var(--u); } .cta__title.x-xl { font-size: calc(var(--u) * 1.05); line-height: var(--u); } .cta__go { right: auto; bottom: 0; left: 0; } }
-
 /* Footer: the name fills it from edge to edge */
-.footer { --hair: rgb(241 242 245 / 0.06); padding-bottom: 0; background-color: var(--panel); }
-.footer__top { display: grid; grid-template-columns: calc(var(--u) * 10) calc(var(--u) * 3) calc(var(--u) * 3); }
+.footer { --hair: rgb(241 242 245 / 0.06); padding-block: 0; background-color: var(--panel); }
+.footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); margin-inline: calc(var(--in) * -1); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+.footer__top { padding-top: calc(var(--u) * 2); display: grid; grid-template-columns: calc(var(--u) * 10) calc(var(--u) * 3) calc(var(--u) * 3); }
 .footer__studio { display: grid; gap: calc(var(--u) * 0.5); align-content: start; }
 .footer__column ul { display: grid; margin-top: calc(var(--u) * 0.333); }
 .footer__link { display: inline-block; }

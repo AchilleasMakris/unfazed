@@ -9,10 +9,10 @@ const columns = [
 export function Footer() {
   return (
     <footer className="g footer">
+      <div className="footer__base"><a className="text-link" href={`mailto:${site.email}`}>{site.email}</a><span>{site.coordinates}</span></div>
       <div className="footer__top">
         <div className="footer__studio">
           <p className="x-m">Web design and development.<br /><span className="c-muted">From {site.place}.</span></p>
-          <p className="x-s"><a className="text-link" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         {columns.map(([title, links]) => (
           <nav key={title} className="footer__column x-xs" aria-label={title}>
@@ -22,7 +22,7 @@ export function Footer() {
         ))}
       </div>
       <p className="footer__name" aria-hidden="true">{site.name}</p>
-      <div className="footer__bar t-label c-muted"><p>© {site.founded} {site.name}</p><p>{site.coordinates}</p></div>
+      <div className="footer__bar t-label c-muted"><p>© {site.founded} {site.name}</p></div>
     </footer>
   );
 }

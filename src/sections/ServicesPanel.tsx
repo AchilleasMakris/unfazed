@@ -2,8 +2,6 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/Button';
-import { Road } from '@/components/Road';
-import { servicesRoad } from '@/content/roads';
 import { Title } from '@/components/Title';
 import { services } from '@/content/services';
 
@@ -24,7 +22,6 @@ export function ServicesPanel() {
   const { id, short, chips } = services[active];
   return (
     <section className="g services" aria-labelledby="services-title">
-        <Road lays={servicesRoad} />
         <div className="services__head"><Title id="services-title" className="x-l">Services</Title></div>
         <div className="services__body">
           <div className="services__list" role="tablist" aria-label="Services" aria-orientation="vertical" onKeyDown={onKeyDown}>

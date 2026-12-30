@@ -1,9 +1,9 @@
 import { Button } from '@/components/Button';
 import { OnMount } from '@/components/OnMount';
-import { Road } from '@/components/Road';
+import { Standing } from '@/components/Standing';
 import { Title } from '@/components/Title';
 import { getProjects } from '@/content/load';
-import { introRoad } from '@/content/roads';
+import wheat from '@/drawings/wheat.svg';
 import { About } from '@/sections/About';
 import { Faq } from '@/sections/Faq';
 import { Horse } from '@/sections/Horse';
@@ -31,7 +31,7 @@ export default async function Home() {
       {shown.length > 2 && <Sites projects={shown.map(({ slug, client, tags, cover, screen, phone }) => ({ slug, client, tags, cover, screen, phone }))} />}
 
       <section className="g intro" aria-labelledby="intro-title">
-        <Road lays={introRoad} />
+        <Standing src={wheat} alt="Five ears of wheat from the plain of Larissa, leaning in the wind" name="wheat" />
         <div className="intro__text">
           <Title id="intro-title" className="x-xs">Studio</Title>
           <p className="x-m" data-lines="">An independent studio building <span className="c-blue">{'brands\u00a0that\u00a0move.'}</span> We turn sharp strategy into identities, websites and motion that people remember.</p>

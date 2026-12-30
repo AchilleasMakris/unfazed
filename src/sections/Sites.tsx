@@ -3,8 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '@/components/Button';
-import { Road } from '@/components/Road';
-import { sitesRoad } from '@/content/roads';
 import type { Project } from '@/content/types';
 import { focusRing, scrollToY } from '@/engine';
 import { cellSize } from '@/engine/cells';
@@ -33,7 +31,6 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
   const number = NUMBERS[projects.length];
   return (
     <section id="work" className="g sites" aria-labelledby="work-title">
-      <Road lays={sitesRoad} />
       <div className="sites__head">
         <h2 id="work-title" className="sites__title x-l" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2>
       </div>

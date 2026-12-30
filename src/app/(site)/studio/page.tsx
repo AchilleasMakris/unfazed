@@ -1,6 +1,6 @@
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
-import { studioRoad } from '@/content/roads';
+import cat from '@/drawings/cat.svg';
 import { About } from '@/sections/About';
 import { CallToAction } from '@/sections/CallToAction';
 import { pageMetadata } from '../../RootShell';
@@ -16,7 +16,7 @@ const RULES = [
 export default function Studio() {
   return (
     <>
-      <PageHero title="Studio" road={studioRoad}><p>Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
+      <PageHero title="Studio" drawing={{ src: cat, alt: 'A cat asleep on a keyboard', name: 'cat' }}><p>Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
       <section className="g manifesto">
         <p className="x-m" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
       </section>
