@@ -21,6 +21,8 @@ export type Project = {
   phone?: Picture;
   /** A short silent recording of the website (mp4). */
   film?: string;
+  /** The same as a phone shows it. Without it a phone plays the other one. */
+  filmPhone?: string;
   /** A longer one that visits other pages of it. It takes the place of the short one. */
   tour?: string;
   summary: string;

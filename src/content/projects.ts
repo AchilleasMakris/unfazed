@@ -8,6 +8,7 @@ const screens = (slug: string, client: string, height = 3600, phoneHeight = 3738
   screen: picture(slug, 'page', `${client} website on a computer`, 2560, height),
   phone: picture(slug, 'page-phone', `${client} website on a phone`, 1080, phoneHeight),
   film: `/work/${slug}/film.mp4`,
+  filmPhone: `/work/${slug}/film-phone.mp4`,
 });
 
 type Line = [text: string, alt: string, phoneAlt: string];

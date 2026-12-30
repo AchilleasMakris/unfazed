@@ -11,13 +11,13 @@ export const picturesOf = ({ cover, screen, phone, parts, gallery }: Project) =>
 
 /** Every picture the documents point at, as paths inside /public. */
 export const seedPictures = localProjects.flatMap((p) => picturesOf(p).map((g) => g.src));
-export const seedFilms = localProjects.flatMap((p) => [p.film, p.tour].filter((f) => f !== undefined));
+export const seedFilms = localProjects.flatMap((p) => [p.film, p.filmPhone, p.tour].filter((f) => f !== undefined));
 
 /** `asset` gives the Sanity id of an uploaded file. */
 export function seedDocuments(asset: (path: string) => string): Doc[] {
   const image = ({ src, alt }: Picture) => ({ _type: 'image', asset: reference(asset(src)), alt });
   const images = (pictures: readonly Picture[]) => pictures.map((g, i) => ({ _key: `picture-${i + 1}`, ...image(g) }));
-  const projects = localProjects.map(({ slug, cover, screen, phone, film, tour, parts, gallery, ...fields }): Doc => ({
+  const projects = localProjects.map(({ slug, cover, screen, phone, film, filmPhone, tour, parts, gallery, ...fields }): Doc => ({
     _id: `project-${slug}`,
     _type: 'project',
     ...fields,
@@ -26,6 +26,7 @@ export function seedDocuments(asset: (path: string) => string): Doc[] {
     ...(screen && { screen: image(screen) }),
     ...(phone && { phone: image(phone) }),
     ...(film && { film: { _type: 'file', asset: reference(asset(film)) } }),
+    ...(filmPhone && { filmPhone: { _type: 'file', asset: reference(asset(filmPhone)) } }),
     ...(tour && { tour: { _type: 'file', asset: reference(asset(tour)) } }),
     parts: parts.map(({ text, picture, phone: onPhone }, i) => ({
       _key: `part-${i + 1}`, _type: 'part', text,

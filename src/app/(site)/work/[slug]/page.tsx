@@ -43,7 +43,7 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, cover, screen, phone, parts, film, tour, gallery, arrange }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, cover, screen, phone, parts, film, filmPhone, tour, gallery, arrange }, next } = found;
   const facts = [['Client', client], ['Project', tags], ['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
   const moving = tour ?? film;
 
@@ -65,7 +65,7 @@ export default async function Case({ params }: Props) {
           <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>
       </section>
-      {moving && <Film src={moving} poster={(screen ?? cover).src} label={`${client} website in use`} />}
+      {moving && <Film src={moving} poster={(screen ?? cover).src} phone={filmPhone && phone ? { src: filmPhone, poster: phone.src } : undefined} label={`${client} website in use`} />}
       {parts.length > 0 && <Parts parts={parts} />}
       <Phones parts={parts} phone={phone} />
       {gallery.length > 0 && <Gallery gallery={gallery} arrange={arrange} />}

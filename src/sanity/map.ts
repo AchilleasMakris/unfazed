@@ -8,7 +8,7 @@ export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsP
 
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
-  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tour?: string | null; film?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
+  cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tour?: string | null; film?: string | null; filmPhone?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
   body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; gallery?: CmsPicture[] | null; arrange?: string | null;
 };
 
@@ -73,6 +73,7 @@ export function toProject(p: CmsProject | null): Project | null {
     screen: toPicture(p.screen, client) ?? undefined,
     phone: toPicture(p.phone, client) ?? undefined,
     film: text(p.film),
+    filmPhone: text(p.filmPhone),
     tour: text(p.tour),
     url: /^https?:\/\//i.test(text(p.url) ?? '') ? text(p.url) : undefined,
     tags: text(p.tags) ?? '',
