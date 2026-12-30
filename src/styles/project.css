@@ -37,7 +37,7 @@
 
 /* The website on a phone */
 .phones { padding: 0; }
-.phones__panel { --tall: calc(var(--u) * 7); display: flex; align-items: center; justify-content: center; gap: var(--u); height: calc(var(--u) * 9); background: var(--blue-deep); }
+.phones__panel { --tall: calc(var(--u) * 7); display: flex; align-items: center; justify-content: center; gap: var(--u); height: calc(var(--u) * 9); background: var(--raised); }
 .phones li { flex: none; width: calc(var(--tall) * 0.4621); height: var(--tall); overflow: hidden; border-radius: calc(var(--tall) * 0.055); background: var(--ink); box-shadow: 0 0 0 calc(var(--tall) * 0.0135) var(--ink); }
 .phones img { width: 100%; height: auto; }
 
@@ -85,7 +85,7 @@
   .parts__list { grid-template-columns: minmax(0, 1fr); }
   .part p { min-height: calc(var(--u) * 3); padding: calc(var(--u) * 0.5) var(--pad) var(--u) var(--in); } /* nearer to its own picture than to the next */
   .part__view, .part--wide .part__view { height: calc(var(--u) * 4); }
-  .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) calc(var(--u) * 0.9) 0; background: var(--blue-deep); } /* so wide that the bar at the foot of a screen is cut off */
+  .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) calc(var(--u) * 0.9) 0; background: var(--raised); } /* so wide that the bar at the foot of a screen is cut off */
   .phones { display: none; }
   .gallery:not(.gallery--row) { grid-template-columns: minmax(0, 1fr); }
   .gallery .gallery__image.gallery__image { height: calc(var(--u) * 4); }

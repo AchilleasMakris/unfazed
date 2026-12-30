@@ -46,7 +46,7 @@ of its own, and in the list that Google reads. What you leave out is not shown.
 
 | Picture | What it does | How to make it |
 |---|---|---|
-| Cover | The project on the homepage, on the Work page, at the top of its own page and in shared links | The website on a laptop in a dark room, in the blue of the studio, 2400 wide or more. Keep the laptop in the middle: the cards cut the sides |
+| Cover | The project on the homepage, on the Work page, at the top of its own page and in shared links | The website on a laptop in a dark grey room, without a colour of its own, 2400 wide or more. Keep the laptop in the middle: the cards cut the sides |
 | The website on a computer | Stands in the place of the film until that plays | From the top of the page, in a window of 1280 by 800, double size: 2560 by 1600 |
 | The website on a phone | Stands beside the phone pictures of the parts, when there are only one or two of those | 1080 by 2337 |
 | A film of the website | Plays on the project page | 6 to 10 seconds, mp4, under 3 MB. Recorded in a window of 1280 by 800 from the top of the page, so it begins exactly where the picture stands |

@@ -19,7 +19,7 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    handwriting stands on the back of the founder's photo and nowhere else.
 8. **Blue means: go.** The button that matters, the page we are on. The deep blue is the ground a drawing stands on.
 9. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in the
-   same blue night.
+   same dark, neutral room: graphite, never tinted blue. The website is the only colour in it.
 10. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
    picture opens its corner, the arrow turns. The box itself stays where it is.
 11. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
@@ -39,7 +39,7 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 | Raised | `#252a35` | A card beside a panel |
 | Cream | `#f1f2f5` | Text, light in the drawings, the second button |
 | Blue | `#8aa4ff` | The first button, the drawings |
-| Deep blue | `#3452c7` | The base under a drawing, its shadows, the ground under phones, the old page during a page change |
+| Deep blue | `#3452c7` | The base under a drawing, its shadows, the old page during a page change |
 
 ## Type (`src/styles/grid.css`, `type.css`)
 
