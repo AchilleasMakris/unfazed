@@ -188,7 +188,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 @media (max-width: 37.49em) {
   .hero { --base: 12; --start: 0; --tall: calc(var(--u) * 5); height: calc(var(--u) * 14); }
   .hero__title { top: calc(var(--u) * 2); }
-  .hero__title .x-xl { width: calc(var(--u) * 5.6); }
+  .hero__title .x-xl { --lh: var(--u); width: calc(var(--u) * 5.6); } /* three lines, one in every cell */
   .hero > .hero__text { --fs: min(1.25rem, calc(var(--u) * 0.305)); --lh: calc(var(--u) * 0.5); top: calc(var(--u) * 5.5 + var(--stand)); width: calc(var(--u) * 5.6); }
   .hero__go { top: calc(var(--u) * 13); left: 0; }
   .hero__go .btn { width: calc(var(--u) * 3); }
