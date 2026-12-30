@@ -17,15 +17,15 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --clip: hidden; /* `clip` where it exists: then nothing can scroll such a box from inside, the keyboard for example */
 
-  --page: 90rem; /* the whole layout, panels included */
+  --page: 103rem; /* the whole layout, panels included */
   --edge: 0.75rem; /* from the window to a panel */
   --gutter: 2.5rem; /* from the window to a text */
   --space: 10rem; /* above and below a section on the plain ground */
   --radius: 1.5rem;
 }
 
-@media (max-width: 1199.98px) { :root { --gutter: 1.5rem; --space: 7rem; } }
-@media (max-width: 809.98px) { :root { --gutter: 1rem; --space: 5.5rem; --radius: 1.25rem; } }
+@media (max-width: 74.99em) { :root { --gutter: 1.5rem; --space: 7rem; } }
+@media (max-width: 50.62em) { :root { --gutter: 1rem; --space: 5.5rem; --radius: 1.25rem; } }
 
 /* Everything is measured in rem, so on large screens the whole layout grows with the window, half as fast. */
 @media (min-width: 1441px) { :root { font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); } }

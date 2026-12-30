@@ -10,7 +10,7 @@ export async function About({ number = true }: { number?: boolean }) {
     <section className="wrap" aria-labelledby="about-title">
       <div className={`about panel${number ? '' : ' about--two'}`}>
         <div className="about__head">
-          <div className="stack"><p className="t-label c-blue">[ Inside Unfazed ]</p><Title id="about-title" className="t-h3">{'Small\u00a0team. Big\u00a0footprint'}</Title></div>
+          <div className="stack"><p className="t-label c-blue">[ Inside Unfazed ]</p><Title id="about-title" className="t-h2">{'Small\u00a0team. Big\u00a0footprint'}</Title></div>
           <p className="t-label c-muted">Since {site.founded}, in Larissa</p>
         </div>
         <div className="about__cards">

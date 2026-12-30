@@ -41,18 +41,6 @@ function hide() {
   cloth().style.clipPath = '';
 }
 
-/** Firefox takes the picture of a page as if nothing on it was held by `position: sticky`. So what is held is put there for real, until the picture is taken. */
-function pin() {
-  if (!CSS.supports('-moz-appearance', 'none')) return () => {};
-  const held = [...document.querySelectorAll<HTMLElement>('#main *')].filter((el) => getComputedStyle(el).position === 'sticky').map((el) => [el, el.getBoundingClientRect().top] as const);
-  for (const [el, top] of held) {
-    el.style.position = 'relative';
-    el.style.top = '0px';
-    el.style.top = `${top - el.getBoundingClientRect().top}px`;
-  }
-  return () => held.forEach(([el]) => { el.style.position = el.style.top = ''; });
-}
-
 function coverUp() {
   hide();
   covers();
@@ -103,12 +91,10 @@ async function begin(change: Change) {
     swap();
     return;
   }
-  const unpin = pin();
   rising = undefined;
   covers();
   page().classList.add('is-turning'); // nothing on the menu fades: it is at once as the next page needs it
   view = document.startViewTransition(() => new Promise<void>((done) => {
-    unpin();
     landed = done;
     swap();
   }));

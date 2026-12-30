@@ -11,11 +11,11 @@
 .story__label { display: flex; align-items: center; gap: 0.5rem; align-self: start; padding-top: 1rem; }
 .story__text { display: grid; gap: 4rem; }
 
-.prose { max-width: 44rem; color: var(--muted); }
+.prose { max-width: 38rem; color: var(--muted); }
 .prose :is(h2, h3, strong) { color: var(--cream); }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > * + h2 { margin-top: 3rem; }
-.prose h2 { font-size: 2.125rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.prose h2 { font-size: 2.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
 .prose h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
 .prose ul { padding-left: 1.2em; list-style: disc; }
 .prose li + li { margin-top: 0.625rem; }
@@ -48,12 +48,12 @@
 
 /* The next project */
 .next { padding-top: var(--space); }
-.next__card { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; padding: 2.5rem; background: radial-gradient(70% 140% at 100% 120%, var(--blue-deep) 0%, rgb(52 82 199 / 0.25) 50%, transparent 80%), var(--panel); }
+.next__card { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem; padding: 2.5rem 1.75rem; background: radial-gradient(70% 140% at 100% 120%, var(--blue-deep) 0%, rgb(52 82 199 / 0.25) 50%, transparent 80%), var(--panel); }
 .next__picture { position: relative; flex: none; width: 24rem; height: 16rem; overflow: hidden; border-radius: 1rem; background: var(--raised); }
-.next__picture img { object-fit: cover; transition: transform 0.9s var(--ease); }
-@media (hover: hover) { .next__card:hover .next__picture img { transform: scale(1.03); } }
+.next__picture img { object-fit: cover; }
+@media (hover: hover) { .next__card:hover .next__picture img { transform: scale(1.04); } }
 
-@media (max-width: 1199.98px) {
+@media (max-width: 74.99em) {
   .case { padding-top: 8rem; }
   .case__cover { height: 32.5rem; }
   .story { grid-template-columns: minmax(0, 1fr); }
@@ -62,18 +62,15 @@
   .parts { padding-top: 6rem; }
   .next__picture { width: 17rem; height: 12rem; }
 }
-@media (max-width: 809.98px) {
+@media (max-width: 50.62em) {
   .case { gap: 1.5rem; padding-block: 7rem 2rem; }
   .case__line { flex-direction: column; align-items: flex-start; }
   .case__line dl { gap: 1rem 2.5rem; }
   .case__cover { height: min(82vw, 30rem); }
   .prose h2 { font-size: 1.625rem; }
   .parts { padding-top: 5rem; }
-  .parts__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 1.5rem; }
+  .parts__list { margin-top: 1.5rem; }
   .part { gap: 1rem; }
-  .has-phones .part__view { padding: 1.5rem 1.5rem 0; background: radial-gradient(80% 70% at 50% 110%, rgb(52 82 199 / 0.5) 0%, transparent 80%), var(--panel); }
-  .has-phones .part__view img { aspect-ratio: 1080 / 1840; object-position: 50% 0; border-radius: 0.75rem 0.75rem 0 0; }
-  .phones { display: none; }
   .gallery { padding-top: 2.5rem; }
   .gallery:not(.gallery--row) { grid-template-columns: minmax(0, 1fr); }
   .gallery--row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -82,3 +79,12 @@
   .next__card .stack { padding-inline: 0.5rem; }
   .next__picture { width: 100%; height: 14rem; }
 }
+/* Only on a phone: the parts show the website as a phone does. See PHONE in sections/Parts.tsx */
+@media (max-width: 37.49em) {
+  .parts__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .has-phones .part__view { padding: 1.5rem 1.5rem 0; background: radial-gradient(80% 70% at 50% 110%, rgb(52 82 199 / 0.5) 0%, transparent 80%), var(--panel); }
+  .has-phones .part__view img { aspect-ratio: 1080 / 1840; object-position: 50% 0; border-radius: 0.75rem 0.75rem 0 0; }
+  .phones { display: none; }
+}
+/* Safari before version 15 */
+@supports not (aspect-ratio: 1) { .gallery__image { height: 26rem; } @media (max-width: 50.62em) { .gallery__image { height: 15rem; } } }

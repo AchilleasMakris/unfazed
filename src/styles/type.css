@@ -2,25 +2,26 @@
    Three sizes each: a computer from 1200, a tablet from 810, a phone below. */
 :is([class^='t-'], [class*=' t-']) { font-family: var(--font-sans), sans-serif; font-weight: 600; }
 
-.t-display { font-size: 10.75rem; line-height: 0.95; letter-spacing: -0.052em; }
-.t-h1 { font-size: 6.75rem; line-height: 1; letter-spacing: -0.05em; }
-.t-hero { font-size: 5.375rem; line-height: 1; letter-spacing: -0.048em; text-wrap: balance; }
-.t-h2 { font-size: 5.375rem; line-height: 1.02; letter-spacing: -0.048em; text-wrap: balance; }
-.t-h3 { font-size: 4rem; line-height: 1.04; letter-spacing: -0.044em; text-wrap: balance; }
+.t-display { font-size: 10.75rem; line-height: 0.95; letter-spacing: -0.035em; }
+.t-hero { font-size: min(7.5rem, 8.1vw, 13.3vh); line-height: 1; letter-spacing: -0.025em; } /* Greek letters touch sooner than Latin ones */
+.t-h1 { font-size: 6.75rem; line-height: 1; letter-spacing: -0.035em; }
+.t-h2 { font-size: 5.375rem; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+.t-h3 { font-size: 4rem; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
 .t-h4 { font-size: 3.5rem; line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
 .t-lead { font-size: 2.75rem; line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
-.t-h5 { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+.t-h5 { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 .t-h6 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
 .t-body-l { font-size: 1.25rem; line-height: 1.5; letter-spacing: -0.015em; font-weight: 500; text-wrap: pretty; }
 .t-body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -0.005em; font-weight: 400; text-wrap: pretty; }
 .t-caption { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; font-weight: 400; }
 .t-label { font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.01em; font-weight: 400; text-transform: uppercase; }
-.t-logo { font-size: 1.375rem; line-height: 1; letter-spacing: -0.06em; font-weight: 700; }
+.t-logo { font-size: 1.375rem; line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
 
-@media (max-width: 1199.98px) {
+@media (max-width: 74.99em) {
   .t-display { font-size: 7.25rem; }
   .t-h1 { font-size: 4.75rem; }
-  .t-hero, .t-h2 { font-size: 4rem; }
+  .t-hero { font-size: min(5.25rem, calc((100vw - 3.5rem) / 7.5)); } /* the headline in two lines, down to the smallest phone */
+  .t-h2 { font-size: 4rem; }
   .t-h3 { font-size: 3.25rem; }
   .t-h4 { font-size: 2.75rem; }
   .t-lead { font-size: 2.25rem; }
@@ -29,9 +30,8 @@
   .t-body-l { font-size: 1.1875rem; }
 }
 
-@media (max-width: 809.98px) {
+@media (max-width: 50.62em) {
   .t-display { font-size: min(4.5rem, 19vw); }
-  .t-hero { font-size: min(2.875rem, 12.4vw); line-height: 1.02; }
   .t-h1, .t-h2 { font-size: 2.625rem; }
   .t-h3 { font-size: 2.25rem; }
   .t-h4 { font-size: 2rem; }

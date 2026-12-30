@@ -5,7 +5,7 @@ import { Button } from '@/components/Button';
 import { Title } from '@/components/Title';
 import { services } from '@/content/services';
 
-/** The services panel on the homepage. Point at a name, tap it or use the arrow keys to switch. */
+/** The services panel on the homepage. Move to a name (a page that scrolls under a still mouse changes nothing), tap it or use the arrow keys to switch. */
 export function ServicesPanel() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -33,9 +33,9 @@ export function ServicesPanel() {
               <button
                 key={s.id} ref={(el) => { tabs.current[i] = el; }} id={`tab-${s.id}`} type="button" role="tab" className="services__tab"
                 aria-selected={i === active} aria-controls="services-details" tabIndex={i === active ? 0 : -1}
-                onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }} onClick={() => setActive(i)}
+                onPointerMove={(e) => { if (e.pointerType === 'mouse' && i !== active) setActive(i); }} onClick={() => setActive(i)}
               >
-                <span className="services__dash" aria-hidden="true" /><span>{s.name}</span>
+                <span className="services__dash" aria-hidden="true" /><span className="services__name">{s.name}</span>
               </button>
             ))}
           </div>

@@ -16,7 +16,7 @@ import { announce, finish, land, nearly, thaw } from './turn';
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
 export { finish, goAway, hold, menuGoes } from './turn';
-export { canHover, prefersReducedMotion } from './env';
+export { canHover, focusRing, prefersReducedMotion } from './env';
 export { follow } from './follow';
 
 export type PageFn = () => void | (() => void);

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image, { getImageProps } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
-import { Button } from '@/components/Button';
+import { Arrow, Button } from '@/components/Button';
 import { Film } from '@/components/Film';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
@@ -54,7 +54,7 @@ export default async function Case({ params }: Props) {
         <OnMount className="t-h2" text={title} dot />
         <div className="case__line mount-block">
           <dl>{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body">{value}</dd></div>)}</dl>
-          {url && <Button href={url} away>Visit site</Button>}
+          {url && <Button href={url} tone="cream" away>Visit site</Button>}
         </div>
       </header>
       <div className="wrap mount-block"><div className="case__cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="98vw" /></div></div>
@@ -65,15 +65,15 @@ export default async function Case({ params }: Props) {
           <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
         </div>
       </section>
-      {moving && <div className="wrap"><Film src={moving} poster={getImageProps({ src: (screen ?? cover).src, alt: '', width: 1440, height: 900, quality: 85 }).props.src} label={`${client} website in use`} /></div>}
+      {moving && <div className="wrap"><Film src={moving} poster={(screen ?? cover).src} label={`${client} website in use`} /></div>}
       {parts.length > 0 && <Parts parts={parts} />}
       <Phones parts={parts} phone={phone} />
       {gallery.length > 0 && <Gallery gallery={gallery} arrange={arrange} />}
       {next && (
-        <div className="wrap next" data-rise="">
+        <div className="wrap next" data-settle="">
           <Link className="next__card panel" href={`/work/${next.slug}`}>
             <span className="stack"><span className="t-label c-blue">Next project</span><span className="t-h2">{next.title}</span><span className="t-body-l c-muted">{next.client}</span></span>
-            <span className="next__picture"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /></span>
+            <span className="next__picture"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
           </Link>
         </div>
       )}

@@ -18,17 +18,18 @@ export function Steps() {
     const end = () => row.scrollWidth - row.clientWidth;
     const stops = () => cards.map((c) => Math.min(c.offsetLeft - cards[0].offsetLeft, end()));
     const nearest = (x: number) => stops().reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
-    let slide: gsap.core.Tween | undefined;
+    let slide: gsap.core.Tween | undefined, target = 0;
 
     // The browser snaps by itself after a swipe. That has to wait while the row is moved from here.
     const go = (x: number) => {
       slide?.kill();
+      target = x;
       if (prefersReducedMotion()) { row.scrollLeft = x; return; }
       row.classList.add('is-moving');
       slide = gsap.to(row, { scrollLeft: x, duration: 0.6, ease: 'soft', onComplete: () => row.classList.remove('is-moving') });
     };
     move.current = (way) => {
-      const x = row.scrollLeft, all = stops();
+      const x = slide?.isActive() ? target : row.scrollLeft, all = stops();
       go((way > 0 ? all.find((s) => s > x + 4) : all.filter((s) => s < x - 4).pop()) ?? nearest(x));
     };
     const look = () => setEdge((was) => {
@@ -37,7 +38,7 @@ export function Steps() {
     });
 
     // Dragging with a mouse. Touch and trackpads scroll the row on their own.
-    let from = 0, left = 0, dragged = 0, speed = 0, down = false;
+    let from = 0, left = 0, dragged = 0, speed = 0, moved = 0, down = false;
     const start = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       slide?.kill();
@@ -49,14 +50,15 @@ export function Steps() {
       if (Math.abs(x) > 3 && !row.classList.contains('is-dragging')) { row.setPointerCapture(e.pointerId); row.classList.add('is-dragging', 'is-moving'); }
       speed = speed * 0.7 + (x - dragged) * 0.3;
       dragged = x;
+      moved = e.timeStamp;
       row.scrollLeft = left - x;
     };
-    const drop = () => {
+    const drop = (e: PointerEvent) => {
       if (!down) return;
       down = false;
-      if (!row.classList.contains('is-dragging')) return;
+      if (!row.classList.contains('is-dragging')) { if (row.classList.contains('is-moving')) go(nearest(row.scrollLeft)); return; } // a click that stopped the row
       row.classList.remove('is-dragging');
-      go(nearest(row.scrollLeft - speed * 14));
+      go(nearest(row.scrollLeft - (e.timeStamp - moved > 80 ? 0 : speed * 14))); // a hand that has stopped throws nothing
     };
     const keys = (e: KeyboardEvent) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;

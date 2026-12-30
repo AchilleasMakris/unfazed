@@ -2,7 +2,7 @@ import { getImageProps } from 'next/image';
 import { Title } from '@/components/Title';
 import type { Part, Picture, Project } from '@/content/types';
 
-const PHONE = '(max-width: 809.98px)';
+const PHONE = '(max-width: 37.49em)';
 
 function View({ part: { picture, phone }, phones, wide }: { part: Part; phones: boolean; wide: boolean }) {
   const sized = ({ src, alt, width, height }: Picture, sizes: string) => getImageProps({ src, alt, width, height, quality: 85, sizes, loading: 'lazy' }).props;
@@ -11,7 +11,7 @@ function View({ part: { picture, phone }, phones, wide }: { part: Part; phones: 
     <picture className="part__view">
       {tall && <source media={PHONE} srcSet={tall.srcSet} sizes={tall.sizes} />}
       {/* eslint-disable-next-line jsx-a11y/alt-text -- the text comes from getImageProps */}
-      <img {...sized(picture, wide ? '98vw' : '(max-width: 809px) 96vw, 49vw')} />
+      <img {...sized(picture, wide ? '98vw' : '(max-width: 599px) 96vw, 49vw')} />
     </picture>
   );
 }
@@ -26,7 +26,7 @@ export function Parts({ parts }: Pick<Project, 'parts'>) {
         {parts.map((part, i) => {
           const wide = parts.length !== 2 && (i === 0 || (i === parts.length - 1 && i % 2 === 1)); // alone in its row
           // The invisible sign after a hyphen keeps "two-by-two" on one line.
-          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-rise=""><View part={part} phones={phones} wide={wide} /><p className="t-body-l">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></li>;
+          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><p className="t-body-l">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></li>;
         })}
       </ol>
     </section>

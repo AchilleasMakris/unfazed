@@ -28,7 +28,7 @@ export default async function Home() {
           </div>
           <div className="hero__foot mount-block">
             <p className="t-body-l" lang="el">Είμαστε μικρό στούντιο. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή.</p>
-            <Button href="/work">Explore work</Button>
+            <Button href="/work" tone="cream">Explore work</Button>
             <p className="hero__bar t-label c-muted"><span>{site.place}</span><span>Scroll to explore</span></p>
           </div>
         </div>
@@ -40,9 +40,9 @@ export default async function Home() {
       </section>
 
       <section className="section intro" aria-labelledby="intro-title">
-        <div className="stack"><p className="t-label c-muted">[ About Unfazed ]</p><Title id="intro-title" className="t-display">Studio</Title></div>
+        <div className="stack"><p className="t-label c-muted">[ About Unfazed ]</p><Title id="intro-title" className="t-h1">Studio</Title></div>
         <div className="intro__text">
-          <p className="t-lead" data-rise="">An independent studio building <span className="c-blue">brands that move.</span> We turn sharp strategy into identities, websites and motion that people remember.</p>
+          <p className="t-lead" data-lines="">An independent studio building <span className="c-blue">{'brands\u00a0that\u00a0move.'}</span> We turn sharp strategy into identities, websites and motion that people remember.</p>
           <Button href="/contact">Get in touch</Button>
         </div>
       </section>

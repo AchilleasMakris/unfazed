@@ -38,7 +38,7 @@ export const services: readonly Service[] = [
     need: 'Brand strategy',
     short: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
     chips: ['Research', 'Positioning', 'Naming', 'Platform'],
-    image: { src: '/services/brand-strategy.jpg', alt: 'An open gift box with folded cards inside, on satin', width: 904, height: 1200 },
+    image: { src: '/services/positioning.jpg', alt: 'A map of a market: many grey dots close together, and one blue dot that stands alone', width: 1500, height: 1740 },
     lead: 'Positioning, naming direction and a brand platform your whole team can repeat in one breath.',
     text: 'Every strong brand starts with a clear point of view. We run workshops with your team, talk to your customers and audit the market honestly, then distil everything into one idea your brand can own.',
     included: ['Stakeholder workshops', 'Customer and market research', 'Positioning and brand idea', 'Naming direction', 'Messaging and tone of voice', 'Brand platform document'],
@@ -52,7 +52,7 @@ export const services: readonly Service[] = [
     need: 'Visual identity',
     short: 'Logo, type, colour and image language, built as a living system and delivered as a toolkit.',
     chips: ['Logo', 'Typography', 'Colour', 'Guidelines', 'Toolkit'],
-    image: { src: '/services/visual-identity.jpg', alt: 'Snack packets with large Asian lettering, side by side', width: 904, height: 1200 },
+    image: { src: '/services/specimen.jpg', alt: 'Large letters, Latin and Greek, above a row of five colours', width: 1500, height: 1740 },
     lead: 'Logo, type, colour and image language, built as a living system your team can actually use.',
     text: 'We turn the strategy into a visual system that works everywhere, from a favicon to a billboard. Two bold routes, one chosen and pushed hard, then delivered as a toolkit rather than a PDF nobody opens.',
     included: ['Logo and mark system', 'Typography and colour palette', 'Art direction and imagery', 'Iconography and graphic devices', 'Brand guidelines', 'Ready-to-use templates'],
@@ -76,10 +76,9 @@ export const services: readonly Service[] = [
   },
 ];
 
-/** `weeks`: how long it takes at least and at most, for the drawing. Without it there is no end. */
-export const ways: readonly { id: string; name: string; title: string; text: string; time: string; weeks?: readonly [number, number] }[] = [
-  { id: 'sprint', name: 'Sprint', title: 'One focused problem, solved fast.', text: 'A two to three week engagement for a naming sprint, a positioning reset or a campaign idea. Small team, quick decisions.', time: '2–3 weeks', weeks: [2, 3] },
-  { id: 'full-brand', name: 'Full brand', title: 'From first workshop to launch day.', text: 'Strategy, identity, website and launch assets delivered by one small team, with no handoffs in between.', time: '8–14 weeks', weeks: [8, 14] },
+export const ways: readonly { id: string; name: string; title: string; text: string; time: string }[] = [
+  { id: 'sprint', name: 'Sprint', title: 'One focused problem, solved fast.', text: 'A two to three week engagement for a naming sprint, a positioning reset or a campaign idea. Small team, quick decisions.', time: '2–3 weeks' },
+  { id: 'full-brand', name: 'Full brand', title: 'From first workshop to launch day.', text: 'Strategy, identity, website and launch assets delivered by one small team, with no handoffs in between.', time: '8–14 weeks' },
   { id: 'partnership', name: 'Partnership', title: 'Ongoing support after launch.', text: 'A monthly retainer for teams that need regular design, motion and web updates without hiring in-house.', time: 'Monthly' },
 ];
 

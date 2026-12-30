@@ -22,7 +22,7 @@ export default function Services() {
         <section key={id} id={id} className="wrap" aria-labelledby={`${id}-title`}>
           <div className={`service${i % 2 ? ' panel' : ''}`}>
             <Title id={`${id}-title`} className="t-h2">{name}</Title>
-            <div className="service__image" data-rise=""><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
+            <div className="service__image" data-settle=""><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
             <div className="service__text">
               <div className="stack"><p className="t-h6">{lead}</p><p className="t-body c-muted">{text}</p></div>
               <div>

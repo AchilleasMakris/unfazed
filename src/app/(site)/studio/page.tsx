@@ -18,7 +18,7 @@ export default function Studio() {
     <>
       <PageHero label="[ About us ]" title="Studio" meta={[site.place, `Since ${site.founded}`]}><p className="t-body-l">Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
       <section className="section manifesto">
-        <p className="t-h4" data-rise="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
+        <p className="t-h4" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
       </section>
       <About number={false} />
       <section className="section rules" aria-labelledby="rules-title">

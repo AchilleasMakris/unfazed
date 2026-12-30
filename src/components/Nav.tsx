@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '@/content/site';
+import { focusRing } from '@/engine';
 import { usePage } from '@/engine/next';
 import { Button } from './Button';
 import { Logo } from './Logo';
@@ -29,7 +30,7 @@ export function Nav() {
     const el = root.current;
     if (!el) return;
     const hide = (on: boolean) => {
-      const away = on && !el.querySelector(':focus-visible');
+      const away = on && !el.querySelector(focusRing());
       el.classList.toggle('is-away', away);
       if (away) setOpen(false);
     };
@@ -84,8 +85,8 @@ export function Nav() {
       close();
     };
     // The keyboard has moved on to the page, or the window is wide enough for the other menu.
-    const onFocus = (e: FocusEvent) => { const el = e.target as Element; if (!root.current?.contains(el) && el.matches(':focus-visible')) close(); };
-    const wide = matchMedia('(min-width: 810px)');
+    const onFocus = (e: FocusEvent) => { const el = e.target as Element; if (!root.current?.contains(el) && el.matches(focusRing())) close(); };
+    const wide = matchMedia('(min-width: 50.625em)');
     document.addEventListener('focusin', onFocus);
     wide.addEventListener('change', close);
     document.addEventListener('keydown', onKey);
@@ -113,7 +114,7 @@ export function Nav() {
             {links.slice(0, 3).map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
           </ul>
           <div className="nav__end">
-            {/* on a phone not where the form is already open, see components.css */}
+            {/* not where the form is already open, see components.css */}
             <Button href="/contact">Start a project</Button>
             <button id="menu-button" type="button" className="nav__toggle" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => { setGoing(''); setOpen(!open); }}><span /><span /></button>
           </div>
