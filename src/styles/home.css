@@ -28,17 +28,6 @@
   .lanes { right: 1rem; bottom: 1rem; width: 91%; height: 18.75rem; }
 }
 
-/* Clients */
-.clients { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; padding-block: 4.5rem 0; }
-.ticker { width: 100%; overflow: hidden; border-block: 1px solid var(--line); -webkit-mask: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%); mask: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%); }
-.ticker__track, .ticker__list { display: flex; width: max-content; }
-.ticker__list li { display: grid; place-items: center; min-width: 16rem; height: 6.25rem; padding-inline: 1.5rem; border-right: 1px solid var(--line); white-space: nowrap; }
-@media (max-width: 50.62em) { .ticker__list li { min-width: 12.5rem; height: 5.5rem; } }
-/* Nothing moves: then every name is there at once. */
-html:not(.motion) :is(.ticker__track, .ticker__list) { flex-wrap: wrap; justify-content: center; width: auto; }
-html:not(.motion) .ticker__list + .ticker__list { display: none; }
-html:not(.motion) .ticker__list li { border-right: 0; }
-
 /* The studio in one sentence */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
 .intro__text { display: grid; justify-self: end; justify-items: start; gap: 2.5rem; width: min(52.25rem, 100%); }
@@ -178,3 +167,66 @@ html:not(.motion) .ticker__list li { border-right: 0; }
 .faq__answer p { max-width: 38rem; padding-bottom: 1.75rem; }
 @media (max-width: 74.99em) { .faq { flex-direction: column; gap: 3rem; } .faq__side { width: min(36rem, 100%); } }
 @media (max-width: 50.62em) { .faq { gap: 2.5rem; padding-top: 1rem; } .faq__q button { min-height: 4.5rem; padding-block: 1.125rem; } }
+
+/* The proof: five websites side by side, see sections/Sites.tsx */
+.sites { --strip: 8rem; --gap: 0.625rem; --height: max(27rem, min(37rem, 100vh - 21rem)); padding-block: 7rem 0; }
+.sites__head { margin-bottom: 3.25rem; padding-inline: calc(var(--gutter) - var(--edge)); }
+.sites__title { margin-left: -0.03em; font-size: min(6.75rem, 7.5vw); font-weight: 600; line-height: 1.04; letter-spacing: -0.028em; }
+.sites__title .c-blue { display: block; }
+.sites__row { display: flex; gap: var(--gap); height: var(--height); contain: layout; }
+.site { flex: 0 0 var(--strip); min-width: 0; transition: flex-grow 0.8s var(--ease); }
+.site.is-open, .motion .sites__row:not([data-settled]) .site { flex-grow: 1; }
+.is-placing .site { transition: none; }
+.site__link { position: relative; display: block; height: 100%; overflow: hidden; border-radius: calc(var(--radius) - 0.125rem); background: var(--panel); isolation: isolate; }
+/* A picture keeps the size it has when it is open: the frame moves over it, and nothing is stretched. */
+.site__view { position: absolute; top: 0; left: 50%; height: var(--height); transform: translateX(-50%); }
+.site__view img { object-fit: cover; object-position: 50% 0; }
+.site__view--wide { width: calc(min(100vw, var(--page)) - 2 * var(--edge) - 4 * (var(--strip) + var(--gap))); opacity: 0; transition: opacity 0.5s var(--ease); }
+.site.is-open .site__view--wide { z-index: 1; opacity: 1; }
+.site__view--tall { width: 24rem; }
+.site__link::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 45%, rgb(13 15 22 / 0.88) 100%), rgb(13 15 22 / 0.5); transition: opacity 0.5s var(--ease); }
+.site.is-open .site__link::after { opacity: 0; }
+.site__name { position: absolute; bottom: 1.5rem; left: 50%; z-index: 3; white-space: nowrap; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); transition: opacity 0.3s var(--ease); }
+.site.is-open .site__name { opacity: 0; }
+.site__tags { position: absolute; bottom: 1.375rem; left: 1.375rem; z-index: 3; padding: 0.4375rem 0.625rem; border-radius: 0.5rem; background: rgb(17 19 24 / 0.82); white-space: nowrap; opacity: 0; transition: opacity 0.2s var(--ease); }
+.site .card__tile { z-index: 3; opacity: 0; transition: opacity 0.2s var(--ease), background-color 0.25s var(--ease); }
+.site.is-open :is(.site__tags, .card__tile) { opacity: 1; transition-delay: 0.25s, 0s; }
+.motion .sites__row:not([data-settled]) .site.is-open :is(.site__tags, .card__tile) { opacity: 0; }
+@media (hover: hover) { .site__link:hover .card__tile { background: var(--blue); } .site__link:hover .card__tile svg { transform: rotate(-45deg); } }
+.site__link:focus-visible .card__tile svg { transform: rotate(-45deg); }
+/* On a tablet and a phone they lie on top of each other. */
+@media (max-width: 74.99em) {
+  .sites { --strip: 5rem; --gap: 0.5rem; --height: 28rem; padding-top: 5.5rem; }
+  .sites__head { margin-bottom: 2.25rem; }
+  .sites__title { font-size: 5rem; }
+  .sites__row { flex-direction: column; height: calc(var(--height) + 4 * (var(--strip) + var(--gap))); }
+  .site__view, .site__view--wide { top: 50%; left: 0; width: 100%; opacity: 1; transform: translateY(-50%); }
+  .site__view--tall { display: none; }
+  .site__link::after { background: linear-gradient(90deg, rgb(13 15 22 / 0.92) 0%, rgb(13 15 22 / 0.5) 80%); }
+  .site__name { top: 50%; bottom: auto; left: 1.375rem; writing-mode: horizontal-tb; transform: translateY(-50%); }
+}
+@media (max-width: 50.62em) { .sites__title { font-size: min(4.25rem, 12.6vw); } .sites__title span { display: block; } }
+@media (max-width: 37.49em) {
+  .sites { --strip: 4.5rem; --height: min(30rem, 122vw); }
+  .site__view--wide { display: none; }
+  .site__view--tall { display: block; }
+  .site__name { left: 1.125rem; }
+  .site__tags { bottom: 1.125rem; left: 1.125rem; }
+}
+.is-calm :is(.site, .site__view, .site__link::after) { transition: none; }
+
+/* The end: the headline again, and now it is about the visitor, see sections/Yours.tsx */
+.yours { padding-block: 0 0.75rem; }
+.yours__panel { display: flex; flex-direction: column; justify-content: space-between; gap: 5rem; min-height: min(100vh - 1.5rem, 56rem); padding: 5.5rem 1.75rem 1.75rem; border-radius: var(--radius); background: var(--blue); color: var(--ink); }
+.yours__title { margin-left: -0.03em; font-size: min(10rem, 10.6vw); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.yours__title > span { display: block; max-width: 9em; }
+.yours__echo { color: #4a5382; }
+.yours__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.yours__hello { flex: 1; font-size: 2.5rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.025em; }
+.gap { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }
+.gap span { display: block; overflow: hidden; min-width: 2ch; white-space: pre; visibility: hidden; }
+.gap input { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; outline: 0; }
+.gap input::placeholder { color: #4a5382; opacity: 1; }
+.gap input:focus { border-bottom-width: 4px; }
+@media (max-width: 74.99em) { .yours__panel { min-height: 0; padding: 4rem 0.75rem 0.75rem; padding-inline: calc(var(--gutter) - var(--edge)); padding-bottom: 1.5rem; } .yours__hello { font-size: 2rem; } }
+@media (max-width: 50.62em) { .yours__panel { gap: 3.5rem; padding-top: 2.5rem; } .yours__title { font-size: min(5rem, calc((100vw - 2.75rem) / 8.3)); } .yours__foot { flex-direction: column; align-items: flex-start; } .yours__hello { font-size: 1.625rem; } }

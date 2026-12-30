@@ -1,22 +1,21 @@
 import { Button } from '@/components/Button';
 import { OnMount } from '@/components/OnMount';
-import { ProjectGrid } from '@/components/ProjectCard';
 import { Title } from '@/components/Title';
 import { site } from '@/content';
 import { getProjects } from '@/content/load';
 import { About } from '@/sections/About';
-import { CallToAction } from '@/sections/CallToAction';
 import { Faq } from '@/sections/Faq';
 import { Lanes } from '@/sections/Lanes';
 import { Process } from '@/sections/Process';
 import { ServicesPanel } from '@/sections/ServicesPanel';
-import { Ticker } from '@/sections/Ticker';
+import { Sites } from '@/sections/Sites';
+import { Yours } from '@/sections/Yours';
 import { pageMetadata } from '../RootShell';
 
 export const metadata = pageMetadata('/');
 
 export default async function Home() {
-  const projects = await getProjects();
+  const shown = (await getProjects()).slice(0, 5);
   return (
     <>
       <section className="hero wrap">
@@ -34,10 +33,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="clients" aria-labelledby="clients-title">
-        <h2 id="clients-title" className="t-label c-muted">Selected clients</h2>
-        <Ticker names={[...new Set(projects.map((p) => p.client))]} />
-      </section>
+      {shown.length > 2 && <Sites projects={shown.map(({ slug, client, tags, cover, screen, phone }) => ({ slug, client, tags, cover, screen, phone }))} />}
 
       <section className="section intro" aria-labelledby="intro-title">
         <div className="stack"><p className="t-label c-muted">[ About Unfazed ]</p><Title id="intro-title" className="t-h1">Studio</Title></div>
@@ -47,22 +43,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="wrap featured" aria-labelledby="work-title">
-        <div className="featured__head">
-          <div className="stack"><p className="t-label c-muted">[ Projects ]</p><Title id="work-title" className="t-h1">Featured work</Title></div>
-          <div className="featured__side">
-            <p className="t-body c-muted">Websites and web apps, each designed and built from scratch.</p>
-            <Button href="/work" tone="cream">All work</Button>
-          </div>
-        </div>
-        <ProjectGrid projects={projects.slice(0, 5)} />
-      </section>
-
       <ServicesPanel />
       <About />
       <Process />
       <Faq />
-      <CallToAction />
+      <Yours />
     </>
   );
 }

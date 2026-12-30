@@ -5,6 +5,7 @@ import { ButtonFace } from '@/components/Button';
 import { services, ways } from '@/content/services';
 import { site } from '@/content/site';
 import { useScripts } from '@/engine/next';
+import { takeHello } from './hello';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
 import { sendMessage } from './send';
 
@@ -50,7 +51,14 @@ export function Form({ sends }: { sends: boolean }) {
   const seconds = useRef<HTMLInputElement>(null);
   const opened = useRef(0);
 
-  useEffect(() => { opened.current = performance.now(); }, []);
+  useEffect(() => {
+    opened.current = performance.now();
+    const hello = takeHello(); // from the sentence at the end of the homepage
+    if (hello) for (const [field, text] of Object.entries(hello)) {
+      const input = form.current?.querySelector<HTMLInputElement>(`[name="${field}"]`);
+      if (input && !input.value) input.value = text;
+    }
+  }, []);
   useEffect(() => {
     if (state.status === 'invalid') form.current?.querySelector<HTMLElement>(`[name="${state.invalid[0]}"]`)?.focus();
   }, [state]);
