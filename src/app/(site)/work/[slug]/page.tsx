@@ -49,35 +49,35 @@ export default async function Case({ params }: Props) {
 
   return (
     <>
-      <header className="section case">
-        <p className="mount-block"><Link className="text-link t-label" href="/work">← All work</Link></p>
-        <OnMount className="t-h2" text={title} dot />
+      <header className="g case">
+        <p className="mount-block"><Link className="text-link x-xs" href="/work">← All work</Link></p>
+        <OnMount className="x-xl" text={title} dot />
         <div className="case__line mount-block">
-          <dl>{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="t-body">{value}</dd></div>)}</dl>
+          <dl>{facts.map(([name, value]) => <div key={name}><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
           {url && <Button href={url} tone="cream" away>Visit site</Button>}
         </div>
       </header>
-      <div className="wrap mount-block"><div className="case__cover"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="98vw" /></div></div>
-      <section className="section story" aria-label="Overview">
-        <h2 className="story__label t-label"><span className="dot" />Overview</h2>
+      <div className="case__cover turned mount-block"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="100vw" /></div>
+      <section className="g story" aria-label="Overview">
+        <h2 className="story__label x-xs c-muted">Overview</h2>
         <div className="story__text">
-          <p className="t-lead">{summary}</p>
-          <div className="prose t-body-l"><PortableText value={body} components={prose} /></div>
+          <p className="x-m" data-lines="">{summary}</p>
+          <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>
       </section>
-      {moving && <div className="wrap"><Film src={moving} poster={(screen ?? cover).src} label={`${client} website in use`} /></div>}
+      {moving && <Film src={moving} poster={(screen ?? cover).src} label={`${client} website in use`} />}
       {parts.length > 0 && <Parts parts={parts} />}
       <Phones parts={parts} phone={phone} />
       {gallery.length > 0 && <Gallery gallery={gallery} arrange={arrange} />}
       {next && (
-        <div className="wrap next" data-settle="">
-          <Link className="next__card panel" href={`/work/${next.slug}`}>
-            <span className="stack"><span className="t-label c-blue">Next project</span><span className="t-h2">{next.title}</span><span className="t-body-l c-muted">{next.client}</span></span>
-            <span className="next__picture"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
+        <div className="g next" data-settle="">
+          <Link className="next__card" href={`/work/${next.slug}`}>
+            <span className="stack"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.title}</span><span className="x-xs c-muted">{next.client}</span></span>
+            <span className="next__picture turned"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
           </Link>
         </div>
       )}
-      <CallToAction label="[ Start a project ]" first="Got a brand" second="like this?" />
+      <CallToAction first="Got a brand" second="like this?" />
       <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
     </>
   );

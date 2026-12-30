@@ -1,7 +1,7 @@
 // How things come in, once each, as they scroll into view. The attribute says how:
 //   data-lines   a title or a large sentence: its lines rise out of a clean edge
 //   data-settle  a picture: it is there from the start and only settles into its frame (base.css)
-//   data-rise    a small card in a row: it fades in and rises a little
+//   data-rise    a cell or a card: it opens along a quarter circle from its corner, like the symbol turns (base.css)
 // The opening of the first page is CSS (components/OnMount.tsx) and does not wait for this.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,6 +10,7 @@ import { prefersReducedMotion } from './env';
 gsap.registerPlugin(ScrollTrigger);
 
 const there = (all: Element[]) => { if (all.length) gsap.set(all, { opacity: 1 }); };
+const open = (all: Element[]) => all.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${i * 0.07}s`; el.setAttribute('data-risen', ''); });
 const settle = (all: Element[]) => all.forEach((el) => el.setAttribute('data-settled', ''));
 
 /** The lines of a text as the browser broke them. (SplitText measures every word as a block, and then a balanced text breaks elsewhere.) */
@@ -55,22 +56,16 @@ export function initReveals(complete = false) {
   const onScreen = (el: Element) => el.getBoundingClientRect().bottom > 0;
   const lines = waiting('lines'), cards = waiting('rise'), pictures = waiting('settle');
 
-  there([...lines.seen, ...cards.seen]);
-  if (pictures.seen.length) {
+  there(lines.seen);
+  if (pictures.seen.length || cards.seen.length) {
     document.documentElement.classList.add('is-placing');
     settle(pictures.seen);
+    cards.seen.forEach((el) => el.setAttribute('data-risen', ''));
     void document.body.offsetWidth; // drawn without a movement
     document.documentElement.classList.remove('is-placing');
   }
 
   lines.rest.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => (onScreen(el) ? rise(el) : there([el])) }));
   if (pictures.rest.length) ScrollTrigger.batch(pictures.rest, { start: 'top 92%', once: true, onEnter: settle });
-  if (cards.rest.length) ScrollTrigger.batch(cards.rest, {
-    start: 'top 92%', once: true,
-    onEnter: (group) => {
-      const now = group.filter(onScreen);
-      there(group.filter((el) => !now.includes(el)));
-      if (now.length) gsap.fromTo(now, { opacity: 0, y: '1.75rem' }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'soft', clearProps: 'transform' });
-    },
-  });
+  if (cards.rest.length) ScrollTrigger.batch(cards.rest, { start: 'top 88%', once: true, onEnter: open });
 }

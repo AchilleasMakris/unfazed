@@ -7,6 +7,6 @@ export function Phones({ parts, phone }: Pick<Project, 'parts' | 'phone'>) {
   const shown = all.length > 2 ? all.slice(-3) : [...(phone ? [phone] : []), ...all];
   if (shown.length < 2) return null;
   return (
-    <div className="wrap phones"><ul className="phones__panel panel" data-rise="">{shown.map((p) => <li key={p.src}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}</ul></div>
+    <div className="g phones"><ul className="phones__panel" data-rise="">{shown.map((p) => <li key={p.src}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} quality={85} sizes="20vw" /></li>)}</ul></div>
   );
 }

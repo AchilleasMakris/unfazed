@@ -1,15 +1,13 @@
 import { OnMount } from './OnMount';
+import { Road, type Lay } from './Road';
 
-/** The opening of every page except the homepage, the projects and the contact page. `meta`: small facts on the line below it. `tall`: it is all there is on the page. */
-export function PageHero({ label, title, meta, tall = false, children }: { label: string; title: string; meta?: readonly string[]; tall?: boolean; children: React.ReactNode }) {
+/** The opening of every page except the homepage, the projects and the contact page. `road`: its own piece of the path. `tall`: it is all there is on the page. */
+export function PageHero({ title, road, tall = false, children }: { title: string; road?: readonly Lay[]; tall?: boolean; children: React.ReactNode }) {
   return (
-    <header className={`page-hero${tall ? ' page-hero--tall' : ''}`}>
-      <div className="page-hero__top">
-        <p className="t-label c-blue mount-block">{label}</p>
-        <OnMount className="t-display" text={title} dot />
-      </div>
-      <div className="page-hero__intro mount-block">{children}</div>
-      {meta && <ul className="page-hero__meta t-label c-muted mount-block">{meta.map((m) => <li key={m}>{m}</li>)}</ul>}
+    <header className={`g page-hero${tall ? ' page-hero--tall' : ''}`}>
+      {road && <Road lays={road} />}
+      <OnMount className="x-xxl" text={title} dot />
+      <div className="page-hero__intro x-s mount-block">{children}</div>
     </header>
   );
 }

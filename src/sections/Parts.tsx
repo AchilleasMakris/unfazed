@@ -11,7 +11,7 @@ function View({ part: { picture, phone }, phones, wide }: { part: Part; phones: 
     <picture className="part__view">
       {tall && <source media={PHONE} srcSet={tall.srcSet} sizes={tall.sizes} />}
       {/* eslint-disable-next-line jsx-a11y/alt-text -- the text comes from getImageProps */}
-      <img {...sized(picture, wide ? '98vw' : '(max-width: 599px) 96vw, 49vw')} />
+      <img {...sized(picture, wide ? '100vw' : '(max-width: 599px) 96vw, 49vw')} />
     </picture>
   );
 }
@@ -20,13 +20,13 @@ function View({ part: { picture, phone }, phones, wide }: { part: Part; phones: 
 export function Parts({ parts }: Pick<Project, 'parts'>) {
   const phones = parts.every((p) => p.phone); // or a phone shows the computer in all of them
   return (
-    <section className={`wrap parts${phones ? ' has-phones' : ''}`} aria-labelledby="parts-title">
-      <div className="parts__head"><Title id="parts-title" className="t-h3">What the site does</Title></div>
+    <section className={`g parts${phones ? ' has-phones' : ''}`} aria-labelledby="parts-title">
+      <div className="parts__head"><Title id="parts-title" className="x-l">What the site does</Title></div>
       <ol className="parts__list">
         {parts.map((part, i) => {
           const wide = parts.length !== 2 && (i === 0 || (i === parts.length - 1 && i % 2 === 1)); // alone in its row
           // The invisible sign after a hyphen keeps "two-by-two" on one line.
-          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><p className="t-body-l">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></li>;
+          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><p className="x-s">{part.text.replace(/-(?=\S)/g, '-\u2060')}</p></li>;
         })}
       </ol>
     </section>

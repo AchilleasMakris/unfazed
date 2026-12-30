@@ -4,6 +4,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { cellSize } from './cells';
 import { canHover, prefersReducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,6 +29,16 @@ export function startSmooth() {
     prevent: (el) => el.matches('textarea, .nav__list') && el.scrollHeight > el.clientHeight, // they scroll by themselves
   });
   lenis.on('scroll', ScrollTrigger.update);
+  // The page comes to rest on a whole cell, so its lines meet the menu. Only after a wheel or a trackpad, and never by more than half a cell.
+  let rest = 0;
+  lenis.on('virtual-scroll', () => {
+    clearTimeout(rest);
+    rest = window.setTimeout(() => {
+      if (!lenis || document.documentElement.classList.contains('is-turning')) return;
+      const u = cellSize(), y = Math.round(lenis.targetScroll / u) * u;
+      if (y < lenis.limit && Math.abs(y - lenis.targetScroll) > 1) lenis.scrollTo(y, { lerp: PACE });
+    }, 110);
+  });
   addEventListener('keydown', endGlide, true); // the last bit of a glide cannot be seen, and would hold on to the page when someone presses Home
 }
 

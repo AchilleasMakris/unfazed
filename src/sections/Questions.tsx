@@ -15,11 +15,11 @@ export function Questions({ items }: { items: readonly Question[] }) {
           <li key={q} className={`faq__item${on ? ' is-open' : ''}`}>
             <h3 className="faq__q">
               <button type="button" aria-expanded={on} aria-controls={`answer-${i}`} onClick={() => toggle(i)}>
-                <span className="t-h6">{q}</span>
+                <span className="x-s">{q}</span>
                 <span className="faq__icon" aria-hidden="true" />
               </button>
             </h3>
-            <div id={`answer-${i}`} className="faq__answer" inert={ready && !on}><div><p className="t-body c-muted">{a}</p></div></div>
+            <div id={`answer-${i}`} className="faq__answer" inert={ready && !on}><div><p className="x-xs c-muted" data-cells="">{a}</p></div></div>
           </li>
         );
       })}

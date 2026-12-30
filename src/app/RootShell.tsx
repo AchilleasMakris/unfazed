@@ -9,7 +9,10 @@ import '@/styles/index.css';
 
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
 // Old browsers and pages whose script does not arrive get the plain version, which is complete.
-const flags = `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!('ready' in h.dataset))h.classList.remove('motion')},true)})(document.documentElement)`;
+// A cell is an equal part of the window (grid.css). The real width, because 100vw counts the scroll bar too, and how many whole cells
+// the opening is high. A phone changes its height as its bars come and go: only a new width counts there.
+const measure = `(function(h){var w=0,q=function(s){return matchMedia(s).matches},g=function(){var n=h.clientWidth;if(n===w&&q('(hover: none)'))return;w=n;var c=q('(min-width: 144em)')?24:q('(min-width: 75em)')?18:q('(min-width: 37.5em)')?12:6;h.style.setProperty('--w',w+'px');h.style.setProperty('--rows',Math.max(c===6?12:c===12?9:8,Math.min(c===12?16:12,Math.floor(innerHeight/(w/c)))))};g();addEventListener('resize',g)})(document.documentElement);`;
+const flags = `${measure}(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!('ready' in h.dataset))h.classList.remove('motion')},true)})(document.documentElement)`;
 
 export const viewport: Viewport = { themeColor: '#111318' };
 

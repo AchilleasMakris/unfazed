@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/PageHero';
 import { ProjectGrid } from '@/components/ProjectCard';
 import { getProjects } from '@/content/load';
+import { workRoad } from '@/content/roads';
 import { CallToAction } from '@/sections/CallToAction';
 import { pageMetadata } from '../../RootShell';
 
@@ -13,8 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Work() {
   return (
     <>
-      <PageHero label="[ Selected work ]" title="Work" meta={['Design', 'Development', 'Motion']}><p className="t-body-l">Websites and web apps, each designed and built from scratch.</p></PageHero>
-      <section className="wrap" aria-label="Projects"><ProjectGrid projects={await getProjects()} first={2} as="h2" /></section>
+      <PageHero title="Work" road={workRoad}><p>Websites and web apps, each designed and built from scratch.</p></PageHero>
+      <section className="g projects" aria-label="Projects"><ProjectGrid projects={await getProjects()} first={2} as="h2" /></section>
       <CallToAction />
     </>
   );

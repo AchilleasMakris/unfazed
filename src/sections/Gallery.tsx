@@ -11,7 +11,7 @@ const sizesOf = (arrange: Project['arrange'], i: number, count: number) => {
 /** Details of the design, or photos of the client: upright side by side, or a wide one above two others. */
 export function Gallery({ gallery, arrange }: Pick<Project, 'gallery' | 'arrange'>) {
   return (
-    <div className={`wrap gallery${arrange ? ` gallery--${arrange}` : ''}`} style={{ '--count': gallery.length } as CSSProperties}>
+    <div className={`gallery${arrange ? ` gallery--${arrange}` : ''}${gallery.length === 4 ? ' gallery--four' : ''}`} style={{ '--count': gallery.length } as CSSProperties}>
       {gallery.map((g, i) => <div key={g.src} className="gallery__image" data-settle=""><Image src={g.src} alt={g.alt} fill quality={85} sizes={sizesOf(arrange, i, gallery.length)} /></div>)}
     </div>
   );

@@ -14,13 +14,13 @@ const withMail = (text: string) => {
 export default function Legal() {
   return (
     <>
-      <PageHero label="[ Privacy, terms & cookies ]" title="Legal" meta={['Updated December 2026']}><p className="t-body-l">How we handle your information, and the terms for using this website.</p></PageHero>
+      <PageHero title="Legal"><p>How we handle your information, and the terms for using this website. Updated December 2026.</p></PageHero>
       {legal.map(({ id, title, intro, blocks }) => (
-        <section key={id} id={id} className="section legal" aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`} className="legal__title t-h5">{title}</h2>
+        <section key={id} id={id} className="g legal" aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`} className="legal__title x-m">{title}</h2>
           <div className="legal__text">
-            <p className="t-body-l">{intro}</p>
-            {blocks.map((b) => <div key={b.title}><h3 className="t-h6">{b.title}</h3><p className="t-body c-muted">{withMail(b.text)}</p></div>)}
+            <p className="x-s">{intro}</p>
+            {blocks.map((b) => <div key={b.title}><h3 className="x-s">{b.title}</h3><p className="x-xs c-muted">{withMail(b.text)}</p></div>)}
           </div>
         </section>
       ))}

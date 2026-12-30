@@ -12,8 +12,8 @@ export function ButtonFace({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** `blue` is the one step we want a visitor to take, `cream` is every other one, `ink` stands on blue. `away`: it opens another website. */
-export function Button({ href, tone = 'blue', away = false, children }: { href: string; tone?: 'blue' | 'cream' | 'ink'; away?: boolean; children: React.ReactNode }) {
+/** `blue` is the one step we want a visitor to take, `cream` is every other one, `ink` stands on blue, `line` is a second choice beside another. `away`: it opens another website. */
+export function Button({ href, tone = 'blue', away = false, children }: { href: string; tone?: 'blue' | 'cream' | 'ink' | 'line'; away?: boolean; children: React.ReactNode }) {
   const className = `btn btn--${tone}`;
   if (away) return <a className={className} href={href} target="_blank" rel="noopener"><ButtonFace>{children}<span className="sr-only"> (opens in a new tab)</span></ButtonFace></a>;
   return <Link className={className} href={href}><ButtonFace>{children}</ButtonFace></Link>;

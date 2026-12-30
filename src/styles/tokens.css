@@ -21,11 +21,11 @@
   --edge: 0.75rem; /* from the window to a panel */
   --gutter: 2.5rem; /* from the window to a text */
   --space: 10rem; /* above and below a section on the plain ground */
-  --radius: 1.5rem;
+  --radius: 0rem; /* the only round corner is a quarter turn, see .turned */
 }
 
 @media (max-width: 74.99em) { :root { --gutter: 1.5rem; --space: 7rem; } }
-@media (max-width: 50.62em) { :root { --gutter: 1rem; --space: 5.5rem; --radius: 1.25rem; } }
+@media (max-width: 50.62em) { :root { --gutter: 1rem; --space: 5.5rem;  } }
 
 /* Everything is measured in rem, so on large screens the whole layout grows with the window, half as fast. */
 @media (min-width: 1441px) { :root { font-size: min(calc(100% + (100vw - 1440px) * 0.0055), 150%); } }

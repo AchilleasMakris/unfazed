@@ -7,6 +7,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { watchSpeed } from './calm';
+import { wholeCells } from './cells';
 import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { initReveals } from './reveal';
@@ -58,6 +59,7 @@ const syncFlags = () => document.documentElement.classList.toggle('motion', !pre
 function initPage(complete = false) {
   syncFlags();
   ctx = gsap.context(() => initReveals(complete));
+  runPageFn(wholeCells);
   runPageFn(() => watchHeight([...document.getElementById('main')!.children] as HTMLElement[]));
   ready = true;
   waiting = false;

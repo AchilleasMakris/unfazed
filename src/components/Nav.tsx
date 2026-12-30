@@ -109,8 +109,8 @@ export function Nav() {
     <header ref={root} className="nav">
       <nav className={`nav__bar${open ? ' is-open' : ''}${path === '/contact' ? ' is-contact' : ''}`} aria-label="Main">
         <div className="nav__row">
-          <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpen(false); else setGoing(''); }}><Logo /><span className="t-logo">{site.name}</span></Link>
-          <ul className="nav__links t-label">
+          <Link className="nav__logo" href="/" aria-label={`${site.name}, home`} onClick={() => { if (path === '/') setOpen(false); else setGoing(''); }}><span className="nav__symbol"><Logo /></span><span className="nav__name">{site.name}</span></Link>
+          <ul className="nav__links">
             {links.slice(0, 3).map(([name, href]) => <li key={href}><Link className="nav__link" href={href} aria-current={current(href)}>{name}</Link></li>)}
           </ul>
           <div className="nav__end">

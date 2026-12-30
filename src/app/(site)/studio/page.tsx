@@ -1,6 +1,6 @@
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
-import { site } from '@/content/site';
+import { studioRoad } from '@/content/roads';
 import { About } from '@/sections/About';
 import { CallToAction } from '@/sections/CallToAction';
 import { pageMetadata } from '../../RootShell';
@@ -16,16 +16,16 @@ const RULES = [
 export default function Studio() {
   return (
     <>
-      <PageHero label="[ About us ]" title="Studio" meta={[site.place, `Since ${site.founded}`]}><p className="t-body-l">Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
-      <section className="section manifesto">
-        <p className="t-h4" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
+      <PageHero title="Studio" road={studioRoad}><p>Unfazed is a small team of designers and developers in Larissa, working with brands everywhere.</p></PageHero>
+      <section className="g manifesto">
+        <p className="x-m" data-lines="">We believe the best brands are <strong>built to move.</strong> Strategy you can say in one breath, identities you can spot from across the street, and motion that makes every screen feel <strong>alive.</strong></p>
       </section>
       <About number={false} />
-      <section className="section rules" aria-labelledby="rules-title">
-        <div className="stack"><p className="t-label c-muted">[ How we work ]</p><Title id="rules-title" className="t-h2">Three rules we never break</Title></div>
-        <ul className="rules__list">{RULES.map(([title, text]) => <li key={title} data-rise=""><h3 className="t-h6">{title}</h3><p className="t-body c-muted">{text}</p></li>)}</ul>
+      <section className="g rules" aria-labelledby="rules-title">
+        <Title id="rules-title" className="x-l">Three rules we never break</Title>
+        <ul className="rules__list">{RULES.map(([title, text]) => <li key={title} data-rise=""><h3 className="x-s">{title}</h3><p className="x-xs c-muted">{text}</p></li>)}</ul>
       </section>
-      <CallToAction label="[ Your brand next? ]" first="Want to work" second="together?" />
+      <CallToAction first="Want to work" second="together?" />
     </>
   );
 }

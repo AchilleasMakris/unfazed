@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Arrow } from '@/components/Button';
+import { Road } from '@/components/Road';
+import { sitesRoad } from '@/content/roads';
 import type { Project } from '@/content/types';
 import { focusRing } from '@/engine';
 
@@ -18,9 +20,10 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
   const finger = useRef(false); // a click in Safari does not say what it came from
   const number = NUMBERS[projects.length];
   return (
-    <section className="wrap sites" aria-labelledby="work-title">
+    <section className="g sites" aria-labelledby="work-title">
+      <Road lays={sitesRoad} />
       <div className="sites__head">
-        <h2 id="work-title" className="sites__title" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2>
+        <h2 id="work-title" className="sites__title x-xl" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2>
       </div>
       <ul className="sites__row" data-settle="">
         {projects.map(({ slug, client, tags, cover, screen, phone }, i) => (
@@ -32,9 +35,11 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
               onPointerDown={(e) => { finger.current = e.pointerType === 'touch'; }}
               onClickCapture={(e) => { if (i !== open && finger.current) { e.preventDefault(); e.stopPropagation(); setOpen(i); } }}
             >
+              <span className="site__in">
               <span className="site__view site__view--wide"><Image src={(screen ?? cover).src} alt="" fill quality={85} sizes="(max-width: 1199px) 98vw, 66vw" /></span>
               <span className="site__view site__view--tall"><Image src={(phone ?? screen ?? cover).src} alt="" fill quality={85} sizes="(max-width: 599px) 96vw, 26rem" /></span>
-              <span className="site__name t-h6">{client}</span>
+              </span>
+              <span className="site__name x-s">{client}</span>
               <span className="site__tags t-label">{tags}</span>
               <span className="card__tile" aria-hidden="true"><Arrow /></span>
             </Link>

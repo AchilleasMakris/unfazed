@@ -30,7 +30,7 @@ export function Film({ src, poster, label }: { src: string; poster: string; labe
   };
 
   return (
-    <div className="film" data-settle="">
+    <div className="film turned" data-settle="">
       <video ref={video} src={src} preload="none" muted loop playsInline aria-label={label} onPlaying={() => setBegun(true)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       {!begun && <Image src={poster} alt="" width={2560} height={1600} quality={85} sizes="98vw" />}
       <button type="button" className="film__button" onClick={toggle} aria-label={`${playing ? 'Stop' : 'Play'} the film`}>
