@@ -28,7 +28,7 @@ export default async function Home() {
         <div className="hero__go cells mount-block" lang="el"><Button href="/work" tone="cream">Η δουλειά</Button><Button href="/studio" tone="line">Το στούντιο</Button></div>
       </section>
 
-      {shown.length > 2 && <Sites projects={shown.map(({ slug, client, title, tags, cover, screen, phone }) => ({ slug, client, title, tags, cover, screen, phone }))} />}
+      {shown.length > 2 && <Sites projects={shown.map(({ slug, client, title, tags, cover, screen, phone, film }) => ({ slug, client, title, tags, cover, screen, phone, film }))} />}
 
       <section className="g intro" aria-labelledby="intro-title">
         <Standing src={wheat} alt="Five ears of wheat from the plain of Larissa, leaning in the wind" name="wheat" />

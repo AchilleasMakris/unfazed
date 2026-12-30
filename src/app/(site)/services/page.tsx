@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/Button';
 import { Living } from '@/components/Living';
+import { MotionStudy } from '@/components/MotionStudy';
 import { PageHero } from '@/components/PageHero';
 import { Title } from '@/components/Title';
 import building from '@/drawings/hand-building.svg';
@@ -27,7 +28,7 @@ export default function Services() {
       {services.map(({ id, name, image, lead, text, included, timeline, idealFor, button }, i) => (
         <section key={id} id={id} className={`g service${i % 2 ? ' service--right' : ''}`} aria-labelledby={`${id}-title`}>
             <div className="tile tile--fit service__title"><Title id={`${id}-title`} className="x-l">{name}</Title></div>
-            <div className="service__image turned" data-settle=""><Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
+            <div className="service__image turned" data-settle="">{image ? <Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /> : <MotionStudy label="A shape on a quarter turn, with every moment of its way" />}</div>
             <div className="service__text">
               <div className="tile service__say"><p className="x-m">{lead}</p><p className="x-xs c-muted">{text}</p></div>
               <div className="tile service__has">

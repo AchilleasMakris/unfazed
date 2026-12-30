@@ -21,17 +21,20 @@
 /* The corner of every large picture, a quarter turn on blue. Here the blue goes on into the cell of the arrow. */
 .sheet__view { --turn: calc(var(--u) * 0.5); position: relative; height: calc(var(--sheet) - var(--u)); background: linear-gradient(var(--blue), var(--blue)) 100% 100% / calc(var(--u) * 1.2) calc(var(--u) * 1.2) no-repeat; }
 .sheet__site { position: absolute; inset: 0; overflow: hidden; background: var(--panel); clip-path: inset(0 0 0 0 round 0 0 var(--turn) 0); transition: clip-path 0.5s var(--ease); }
-.sheet__site > img { object-fit: cover; object-position: 50% 0; }
+.sheet__site > :is(img, video) { object-fit: cover; object-position: 50% 0; }
+.sheet__film { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s linear; } /* until it really plays */
+.sheet__film.is-on { opacity: 1; }
 /* In a window that is lower, the picture goes up by the free space over its headline. So its lower edge falls between two lines, not
    through a button: the first screen of these websites ends at 0.574 of the width, and over the headline 0.078 are free. */
-.sheet__site > .sheet__wide { object-position: 50% max(calc(var(--wide) * -0.078), min(0px, calc(var(--sheet) - var(--u) - var(--wide) * 0.574))); }
-.sheet__view--whole .sheet__site > .sheet__wide { object-position: 50% 100%; }
+.sheet__site > :is(.sheet__wide, .sheet__film) { object-position: 50% max(calc(var(--wide) * -0.078), min(0px, calc(var(--sheet) - var(--u) - var(--wide) * 0.574))); }
+.sheet__view--whole .sheet__site > :is(.sheet__wide, .sheet__film) { object-position: 50% 100%; }
 .sheet__site > .sheet__tall { display: none; }
 
 .sheet__bar { position: relative; display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 5) calc(var(--u) * 3) var(--u); height: calc(var(--u) + 1px); margin-top: -1px; background: var(--panel); overflow: hidden; isolation: isolate; } /* one pixel over the picture: where a cell is not whole pixels, a hair of blue would show between them */
 .sheet__bar > * { min-width: 0; }
 .sheet__bar > :is(h3, p) { align-self: end; margin-bottom: calc(var(--pad) + var(--trim, -0.34em)); margin-left: var(--pad); white-space: nowrap; } /* all on one line, and that is the line of every title */
 .sheet__bar > .sheet__name { margin-left: calc(var(--pad) + var(--hang)); }
+.sheet__bar > :is(h3, p) { opacity: var(--said, 1); }
 .sheet__title, .sheet__tags { color: var(--muted); transition: color 0.25s var(--ease); }
 .sheet__arrow { position: relative; grid-column: -2; background: var(--blue); color: var(--ink); }
 .sheet__arrow svg { position: absolute; top: 50%; left: 50%; width: calc(var(--u) * 0.3); height: auto; margin: calc(var(--u) * -0.15); transition: transform 0.4s var(--ease); }
@@ -60,12 +63,12 @@
   .sheet__bar > .sheet__name { --fs: calc(var(--u) * 0.56); }
 }
 /* A phone on its side */
-@media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) and (min-aspect-ratio: 1/1) { .sites { --high: 6; } }
+@media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) and (min-aspect-ratio: 1/1) { .sites { --high: 6; } .sites .sheet { position: relative; top: 0; } } /* lower than a sheet: they simply follow each other */
 /* A phone: the website as a phone shows it, from edge to edge */
 @media (max-width: 37.49em) {
   .sites { --high: 10; }
   .sheet + .sheet { margin-top: var(--u); }
-  .sheet__wide { display: none; }
+  .sheet__wide, .sheet__film { display: none; }
   .sheet__site > .sheet__tall { display: block; object-position: 50% calc(var(--u) * -0.56); }
   .sheet__bar { grid-template-columns: calc(var(--u) * 5) var(--u); }
   .sheet__bar > .sheet__name { --fs: calc(var(--u) * 0.36); --lh: calc(var(--u) * 0.4); grid-area: 1 / 1; align-self: start; margin-top: calc(var(--pad) * 0.8 + var(--trim)); }

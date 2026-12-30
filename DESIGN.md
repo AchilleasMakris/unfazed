@@ -100,7 +100,9 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
 - **The drawings** bend point by point, they are not pieces that slide. They move only while they are on the screen,
   the pointer and a click make a little more wind, and a slow computer gets half the frames, then a still picture.
 - **The five websites** (`src/sections/Sites.tsx`): each is a picture of 16 by 10 cells and a row with its name. The browser moves
-  them, a script draws only the corner, which flattens with the way that is left, and a light shade on the one below.
+  them, a script draws only the corner, which flattens with the way that is left, a light shade on the one below, and its name, which goes before it is covered. Under a
+  mouse the website that stands still plays its film once. The film begins with the picture that is there already, and phones load none.
+- **The movement study** (`src/components/MotionStudy.tsx`) stands for the service Motion Systems: one shape on a quarter turn.
 - **The measuring** (`src/engine/measure.ts`), for a mouse only: a word of a title gets a frame with its real width, the pointer
   is a cross that says where it is, a button gets its corners and its size, and a title is measured once as it scrolls in.
 - **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).

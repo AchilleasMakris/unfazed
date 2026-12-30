@@ -1,6 +1,6 @@
 /* A project opens with its title, the facts and the cover, tile by tile */
 .case { padding-block: var(--u) 0; }
-.case__line { display: flex; align-items: flex-start; justify-content: space-between; padding-top: var(--u); }
+.case__line { display: flex; align-items: flex-start; justify-content: space-between; }
 .case__line dl { display: flex; flex-wrap: wrap; }
 .case__line dl > div { flex: none; gap: max(0.875rem, calc(var(--u) * 0.17)); width: calc(var(--u) * 3); }
 .case__cover { height: calc(var(--u) * 9); }

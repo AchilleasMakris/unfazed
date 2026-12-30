@@ -160,6 +160,9 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .nav__toggle span + span { top: calc(50% + 3px); }
   .is-open .nav__toggle span { transform: translateY(4px) rotate(45deg); }
   .is-open .nav__toggle span + span { transform: translateY(-4px) rotate(-45deg); }
+  /* the page behind an open menu steps back */
+  .nav__bar::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--ink); opacity: 0; transition: opacity 0.35s var(--ease); }
+  .nav__bar.is-open::before { opacity: 0.82; }
   .nav__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; background: var(--panel); pointer-events: auto; transition: grid-template-rows 0.45s var(--ease), visibility 0s 0.45s; }
   .is-open .nav__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
   .nav__list { min-height: 0; max-height: calc(100vh - var(--u)); overflow: hidden; }
@@ -262,8 +265,10 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .services__tab::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease); }
 .services__tab[aria-selected='true']::before { transform: none; }
 .services__image { height: calc(var(--u) * 8); }
-.services__image img { object-fit: cover; opacity: 0; transition: opacity 0.4s var(--ease); }
-.services__image img.is-on { opacity: 1; }
+.study { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.services__mark, .services__which { display: none; }
+.services__image :is(img, .study) { object-fit: cover; opacity: 0; transition: opacity 0.4s var(--ease); }
+.services__image :is(img, .study).is-on { opacity: 1; }
 .services__details { display: flex; flex-direction: column; justify-content: space-between; background: var(--panel); }
 .services__details .btn { width: 100%; }
 .services__swap { flex: 1; display: grid; gap: calc(var(--u) * 0.3); align-content: space-between; padding: var(--pad); animation: swap 0.4s var(--ease); }
@@ -279,7 +284,12 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 }
 @media (max-width: 37.49em) {
   .services__body { grid-template-columns: minmax(0, 1fr); }
-  .services__list { grid-auto-rows: var(--u); padding-bottom: 0; }
+  .services__list { grid-auto-rows: var(--u); padding-bottom: var(--u); }
+  /* a finger cannot try a row out: a mark says that it opens, and the text under the picture begins with its name */
+  .services__tab { justify-content: space-between; }
+  .services__mark { display: block; flex: none; color: var(--blue); transition: transform 0.3s var(--ease); }
+  .services__tab[aria-selected='true'] .services__mark { transform: translateY(3px); color: var(--cream); }
+  .services__which { display: block; margin-bottom: calc(var(--u) * 0.12); }
   .services__name.x-m { --fs: calc(var(--u) * 0.42); }
   .services__image { height: calc(var(--u) * 7); } /* upright, like the pictures */
   .services__details { min-height: calc(var(--u) * 4); }

@@ -8,7 +8,8 @@ export type Service = {
   /** One line, for the panel on the homepage. */
   short: string;
   chips: readonly string[];
-  image: Picture;
+  /** Without a picture it is shown by the movement in components/MotionStudy.tsx. */
+  image?: Picture;
   lead: string;
   text: string;
   included: readonly string[];
@@ -66,7 +67,6 @@ export const services: readonly Service[] = [
     need: 'Motion',
     short: 'Motion principles, launch films and social kits that make the brand feel alive everywhere.',
     chips: ['Motion Identity', 'Launch Film', 'Social Kit'],
-    image: { src: '/services/traffic.jpg', alt: 'Light trails of traffic on a curved road at night', width: 800, height: 1200 },
     lead: 'Motion principles, launch films and social kits that make the brand feel alive on every screen.',
     text: 'Motion is often the first thing people notice. We define how your brand moves in plain rules, then build the films, templates and UI specs that keep every screen consistent.',
     included: ['Motion principles', 'Animated logo', 'Launch film', 'Social and ad templates', 'UI motion specs', 'After Effects and Framer libraries'],

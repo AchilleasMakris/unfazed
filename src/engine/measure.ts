@@ -95,15 +95,15 @@ export function measure() {
     if (press !== button) mark(press);
     const title = target && !target.closest(TAKEN) ? target.closest(TITLES) : null;
     const ready = title && !title.querySelector('.line-mask') ? title : null; // its lines still rise
-    show(where, !!ready);
-    if (ready) {
+    const same = !!word && !!ready?.contains(word.startContainer) && holds(word.getBoundingClientRect(), x, y);
+    const next = same ? word : ready ? wordsOf(ready).find((range) => holds(range.getBoundingClientRect(), x, y)) ?? null : null;
+    if (next !== word) pick(next);
+    show(where, !!ready && !next); // on a word its frame speaks, and this would lie on the letters
+    if (ready && !next) {
       const left = x > innerWidth - 180;
       where.textContent = `X ${String(Math.round(x + scrollX)).padStart(4, '0')} Y ${String(Math.round(y + scrollY)).padStart(4, '0')}`;
       where.style.transform = `translate(${x + scrollX + (left ? -16 : 16)}px, ${y + scrollY + 14}px)${left ? ' translateX(-100%)' : ''}`;
     }
-    if (word && ready?.contains(word.startContainer) && holds(word.getBoundingClientRect(), x, y)) return;
-    const next = ready ? wordsOf(ready).find((range) => holds(range.getBoundingClientRect(), x, y)) ?? null : null;
-    if (next || word) pick(next);
   };
   const soon = () => { if (!waiting) { waiting = true; gsap.ticker.add(look, true); } };
   const move = (e: PointerEvent) => {
