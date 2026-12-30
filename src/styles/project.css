@@ -1,6 +1,5 @@
 /* A project opens with its title, the facts and the cover, tile by tile */
 .case { padding-block: var(--u) 0; }
-.case > .tile--fit + .tile--fit { min-height: calc(var(--u) * 2); } /* as high as it will be, so nothing moves while the page loads */
 .case__line { display: flex; align-items: flex-start; justify-content: space-between; padding-top: var(--u); }
 .case__line dl { display: flex; flex-wrap: wrap; }
 .case__line dl > div { flex: none; gap: max(0.875rem, calc(var(--u) * 0.17)); width: calc(var(--u) * 3); }
@@ -53,9 +52,9 @@
 /* The next project */
 .next { padding: 0; }
 .next__card { display: flex; height: calc(var(--u) * 6); padding-left: var(--in); }
-.next__text { flex: 1; gap: calc(var(--u) * 0.45); }
+.next__text { flex: 1; gap: 0; }
 .next__text > :last-child { align-self: end; }
-.next__text { grid-template-rows: auto 1fr auto; align-content: stretch; }
+.next__text { grid-template-rows: calc(var(--u) - var(--pad)) 1fr auto; align-content: stretch; } /* the name begins in the second row of cells */
 .next__picture { flex: none; width: calc(var(--u) * 8); height: 100%; }
 .next__picture img { object-fit: cover; }
 

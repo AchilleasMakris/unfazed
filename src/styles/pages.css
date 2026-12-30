@@ -49,7 +49,7 @@
 .contact > .stand--stork { right: auto; left: var(--u); width: calc(var(--u) * 6); height: calc(var(--u) * 5); padding: 0; background: none; }
 .stand--stork img { object-position: 0 100%; }
 .contact__side { padding: calc(var(--u) * 2) var(--u) var(--u) 0; }
-.contact__side > .tile { gap: calc(var(--u) * 0.5); }
+.contact__side > .tile { gap: var(--pad); }
 .contact__facts > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--u); padding-inline: var(--pad); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
 .contact__facts dd { text-align: right; }
 .contact__card { padding: calc(var(--u) * 2) var(--u) var(--u); background: var(--panel); }

@@ -52,7 +52,8 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card--more { width: calc((var(--cols) / 2 + 1) * var(--u)); }
 .card--full { width: 100%; }
 .card__link, .card__view, .card__title { display: block; }
-.card__link { position: relative; }
+.card__link { position: relative; outline: none; }
+.card__link:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; } /* above the pictures, which would hide an outline */
 .card__view { height: calc(var(--u) * 7); }
 .card--full .card__view { height: calc(var(--u) * 9); }
 .card__cover { object-fit: cover; }

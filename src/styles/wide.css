@@ -1,6 +1,5 @@
 /* From 2304 px the grid has 24 columns (grid.css): every row here adds up to 22 cells, one is free on each side. Comes after all others. */
 @media (min-width: 144em) {
-  .sites { --height: calc(var(--u) * 9); }
   .intro__text { width: calc(var(--u) * 13); margin-left: calc(var(--u) * 9); }
   .services__body { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 8) calc(var(--u) * 5); }
   .about__cards { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 7) calc(var(--u) * 8); }

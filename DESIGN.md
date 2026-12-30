@@ -27,7 +27,8 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    picture opens its corner, the arrow turns. The box itself stays where it is.
 11. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
     the page comes to rest on a whole cell (`src/engine/scroll.ts`). Phones, slow computers and "reduce motion" keep the scroll of the
-    browser. No section sticks, zooms or slides over another.
+    browser. One section slides: the five websites come up one over the other, by `position: sticky`, in the scroll of the
+    browser and behind the corner of a page change. No other section sticks, zooms or slides over another.
 12. **One page change.** A new effect has to replace one.
 
 13. **One drawing at a time.** Two large moving drawings never share a window. A drawing stands on the blue base, on a
@@ -53,10 +54,11 @@ every side. The numbers in it come from the measures of Inter Tight. A new size 
 | Size | On a computer |
 |---|---|
 | `x-xxl` | Title of a page, in a tile of three cells |
-| `x-xl` | The largest title in a page, one line in two cells, two lines in three |
-| `x-l` | Titles of parts, one line in one cell |
-| `x-lead` | The one text that is read first |
-| `x-m`, `x-s`, `x-xs` | Everything else, never smaller than a comfortable text |
+| `x-xl` | The largest title in a page. Every line is one cell high |
+| `x-l` | Titles of parts. Every line is one cell high, and stands on the same height in its cell as `x-xl` |
+| `x-lead` | The one text that is read first: three lines in two cells |
+| `x-m` | Two lines in one cell |
+| `x-s`, `x-xs` | Everything else, five lines in two cells and three in one, never smaller than a comfortable text |
 
 Every letter has its own air on the
 left: `src/components/hang.ts` takes it away, so the ink of a title starts at the inset and not its box.
@@ -74,7 +76,8 @@ left: `src/components/hang.ts` takes it away, so the ink of a title starts at th
 | How a shape bends without coming apart | `src/sections/bend.ts` |
 | The wind, and when a drawing may move | `src/sections/wind.ts` |
 | The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
-| The five websites beside each other | `src/sections/Sites.tsx` |
+| The five websites, one sheet over the other | `src/sections/Sites.tsx`, `src/styles/sites.css` |
+| The frame around a word, the cross, the size of a title | `src/engine/measure.ts`, `src/styles/measure.css` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
 | Screens from 2304 px, where the grid has 24 columns | `src/styles/wide.css` |
 | The other parts of the homepage | `ServicesPanel.tsx`, `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
@@ -96,6 +99,10 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
   scrolls past quickly is simply there.
 - **The drawings** bend point by point, they are not pieces that slide. They move only while they are on the screen,
   the pointer and a click make a little more wind, and a slow computer gets half the frames, then a still picture.
+- **The five websites** (`src/sections/Sites.tsx`): each is a picture of 16 by 10 cells and a row with its name. The browser moves
+  them, a script draws only the corner, which flattens with the way that is left, and a light shade on the one below.
+- **The measuring** (`src/engine/measure.ts`), for a mouse only: a word of a title gets a frame with its real width, the pointer
+  is a cross that says where it is, a button gets its corners and its size, and a title is measured once as it scrolls in.
 - **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).
 - **The menu** moves away on the way down and comes back on the way up. Only a visitor who scrolls moves it, not an
   answer that opens or a page that is measured again. On a phone the open menu stays while the next page loads,

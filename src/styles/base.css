@@ -121,12 +121,7 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
   .g, .g * { min-height: 0 !important; }
   .hero, .page-hero { height: auto !important; padding: 0 var(--in) !important; }
   .hero > *, .page-hero > .page-hero__intro { position: static !important; }
-  :is(.stand, .mountain, .way__look, .hero__lines, .hero__base, .site__in, .horse) { display: none !important; }
-  .sites__row { display: block !important; height: auto !important; }
-  .site__link { height: auto !important; }
-  :is(.site__name, .site__tags) { position: static !important; writing-mode: horizontal-tb !important; transform: none !important; }
-  .site__tags { display: none !important; }
-  .site__name { opacity: 1 !important; }
+  :is(.stand, .mountain, .way__look, .hero__lines, .hero__base, .horse) { display: none !important; }
   .about__cards { grid-template-columns: 1fr !important; }
   .motion :is([data-rise], [data-lines]) { opacity: 1 !important; clip-path: none !important; }
   .nav, .skip-link { display: none; }
