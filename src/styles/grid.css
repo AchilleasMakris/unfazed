@@ -123,16 +123,63 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .is-contact .nav__last .btn { display: none; }
 }
 
-/* 1 The promise */
-.hero { height: calc(var(--u) * var(--rows, 10)); padding: 0; overflow: var(--clip); }
-.hero > :not(.road) { position: absolute; left: var(--in); }
-.hero__title { top: calc(var(--u) * (var(--rows, 10) - 8)); max-width: calc(var(--u) * 13); }
-@media (min-width: 75em) and (max-height: 36rem) { .hero__title { top: var(--u); } }
-.hero__text { bottom: calc(var(--u) * 3); width: calc(var(--u) * 6); }
-.hero__go { bottom: var(--u); }
-@media (max-width: 74.99em) { .hero__title { top: calc(var(--u) * 1.5); max-width: none; } .hero__title .x-xl { font-size: calc(var(--u) * 1.3); } .hero__text { bottom: calc(var(--u) * 2.25); width: calc(var(--u) * 5.5); } .hero__go { bottom: 0; } }
-@media (max-width: 74.99em) and (max-aspect-ratio: 999/1000) { .hero__title { top: calc(var(--u) * 2); } .hero__text { top: calc(var(--u) * 6); bottom: auto; width: calc(var(--u) * 6); } }
-@media (max-width: 37.49em) { .hero__title { top: calc(var(--u) * 2); } .hero__title .x-xl { font-size: calc(var(--u) * 0.73); } .hero__text { top: calc(var(--u) * 3.75); width: calc(var(--u) * 5.5); } .hero > .hero__go { top: calc(var(--u) * 5); bottom: auto; left: 0; } }
+/* 1 The promise. A horse in the wind stands on a blue base, --base rows down, and what we say stands beside it. */
+.hero { --base: min(8, var(--rows, 10) - 1); --start: calc(var(--rows, 10) - 1 - var(--base)); --tall: calc(var(--u) * (var(--base) - 1.25)); height: calc(var(--u) * var(--rows, 10)); padding: 0; overflow: var(--clip); }
+.hero > * { position: absolute; }
+.hero__title { top: calc(var(--u) * max(1.5, var(--base) - 6 + var(--start))); left: var(--in); }
+.hero__title .x-xl { width: calc(var(--u) * 9.6); font-size: calc(var(--u) * 1.25); }
+.hero__text { top: calc(var(--u) * (var(--base) - 2.07 + var(--start))); left: var(--in); width: calc(var(--u) * 6); }
+.hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--in); }
+.horse { top: calc(var(--u) * (1.25 + var(--start))); right: 0; width: calc(var(--tall) * 4 / 3); height: var(--tall); }
+.horse > * { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.horse.is-alive > img { visibility: hidden; }
+.hero__lines, .hero__base { right: 0; width: calc(var(--u) * 9); }
+.hero__lines { top: calc(var(--u) * (1 + var(--start))); height: calc(var(--u) * (var(--base) - 1)); pointer-events: none; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
+.hero__base { top: calc(var(--u) * (var(--base) + var(--start))); display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+/* a tablet on its side */
+@media (min-width: 37.5em) and (max-width: 74.99em) {
+  .hero { --tall: calc(var(--u) * 4.5); }
+  .hero__title { top: calc(var(--u) * (var(--base) - 6.5 + var(--start))); }
+  .hero__title .x-xl { width: calc(var(--u) * 7.3); font-size: calc(var(--u) * 0.95); line-height: calc(var(--u) * 1.15); }
+  .hero__text { width: calc(var(--u) * 4.5); }
+  .horse { top: calc(var(--u) * (var(--base) + var(--start)) - var(--tall)); }
+  .hero__lines, .hero__base { width: calc(var(--u) * 6); }
+}
+/* a tablet that stands up: the horse has the whole width below the words */
+@media (min-width: 37.5em) and (max-width: 74.99em) and (max-aspect-ratio: 999/1000) {
+  .hero { --base: max(13, var(--rows, 15) - 2); --start: 0; --tall: calc(var(--u) * 7.5); height: calc(var(--u) * (var(--base) + 2)); }
+  .hero__title { top: calc(var(--u) * (var(--base) - 11.5)); }
+  .hero__title .x-xl { width: calc(var(--u) * 10.2); font-size: calc(var(--u) * 1.32); line-height: calc(var(--u) * 1.5); }
+  .hero__text { top: calc(var(--u) * (var(--base) - 8.2)); width: calc(var(--u) * 7); }
+  .hero__go { top: calc(var(--u) * (var(--base) + 1)); left: 0; }
+  .hero__go .btn { width: calc(var(--u) * 6); }
+  .hero__lines, .hero__base { width: 100%; }
+}
+/* a phone */
+@media (max-width: 37.49em) {
+  .hero { --base: 11; --start: 0; --tall: calc(var(--u) * 5.1); height: calc(var(--u) * 13); }
+  .hero__title { top: calc(var(--u) * 2); }
+  .hero__title .x-xl { width: calc(var(--u) * 5.6); font-size: calc(var(--u) * 0.86); line-height: var(--u); }
+  .hero__text { top: calc(var(--u) * 5.1); width: calc(var(--u) * 5.6); font-size: min(1.25rem, calc(var(--u) * 0.305)); line-height: calc(var(--u) * 0.42); }
+  .hero__go { top: calc(var(--u) * 12); left: 0; }
+  .hero__go .btn { width: calc(var(--u) * 3); }
+  .horse { top: calc(var(--u) * 5.9); }
+  .hero__lines, .hero__base { width: 100%; }
+  .hero__lines { top: calc(var(--u) * 6); height: calc(var(--u) * 5); }
+}
+/* The first page of a visit: the lines of the grid are drawn, and then the horse comes up behind its base. */
+.motion:not(.has-opened) .hero { background: none; }
+.motion:not(.has-opened) .hero::before, .motion:not(.has-opened) .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.motion:not(.has-opened) .hero::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-down 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.motion:not(.has-opened) .hero::after { background: linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-across 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.motion:not(.has-opened) .hero__base { transform-origin: 100% 0; animation: open-left 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
+.motion:not(.has-opened) .horse > img { animation: horse-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+.motion:not(.has-opened) .hero__lines { animation: horse-lines 0.5s linear 0.9s both; }
+@keyframes draw-down { from { transform: scaleY(0); } }
+@keyframes draw-across { from { transform: scaleX(0); } }
+@keyframes open-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes horse-up { from { clip-path: inset(0 -10% 100%); transform: translateY(100%); } to { clip-path: inset(-10% -10% 0); transform: none; } }
+@keyframes horse-lines { from { opacity: 0; } }
 
 /* 2 The proof: five websites side by side, see sections/Sites.tsx */
 .sites { --strip: calc(var(--u) * 2); --height: calc(var(--u) * 6); padding: 0; }

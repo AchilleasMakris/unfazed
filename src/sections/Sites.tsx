@@ -20,7 +20,7 @@ export function Sites({ projects }: { projects: readonly Pick<Project, 'slug' | 
   const finger = useRef(false); // a click in Safari does not say what it came from
   const number = NUMBERS[projects.length];
   return (
-    <section className="g sites" aria-labelledby="work-title">
+    <section id="work" className="g sites" aria-labelledby="work-title">
       <Road lays={sitesRoad} />
       <div className="sites__head">
         <h2 id="work-title" className="sites__title x-xl" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2>

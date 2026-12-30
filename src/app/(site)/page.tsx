@@ -3,9 +3,10 @@ import { OnMount } from '@/components/OnMount';
 import { Road } from '@/components/Road';
 import { Title } from '@/components/Title';
 import { getProjects } from '@/content/load';
-import { heroRoad, introRoad } from '@/content/roads';
+import { introRoad } from '@/content/roads';
 import { About } from '@/sections/About';
 import { Faq } from '@/sections/Faq';
+import { Horse } from '@/sections/Horse';
 import { Process } from '@/sections/Process';
 import { ServicesPanel } from '@/sections/ServicesPanel';
 import { Sites } from '@/sections/Sites';
@@ -19,10 +20,12 @@ export default async function Home() {
   return (
     <>
       <section className="g hero">
-        <Road lays={heroRoad} />
+        <Horse />
+        <div className="hero__lines" aria-hidden="true" />
+        <a className="hero__base" href="#work" lang="el"><span>Λάρισα, Ελλάδα</span><span>Κύλισε <span aria-hidden="true">↓</span></span></a>
         <div className="hero__title"><OnMount className="x-xl" text={'Κάθε brand θέλει το\u00a0δικό του\u00a0site'} lang="el" dot /></div>
         <p className="hero__text x-s mount-block" lang="el">Είμαστε μικρό στούντιο. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή.</p>
-        <div className="hero__go cells mount-block"><Button href="/work">Explore work</Button><Button href="/studio" tone="line">Meet the studio</Button></div>
+        <div className="hero__go cells mount-block" lang="el"><Button href="/work" tone="cream">Η δουλειά</Button><Button href="/studio" tone="line">Το στούντιο</Button></div>
       </section>
 
       {shown.length > 2 && <Sites projects={shown.map(({ slug, client, tags, cover, screen, phone }) => ({ slug, client, tags, cover, screen, phone }))} />}

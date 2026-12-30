@@ -3,14 +3,6 @@
 import { walk } from '@/components/tiles';
 import type { Lay } from '@/components/Road';
 
-/** Lies on the lower edge of the opening: the upper rows are there only on a high window. */
-export const heroRoad: readonly Lay[] = [
-  { on: 'is-wide', cols: 18, rows: 14, road: walk(0, 17, 'U', 'D6 L2 D2 R1 D2 L3 U1 L2 D3 R4 D1 R1 D1'), fills: [[5, 16, 'deep'], [7, 14, 'raised'], [10, 17, 'blue'], [12, 13, 'deep'], [12, 17, 'raised'], [13, 11, 'raised']] },
-  { on: 'is-mid', cols: 12, rows: 9, road: walk(5, 11, 'R', 'L4 D2 R3 D2'), fills: [[4, 10, 'raised'], [6, 11, 'deep'], [8, 8, 'raised'], [7, 11, 'raised']] },
-  { on: 'is-tall', cols: 12, rows: 9, road: walk(0, 11, 'R', 'L4 D2 L3 D3 R3 U1 R3 D5'), fills: [[1, 9, 'deep'], [3, 6, 'raised'], [6, 11, 'deep'], [7, 8, 'raised'], [6, 5, 'raised']] },
-  { on: 'is-small', cols: 6, rows: 6, road: walk(1, 5, 'R', 'L2 D1 L2 D2 R2 U1 R1 D3'), fills: [[0, 4, 'raised'], [2, 5, 'deep'], [5, 2, 'raised'], [3, 2, 'raised']] },
-];
-
 /** Beside the title of the five websites, and then below them. */
 export const sitesRoad: readonly Lay[] = [
   { on: 'is-wide', cols: 18, rows: 8, road: walk(0, 16, 'U', 'D2 L2 D1 L2 D3 R3 U2 R2 D4'), fills: [[1, 14, 'raised'], [3, 16, 'deep'], [5, 13, 'raised'], [7, 13, 'raised']] },
