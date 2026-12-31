@@ -131,7 +131,7 @@ export function Nav({ work }: { work: readonly MenuProject[] }) {
             {links.map(([name, href]) => (
               <li key={href}>
                 <Link className={`menu__link${going === href ? ' is-going' : ''}`} href={href} aria-current={current(href)}><span className="menu__word" style={hang(name)}><span>{name}</span></span><Arrow /></Link>
-                {href === '/services' && <ul className="menu__services">{services.map(({ id, name: service }) => <li key={id}><Link className={`menu__service${going === `/services#${id}` ? ' is-going' : ''}`} href={`/services#${id}`}><span>{service}</span></Link></li>)}</ul>}
+                {href === '/services' && <ul className="menu__services">{services.slice(0, 4).map(({ id, name: service }) => <li key={id}><Link className={`menu__service${going === `/services#${id}` ? ' is-going' : ''}`} href={`/services#${id}`}><span>{service}</span></Link></li>)}</ul>}
               </li>
             ))}
           </ul>

@@ -64,7 +64,7 @@
 .menu :focus-visible { outline-offset: -4px; }
 .menu__services { display: flex; box-shadow: 0 -1px 0 var(--line); }
 .menu__services > li { flex: none; width: calc(var(--u) * 2); }
-.menu__services > li:nth-child(2) { flex: 1; } /* the longest */
+.menu__services > li:nth-child(3) { flex: 1; } /* the longest */
 .menu__services > li + li { box-shadow: -1px 0 0 var(--line); }
 .menu__service { display: flex; align-items: center; height: var(--u); padding: 0 0 0 var(--pad); font: 500 max(1rem, calc(var(--u) * 0.225))/1.25 var(--font-sans), sans-serif; letter-spacing: -0.03em; }
 .menu__services > li:first-child .menu__service { padding-left: 0; }

@@ -1,80 +1,38 @@
-import type { Picture } from './types';
-
 export type Service = {
   id: string;
   name: string;
   /** What it is called in the contact form. */
   need: string;
-  /** One line, for the panel on the homepage. */
-  short: string;
-  chips: readonly string[];
-  /** Without a picture it is shown by the movement in components/MotionStudy.tsx. */
-  image?: Picture;
-  lead: string;
+  /** One line that answers why. */
   text: string;
-  included: readonly string[];
-  timeline: string;
-  idealFor: string;
-  button: string;
+  chips: readonly string[];
+  /** Its drawing, as a plan and built: drawings/plans, see sections/Plan.tsx. */
+  drawing: 'horse' | 'horses' | 'wheat' | 'cat' | 'stork' | 'mountain' | 'redraw' | 'move';
+  /** A project that shows it. */
+  project?: string;
 };
 
+/** What clients ask for, in the words they use. The first four are also in the menu. */
 export const services: readonly Service[] = [
-  {
-    id: 'web-design',
-    name: 'Web Design',
-    need: 'Web design',
-    short: 'A website that looks like you and nobody else, on phones and on computers.',
-    chips: ['Layout', 'Typography', 'Colour', 'Mobile'],
-    image: { src: '/services/screens.jpg', alt: 'A wall of websites we made, on phone and computer screens', width: 1200, height: 1425 },
-    lead: 'A website that looks like you and nobody else, on phones and on\u00a0computers.',
-    text: 'We start from what you do and who visits you. You see the pages early, in your own browser, and we change them together until they fit.',
-    included: ['Site structure', 'Design of every page', 'Typography and colours', 'Phone, tablet and computer layouts', 'Your texts and photos in place'],
-    timeline: '4–8 weeks',
-    idealFor: 'New websites, redesigns',
-    button: 'Plan your website',
-  },
-  {
-    id: 'web-development',
-    name: 'Web Development',
-    need: 'Web development',
-    short: 'Built in React and Next.js. Full of motion or calm and simple, and fast either way.',
-    chips: ['React', 'Next.js', 'Animation', 'CMS'],
-    lead: 'Built in React and Next.js. Full of motion or calm and simple, and fast either\u00a0way.',
-    text: 'We write the site as real code, so it can move the way your brand does and still load quickly. Design and development run together, so one timeline covers both.',
-    included: ['React and Next.js build', 'Animations, or none at all', 'A CMS, if you want to edit it yourself', 'Search engine basics', 'Tests on phones and computers', 'Launch on your domain'],
-    timeline: '4–8 weeks',
-    idealFor: 'Company sites, portfolios, launches',
-    button: 'Build your website',
-  },
-  {
-    id: 'email-forms',
-    name: 'Email & Forms',
-    need: 'Email and forms',
-    short: 'Email on your own domain, and a contact form that sends every message to your inbox.',
-    chips: ['Your domain', 'Mailboxes', 'Contact forms'],
-    image: { src: '/services/email.jpg', alt: 'A large at sign above an envelope and an email address', width: 1400, height: 1800 },
-    lead: 'Email on your own domain, and a contact form that sends every message to your\u00a0inbox.',
-    text: 'An address with your own name looks better than a free one. We set up the mailboxes with Zoho, connect them to your domain, and make sure that what people write on your website reaches you.',
-    included: ['Email on your domain', 'Mailboxes for your team', 'Contact form on your website', 'Messages sent straight to your inbox'],
-    timeline: 'With your site',
-    idealFor: 'New businesses, new domains',
-    button: 'Set up your email',
-  },
-  {
-    id: 'dashboards',
-    name: 'Dashboards',
-    need: 'Dashboard',
-    short: 'Your analytics on one clear screen, designed for the people who read it.',
-    chips: ['Analytics', 'Charts', 'Interface'],
-    image: { src: '/services/dashboard.jpg', alt: 'A screen of charts: a line that rises, a row of bars and a ring', width: 1400, height: 1800 },
-    lead: 'Your analytics on one clear screen, designed for the people who read\u00a0it.',
-    text: 'If your numbers live in tools that nobody opens, we design and build a screen that shows what matters to you and leaves out the rest.',
-    included: ['A choice of what to show', 'Interface design', 'Charts and tables', 'Phone and computer layouts'],
-    timeline: 'Agreed upfront',
-    idealFor: 'Teams that follow their numbers',
-    button: 'Plan your dashboard',
-  },
+  { id: 'marketing-sites', name: 'Marketing sites', need: 'Marketing site', text: 'Pages that explain what you do and bring people to you.', chips: ['Design', 'Next.js', 'Animation'], drawing: 'horse', project: 'allie-wine-office' },
+  { id: 'web-apps', name: 'Web apps', need: 'Web app', text: 'When a page is not enough and people need a tool.', chips: ['Interface', 'React', 'Next.js'], drawing: 'cat', project: 'study-saga' },
+  { id: 'headless-ecommerce', name: 'Headless ecommerce', need: 'Online shop', text: 'Your shop keeps its checkout. Everything else is made for you.', chips: ['Shop design', 'Product pages', 'Next.js'], drawing: 'wheat' },
+  { id: 'redesigns', name: 'Redesigns', need: 'Redesign', text: 'Same business, and a site that finally looks like it.', chips: ['New design', 'Faster pages', 'Same domain'], drawing: 'redraw' },
+  { id: 'migrations', name: 'Migrations', need: 'Migration', text: 'Leave your old platform. Keep your texts, photos and address.', chips: ['Content moved', 'Links kept', 'Same domain'], drawing: 'move' },
+  { id: 'portfolios', name: 'Portfolios', need: 'Portfolio', text: 'Your work first, and nothing in its way.', chips: ['Galleries', 'Projects', 'CMS'], drawing: 'horses', project: 'marios-chadoulos' },
+  { id: 'dashboards', name: 'Dashboards', need: 'Dashboard', text: 'Your analytics on one clear screen.', chips: ['Analytics', 'Charts', 'Interface'], drawing: 'mountain' },
+  { id: 'email-forms', name: 'Email & forms', need: 'Email and forms', text: 'Your own address, and a form whose messages arrive.', chips: ['Your domain', 'Mailboxes', 'Contact forms'], drawing: 'stork' },
 ];
+
+/** What comes with every website, whatever it is for. */
+export const every = {
+  picture: { src: '/services/screens.jpg', alt: 'A wall of websites we made, on phone and computer screens' },
+  lead: 'Fast on phones, clear on computers, and built in React and Next.js.',
+  text: 'Full of motion or calm and simple, as it suits you. You see the pages early, in your own browser, and we change them together until they fit.',
+  included: ['Design of every page', 'Phone, tablet and computer layouts', 'Contact form that reaches your inbox', 'A CMS, if you want to edit it yourself', 'Search engine basics', 'Launch on your domain'],
+  timeline: '4–8 weeks',
+  after: 'Monthly care, or a change when you ask',
+} as const;
 
 export const ways: readonly { id: string; name: string; title: string; text: string; time: string }[] = [
   { id: 'changes', name: 'Change by change', title: 'Ask when you need something.', text: 'No subscription. You write to us, we send you a price, and we start when you say yes.', time: 'When you ask' },

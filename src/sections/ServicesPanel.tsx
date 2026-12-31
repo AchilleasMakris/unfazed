@@ -1,11 +1,10 @@
 'use client';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import Image from 'next/image';
 import { Button } from '@/components/Button';
-import { MotionStudy } from '@/components/MotionStudy';
 import { Title } from '@/components/Title';
 import { services } from '@/content/services';
 import { scrollToY } from '@/engine';
+import { Plan } from './Plan';
 
 const WIDE = '(min-width: 75em)'; // the names stay where they are. In a smaller window they move when one opens, so there it takes a click
 
@@ -42,7 +41,7 @@ export function ServicesPanel() {
     if (over > 0 || first < 0) scrollToY(scrollY + Math.min(first, Math.max(over, 0)));
   }, [active]);
 
-  const { id, short, chips } = services[active];
+  const { id, text, chips, drawing } = services[active];
   return (
     <section className="g services" aria-labelledby="services-title">
         <div className="services__head"><div className="tile tile--fit"><Title id="services-title" className="x-l">{'One team. The\u00a0whole\u00a0site'}</Title></div></div>
@@ -59,12 +58,10 @@ export function ServicesPanel() {
               </button>
             ))}
           </div>
-          <div ref={panel} className="services__image turned">
-            {services.map((s, i) => !s.image ? <MotionStudy key={s.id} className={i === active ? 'is-on' : ''} label="A shape on a quarter turn, with every moment of its way" /> : <Image key={s.id} className={i === active ? 'is-on' : undefined} src={s.image.src} alt={i === active ? s.image.alt : ''} fill quality={85} sizes="(max-width: 809px) 92vw, (max-width: 1199px) 60vw, 40vw" />)}
-          </div>
+          <div ref={panel} className="services__image"><Plan key={id} of={drawing} /></div>
           <div id="services-details" className="services__details" role="tabpanel" aria-labelledby={`tab-${id}`}>
             <div key={id} className="services__swap">
-              <div className="services__say"><p className="x-xs">{short}</p></div>
+              <div className="services__say"><p className="x-xs">{text}</p></div>
               <ul className="services__chips t-label">{chips.map((c) => <li key={c}>{c}</li>)}</ul>
             </div>
             <div className="services__more"><Button href={`/services#${id}`}>Explore</Button></div>

@@ -1,13 +1,4 @@
-/* Services: the way to each of them, four cells of the grid */
-.jump { padding: 0; }
-.jump ul { display: grid; grid-template-columns: repeat(4, 1fr); width: calc((var(--cols) - 2) * var(--u)); margin-left: var(--u); }
-.jump a { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 1); padding: var(--pad); background: var(--panel); box-shadow: inset 1px 0 0 var(--hair); transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
-.jump__ways { display: none; } /* on a phone the page is long, and this one is at its end */
-@media (max-width: 37.49em) { .jump__ways { display: block; } }
-.jump li:first-child a { padding-left: var(--pad); }
-.jump svg { flex: none; color: var(--blue); transition: transform 0.3s var(--ease); }
-@media (hover: hover) { .jump a:hover { background: var(--blue-deep); } .jump a:hover svg { color: inherit; transform: translateY(4px); } }
-
+/* Services: what comes with every website */
 .service { display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 8); column-gap: var(--u); align-items: start; padding-bottom: 0; }
 .service__title { grid-column: 1 / -1; margin-bottom: var(--u); }
 .service__image { height: calc(var(--u) * 9); }
@@ -24,20 +15,22 @@
 
 /* What we build: the plan of a drawing, and under the pointer the drawing itself */
 .builds { padding-bottom: 0; }
-.builds__list { display: grid; grid-template-columns: calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * 5); }
-.build { background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
+.builds__list { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 4)); }
+.build { scroll-margin-top: calc(var(--u) * 2); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
 .build__link { display: flex; flex-direction: column; height: 100%; }
-.build__look { position: relative; display: block; height: calc(var(--u) * 5); overflow: hidden; }
-.build__look img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.build__built { clip-path: circle(0 at 0 0); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.1, 1); }
+.build__look { position: relative; display: block; height: calc(var(--u) * 4); overflow: hidden; }
+.build__name.x-m { --fs: calc(var(--u) * 0.34); --lh: calc(var(--u) * 0.42); }
+.plan { position: absolute; inset: 0; display: block; }
+.plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plan__built { clip-path: circle(0 at 0 0); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.1, 1); }
 .build__text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 0.2); min-height: calc(var(--u) * 2); padding: var(--pad); box-shadow: inset 0 1px 0 var(--seam); }
 .build__say { display: grid; gap: calc(var(--u) * 0.26); }
 .build__go { display: flex; align-items: center; justify-content: space-between; color: var(--blue); }
 .build__go svg { flex: none; transition: transform 0.4s var(--ease); }
 .build__link:focus-visible { outline-offset: -4px; }
-:is(.build.is-built, .build__link:focus-visible) .build__built { clip-path: circle(150% at 0 0); }
+:is(.build.is-built, .build__link:focus-visible) .plan__built { clip-path: circle(150% at 0 0); }
 .build__link:focus-visible .build__go svg { transform: rotate(-45deg); }
-@media (hover: hover) { .build__link:hover .build__built { clip-path: circle(150% at 0 0); } .build__link:hover .build__go svg { transform: rotate(-45deg); } }
+@media (hover: hover) { .build__link:hover .plan__built { clip-path: circle(150% at 0 0); } .build__link:hover .build__go svg { transform: rotate(-45deg); } }
 
 /* Three ways to work with us */
 .ways { padding-top: calc(var(--u) * 3); }
@@ -148,13 +141,13 @@
 .legal > .tile { margin-right: var(--u); }
 
 @media (max-width: 74.99em) {
-  .jump ul { grid-template-columns: repeat(2, 1fr); }
   .service, .service--right { grid-template-columns: minmax(0, 1fr); row-gap: var(--u); }
   .service__title { margin-bottom: 0; }
   .service--right .service__image { order: 0; }
   .service__image { height: calc(var(--u) * 8); }
   .ways__cards { grid-template-columns: minmax(0, 1fr); }
   .builds__list { grid-template-columns: repeat(2, calc(var(--u) * 5)); }
+  .build__look { height: calc(var(--u) * 5); }
   .way { min-height: calc(var(--u) * 8); }
   .way__look { height: calc(var(--u) * 5); }
   .way__look img { object-fit: contain; object-position: 0 50%; }
@@ -184,8 +177,6 @@
   .service--right .service__image { order: 2; }
 }
 @media (max-width: 37.49em) {
-  .jump ul { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; }
-  .jump a { box-shadow: inset 0 1px 0 var(--hair); }
   .service__image { height: calc(var(--u) * 7); }
   .service__text { margin-top: calc(var(--u) * -1); } /* right under its picture, as on the homepage */
   .service__text > .btn { width: calc(var(--u) * 3); }
@@ -193,7 +184,6 @@
   .build__link { flex-direction: row; min-height: calc(var(--u) * 3); }
   .build__look { flex: none; width: calc(var(--u) * 3); height: auto; }
   .build__text { min-height: 0; box-shadow: inset 1px 0 0 var(--seam); }
-  .build__name.x-m { --fs: calc(var(--u) * 0.36); --lh: calc(var(--u) * 0.42); }
   .build__see { display: none; }
   .way { min-height: calc(var(--u) * 9); }
   .way__look { height: calc(var(--u) * 4.5); }
