@@ -26,7 +26,8 @@ export function Parts({ parts }: Pick<Project, 'parts'>) {
       <ol className="parts__list">
         {parts.map((part, i) => {
           const wide = parts.length !== 2 && (i === 0 || (i === parts.length - 1 && i % 2 === 1)); // alone in its row
-          return <li key={part.text} className={`part${wide ? ' part--wide' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><div className="tile tile--free"><p className="x-s">{keepHyphens(part.text)}</p></div></li>;
+          const right = !wide && (parts.length === 2 ? i === 1 : i % 2 === 0);
+          return <li key={part.text} className={`part${wide ? ' part--wide' : right ? ' part--right' : ''}`} data-settle=""><View part={part} phones={phones} wide={wide} /><div className="tile tile--free"><p className="x-s">{keepHyphens(part.text)}</p></div></li>;
         })}
       </ol>
     </section>

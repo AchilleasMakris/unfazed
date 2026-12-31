@@ -134,5 +134,5 @@ from a client's website would stand somewhere else.
 - An arrow that points up and to the right leaves this website. Every other one points down and to the right, and turns to the right under the pointer.
 - A text that rises line by line breaks where the browser breaks it, after a hyphen too. `keepHyphens` keeps a word like "wood-fired" whole.
 - The film on a laptop lies on its screen, in the light of the photo. The corners of the screens are in `src/content/laptops.ts`, and they are right for the five photos of today alone. A cover of another size stays a photo.
-- What is said about a picture of a project begins one cell into that picture, so at the left it stands under the titles.
+- What is said about a picture begins where the picture begins. Only where that is the edge of the window, it begins one cell further, under the titles.
 - On a phone the film of a website stands on a grey sheet, like the other phones. From edge to edge it looks like a page one can use.

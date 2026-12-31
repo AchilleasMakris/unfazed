@@ -30,7 +30,7 @@
 /* A title at the left and what is said about it at the right */
 .pair { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: var(--u); }
 .pair > .tile:last-child { flex: none; width: calc(var(--u) * 5); align-content: end; } /* its last line stands on the line of the title */
-@media (max-width: 74.99em) { .pair { display: block; } .pair > .tile:last-child { width: calc(var(--u) * 6); align-content: start; padding-top: calc(var(--u) * 0.3); } } /* the title above it ends 0.2 over the line */
+@media (max-width: 74.99em) { .pair { display: block; } .pair > .tile:last-child { width: calc(var(--u) * 6); align-content: start; padding-block: calc(var(--u) * 0.22) 0; } } /* the title above it ends 0.2 over the line */
 @media (max-width: 37.49em) { .pair > .tile:last-child { width: 100%; } }
 
 /* The first letter of a title has a little air on its left, which is taken away: see components/hang.ts. */
@@ -127,10 +127,10 @@
 @media (max-width: 74.99em) { .end__title > span { display: block; } }
 .end > .tile { margin-bottom: var(--u); }
 .end__foot { z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
-.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--cols) * var(--u) * 0.4242); margin: var(--u) calc(var(--in) * -1) 0; } /* the first cloud keeps away from the button */
+.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--u) * 8); margin: var(--u) calc(var(--in) * -1) 0; } /* the first cloud keeps away from the button. Whole cells, or it floats over the footer */
 .mountain img { object-fit: cover; object-position: 0 100%; }
-@media (max-width: 74.99em) { .mountain { height: calc(var(--u) * 6.5); } }
-@media (max-width: 37.49em) { .mountain { height: calc(var(--u) * 5.6); } }
+@media (max-width: 74.99em) { .mountain { height: calc(var(--u) * 7); } }
+@media (max-width: 37.49em) { .mountain { height: calc(var(--u) * 6); } }
 
 /* Menu: cells on the upper edge of the window */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; view-transition-name: nav; pointer-events: none; }
@@ -288,7 +288,6 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 @keyframes swap { from { opacity: 0; transform: translateY(0.625rem); } }
 .services__chips { display: grid; color: var(--blue); }
 @media (max-width: 74.99em) {
-  .services__head { padding-top: calc(var(--u) * 1); }
   .services { overflow-anchor: none; }
   .services__body { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 4); }
   .services__image { height: calc(var(--u) * 6); }

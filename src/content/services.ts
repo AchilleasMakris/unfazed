@@ -53,7 +53,7 @@ export const services: readonly Service[] = [
     need: 'Visual identity',
     short: 'Logo, type, colour and image language, built as a living system and delivered as a toolkit.',
     chips: ['Logo', 'Typography', 'Colour', 'Guidelines', 'Toolkit'],
-    image: { src: '/services/specimen.jpg', alt: 'Large letters, Latin and Greek, above a row of five colours', width: 1500, height: 1740 },
+    image: { src: '/services/letters.jpg', alt: 'Large letters, Latin and Greek, above a row of five colours', width: 1400, height: 1800 },
     lead: 'Logo, type, colour and image language, built as a living system your team can actually use.',
     text: 'We turn the strategy into a visual system that works everywhere, from a favicon to a billboard. Two bold routes, one chosen and pushed hard, then delivered as a toolkit rather than a PDF nobody opens.',
     included: ['Logo and mark system', 'Typography and colour palette', 'Art direction and imagery', 'Iconography and graphic devices', 'Brand guidelines', 'Ready-to-use templates'],

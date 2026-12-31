@@ -25,7 +25,8 @@
 .parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .part--wide { grid-column: 1 / -1; }
 .part { display: flex; flex-direction: column; padding-bottom: var(--u); }
-.part > .tile { flex: 1; margin-inline: var(--in); } /* one cell into its picture. At the left that is the line of the titles */
+.part > .tile { flex: 1; margin-inline: var(--in); } /* under a picture that begins at the edge of the window, on the line of the titles */
+.part--right > .tile { margin-left: 0; } /* the edge of this picture is a line itself */
 .part__view { display: block; height: calc(var(--u) * 6); overflow: hidden; background: var(--panel); }
 .part--wide .part__view { height: calc(var(--u) * 11); }
 .part__view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
@@ -50,7 +51,7 @@
 @media (min-width: 75em) and (max-width: 143.99em) { .gallery--row.gallery--four { grid-template-columns: 5fr 4fr 4fr 5fr; } } /* eighteen columns */
 
 /* The next project */
-.next { padding: 0; }
+.next { padding: calc(var(--u) * 2) 0 0; }
 .next__card { display: flex; height: calc(var(--u) * 6); padding-left: var(--in); }
 .next__text { flex: 1; gap: 0; }
 .next__text > :last-child { align-self: end; }

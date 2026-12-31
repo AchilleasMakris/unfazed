@@ -16,7 +16,9 @@
 .service__text { width: 100%; }
 .service__say { gap: calc(var(--u) * 0.35); }
 .service__list li { padding-block: calc(var(--u) * 0.09); box-shadow: inset 0 1px 0 var(--seam); }
-.service__has { gap: calc(var(--u) * 0.2); }
+.service__has { grid-template-rows: auto 1fr; align-content: stretch; gap: calc(var(--u) * 0.2); }
+.service__list { display: grid; grid-auto-rows: 1fr; } /* what is left of the last cell goes to all the lines */
+.service__list li { display: grid; align-content: center; }
 .service__meta { display: grid; grid-template-columns: calc(var(--u) * 2) 1fr; }
 .service__meta > div { gap: max(0.875rem, calc(var(--u) * 0.17)); }
 
