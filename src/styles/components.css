@@ -109,3 +109,6 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 
 /* An old computer that cannot keep up, see engine/calm.ts */
 .is-calm :is(.turned > img, [data-settle] img, [data-rise]) { transition: none; }
+@media (max-width: 21.49em) {
+  .page-hero__intro .tile { min-height: calc(var(--u) * 3); } /* four lines on the narrowest phones */
+}
