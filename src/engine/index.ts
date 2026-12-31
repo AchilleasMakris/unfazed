@@ -13,11 +13,11 @@ import { watchHeight } from './grow';
 import { measure } from './measure';
 import { initReveals } from './reveal';
 import { endGlide, jumpToHash, resetScroll, startSmooth, stay } from './scroll';
-import { announce, finish, land, nearly, thaw } from './turn';
+import { announce, finish, keepGrid, land, nearly, type Point } from './turn';
 
 export { isCalm } from './calm';
 export { endGlide, jumpToHash, scrollToY } from './scroll';
-export { finish, goAway, hold, menuGoes } from './turn';
+export { closeGrid, finish, goAway, hold, openGrid, type Point } from './turn';
 export { canHover, focusRing, prefersReducedMotion } from './env';
 export { follow } from './follow';
 
@@ -75,6 +75,7 @@ export async function boot() {
   booted = true;
   syncFlags();
   startSmooth();
+  addEventListener('resize', keepGrid);
   if (!prefersReducedMotion()) watchSpeed();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
@@ -82,14 +83,13 @@ export async function boot() {
 }
 
 /** Someone goes to another page. The old one stays as it is until the next one is ready to come up. */
-export function leave(from: string) {
+export function leave(from: string, point: Point) {
   change++;
-  announce(from, (seen) => {
+  announce(from, () => {
     opened();
     endGlide();
-    if (seen) waiting = true; // enter() tears it down
-    else cleanup();
-  });
+    cleanup();
+  }, point);
 }
 
 /** Tear down the current page: reverts every tween, ScrollTrigger and split. */
@@ -106,13 +106,11 @@ export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
   const mine = ++change;
   cleanup();
-  if (!transition) thaw();
   if (!scrollTop) endGlide(); // a page that comes back stands where it was
   if (scrollTop) await nearly();
   else await new Promise(requestAnimationFrame); // the browser first puts the page back where it was
   if (mine !== change) return;
-  // From here until land() nothing may wait. Safari shows a scroll at once, also while it holds the
-  // picture of the old page, so the scroll and the new page have to reach the screen together.
+  // From here until land() nothing may wait: the scroll and the new page have to reach the screen together.
   if (scrollTop) {
     resetScroll();
     jumpToHash();

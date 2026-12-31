@@ -3,6 +3,9 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
 const alt = defineField({ name: 'alt', title: 'What the picture shows', type: 'string', description: 'One short sentence, for people who cannot see it and for Google.', validation: (r) => r.required() });
 const photos = { accept: 'image/jpeg,image/png,image/webp,image/avif' };
 
+const drawings = { accept: 'image/svg+xml,image/png,image/webp' };
+const colour = (name: string, title: string, description?: string) => defineField({ name, title, type: 'string', description: description ?? 'Like #081B26.', validation: (r) => r.required().regex(/^#[0-9a-f]{6}$/i, { name: 'a colour like #081B26' }) });
+
 /** The id of an uploaded picture ends in its size, like image-abc-2400x1550-jpg. */
 const wide = (value: unknown) => {
   const width = Number(/-(\d+)x\d+-\w+$/.exec((value as { asset?: { _ref?: string } })?.asset?._ref ?? '')?.[1] ?? Infinity);
@@ -58,8 +61,8 @@ const project = defineType({
         type: 'object', name: 'part',
         fields: [
           defineField({ name: 'text', title: 'Sentence', type: 'text', rows: 2, description: 'One or two short sentences, up to about 150 letters.', validation: (r) => [r.required(), r.max(190).warning('A shorter text reads better beside its picture.')] }),
-          defineField({ name: 'picture', title: 'That part on a computer', type: 'image', options: photos, fields: [alt], description: 'A screenshot of 2400 by 1550 pixels.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
-          defineField({ name: 'phone', title: 'The same part on a phone', type: 'image', options: photos, fields: [alt], description: 'Optional. A screenshot of 1080 by 2337 pixels, standing up. Visitors on a phone see this one.' }),
+          defineField({ name: 'picture', title: 'That part on a computer', type: 'image', options: photos, fields: [alt], description: '2400 by 1550 pixels: that part of the website alone, large enough to read, on the colour of the website. Not a whole page made small.', validation: (r) => [r.required(), r.custom(wide).warning()] }),
+          defineField({ name: 'phone', title: 'The website there, on a phone', type: 'image', options: photos, fields: [alt], description: 'Optional. A screenshot of 1080 by 2337 pixels, standing up. Three of them stand beside each other below the parts.' }),
         ],
         preview: { select: { title: 'text', media: 'picture' } },
       })],
@@ -70,6 +73,25 @@ const project = defineType({
     defineField({ name: 'film', title: 'A film of the website', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent screen recording of 6 to 10 seconds as mp4, under 3 MB. Record it in a window of 1280 by 800, the same as for “The website on a computer”, and start at the top of the page. It plays on the project page, and on the homepage under a mouse. At 1920 by 1200 pixels it stays sharp.' }),
     defineField({ name: 'filmPhone', title: 'The same film on a phone', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. A silent recording of the website on a phone, standing up, 720 by 1280 pixels, 6 to 10 seconds, under 1.5 MB. Phones play this one, because the film of a computer is too small to read there.' }),
     defineField({ name: 'tour', title: 'A longer film for the project page', type: 'file', group: 'media', options: { accept: 'video/mp4' }, description: 'Optional. 10 to 15 seconds that visit other pages of the website, 1280 by 800, under 3 MB. The project page then shows this one instead of the short film.' }),
+    defineField({
+      name: 'brand', title: 'The brand', type: 'object', group: 'media', options: { collapsible: true, collapsed: true },
+      description: 'Optional. The board of the brand on the project page: logo, colours, typefaces and icons. The logo also stands in the menu of our website.',
+      fields: [
+        defineField({ name: 'logo', title: 'Logo', type: 'image', options: drawings, fields: [alt], description: 'The original, as SVG if there is one, without air around it.' }),
+        defineField({ name: 'pictorial', title: 'The logo has a picture in it', type: 'boolean', initialValue: false, description: 'Switch it on for a logo that cannot be shown in one colour. The menu then shows it in grey.' }),
+        defineField({ name: 'ground', title: 'The colour under the logo', type: 'string', description: 'Like #081B26. Usually the ground of the website.', validation: (r) => r.regex(/^#[0-9a-f]{6}$/i, { name: 'a colour like #081B26' }) }),
+        defineField({ name: 'mark', title: 'Symbol', type: 'image', options: drawings, fields: [alt, colour('ground', 'The colour under it')], description: 'Optional. The symbol of the logo alone.' }),
+        defineField({ name: 'colours', title: 'Colours', type: 'array', validation: (r) => r.max(5), description: 'Five, the most important one first.', of: [defineArrayMember({ type: 'object', name: 'colour', fields: [defineField({ name: 'name', title: 'Name', type: 'string', validation: (r) => r.required() }), colour('hex', 'Colour')], preview: { select: { title: 'name', subtitle: 'hex' } } })] }),
+        defineField({ name: 'type', title: 'Typefaces', type: 'array', validation: (r) => r.max(2), description: 'One or two.', of: [defineArrayMember({ type: 'object', name: 'typeface', fields: [
+          defineField({ name: 'family', title: 'Name', type: 'string', validation: (r) => r.required() }),
+          defineField({ name: 'note', title: 'What it is for', type: 'string', description: 'A few words, like “Headlines and prices”.' }),
+          colour('ground', 'The colour under it'),
+          defineField({ name: 'picture', title: 'Specimen', type: 'image', options: drawings, fields: [alt], description: 'Words of the website in this typeface, 1440 by 960, as SVG with outlines. Leave the lowest fifth empty: the name stands there.', validation: (r) => r.required() }),
+        ], preview: { select: { title: 'family', subtitle: 'note', media: 'picture' } } })] }),
+        defineField({ name: 'details', title: 'Icons or drawings', type: 'array', description: 'Three or six things of this brand: icons, drawings, characters.', validation: (r) => r.custom((all) => !all?.length || all.length === 3 || all.length === 6 || 'Use three or six, so that the row is full.'), of: [defineArrayMember({ type: 'image', options: drawings, fields: [alt, colour('ground', 'The colour under it')] })] }),
+        defineField({ name: 'full', title: 'They fill their tiles', type: 'boolean', initialValue: false, description: 'For photos and drawings. Icons stand in the middle, with air around them.' }),
+      ],
+    }),
     defineField({ name: 'gallery', title: 'Details and photos', type: 'array', group: 'media', of: [defineArrayMember({ type: 'image', options: photos, fields: [alt], validation: (r) => r.custom(wide).warning() })], description: 'Optional. Small places of the website, enlarged, or photos of the client. Choose below how they stand.' }),
     defineField({
       name: 'arrange', title: 'How they stand', type: 'string', group: 'media', initialValue: 'wide',

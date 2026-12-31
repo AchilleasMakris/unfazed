@@ -9,7 +9,9 @@ import { keepHyphens } from '@/components/hang';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { site } from '@/content';
+import { brandOf } from '@/content/brands';
 import { getProject, getProjects } from '@/content/load';
+import { Board } from '@/sections/Board';
 import { CallToAction } from '@/sections/CallToAction';
 import { Gallery } from '@/sections/Gallery';
 import { Parts } from '@/sections/Parts';
@@ -44,7 +46,7 @@ const prose: PortableTextComponents = {
 export default async function Case({ params }: Props) {
   const found = await getProject((await params).slug);
   if (!found) notFound();
-  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, cover, screen, phone, parts, film, filmPhone, tour, gallery, arrange }, next } = found;
+  const { project: { slug, title, client, url, tags, year, duration, services, summary, body, cover, screen, phone, parts, film, filmPhone, tour, gallery, arrange, brand = brandOf(slug) }, next } = found;
   const facts = [['Client', client], ['Project', tags], ['Services', services && tags.startsWith(services) ? null : services], ['Year', year], ['Duration', duration]].filter(([, value]) => value);
   const moving = tour ?? film;
 
@@ -67,6 +69,7 @@ export default async function Case({ params }: Props) {
         </div>
       </section>
       {moving && <Film src={moving} poster={(screen ?? cover).src} phone={filmPhone && phone ? { src: filmPhone, poster: phone.src } : undefined} label={`${client} website in use`} />}
+      {brand && <Board brand={brand} client={client} />}
       {parts.length > 0 && <Parts parts={parts} />}
       <Phones parts={parts} phone={phone} />
       {gallery.length > 0 && <Gallery gallery={gallery} arrange={arrange} />}

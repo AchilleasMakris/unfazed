@@ -3,6 +3,8 @@ import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { Nav } from '@/components/Nav';
 import { site, type Meta } from '@/content';
+import { brandOf } from '@/content/brands';
+import { getProjects } from '@/content/load';
 import { fonts } from '@/fonts';
 import { Motion } from '@/motion/Motion';
 import '@/styles/index.css';
@@ -17,7 +19,7 @@ const flags = `${measure}(function(h){if(matchMedia('(prefers-reduced-motion: re
 export const viewport: Viewport = { themeColor: '#111318' };
 
 // Without scripts everything that a button would open is open.
-const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon,.steps__arrow{display:none!important}@media (max-width:809.98px){.nav__toggle,.nav__end{display:none!important}.nav__name{display:none!important}.nav__logo{flex:none!important}.nav__row .nav__links{display:flex!important;flex:1;margin:0}.nav__row .nav__links>li{flex:1}.nav__row .nav__link{width:100%!important}}`;
+const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}.faq__icon,.steps__arrow,.nav__toggle{display:none!important}.nav__plain{display:flex!important}@media (max-width:809.98px){.nav__end,.nav__name{display:none!important}.nav__logo{flex:none!important}.nav__plain{flex:1;margin:0}.nav__plain>li{flex:1}.nav__plain .nav__link{width:100%!important}}`;
 
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',
@@ -59,7 +61,8 @@ const studio = {
 };
 
 /** `alone`: a page that is not part of the site for Next, so every link on it loads a new document. */
-export function RootShell({ children, alone }: { children: React.ReactNode; alone?: boolean }) {
+export async function RootShell({ children, alone }: { children: React.ReactNode; alone?: boolean }) {
+  const work = (await getProjects()).map(({ slug, client, brand = brandOf(slug) }) => ({ slug, client, ground: brand?.ground, logo: brand?.logo, pictorial: brand?.pictorial }));
   return (
     <html lang="en" className={fonts} data-alone={alone ? '' : undefined} suppressHydrationWarning>
       <head>
@@ -68,10 +71,10 @@ export function RootShell({ children, alone }: { children: React.ReactNode; alon
       </head>
       <body>
         <a className="skip-link t-label" href="#main">Skip to the content</a>
-        <Nav />
+        <Nav work={work} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <div id="curtain" aria-hidden="true"><div /></div>
+        <canvas id="curtain" aria-hidden="true" />
         <JsonLd data={studio} />
         <Motion />
       </body>

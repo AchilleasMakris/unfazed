@@ -1,0 +1,137 @@
+/* The bar: cells on the upper edge of the window. It is closed over its whole width, so what is under it ends at its edge. */
+.nav { position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none; }
+.nav__row { position: relative; z-index: 1; display: flex; justify-content: space-between; height: var(--u); overflow: hidden; }
+.nav__row > * { position: relative; pointer-events: auto; transition: transform 0.45s var(--ease); }
+.nav__row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), var(--ink); transition: transform 0.45s var(--ease); }
+.nav__logo { display: flex; }
+.nav__symbol { display: grid; place-items: center; width: var(--u); background: var(--panel); }
+.nav__symbol svg { width: 54%; height: auto; }
+.nav__name { display: flex; align-items: flex-end; width: calc(var(--u) * 2); padding: var(--pad); background: var(--raised); font: 600 max(1.125rem, calc(var(--u) * 0.26))/1 var(--font-sans), sans-serif; letter-spacing: -0.035em; }
+:is(.nav__symbol, .nav__name) { transition: background-color 0.25s var(--ease); }
+@media (hover: hover) { .nav__logo:hover :is(.nav__symbol, .nav__name) { background: var(--blue-deep); } }
+.nav__plain { display: none; margin-left: auto; } /* only without scripts */
+.nav__end { display: flex; }
+.nav .btn { width: calc(var(--u) * 2); }
+.nav__link { position: relative; display: flex; align-items: flex-end; width: calc(var(--u) * 2); height: var(--u); padding: var(--pad); background: var(--panel); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; text-align: left; transition: background-color 0.25s var(--ease); }
+@media (hover: hover) { .nav__link:hover { background: var(--blue-deep); } }
+.nav__word { display: block; height: 1.1em; overflow: hidden; }
+.nav__word > span { display: block; transition: transform 0.45s var(--ease); }
+.is-open .nav__word > span { transform: translateY(-100%); }
+/* A cross of the grid. It turns, and the menu can be closed with it. */
+.nav__cross { position: absolute; top: var(--pad); right: var(--pad); width: max(0.75rem, calc(var(--u) * 0.16)); height: max(0.75rem, calc(var(--u) * 0.16)); color: var(--blue); transition: transform 0.45s var(--ease); }
+.nav__cross::before, .nav__cross::after { content: ''; position: absolute; top: calc(50% - 1px); left: 0; width: 100%; height: 2px; background: currentColor; }
+.nav__cross::after { transform: rotate(90deg); }
+.is-open .nav__cross { transform: rotate(45deg); }
+@media (hover: hover) { .nav__toggle:hover .nav__cross { color: var(--cream); } }
+.nav.is-away .nav__row > *, .nav.is-away .nav__row::before { transform: translateY(-101%); }
+.nav__end { transition-delay: 0.06s; }
+.nav__row :focus-visible { outline-offset: -4px; }
+.nav__row .btn:focus-visible { outline-color: var(--ink); }
+@media (min-width: 75em) { .is-contact:not(.is-open) .nav__row::before { background: linear-gradient(90deg, var(--ink) calc(var(--u) * 5), var(--panel) 0); } } /* in the two colours of the page under it */
+.is-contact .nav__link { background: var(--raised); } /* the form slides under the menu, which has another colour */
+@media (hover: hover) { .is-contact .nav__link:hover { background: var(--blue-deep); } }
+.is-contact:not(.is-open) .btn { display: none; }
+@media (max-width: 37.49em) { .nav__end .btn { display: none; } .nav__name { width: calc(var(--u) * 3); } }
+
+/* The index: it stands on the closed cells of engine/turn.ts, and has no ground of its own. */
+.menu { --air: var(--u); position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; visibility: hidden; pointer-events: none; display: grid; grid-template-columns: repeat(var(--cols), var(--u)); align-content: start; padding: calc(var(--u) + var(--air)) 0 0; transition: visibility 0s 0.25s; }
+@media (min-aspect-ratio: 18/10) { .menu { --air: 0px; } } /* a low window has eight cells, and all of it fits */
+.is-open .menu { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.menu a { position: relative; }
+.menu__list { grid-column: 2 / span 8; box-shadow: 0 1px 0 var(--line); }
+.menu__list > li { box-shadow: 0 -1px 0 var(--line); }
+/* No line of the grid runs through a word. The crosses at the corners of the cells stay. */
+.menu__link::after, .menu__service::after, .menu__facts > p::before { content: ''; position: absolute; inset: 5px; z-index: -2; background: var(--ink); opacity: 0; transition: opacity 0.2s; }
+.menu__link::after { left: 1px; }
+.is-open .menu__link::after, .is-open .menu__service::after, .is-open .menu__facts > p::before { opacity: 1; transition: opacity 0.4s 0.3s; }
+.menu__link { display: flex; align-items: center; justify-content: space-between; height: var(--u); padding-right: var(--pad); overflow: hidden; font: 500 calc(var(--u) * 0.62)/1 var(--font-sans), sans-serif; letter-spacing: -0.035em; transition: color 0.25s var(--ease), padding 0.45s var(--ease); }
+.menu__link > svg { flex: none; width: calc(var(--u) * 0.24); height: auto; transform: rotate(-90deg); opacity: 0; transition: opacity 0.2s, transform 0.4s var(--ease); }
+.menu__word { display: block; overflow: hidden; padding: 0.12em 0.08em 0.2em; margin: -0.12em -0.08em -0.2em -0.13em; }
+.menu__word > span { display: block; }
+/* A row fills from its corner with a quarter circle, like a button. */
+.menu :is(.menu__link, .menu__service)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--blue-deep); clip-path: circle(0 at 0 0); transition: clip-path 0.5s var(--ease); }
+.menu__service { z-index: 0; }
+.menu__link { z-index: 0; }
+.menu__link[aria-current] { color: var(--blue); }
+.menu :is(.menu__link, .menu__service):is(:focus-visible, .is-going)::before { clip-path: circle(150% at 0 0); }
+.menu__link:is(:focus-visible, .is-going) { padding-left: var(--pad); color: var(--cream); }
+.menu__link:is(:focus-visible, .is-going) > svg { opacity: 1; transform: rotate(-45deg); }
+@media (hover: hover) {
+  .menu :is(.menu__link, .menu__service):hover::before { clip-path: circle(150% at 0 0); }
+  .menu__link:hover { padding-left: var(--pad); color: var(--cream); }
+  .menu__link:hover > svg { opacity: 1; transform: rotate(-45deg); }
+}
+.menu :focus-visible { outline-offset: -4px; }
+.menu__services { display: flex; box-shadow: 0 -1px 0 var(--line); }
+.menu__services > li { flex: 1; }
+.menu__services > li + li { box-shadow: -1px 0 0 var(--line); }
+.menu__service { display: flex; align-items: center; height: var(--u); padding: 0 0.25rem 0 var(--pad); font: 500 max(1rem, calc(var(--u) * 0.225))/1.25 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+.menu__services > li:first-child .menu__service { padding-left: 0; }
+.menu__services > li:first-child .menu__service > span { transition: transform 0.45s var(--ease); }
+.menu__services > li:first-child .menu__service:is(:focus-visible, .is-going) > span { transform: translateX(var(--pad)); }
+@media (hover: hover) { .menu__services > li:first-child .menu__service:hover > span { transform: translateX(var(--pad)); } }
+
+/* The clients, each with their own logo: in our cream, and in their colours under the pointer. */
+.menu__work { grid-column: 12 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.menu__project { display: grid; place-items: center; height: calc(var(--u) * 2); background: var(--panel); box-shadow: inset 1px 1px 0 var(--ink); }
+.menu__project::before { content: ''; position: absolute; inset: 1px 0 0 1px; background: var(--brand, var(--blue-deep)); clip-path: circle(0 at 100% 0); transition: clip-path 0.5s var(--ease); }
+.menu__project > * { position: relative; }
+.menu__project img { width: auto; max-width: 62%; height: auto; max-height: 40%; object-fit: contain; filter: brightness(0) invert(0.95); transition: filter 0.25s; }
+.menu__project img.is-pictorial { filter: grayscale(1) brightness(1.25); }
+.menu__project > span { font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+.menu__all > .menu__project { background: var(--raised); }
+.menu__all svg { position: absolute; top: var(--pad); right: var(--pad); width: max(0.75rem, calc(var(--u) * 0.16)); height: auto; transition: transform 0.4s var(--ease); }
+.menu__project:is(:focus-visible, .is-going)::before { clip-path: circle(150% at 100% 0); }
+.menu__project:is(:focus-visible, .is-going) img { filter: none; }
+@media (hover: hover) { .menu__project:hover::before { clip-path: circle(150% at 100% 0); } .menu__project:hover img { filter: none; } .menu__all > :hover svg { transform: rotate(-45deg); } }
+
+.menu__facts { grid-column: 2 / span 16; display: flex; justify-content: space-between; margin-top: var(--air); font: 400 max(1rem, calc(var(--u) * 0.2125))/calc(var(--u) / 3) var(--font-sans), sans-serif; letter-spacing: -0.005em; }
+.menu__facts > p { position: relative; z-index: 0; display: flex; align-items: center; height: var(--u); }
+.menu__facts > p:first-child { gap: calc(var(--u) * 0.5); }
+.menu__facts > p:last-child { width: calc(var(--u) * 6); }
+.menu__facts time { font-variant-numeric: tabular-nums; }
+
+@media (min-width: 144em) and (max-aspect-ratio: 24/10) { .menu { --air: var(--u); } }
+@media (min-width: 144em) { .menu__list { grid-column: 2 / span 10; } .menu__work { grid-column: 16 / span 8; } .menu__facts { grid-column: 2 / span 22; } .menu__facts > p:last-child { width: calc(var(--u) * 8); } }
+@media (max-width: 74.99em) {
+  .menu { --air: 0px; padding-bottom: var(--u); }
+  .menu__list, .menu__facts { grid-column: 2 / span 10; }
+  .menu__list { margin-top: var(--u); }
+  .menu__work { grid-column: 2 / span 10; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--u); }
+  .menu__all { display: none; }
+  .menu__facts { margin-top: var(--u); }
+  .menu__facts > p:last-child { width: auto; }
+}
+@media (max-width: 37.49em) {
+  .menu__list, .menu__work, .menu__facts { grid-column: 1 / -1; }
+  .menu__list { margin-top: 0; }
+  .menu__link { padding-left: var(--pad); font-size: calc(var(--u) * 0.56); }
+  .menu__services { display: none; }
+  .menu__work { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+  .menu__all { display: block; }
+  .menu__project { height: calc(var(--u) * 1.5); }
+  .menu__facts { margin-top: 0; padding-inline: var(--pad); }
+  .menu__facts > p:first-child { gap: 0; }
+  .menu__facts > p:first-child > span:first-child { display: none; }
+}
+
+/* It comes in order, row after row, while the cells close behind it, and goes at once. */
+.menu :is(.menu__word > span, .menu__service > span, .menu__project, .menu__facts) { transition-property: opacity, transform, color; transition-duration: 0.2s; }
+.menu .menu__word > span { transform: translateY(125%); transition: transform 0s 0.25s, opacity 0.2s; opacity: 0; }
+.menu :is(.menu__services, .menu__project, .menu__facts) { opacity: 0; transition: opacity 0.2s; }
+.menu__list, .menu__list > li, .menu__services > li + li { transition: box-shadow 0.2s; }
+.nav:not(.is-open) :is(.menu__list, .menu__list > li, .menu__services > li + li) { box-shadow: none; }
+.is-open .menu__word > span { opacity: 1; transform: none; transition: transform 0.7s var(--ease) calc(0.26s + var(--i, 0) * 0.045s), opacity 0s; }
+.is-open :is(.menu__services, .menu__project, .menu__facts) { opacity: 1; transition: opacity 0.45s calc(0.34s + var(--i, 0) * 0.045s); }
+.is-open :is(.menu__list, .menu__list > li, .menu__services > li + li) { transition: box-shadow 0.45s 0.26s; }
+.menu :is(.menu__list, .menu__work) > :nth-child(2) { --i: 1; } .menu :is(.menu__list, .menu__work) > :nth-child(3) { --i: 2; } .menu :is(.menu__list, .menu__work) > :nth-child(4) { --i: 3; } .menu :is(.menu__list, .menu__work) > :nth-child(5) { --i: 4; } .menu__work > :nth-child(6), .menu__facts { --i: 5; }
+/* The whole index fades, and what is in it goes back to its start when nobody sees it. */
+.menu { opacity: 0; transition: opacity 0.2s, visibility 0s 0.25s; }
+.is-open .menu { opacity: 1; transition: none; }
+.nav:not(.is-open) .menu__service { opacity: 0; transition: none; }
+.nav:not(.is-open) .menu a::before { transition: clip-path 0s 0.25s; }
+/* A page is chosen: its name stays until the page is there. */
+.is-leaving .menu :is(.menu__link:not(.is-going) .menu__word > span, .menu__service:not(.is-going), .menu__project:not(.is-going), .menu__facts) { opacity: 0; transition: opacity 0.2s; }
+.is-menu { overscroll-behavior: none; }
+@media (hover: none) { .is-menu { overflow: hidden; } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }

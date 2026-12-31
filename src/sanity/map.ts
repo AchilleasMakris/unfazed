@@ -1,15 +1,22 @@
 // Turns what the CMS returns into what the site uses. A project that is missing something essential
 // is left out instead of breaking the page.
 import type { PortableTextBlock } from 'next-sanity';
-import type { Part, Picture, Project, Settings } from '@/content/types';
+import type { Brand, Part, Picture, Project, Settings } from '@/content/types';
 
 type CmsPicture = { src?: string | null; alt?: string | null; width?: number | null; height?: number | null } | null;
 export type CmsPart = { text?: string | null; picture?: CmsPicture; phone?: CmsPicture } | null;
 
+export type CmsBrand = {
+  ground?: string | null; pictorial?: boolean | null; full?: boolean | null; logo?: CmsPicture; mark?: (CmsPicture & { ground?: string | null }) | null;
+  colours?: ({ name?: string | null; hex?: string | null } | null)[] | null;
+  type?: ({ family?: string | null; note?: string | null; ground?: string | null; picture?: CmsPicture } | null)[] | null;
+  details?: ((CmsPicture & { ground?: string | null }) | null)[] | null;
+} | null;
+
 export type CmsProject = {
   slug?: string | null; title?: string | null; client?: string | null; url?: string | null; tags?: string | null; year?: string | null;
   cover?: CmsPicture; screen?: CmsPicture; phone?: CmsPicture; tour?: string | null; film?: string | null; filmPhone?: string | null; summary?: string | null; services?: string | null; duration?: string | null;
-  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; gallery?: CmsPicture[] | null; arrange?: string | null;
+  body?: PortableTextBlock[] | null; parts?: CmsPart[] | null; gallery?: CmsPicture[] | null; arrange?: string | null; brand?: CmsBrand;
 };
 
 export type CmsSettings = {
@@ -38,6 +45,21 @@ const toParts = (parts: CmsPart[] | null | undefined, alt: string) => list(parts
   const words = text(p.text), picture = toPicture(p.picture, alt);
   return words && picture ? [{ text: words, picture, phone: toPicture(p.phone, alt) ?? undefined }] : [];
 });
+
+/** A board needs a logo and the colour under it. What is not whole in the rest of it is left out. */
+function toBrand(b: CmsBrand | undefined, client: string): Brand | undefined {
+  const hex = (v?: string | null) => (/^#[0-9a-f]{6}$/i.test(text(v) ?? '') ? text(v) : undefined);
+  const drawing = (p: CmsPicture | undefined) => { const src = text(p?.src); return src ? { src, alt: text(p?.alt) ?? client, width: p?.width || 1440, height: p?.height || 960 } : undefined; }; // as it was uploaded: nothing can make a drawing smaller
+  const ground = hex(b?.ground), logo = drawing(b?.logo), mark = drawing(b?.mark), under = hex(b?.mark?.ground);
+  if (!b || !ground || !logo) return undefined;
+  return {
+    ground, logo, pictorial: b.pictorial === true || undefined, full: b.full === true || undefined,
+    mark: mark && under ? { picture: mark, ground: under } : undefined,
+    colours: list(b.colours).flatMap((c) => (text(c.name) && hex(c.hex) ? [{ name: text(c.name)!, hex: hex(c.hex)! }] : [])).slice(0, 5),
+    type: list(b.type).flatMap((t) => { const picture = drawing(t.picture), on = hex(t.ground); return text(t.family) && picture && on ? [{ family: text(t.family)!, note: text(t.note) ?? '', ground: on, picture }] : []; }).slice(0, 2),
+    details: list(b.details).flatMap((d) => { const picture = drawing(d), on = hex(d.ground); return picture && on ? [{ picture, ground: on }] : []; }).slice(0, 6),
+  };
+}
 
 const SAFE_LINK = /^(https?|mailto):/i;
 
@@ -84,6 +106,7 @@ export function toProject(p: CmsProject | null): Project | null {
     body: tidy(list(p.body)).map(safeLinks),
     parts: toParts(p.parts, client),
     gallery: toPictures(p.gallery, client),
+    ...(p.brand && { brand: toBrand(p.brand, client) }),
     arrange: p.arrange === 'row' || p.arrange === 'full' ? p.arrange : undefined,
   };
 }

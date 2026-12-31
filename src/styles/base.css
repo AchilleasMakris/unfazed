@@ -89,24 +89,10 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 .dot { display: inline-block; flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--blue); }
 
 /* A page change, see engine/turn.ts. */
-::view-transition { background: var(--blue-deep); pointer-events: none; } /* the old page takes our blue while it is covered, so the edge of a dark sheet can be seen on a dark page */
-::view-transition-image-pair(root) { isolation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
-::view-transition-new(root) { clip-path: inset(100% 0 0 0); } /* until engine/turn.ts moves it: Firefox may draw one frame before that */
-/* The menu itself, not two pictures of it that fade: an open one rolls up over its own words. */
-::view-transition-group(nav) { z-index: 2; overflow: clip; animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-::view-transition-old(nav) { animation: none; opacity: 0; }
-::view-transition-new(nav) { height: auto; animation: none; opacity: 1; }
 #main { overflow-anchor: none; } /* heights are whole cells, nothing jumps. Chrome would keep an "anchor" instead of the place, and come back from a client's site up to 640px off */
-#curtain { position: fixed; inset: 0; z-index: 9; visibility: hidden; opacity: 0; } /* a tap on it goes nowhere */
-#curtain::before { content: ''; position: absolute; inset: 0; background: var(--blue-deep); opacity: var(--wash, 0); } /* the page below, see ::view-transition */
-.over-menu .nav { view-transition-name: none; } /* the open menu belongs to the old page, and the bar of the next one comes with it */
-.over-menu #curtain { z-index: 11; }
-.over-menu.is-turning #curtain { pointer-events: none; }
-#curtain > div { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+#curtain { position: fixed; top: 0; left: 0; z-index: 9; height: 100vh; height: 100lvh; visibility: hidden; opacity: 0; touch-action: none; } /* a tap on it goes nowhere */
 .is-loading { cursor: progress; }
-.is-loading .nav.is-away { transform: none; }
-.is-loading .nav__bar::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--blue); transform-origin: 0 50%; animation: load 1.4s var(--ease) infinite; }
+.is-loading .nav__row::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--blue); transform-origin: 0 50%; animation: load 1.4s var(--ease) infinite; }
 @keyframes load { from { transform: scaleX(0); } 70%, to { transform: none; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {

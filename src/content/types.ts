@@ -5,6 +5,25 @@ export type Picture = { src: string; alt: string; width: number; height: number 
 /** One sentence about a website, and the part of the website that it is about. */
 export type Part = { text: string; picture: Picture; phone?: Picture };
 
+/** What a client's brand is made of, for the board on the page of the project. Its colours stay on that board. */
+export type Brand = {
+  /** The colour that the logo stands on. */
+  ground: string;
+  logo: Picture;
+  /** A logo with a picture in it. Elsewhere a logo is shown in one colour, and this one in grey. */
+  pictorial?: boolean;
+  /** The symbol alone, on a colour of its own. */
+  mark?: { picture: Picture; ground: string };
+  /** The first one is the ground of the website. Five fill the row. */
+  colours: readonly { name: string; hex: string }[];
+  /** One or two typefaces, each with a specimen that is a picture. */
+  type: readonly { family: string; note: string; ground: string; picture: Picture }[];
+  /** Icons, drawings, characters: three or six. */
+  details: readonly { picture: Picture; ground: string }[];
+  /** The details are pictures that fill their tile. Otherwise they stand in it with air around them. */
+  full?: boolean;
+};
+
 /** The same fields as the Projects collection in Framer. */
 export type Project = {
   slug: string;
@@ -29,6 +48,7 @@ export type Project = {
   services?: string;
   duration?: string;
   body: PortableTextBlock[];
+  brand?: Brand;
   /** What the website does, sentence by sentence. */
   parts: readonly Part[];
   /** Details of the design, enlarged, or photos of the client. */

@@ -23,7 +23,8 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 7. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
    handwriting stands on the back of the founder's photo and nowhere else.
 8. **Blue means: go.** The button that matters, the page we are on. The deep blue is the ground a drawing stands on.
-9. **Our colours only.** A client's colours live inside the pictures of their website, and every cover stands in the
+9. **Our colours only.** A client's colours live in three places: the pictures of their website, the board of their brand on
+   its own project page, and the logo in the menu while the pointer is on it. Never on the page itself. Every cover stands in the
    same dark, neutral room: graphite, never tinted blue. The website is the only colour in it.
 10. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
    picture opens its corner, the arrow turns. The box itself stays where it is.
@@ -44,7 +45,7 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 | Raised | `#252a35` | A card beside a panel |
 | Cream | `#f1f2f5` | Text, light in the drawings, the second button |
 | Blue | `#8aa4ff` | The first button, the drawings |
-| Deep blue | `#3452c7` | The base under a drawing, its shadows, the old page during a page change |
+| Deep blue | `#3452c7` | The base under a drawing, its shadows, the button that closes the menu |
 
 ## Type (`src/styles/grid.css`, `type.css`)
 
@@ -76,13 +77,15 @@ left: `src/components/hang.ts` takes it away, so the ink of a title starts at th
 | How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `scene-life.ts` (the two hands, the candle, the stork), `still-life.ts` (the others) |
 | How a shape bends without coming apart | `src/sections/bend.ts` |
 | The wind, and when a drawing may move | `src/sections/wind.ts` |
-| The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
+| The bar and the menu | `src/components/Nav.tsx`, `src/styles/menu.css` |
+| The grid, the buttons and the homepage | `src/styles/grid.css` |
 | The projects, the same on the homepage and on the Work page | `src/components/ProjectCard.tsx` |
 | The frame around a word, the cross, the size of a title | `src/engine/measure.ts`, `src/styles/measure.css` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
 | Screens from 2304 px, where the grid has 24 columns | `src/styles/wide.css` |
 | The other parts of the homepage | `ServicesPanel.tsx`, `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
-| The parts of a project | `Parts.tsx`, `Phones.tsx`, `Gallery.tsx` |
+| The parts of a project | `Board.tsx`, `Parts.tsx`, `Phones.tsx`, `Gallery.tsx` |
+| The brands of the clients: logo, colours, typefaces, icons | `src/content/brands.ts` |
 | The opening and the end of the other pages | `PageHero.tsx`, `CallToAction.tsx` |
 
 A new part of a page is a `<section className="g">`. It brings the lines and the space, and ends on a whole cell.
@@ -90,11 +93,11 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
 
 ## Motion
 
-- **A page change** (`src/engine/turn.ts`): the old page stands still and turns blue, and the next one comes up
-  over it behind one round corner, in 0.6 seconds. It is complete when it comes, so nothing on it plays afterwards.
-  Browsers without view transitions get a dark sheet of the same shape, and the page comes out of it. It waits
-  until the next page has arrived: the title of every page (`OnMount.tsx`) holds the gate, so a new kind of page
-  starts with that title.
+- **A page change** (`src/engine/turn.ts`): the cells of the grid close over the old page, one after the other in a wave that
+  starts where the visitor clicked, and open over the next one in the same order. The order comes from the distance, never from
+  chance. The cells are ink with a thin blue edge, drawn on one canvas (`#curtain`). The screen stays closed until the next page has
+  arrived: the title of every page (`OnMount.tsx`) says so, so a new kind of page starts with that title. The page is complete
+  when it comes, and nothing on it plays afterwards.
 - **The reveal** (`src/engine/reveal.ts`), once, when something enters the window: the lines of a title rise
   (`data-lines`), a picture settles (`data-settle`), a card opens along a quarter circle (`data-rise`). What someone
   scrolls past quickly is simply there.
@@ -106,18 +109,15 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
   is a cross that says where it is, a button gets its corners and its size, and a title is measured once as it scrolls in.
 - **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).
 - **The menu** moves away on the way down and comes back on the way up. Only a visitor who scrolls moves it, not an
-  answer that opens or a page that is measured again. On a phone the open menu stays while the next page loads,
-  and the page comes up over it.
+  answer that opens or a page that is measured again. Open, it is the whole window: the pages in large words on the lines of the
+  grid, and the clients by their own logos, in one colour until the pointer is on one. The page behind it stands still. Escape
+  closes it and gives the focus back to its button. A page chosen in it comes with the same page change as everywhere.
 
 With "reduce motion" switched on nothing moves, a change of page is a short fade, and everything is readable at
 once. Going back shows a page as it was, without replaying.
 
 GSAP jumps to the top and back while it measures a page, and that stops a glide of the browser. So a glide
 starts after the measuring, see `onClick` in `src/engine/next.tsx`.
-
-Safari on an iPhone shows a scroll at once, even while it holds the picture of the old page. So in `enter()`
-nothing may wait between the jump to the top and the moment the next page is shown. Firefox takes the picture
-as if nothing was held by `position: sticky`.
 
 ## Browsers
 
@@ -136,3 +136,15 @@ from a client's website would stand somewhere else.
 - The film on a laptop lies on its screen, in the light of the photo. The corners of the screens are in `src/content/laptops.ts`, and they are right for the five photos of today alone. A cover of another size stays a photo.
 - What is said about a picture begins where the picture begins. Only where that is the edge of the window, it begins one cell further, under the titles.
 - On a phone the film of a website stands on a grey sheet, like the other phones. From edge to edge it looks like a page one can use.
+
+## A project page
+
+The page shows the brand itself: its files, not photos of a screen. In this order: the cover, what the business is, the film of the
+website, **the brand**, what the site does, the phones, photos or drawings.
+
+- **The board** is one sheet of whole cells from edge to edge: the logo and its symbol, five colours with their values, one or two
+  typefaces, three or six icons, drawings or photos. Everything on it comes from the code of the live website. The typefaces are
+  outlines of the real fonts, so our page loads none of them. What a brand does not have is left out, never invented.
+- **What the site does** shows pieces of the interface, large enough to read, on the ground of that website: 2400 by 1550, with the
+  piece in the middle 1550, because a phone shows that square. The first stands alone and large, the others in pairs.
+- A logo belongs to the client. The page does not say that we drew it, unless we did.

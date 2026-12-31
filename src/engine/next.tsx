@@ -4,7 +4,7 @@
 // Internal links, plain <a> or next/link, get the page change by themselves. Back and forward have none.
 import { use, useEffect, useRef, useSyncExternalStore } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { awaitPage, boot, endGlide, enter, finish, goAway, hold, jumpToHash, leave, menuGoes, onPage, scrollToY, type PageFn } from './index';
+import { awaitPage, boot, endGlide, enter, finish, goAway, hold, jumpToHash, leave, onPage, scrollToY, type PageFn, type Point } from './index';
 
 /** Next changes pages in a React transition: it prepares the new one while the old one stays. Here it
  *  waits until the old page may go, see turn.ts. So nothing is torn down before the next page is there.
@@ -15,11 +15,12 @@ export function Gate() {
   return null;
 }
 
-/** During a page change a picture of the page lies over the window, so a click arrives nowhere. The menu stays in its place meanwhile and has to answer. */
-const menuAt = ({ clientX: x, clientY: y }: MouseEvent) => menuGoes() ? undefined : [...document.querySelectorAll<HTMLElement>('.nav a, #menu-button')].find((el) => {
-  const box = el.getBoundingClientRect();
-  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom && getComputedStyle(el).visibility === 'visible';
-});
+/** Where a click was. The Enter key has no place, so there it is the middle of the link. */
+export const placeOf = (e: { clientX: number; clientY: number; detail: number }, el: Element): Point => {
+  if (e.detail) return { x: e.clientX, y: e.clientY };
+  const { left, top, width, height } = el.getBoundingClientRect();
+  return { x: left + width / 2, y: top + height / 2 };
+};
 
 export function Engine() {
   const router = useRouter();
@@ -29,12 +30,11 @@ export function Engine() {
   const popped = useRef(false);
   const below = useRef(false); // the link stood in the footer, below the page
 
-  useEffect(() => { boot(); return finish; }, []); // the page that says the site broke has no engine, and a change must not wait for it
+  useEffect(() => { boot(); return () => finish(); }, []); // the page that says the site broke has no engine, and a change must not wait for it
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (e.target === document.documentElement && e.isTrusted) { menuAt(e)?.click(); return; }
       const a = (e.target as Element).closest('a');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
       const url = new URL(a.href, location.href);
@@ -52,13 +52,13 @@ export function Engine() {
         return;
       }
       e.preventDefault(); // next/link sees this and stands down
-      if ('alone' in document.documentElement.dataset) { goAway(url.href); return; }
+      if ('alone' in document.documentElement.dataset) { goAway(url.href, placeOf(e, a)); return; }
       // Someone who changes their mind while the next page loads gets the last one.
       leaving.current = true;
       popped.current = false; // also after "back", when that page has not arrived yet
       awaitPage(false);
       below.current = !!a.closest('.footer');
-      leave(shown.current);
+      leave(shown.current, placeOf(e, a));
       router.push(url.pathname + url.search + url.hash, { scroll: false });
     };
     // Also fires for links to a section of the same page. Those need nothing here.

@@ -103,8 +103,8 @@
 }
 @media (forced-colors: active) {
   .need input:checked, .nav__toggle { forced-color-adjust: none; }
-  .btn, .nav__logo, .nav__links > li { border: 1px solid ButtonText; }
-  .nav__link[aria-current], .services__tab[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .btn, .nav__logo, .menu a { border: 1px solid ButtonText; }
+  .menu__link[aria-current], .services__tab[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .faq__icon::before, .faq__icon::after { forced-color-adjust: none; background: ButtonText; }
 }
 .form__pace { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: var(--u); padding: 0 var(--pad); background: var(--blue-deep); }

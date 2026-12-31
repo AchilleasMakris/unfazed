@@ -19,22 +19,6 @@
 .prose li + li { margin-top: 0.625rem; }
 .prose li::marker { color: var(--blue); }
 
-/* What the website does: each sentence under its picture, the first one across the page and the others in pairs */
-.parts { padding: calc(var(--u) * 2) 0 0; }
-.parts__head { margin: 0 var(--in) var(--u); }
-.parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.part--wide { grid-column: 1 / -1; }
-.part { display: flex; flex-direction: column; padding-bottom: var(--u); }
-.part > .tile { flex: 1; margin-inline: var(--in); } /* under a picture that begins at the edge of the window, on the line of the titles */
-.part--right > .tile { margin-left: 0; } /* the edge of this picture is a line itself */
-.part__view { display: block; height: calc(var(--u) * 6); overflow: hidden; background: var(--panel); }
-.part--wide .part__view { height: calc(var(--u) * 11); }
-.part__view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-
-/* two websites beside each other stand apart */
-@media (min-width: 75em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 5); } }
-@media (min-width: 144em) { .part:not(.part--wide) .part__view { height: calc(var(--u) * 7); } }
-
 /* The website on a phone */
 .phones { padding: 0; }
 .phones__panel { --tall: calc(var(--u) * 7); display: flex; align-items: center; justify-content: center; gap: var(--u); height: calc(var(--u) * 9); background: var(--raised); }
@@ -62,17 +46,12 @@
 @media (max-width: 74.99em) {
   .case__cover { height: calc(var(--u) * 7); }
   .story { grid-template-columns: minmax(0, 1fr); }
-  .part:not(.part--wide) > .tile { margin-right: 0; }
-  .part__view { height: calc(var(--u) * 4); }
-  .part--wide .part__view { height: calc(var(--u) * 8); }
   .phones__panel { --tall: calc(var(--u) * 6); height: calc(var(--u) * 8); }
   .gallery__image { height: calc(var(--u) * 4); }
   .gallery--row .gallery__image { height: calc(var(--u) * 5); }
   .next__card { height: calc(var(--u) * 5); }
   .next__picture { width: calc(var(--u) * 5); }
 }
-@media (min-width: 37.5em) and (max-width: 74.99em) { .parts__list { column-gap: calc(var(--u) * 2); } .part:not(.part--wide) .part__view { height: calc(var(--u) * 3); } }
-/* A phone shows the parts as a phone does. See PHONE in sections/Parts.tsx */
 @media (max-width: 37.49em) {
   .case__line { flex-wrap: wrap; justify-content: flex-start; }
   .case__line dl { display: contents; }
@@ -81,9 +60,6 @@
   .case__line dl > div { padding-block: calc(var(--u) * 0.2); }
   .case__cover { height: calc(var(--u) * 5); }
   .prose h2 { font-size: 1.5rem; line-height: 1.75rem; }
-  .parts__list { grid-template-columns: minmax(0, 1fr); }
-  .part__view, .part--wide .part__view { height: calc(var(--u) * 4); }
-  .has-phones .part__view { height: calc(var(--u) * 9); padding: var(--u) calc(var(--u) * 0.9) 0; background: var(--raised); } /* so wide that the bar at the foot of a screen is cut off */
   .phones { display: none; }
   .gallery:not(.gallery--row) { grid-template-columns: minmax(0, 1fr); }
   .gallery .gallery__image.gallery__image { height: calc(var(--u) * 4); }
@@ -94,4 +70,33 @@
   .next__card { flex-direction: column; height: auto; }
   .next__text { flex: none; min-height: calc(var(--u) * 3); }
   .next__picture { width: 100%; height: calc(var(--u) * 4); }
+}
+
+/* What the website does: pieces of it, large enough to read, each with its sentence. The pictures are 2400 by 1550 and keep that shape on
+   whole cells. One alone in its row takes two thirds of it, and its sentence stands beside it, on the last line of the picture. */
+.parts { padding: calc(var(--u) * 2) 0 0; }
+.parts__head { margin: 0 var(--in) var(--u); }
+.parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: flex; flex-direction: column; padding-bottom: var(--u); }
+.part__view { display: block; height: calc(var(--cols) / 3 * var(--u)); overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px var(--seam); }
+.part__view img { width: 100%; height: 100%; object-fit: cover; }
+.part > .tile { margin-inline: var(--in); } /* under a picture that begins at the edge of the window, on the line of the titles */
+.part--right > .tile { margin-left: var(--u); }
+.part--wide { display: grid; grid-column: 1 / -1; grid-template-columns: 2fr 1fr; align-items: end; }
+.part--wide .part__view { height: calc(var(--cols) * 4 / 9 * var(--u)); }
+.part--wide > .tile.tile--free { margin: 0 var(--in) 0 var(--u); padding-block: 0; }
+.part--last { grid-template-columns: 1fr 2fr; }
+.part--last .part__view { order: 2; }
+.part--last > .tile.tile--free { margin: 0 var(--u) 0 var(--in); }
+@media (min-width: 144em) { .part--wide .part__view { height: calc(var(--u) * 11); } }
+@media (max-width: 74.99em) {
+  .part--wide { display: flex; align-items: stretch; }
+  .part--wide .part__view { height: calc(var(--u) * 8); }
+  .part--last .part__view { order: 0; }
+  .part--wide > .tile.tile--free { margin: 0 var(--in); padding-block: calc(var(--u) * 0.5) var(--line-top); }
+}
+@media (max-width: 37.49em) {
+  .parts__list { grid-template-columns: minmax(0, 1fr); }
+  .part__view, .part--wide .part__view { height: calc(var(--u) * 6); } /* a square out of the middle: the piece itself */
+  .part--right > .tile { margin-left: 0; }
 }

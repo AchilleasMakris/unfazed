@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { Project } from '@/content/types';
 
-/** Two or three screens of the website on a phone, side by side. A phone shows them in the parts already. */
+/** Two or three screens of the website on a phone, side by side. Not on a phone: they would be too small there, and its film shows the same. */
 export function Phones({ parts, phone }: Pick<Project, 'parts' | 'phone'>) {
   const all = parts.flatMap((part) => part.phone ?? []);
   const shown = all.length > 2 ? all.slice(-3) : [...(phone ? [phone] : []), ...all];
