@@ -243,8 +243,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .hero__text .x-s { --fs: 1.0625rem; --lh: 1.4rem; }
 }
 /* The first page of a visit: the lines of the grid are drawn, and then the horse comes up behind its base. */
-.motion:not(.has-opened) .hero { background: none; }
-.motion:not(.has-opened) .hero::before, .motion:not(.has-opened) .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.motion:not(.has-opened) .hero { background: none; isolation: isolate; }
+.motion:not(.has-opened) .hero::before, .motion:not(.has-opened) .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; } /* under the tiles, or a line runs through the words */
 .motion:not(.has-opened) .hero::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-down 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
 .motion:not(.has-opened) .hero::after { background: linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-across 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
 .motion:not(.has-opened) .hero__base { transform-origin: 100% 0; animation: open-left 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
