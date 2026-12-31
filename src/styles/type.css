@@ -1,9 +1,14 @@
+/* What the fonts are is in fonts/index.ts. Geist is the first: Safari measures its lines by the first font and always fetches it.
+   The stand-in is Arial as wide and as high as Geist, and the last, because Arial has Greek letters too. */
+@font-face { font-family: 'Geist Stand-in'; src: local('Arial'); size-adjust: 103.5%; ascent-override: 97.1%; descent-override: 28.5%; line-gap-override: 0%; }
+:root { --font-sans: var(--font-geist), var(--font-geist-ext), var(--font-greek), 'Geist Stand-in'; }
+
 /* Small text and labels. They keep their size on every screen: what grows with the grid is in grid.css (x-xl to x-xs). */
 :is([class^='t-'], [class*=' t-']) { font-family: var(--font-sans), sans-serif; font-weight: 600; }
 
-.t-h5 { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
-.t-body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -0.005em; font-weight: 400; text-wrap: pretty; }
-.t-caption { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; font-weight: 400; }
+.t-h5 { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.t-body { font-size: 1.0625rem; line-height: 1.55; letter-spacing: -0.015em; font-weight: 400; text-wrap: pretty; }
+.t-caption { font-size: 0.9375rem; line-height: 1.5; letter-spacing: -0.01em; font-weight: 400; }
 .t-label { font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace; font-size: 0.8125rem; line-height: 1.4; letter-spacing: 0.01em; font-weight: 400; text-transform: uppercase; }
 .t-logo { font-size: 1.375rem; line-height: 1; letter-spacing: -0.045em; font-weight: 700; }
 

@@ -22,15 +22,15 @@ export function Yours() {
   const [company, setCompany] = useState('');
   const go = useRef<HTMLAnchorElement>(null);
   return (
-    <section className="g end yours" lang="el" aria-labelledby="yours-title">
-      <div className="tile tile--fit"><h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Κάθε brand θέλει το\u00a0δικό του\u00a0site.'}</span> <span className="x-xl" style={hang('Τώρα')}>Τώρα, {'το\u00a0δικό\u00a0σου.'}</span></h2></div>
+    <section className="g end yours" aria-labelledby="yours-title">
+      <div className="tile tile--fit"><h2 id="yours-title" className="end__title" data-lines=""><span className="yours__echo x-l">{'Every brand deserves\u00a0its own\u00a0site.'}</span> <span className="x-xl" style={hang('Now')}>Now, yours.</span></h2></div>
       <div className="end__foot" onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.target instanceof HTMLInputElement) go.current?.click(); }}>
         <div className="tile yours__say"><p className="yours__hello x-m">
-          Γεια, είμαι <Gap label="το όνομά σου" value={name} max={60} autoComplete="name" onChange={setName} /> και θέλω ένα site για <Gap label="το brand σου" value={company} max={60} autoComplete="organization" onChange={setCompany} />.
+          Hi, I’m <Gap label="your name" value={name} max={60} autoComplete="name" onChange={setName} /> and I want a site for <Gap label="your brand" value={company} max={60} autoComplete="organization" onChange={setCompany} />.
         </p></div>
-        <Link ref={go} href="/contact" className="btn btn--blue" onClick={() => { if (name.trim() || company.trim()) keepHello({ name: name.trim(), company: company.trim() }); }}><ButtonFace>Πάμε</ButtonFace></Link>
+        <Link ref={go} href="/contact" className="btn btn--blue" onClick={() => { if (name.trim() || company.trim()) keepHello({ name: name.trim(), company: company.trim() }); }}><ButtonFace>Let’s go</ButtonFace></Link>
       </div>
-      <Mountain alt="Ένα βουνό που μένει ακίνητο ενώ τα σύννεφα περνούν" />
+      <Mountain alt="A mountain that stands still while the clouds pass" />
     </section>
   );
 }

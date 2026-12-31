@@ -20,7 +20,8 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    the edge of the screen.
 5. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
 6. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
-7. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
+7. **One typeface for words, one for small facts.** Geist, and Geist Mono in capitals for labels. Geist has no Greek: Greek
+   letters come from Inter Tight, which a browser only fetches on a page with Greek on it (`src/fonts/index.ts`). The
    handwriting stands on the back of the founder's photo and nowhere else.
 8. **Blue means: go.** The button that matters, the page we are on. The deep blue is the ground a drawing stands on.
 9. **Our colours only.** A client's colours live in three places: the pictures of their website, the board of their brand on
@@ -51,7 +52,9 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 
 A size is two numbers, `--fs` and `--lh`. A browser puts air above and below a line. `--trim` takes it away, so a text
 begins at the top of its capitals and ends on its last baseline: only then is the inset of a tile really the same on
-every side. The numbers in it come from the measures of Inter Tight. A new size only needs `--fs` and `--lh`.
+every side. The numbers in it come from the measures of Geist: a capital is 0.71 of the size,
+half of it above the middle of the line and half below. Another typeface needs new numbers in `--trim`, `--line-top`, `--hang`,
+`hang.ts`, `.about__big`, the hero title, `.footer__name` and the stand-in in `type.css`. A new size only needs `--fs` and `--lh`.
 
 | Size | On a computer |
 |---|---|
@@ -64,6 +67,10 @@ every side. The numbers in it come from the measures of Inter Tight. A new size 
 
 Every letter has its own air on the
 left: `src/components/hang.ts` takes it away, so the ink of a title starts at the inset and not its box.
+
+The larger a text, the closer its letters: from -0.015em for reading to -0.03em for titles. Closer than that, an r and a v touch.
+
+The website is in English. The Greek texts of the homepage are kept in `src/content/home.el.ts` for a Greek version.
 
 `t-label` is Geist Mono in capitals. Phones and tablets have their own numbers for the same names.
 

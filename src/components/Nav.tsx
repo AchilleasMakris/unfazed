@@ -9,6 +9,7 @@ import { site } from '@/content/site';
 import { closeGrid, focusRing, openGrid, scrollToY } from '@/engine';
 import { placeOf, usePage } from '@/engine/next';
 import { Arrow, Button } from './Button';
+import { hang } from './hang';
 import { Logo } from './Logo';
 
 const links = [['Home', '/'], ['Work', '/work'], ['Services', '/services'], ['Studio', '/studio'], ['Contact', '/contact']] as const;
@@ -129,7 +130,7 @@ export function Nav({ work }: { work: readonly MenuProject[] }) {
           <ul className="menu__list">
             {links.map(([name, href]) => (
               <li key={href}>
-                <Link className={`menu__link${going === href ? ' is-going' : ''}`} href={href} aria-current={current(href)}><span className="menu__word"><span>{name}</span></span><Arrow /></Link>
+                <Link className={`menu__link${going === href ? ' is-going' : ''}`} href={href} aria-current={current(href)}><span className="menu__word" style={hang(name)}><span>{name}</span></span><Arrow /></Link>
                 {href === '/services' && <ul className="menu__services">{services.map(({ id, name: service }) => <li key={id}><Link className={`menu__service${going === `/services#${id}` ? ' is-going' : ''}`} href={`/services#${id}`}><span>{service}</span></Link></li>)}</ul>}
               </li>
             ))}

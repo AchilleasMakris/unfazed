@@ -7,10 +7,10 @@ import { Gate } from '@/engine/next';
  * with CSS, so the largest text on the screen never waits for a script.
  * Every page has one, and the gate in it holds the page change until the page itself has arrived.
  */
-export function OnMount({ text, dot = false, className, lang }: { text: string; dot?: boolean; className: string; lang?: string }) {
+export function OnMount({ text, dot = false, className }: { text: string; dot?: boolean; className: string }) {
   const words = text.split(' ');
   return (
-    <h1 className={className} lang={lang} style={hang(text)}>
+    <h1 className={className} style={hang(text)}>
       <Gate />
       {words.map((word, i) => (
         <span key={i}>

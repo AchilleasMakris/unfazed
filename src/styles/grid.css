@@ -22,7 +22,7 @@
 /* A free text: a title, and what is said about it. It has no edge, because a frame around one text says nothing. It begins right on a line of the
    grid, where the pictures and the boxes under it begin too. On a phone that would be the edge of the screen, so there it has the inset. */
 .tile:is(.tile--fit, .tile--free) { padding: var(--line-top) 0; box-shadow: none; }
-:root { --line-top: calc(var(--u) * 0.208); } /* the capitals of x-l begin that far down their cell, and end that far above the next one */
+:root { --line-top: calc(var(--u) * 0.216); } /* the capitals of x-l begin that far down their cell, and end that far above the next one */
 .tile--fit { align-content: center; width: max-content; max-width: calc((var(--cols) - 2) * var(--u)); }
 @media (max-width: 37.49em) { .tile--fit { max-width: 100%; } .tile:is(.tile--fit, .tile--free) { padding-inline: var(--pad); } }
 /* What is said under a large title or a picture begins half a cell below it, on every page. */
@@ -34,28 +34,29 @@
 @media (max-width: 37.49em) { .pair > .tile:last-child { width: 100%; } }
 
 /* The first letter of a title has a little air on its left, which is taken away: see components/hang.ts. */
-:root { --hang: -0.058em; }
+:root { --hang: -0.086em; }
 
 /* Type, measured in cells. A browser puts air above and below a line. --trim takes it away, so a text begins at the top of its capitals
-   and ends on its last baseline, and the inset of a tile is the same on every side. In this font the baseline is 0.365em below
+   and ends on its last baseline, and the inset of a tile is the same on every side. In Geist the baseline is 0.355em below
    the middle of a line, and the top of a capital as much above it. */
-:is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m, .x-s, .x-xs) { --trim: calc(var(--fs) * 0.364 - var(--lh) / 2); margin-block: var(--trim); font-family: var(--font-sans), sans-serif; font-size: var(--fs); font-weight: 500; line-height: var(--lh); }
+:is(.x-xxl, .x-xl, .x-l, .x-lead, .x-m, .x-s, .x-xs) { --trim: calc(var(--fs) * 0.355 - var(--lh) / 2); margin-block: var(--trim); font-family: var(--font-sans), sans-serif; font-size: var(--fs); font-weight: 500; line-height: var(--lh); }
 .t-label { margin-block: -0.34em; }
-.x-xxl { --fs: calc(var(--u) * 2.5); --lh: calc(var(--u) * 2.75); margin-left: var(--hang); letter-spacing: -0.02em; } /* no two letters touch, and the tail of a g stays in the tile */
+.x-xxl { --fs: calc(var(--u) * 2.5); --lh: calc(var(--u) * 2.75); margin-left: var(--hang); letter-spacing: -0.03em; } /* no two letters touch, and the tail of a g stays in the tile */
 :is(.x-xl, .x-l, .x-lead, .x-m, .x-s) { text-wrap: balance; } /* no word alone on the last line */
 .x-xs { text-wrap: pretty; }
+.x-xs.nowrap { white-space: nowrap; }
 /* The rhythm. A line of a title is exactly one cell high, so every line stands at the same height in its row of cells. Of the lead three
    lines go into two cells, of the middle size two into one. The largest is moved up a little: then it stands on the same line as x-l,
    and the tail of a g stays in its cell. */
-.x-xl { --fs: calc(var(--u) * 0.96); --lh: var(--u); position: relative; top: calc(var(--u) * -0.06); margin-left: var(--hang); letter-spacing: -0.035em; }
-.x-l { --fs: calc(var(--u) * 0.8); --lh: var(--u); margin-left: var(--hang); letter-spacing: -0.035em; }
+.x-xl { --fs: calc(var(--u) * 0.96); --lh: var(--u); position: relative; top: calc(var(--u) * -0.06); margin-left: var(--hang); letter-spacing: -0.03em; }
+.x-l { --fs: calc(var(--u) * 0.8); --lh: var(--u); margin-left: var(--hang); letter-spacing: -0.03em; }
 .x-lead { --fs: calc(var(--u) * 0.56); --lh: calc(var(--u) * 2 / 3); letter-spacing: -0.03em; }
 .x-m { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.5); letter-spacing: -0.03em; }
 .tile > :is(.x-xl, .x-l) { margin-block: 0; }
 .tile > :is(.x-xl, .x-l):first-child { margin-top: calc(var(--line-top) * -1); } /* its lines fill the cells of the tile */
 .tile > :is(.x-xl, .x-l):last-child { margin-bottom: calc(var(--line-top) * -1); }
-.x-s { --fs: max(1.25rem, calc(var(--u) * 0.2875)); --lh: max(1.6625rem, calc(var(--u) * 0.4)); letter-spacing: -0.015em; }
-.x-xs { --fs: max(1.0625rem, calc(var(--u) * 0.2125)); --lh: max(1.5rem, calc(var(--u) / 3)); letter-spacing: -0.005em; font-weight: 400; }
+.x-s { --fs: max(1.25rem, calc(var(--u) * 0.2875)); --lh: max(1.6625rem, calc(var(--u) * 0.4)); letter-spacing: -0.025em; }
+.x-xs { --fs: max(1.0625rem, calc(var(--u) * 0.2125)); --lh: max(1.5rem, calc(var(--u) / 3)); letter-spacing: -0.015em; font-weight: 400; }
 @media (max-width: 74.99em) { .x-xxl { --fs: calc(var(--u) * 1.7); --lh: calc(var(--u) * 1.9); } }
 @media (max-width: 37.49em) {
   .x-xxl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 1.5); }
@@ -63,7 +64,6 @@
   .x-l { --fs: calc(var(--u) * 0.76); }
   .x-lead { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.5); }
 }
-:lang(el):is(.x-xl, .x-l) { letter-spacing: -0.03em; }
 /* Here the size is on a box and not on a text. */
 :is(.jump a, .service__list, .footer__column):is(.x-s, .x-xs), :is(.btn__label, .skip-link, .form__pace, .need, .services__chips):is(.t-label, .btn__label, .skip-link) { margin-block: 0; }
 
@@ -76,7 +76,7 @@
   flex: none;
   width: calc(var(--u) * 2);
   min-height: var(--u);
-  padding: 0.5rem var(--pad) var(--pad);
+  padding: 0.5rem calc(var(--pad) * 0.5) var(--pad) var(--pad); /* the words may come nearer to the right edge than to the left, before they take a second line */
   background: var(--bg);
   color: var(--fg);
   overflow: hidden;
@@ -85,7 +85,7 @@
 }
 /* The colour that comes in under the pointer grows out of the corner that the symbol turns around. */
 .btn::before { content: ''; position: absolute; top: 0; right: 0; z-index: -1; width: 240%; padding-top: 240%; border-radius: 50%; background: var(--over); transform: translate(50%, -50%) scale(0); transition: transform 0.5s var(--ease); }
-.btn__label { font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; text-transform: none; }
+.btn__label { font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; text-transform: none; }
 .btn__tile { position: absolute; top: var(--pad); right: var(--pad); width: auto; height: auto; background: none; color: inherit; }
 .btn__tile svg { width: max(0.75rem, calc(var(--u) * 0.16)); height: auto; transition: transform 0.4s var(--ease); }
 .btn--blue { --bg: var(--blue); --fg: var(--ink); --over: var(--cream); }
@@ -135,25 +135,22 @@
 /* 1 The promise. A horse in the wind stands on a blue base, --base rows down, and what we say stands beside it. */
 .hero { --base: min(8, var(--rows, 10) - 1); --start: calc(var(--rows, 10) - 1 - var(--base)); --tall: calc(var(--u) * (var(--base) - 2)); height: calc(var(--u) * var(--rows, 10)); padding: 0; overflow: var(--clip); }
 .hero > * { position: absolute; }
-.hero > .hero__title { position: absolute; top: calc(var(--u) * (var(--base) - 4 + var(--start))); left: var(--in); width: calc(var(--u) * 8); height: calc(var(--u) * 2); }
-/* A line that begins with a "τ", which has no air on its left: "το δικό", and on a phone "του site" */
-@media (min-width: 37.5em) { .hero__title h1 > span:nth-last-child(2) .mount__word { margin-left: 0.058em; } }
-@media (max-width: 37.49em) { .hero__title h1 > span:last-child .mount__word { margin-left: 0.058em; } }
-.hero__title .x-xl { --fs: calc(var(--u) * 1.06); top: 0; } /* our own words, and none of them has a tail */
+.hero > .hero__title { position: absolute; top: calc(var(--u) * (var(--base) - 5 + var(--start))); left: var(--in); width: calc(var(--u) * 6); height: calc(var(--u) * 3); }
+/* Its three lines begin with an E, a d and an o, and the round ones have half as much air on their left */
+.hero__title h1 > span:nth-last-child(-n + 2) .mount__word { margin-left: 0.044em; }
+.hero__title .x-xl { --fs: calc(var(--u) * 1.06); top: 0; }
 .hero > .hero__text { position: absolute; top: calc(var(--u) * (var(--base) - 2 + var(--start))); left: var(--in); width: calc(var(--u) * 6); height: calc(var(--u) * 2); }
 .hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--in); }
 .horse { top: calc(var(--u) * (2 + var(--start))); right: 0; width: calc(var(--tall) * 4 / 3); height: var(--tall); }
 .hero__lines, .hero__base { right: 0; width: calc(var(--u) * 8); } /* the horse is six cells high, and eight wide as its base */
 .hero__lines { top: calc(var(--u) * (1 + var(--start))); height: calc(var(--u) * (var(--base) - 1)); pointer-events: none; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
-.hero__base { top: calc(var(--u) * (var(--base) + var(--start))); display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
+.hero__base { top: calc(var(--u) * (var(--base) + var(--start))); display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; }
 .hero__base:focus-visible { outline-color: var(--cream); outline-offset: -6px; }
 /* a very large screen: a larger horse */
 @media (min-width: 144em) { .hero { --base: min(10, var(--rows, 10) - 1); } .hero__lines, .hero__base { width: calc(var(--u) * 11); } }
 /* a tablet on its side */
 @media (min-width: 37.5em) and (max-width: 74.99em) {
   .hero { --tall: calc(var(--u) * 4); }
-  .hero > .hero__title { top: calc(var(--u) * (var(--base) - 4 + var(--start))); width: calc(var(--u) * 7); height: calc(var(--u) * 2); }
-  .hero__title .x-xl { --fs: calc(var(--u) * 0.88); }
   .hero > .hero__text { width: calc(var(--u) * 5); }
   .horse { top: calc(var(--u) * (var(--base) + var(--start)) - var(--tall)); }
   .hero__lines, .hero__base { width: calc(var(--u) * 6); }
@@ -161,8 +158,7 @@
 /* a tablet that stands up: the horse has the whole width below the words */
 @media (min-width: 37.5em) and (max-width: 74.99em) and (max-aspect-ratio: 999/1000) {
   .hero { --base: max(13, var(--rows, 15) - 2); --start: 0; --tall: calc(var(--u) * 6); height: calc(var(--u) * (var(--base) + 2)); }
-  .hero > .hero__title { top: calc(var(--u) * (var(--base) - 10)); width: calc(var(--u) * 8); }
-  .hero__title .x-xl { --fs: calc(var(--u) * 1.06); }
+  .hero > .hero__title { top: calc(var(--u) * (var(--base) - 11)); }
   .hero > .hero__text { top: calc(var(--u) * (var(--base) - 8)); width: calc(var(--u) * 6); }
   .hero__go { top: calc(var(--u) * (var(--base) + 1)); left: 0; }
   .hero__go .btn { width: calc(var(--u) * 6); }
@@ -171,8 +167,8 @@
 /* a phone */
 @media (max-width: 37.49em) {
   .hero { --base: 13; --start: 0; --tall: calc(var(--u) * 5); height: calc(var(--u) * 14); }
-  .hero > .hero__title { top: calc(var(--u) * 2); width: 100%; height: calc(var(--u) * 3); }
-  .hero__title .x-xl { --fs: calc(var(--u) * 0.88); }
+  .hero > .hero__title { top: calc(var(--u) * 2); width: 100%; }
+  .hero__title .x-xl { --fs: var(--u); } /* its longest line ends at the inset */
   .hero > .hero__text { top: calc(var(--u) * 5); width: 100%; }
   .hero__text .x-s { --fs: min(1.25rem, calc(var(--u) * 0.305)); --lh: calc(var(--u) * 0.42); }
   .hero__go { top: calc(var(--u) * 7); left: 0; } /* on the first screen */
@@ -184,8 +180,9 @@
 /* a phone on its side: all of it in one window */
 @media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) and (min-aspect-ratio: 1/1) {
   .hero { --base: 4; --start: 0; --tall: calc(var(--u) * 2.85); height: calc(var(--u) * 5); }
-  .hero > .hero__title { top: var(--u); width: calc(var(--u) * 6); }
+  .hero > .hero__title { top: var(--u); width: calc(var(--u) * 7); height: calc(var(--u) * 2); }
   .hero__title .x-xl { --fs: calc(var(--u) * 0.72); }
+  .hero__title h1 > span:last-child .mount__word { margin-left: 0; } /* here it stands in the middle of a line */
   .hero > .hero__text { top: calc(var(--u) * 3); width: calc(var(--u) * 6); height: var(--u); }
   .hero > .hero__text.tile--free { padding-block: calc(var(--u) * 0.1) 0; } /* one cell is all there is */
   .hero__text .x-s { --fs: 1.0625rem; --lh: 1.4rem; }
@@ -267,7 +264,7 @@
 .about__card { display: flex; flex-direction: column; justify-content: space-between; padding: var(--pad); background: var(--panel); }
 .about__number { background: var(--blue-deep); }
 .about__number .c-muted { color: var(--cream); }
-.about__big { margin-left: -0.05em; font-size: calc(var(--u) * 3); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; }
+.about__big { margin-left: -0.055em; font-size: calc(var(--u) * 3); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; }
 .about__photo { align-items: center; justify-content: center; gap: calc(var(--u) * 0.2); background: var(--raised); }
 .about__note { display: grid; gap: calc(var(--u) * 0.4); }
 .about__facts { display: grid; justify-items: start; gap: calc(var(--u) * 0.4); }

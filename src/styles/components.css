@@ -93,15 +93,15 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 
 /* Footer: the title block of a drawing. Tiles from edge to edge, and the name fills the last of them. */
 .footer { --ground: var(--panel); overflow: var(--clip); padding: 0; background-color: var(--panel); }
-.footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.01em; }
-@media (max-width: 22.49em) { .footer__base span { display: none; } } /* no room for both */
+.footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; }
+@media (max-width: 23.49em) { .footer__base span { display: none; } } /* no room for both */
 .footer__top { display: grid; grid-template-columns: calc((var(--cols) - 8) * var(--u)) calc(var(--u) * 4) calc(var(--u) * 4); }
 .footer__column { gap: calc(var(--u) * 0.25); }
 .footer__column > p { margin-block: var(--trim); }
 .footer__column ul { display: grid; margin-block: var(--trim); }
 .footer__link { display: inline-block; }
 .footer__sign { overflow: hidden; align-content: center; height: calc(var(--u) * 5); }
-.footer__name { --fs: calc((var(--cols) * var(--u) - 2 * var(--pad)) / 3.39); margin: calc(var(--fs) * -0.136) 0 calc(var(--fs) * -0.136) -0.058em; font-size: var(--fs); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.footer__name { --fs: calc((var(--cols) * var(--u) - 2 * var(--pad)) / 3.52); margin: calc(var(--fs) * -0.145) 0 calc(var(--fs) * -0.145) -0.071em; font-size: var(--fs); font-weight: 500; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
 .footer__bar { align-content: center; }
 @media (min-width: 144em) { .footer__sign { height: calc(var(--u) * 6); } }
 @media (max-width: 74.99em) { .footer__column ul { margin-block: 0; } .footer__top { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 3) calc(var(--u) * 3); } .footer__sign { height: calc(var(--u) * 3); } }

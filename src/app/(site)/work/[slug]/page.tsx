@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { Arrow, Button } from '@/components/Button';
 import { Film } from '@/components/Film';
-import { keepHyphens } from '@/components/hang';
+import { hang, keepEnd, keepHyphens } from '@/components/hang';
 import { JsonLd } from '@/components/JsonLd';
 import { OnMount } from '@/components/OnMount';
 import { site } from '@/content';
@@ -53,7 +53,7 @@ export default async function Case({ params }: Props) {
   return (
     <>
       <header className="g case">
-        <div className="tile tile--fit mount-block"><p className="x-xs"><Link className="text-link" href="/work">← All work</Link></p></div>
+        <div className="tile tile--fit mount-block"><p className="x-xs"><Link className="text-link" href="/work"><svg className="text-link__back" viewBox="0 0 12 12" aria-hidden="true"><path d="M11 6H1.5M5.5 2l-4 4 4 4" /></svg>All work</Link></p></div>
         <div className="tile tile--fit"><OnMount className="x-xl" text={title} dot /></div>
         <div className="case__line mount-block">
           <dl>{facts.map(([name, value]) => <div key={name} className="tile tile--free"><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
@@ -76,7 +76,7 @@ export default async function Case({ params }: Props) {
       {next && (
         <div className="g next" data-settle="">
           <Link className="next__card" href={`/work/${next.slug}`}>
-            <span className="tile next__text"><span className="x-xs c-blue">Next project</span><span className="x-l">{next.client}</span><span className="x-xs c-muted">{next.title}</span></span>
+            <span className="tile next__text"><span className="x-xs c-blue">Next project</span><span className="x-l" style={hang(next.client)}>{keepEnd(next.client)}</span><span className="x-xs c-muted">{next.title}</span></span>
             <span className="next__picture turned"><Image src={next.cover.src} alt="" fill sizes="(max-width: 809px) 92vw, 30vw" quality={85} /><span className="card__tile" aria-hidden="true"><Arrow /></span></span>
           </Link>
         </div>

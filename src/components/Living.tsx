@@ -18,7 +18,7 @@ function place(svg: SVGSVGElement, img: Element) {
 }
 
 /** A drawing that lives. It is a picture first, for everybody. Then the same file is read again and starts to move: `first`, once the page has come in, or else shortly before it is reached. */
-export function Living({ src, alt, name, lang, first = false }: { src: StaticImageData; alt: string; name: string; lang?: string; first?: boolean }) {
+export function Living({ src, alt, name, first = false }: { src: StaticImageData; alt: string; name: string; first?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
 
   usePage(() => {
@@ -50,5 +50,5 @@ export function Living({ src, alt, name, lang, first = false }: { src: StaticIma
     return () => { gone = true; near.disconnect(); end(); };
   });
 
-  return <div ref={root} className={`living living--${name}`}><Image src={src} alt={alt} lang={lang} unoptimized {...(first ? { preload: true, fetchPriority: 'high' as const } : { loading: 'lazy' as const })} /></div>;
+  return <div ref={root} className={`living living--${name}`}><Image src={src} alt={alt} unoptimized {...(first ? { preload: true, fetchPriority: 'high' as const } : { loading: 'lazy' as const })} /></div>;
 }

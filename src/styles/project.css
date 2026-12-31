@@ -14,7 +14,7 @@
 .prose > * + * { margin-top: 1.25rem; }
 .prose > * + h2 { margin-top: calc(var(--u) * 0.75); }
 .prose h2 { font-size: calc(var(--u) * 0.36); font-weight: 500; line-height: calc(var(--u) * 0.5); letter-spacing: -0.03em; }
-.prose h3 { font-size: 1.375rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.prose h3 { font-size: 1.375rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
 .prose ul { padding-left: 1.2em; list-style: disc; }
 .prose li + li { margin-top: 0.625rem; }
 .prose li::marker { color: var(--blue); }

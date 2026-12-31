@@ -13,7 +13,6 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans), sans-serif;
-  font-feature-settings: 'blwf' on, 'cv03' on, 'cv04' on, 'cv09' on, 'cv11' on;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -65,6 +64,7 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 :is(.footer__link, .text-link)::after { content: ''; position: absolute; inset: -5px -4px; }
 @media (max-width: 74.99em) { .text-link::after { inset: -0.75rem -0.5rem; } }
 .text-link:not(.t-label) { text-decoration: underline; text-decoration-color: rgb(241 242 245 / 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.text-link__back { display: inline-block; width: 0.75em; margin-right: 0.4em; vertical-align: -0.02em; fill: none; stroke: currentColor; stroke-width: 1.5; }
 @media (hover: hover) { :is(.footer__link, .text-link):hover { color: var(--blue); } }
 /* A line draws itself under a link, and leaves on the other side. */
 .footer__link { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat; transition: color 0.25s var(--ease), background-size 0.35s var(--ease); }

@@ -15,7 +15,7 @@ import { pageMetadata } from '../RootShell';
 
 export const metadata = pageMetadata('/');
 
-const NUMBERS = ['', 'Ένα', 'Δύο', 'Τρία', 'Τέσσερα', 'Πέντε'];
+const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
 
 export default async function Home() {
   const shown = (await getProjects()).slice(0, 5);
@@ -25,15 +25,15 @@ export default async function Home() {
       <section className="g hero">
         <Horse />
         <div className="hero__lines" aria-hidden="true" />
-        <a className="hero__base" href="#work" lang="el"><span>Λάρισα, Ελλάδα</span><span>Κύλισε <span aria-hidden="true">↓</span></span></a>
-        <div className="tile tile--free hero__title"><OnMount className="x-xl" text={'Κάθε brand θέλει το\u00a0δικό του\u00a0site'} lang="el" dot /></div>
-        <div className="tile tile--free hero__text mount-block" lang="el"><p className="x-s">Είμαστε μικρό στούντιο. Σχεδιάζουμε και χτίζουμε κάθε site από την αρχή.</p></div>
-        <div className="hero__go cells mount-block" lang="el"><Button href="/work" tone="cream">Η δουλειά</Button><Button href="/studio" tone="line">Το στούντιο</Button></div>
+        <a className="hero__base" href="#work"><span>Larissa, Greece</span><span>Scroll <span aria-hidden="true">↓</span></span></a>
+        <div className="tile tile--free hero__title"><OnMount className="x-xl" text={'Every brand deserves\u00a0its own\u00a0site'} dot /></div>
+        <div className="tile tile--free hero__text mount-block"><p className="x-s">We’re a small studio. We design and build every site from scratch.</p></div>
+        <div className="hero__go cells mount-block"><Button href="/work" tone="cream">See the work</Button><Button href="/studio" tone="line">The studio</Button></div>
       </section>
 
       {shown.length > 2 && (
         <section id="work" className="g projects proof" aria-labelledby="work-title">
-          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" lang="el" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">Κανένα ίδιο.</span></h2></div>
+          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">No two alike.</span></h2></div>
           <ProjectGrid projects={shown} />
         </section>
       )}

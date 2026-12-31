@@ -36,7 +36,7 @@ export default function Services() {
                 <ul className="service__list x-xs">{included.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
               <dl className="service__meta">
-                <div className="tile"><dt className="t-label c-muted">Timeline</dt><dd className="x-xs">{timeline}</dd></div>
+                <div className="tile"><dt className="t-label c-muted">Timeline</dt><dd className="x-xs nowrap">{timeline}</dd></div>
                 <div className="tile"><dt className="t-label c-muted">Ideal for</dt><dd className="x-xs">{idealFor}</dd></div>
               </dl>
               <Button href={`/contact?need=${id}`}>{button}</Button>

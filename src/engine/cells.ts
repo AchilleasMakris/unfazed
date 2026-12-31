@@ -38,7 +38,7 @@ export function wholeCells() {
     const fits = [...document.querySelectorAll<HTMLElement>(FIT)];
     fits.forEach((el) => { el.style.width = ''; });
     edges.forEach((el) => { el.style.marginTop = ''; });
-    const widths = fits.map((el) => Math.ceil(Math.min(el.getBoundingClientRect().width, writtenWidth(el)) / u - 0.0002) * u); // too narrow by a hair, and the last word would wrap
+    const widths = fits.map((el) => Math.ceil(writtenWidth(el) / u + 0.1) * u); // a little air, or the full stop stands on the line. No wider than max-width
     fits.forEach((el, i) => { el.style.width = `${widths[i]}px`; });
     whole(WHOLE, u);
     // One after another, because each one moves those below it.
