@@ -7,7 +7,7 @@ export type Service = {
   text: string;
   chips: readonly string[];
   /** Its drawing, as a plan and built: drawings/plans, see sections/Plan.tsx. */
-  drawing: 'horse' | 'horses' | 'wheat' | 'cat' | 'stork' | 'mountain' | 'redraw' | 'move';
+  drawing: 'amphora' | 'butterfly' | 'horse' | 'octopus' | 'owl' | 'peacock' | 'stork' | 'storks';
   /** A project that shows it. */
   project?: string;
 };
@@ -15,12 +15,12 @@ export type Service = {
 /** What clients ask for, in the words they use. The first four are also in the menu. */
 export const services: readonly Service[] = [
   { id: 'marketing-sites', name: 'Marketing sites', need: 'Marketing site', text: 'Pages that explain what you do and make it easy to reach you.', chips: ['Design', 'Next.js', 'Animation'], drawing: 'horse', project: 'allie-wine-office' },
-  { id: 'web-apps', name: 'Web apps', need: 'Web app', text: 'Tools that your customers or your team use in the browser.', chips: ['Interface', 'React', 'Next.js'], drawing: 'cat', project: 'study-saga' },
-  { id: 'headless-ecommerce', name: 'Headless ecommerce', need: 'Online shop', text: 'Your shop keeps its checkout. We design and build the rest.', chips: ['Shop design', 'Product pages', 'Next.js'], drawing: 'wheat' },
-  { id: 'redesigns', name: 'Redesigns', need: 'Redesign', text: 'A new design and new code for the website you already have.', chips: ['New design', 'Faster pages', 'Same domain'], drawing: 'redraw' },
-  { id: 'migrations', name: 'Migrations', need: 'Migration', text: 'We move your texts and photos, and you keep your web address.', chips: ['Content moved', 'Links kept', 'Same domain'], drawing: 'move' },
-  { id: 'portfolios', name: 'Portfolios', need: 'Portfolio', text: 'Your work shown large, with the text kept short.', chips: ['Galleries', 'Projects', 'CMS'], drawing: 'horses', project: 'marios-chadoulos' },
-  { id: 'dashboards', name: 'Dashboards', need: 'Dashboard', text: 'Your analytics on one clear screen.', chips: ['Analytics', 'Charts', 'Interface'], drawing: 'mountain' },
+  { id: 'web-apps', name: 'Web apps', need: 'Web app', text: 'Tools that your customers or your team use in the browser.', chips: ['Interface', 'React', 'Next.js'], drawing: 'octopus', project: 'study-saga' },
+  { id: 'headless-ecommerce', name: 'Headless ecommerce', need: 'Online shop', text: 'Your shop keeps its checkout. We design and build the rest.', chips: ['Shop design', 'Product pages', 'Next.js'], drawing: 'amphora' },
+  { id: 'redesigns', name: 'Redesigns', need: 'Redesign', text: 'A new design and new code for the website you already have.', chips: ['New design', 'Faster pages', 'Same domain'], drawing: 'butterfly' },
+  { id: 'migrations', name: 'Migrations', need: 'Migration', text: 'We move your texts and photos, and you keep your web address.', chips: ['Content moved', 'Links kept', 'Same domain'], drawing: 'storks' },
+  { id: 'portfolios', name: 'Portfolios', need: 'Portfolio', text: 'Your work shown large, with the text kept short.', chips: ['Galleries', 'Projects', 'CMS'], drawing: 'peacock', project: 'marios-chadoulos' },
+  { id: 'dashboards', name: 'Dashboards', need: 'Dashboard', text: 'Your analytics on one clear screen.', chips: ['Analytics', 'Charts', 'Interface'], drawing: 'owl' },
   { id: 'email-forms', name: 'Email & forms', need: 'Email and forms', text: 'Email on your own domain, and forms that reach your inbox.', chips: ['Your domain', 'Mailboxes', 'Contact forms'], drawing: 'stork' },
 ];
 

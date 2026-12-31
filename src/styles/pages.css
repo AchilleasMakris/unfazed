@@ -21,7 +21,8 @@
 .build__look { position: relative; display: block; height: calc(var(--u) * 4); overflow: hidden; }
 .build__name.x-m { --fs: calc(var(--u) * 0.34); --lh: calc(var(--u) * 0.42); }
 .plan { position: absolute; inset: 0; display: block; }
-.plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.build .plan { clip-path: inset(1px 0 0 1px); } /* the lines of the grid stay on top */
+.plan__built, .plan :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .plan__built { clip-path: circle(0 at 0 0); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.1, 1); }
 .build__text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 0.2); min-height: calc(var(--u) * 2); padding: var(--pad); box-shadow: inset 0 1px 0 var(--seam); }
 .build__say { display: grid; gap: calc(var(--u) * 0.26); }
