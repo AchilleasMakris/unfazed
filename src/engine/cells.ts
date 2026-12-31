@@ -14,7 +14,8 @@ const onItsWay = (el: Element) => {
   const moving = el.closest('.mount-block');
   return moving ? new DOMMatrixReadOnly(getComputedStyle(moving).transform).m42 : 0;
 };
-const next = (px: number, u: number) => Math.ceil(px / u - 0.005) * u;
+/** The next line of the grid. Chrome rounds every line of a rising title to whole pixels: a hair more than a cell is still that cell. */
+const next = (px: number, u: number) => Math.ceil(px / u - 0.03) * u;
 
 /** How wide a tile has to be for its longest line. A tile whose title wraps is otherwise as wide as it may be. */
 const writtenWidth = (el: HTMLElement) => {

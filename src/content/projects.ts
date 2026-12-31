@@ -19,7 +19,6 @@ const parts = (slug: string, ...lines: (Line | null)[]): Part[] => lines.flatMap
   const [text, alt, phoneAlt] = line;
   return [{ text, picture: { src: `/work/${slug}/part-${i + 1}.webp`, alt, width: 2400, height: 1550 }, phone: picture(slug, `part-${i + 1}-phone`, phoneAlt, 1080, 2337) }];
 });
-const detail = (slug: string, file: string, alt: string) => picture(slug, file, alt, 1600, 1033);
 
 const all: readonly Project[] = [
   {
