@@ -20,7 +20,7 @@ const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the 
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="You need one website, not five suppliers. We design it, build it, and set up the email and forms." />
+      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="We design, build and launch your website, and set up the email and contact forms that go with it." />
       <Builds />
 
       <section className="g service" aria-labelledby="every-title">
@@ -42,8 +42,8 @@ export default function Services() {
 
       <section id="ways" className="g ways" aria-labelledby="ways-title">
         <div className="pair">
-          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Only pay for what you need</Title></div>
-          <div className="tile tile--free"><p className="x-xs c-muted">A new website, monthly care, or a single change. You choose.</p></div>
+          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Three ways to work with us</Title></div>
+          <div className="tile tile--free"><p className="x-xs c-muted">You know the price before we start, whichever one you choose.</p></div>
         </div>
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (

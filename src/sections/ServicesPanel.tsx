@@ -44,7 +44,7 @@ export function ServicesPanel() {
   const { id, text, chips, drawing } = services[active];
   return (
     <section className="g services" aria-labelledby="services-title">
-        <div className="services__head"><div className="tile tile--fit"><Title id="services-title" className="x-l">{'One team. The\u00a0whole\u00a0site'}</Title></div></div>
+        <div className="services__head"><div className="tile tile--fit"><Title id="services-title" className="x-l">{'What we design and\u00a0build'}</Title></div></div>
         <div className="services__body" style={{ '--active': active } as CSSProperties}>
           <div className="services__list" role="tablist" aria-label="Services" aria-orientation="vertical" onKeyDown={onKeyDown}>
             {services.map((s, i) => (

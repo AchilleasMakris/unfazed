@@ -9,8 +9,8 @@ export async function Faq() {
     <section className="g faq" aria-labelledby="faq-title">
       <div className="faq__side">
         <div className="tile tile--free">
-        <Title id="faq-title" className="x-l">Straight answers</Title>
-        <p className="x-xs c-muted">Price, timing and what happens after launch. Still in doubt? A real human replies within one working day.</p>
+        <Title id="faq-title" className="x-l">Questions and answers</Title>
+        <p className="x-xs c-muted">Price, timing and what happens after launch. Send us any other question and we reply within one working day.</p>
         </div>
         <Button href="/contact">Ask a question</Button>
       </div>

@@ -24,13 +24,13 @@ export default async function Home() {
         <div className="hero__lines" aria-hidden="true" />
         <a className="hero__base" href="#work"><span>Larissa, Greece</span><span>Scroll <span aria-hidden="true">↓</span></span></a>
         <div className="tile tile--free hero__title"><OnMount className="x-xl" text={'Every brand deserves\u00a0its own\u00a0site'} dot /></div>
-        <div className="tile tile--free hero__text mount-block"><p className="x-s">We’re a small studio. We design and build every site from scratch.</p></div>
+        <div className="tile tile--free hero__text mount-block"><p className="x-s">Unfazed is a web design and development studio. We design and code every website from scratch.</p></div>
         <div className="hero__go cells mount-block"><Button href="/work" tone="cream">See the work</Button><Button href="/studio" tone="line">The studio</Button></div>
       </section>
 
       {shown.length > 2 && (
         <section id="work" className="g projects proof" aria-labelledby="work-title">
-          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" data-lines=""><span>Don’t take our word for it.</span> <span className="c-blue">Open them.</span></h2></div>
+          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" data-lines=""><span>Look at the work first.</span> <span className="c-blue">Then talk to us.</span></h2></div>
           <ProjectGrid projects={shown} />
         </section>
       )}
@@ -40,7 +40,7 @@ export default async function Home() {
         <div className="intro__text">
           <div className="tile tile--free">
           <Title id="intro-title" className="x-xs">Studio</Title>
-          <p className="x-lead" data-lines="">Anyone can have a website. <span className="c-blue">We build the one people remember.</span> Designed, coded and looked after by the same small team.</p>
+          <p className="x-lead" data-lines="">We start with what your business does and who visits your site. <span className="c-blue">Then we design and code a website around&nbsp;it.</span> You see real pages early, in your own browser and on your&nbsp;phone.</p>
           </div>
           <div className="cells"><Button href="/contact">Get in touch</Button></div>
         </div>

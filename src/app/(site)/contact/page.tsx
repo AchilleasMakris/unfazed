@@ -17,7 +17,7 @@ export default async function Contact() {
       <div className="contact__side">
         <div className="tile tile--free">
         <OnMount className="x-xl" text="Let’s talk" dot />
-        <p className="x-s mount-block">Tell us what you need. Within one working day you get a straight answer: what to do next, how long it takes and a first estimate.{!sends && ' The form opens in your own email app, filled in and ready to send.'}</p>
+        <p className="x-s mount-block">Tell us what you need. We reply within one working day with next steps, timing and a first estimate.{!sends && ' The form opens in your own email app, filled in and ready to send.'}</p>
         </div>
         <dl className="contact__facts mount-block">
           {([['Email', email], ['Studio', site.place], ['Languages', <><span lang="el">Ελληνικά</span>, English</>], ['Availability', slots]] as const).map(([name, value]) => (

@@ -27,7 +27,7 @@ const open = `.faq__answer{grid-template-rows:1fr!important;opacity:1!important}
 
 const home: Meta = {
   title: 'Unfazed | Web design and development studio, Larissa',
-  description: 'Unfazed is a small web design and development studio in Larissa, Greece. We design and build every site from scratch.',
+  description: 'Unfazed is a web design and development studio in Larissa, Greece. Every website is designed and coded from scratch, at a fixed price agreed in advance.',
 };
 
 export const rootMetadata: Metadata = {

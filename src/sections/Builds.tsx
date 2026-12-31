@@ -12,7 +12,7 @@ export async function Builds() {
     <section id="builds" className="g builds" aria-labelledby="builds-title">
       <div className="pair">
         <div className="tile tile--fit"><Title id="builds-title" className="x-l">What we build</Title></div>
-        <div className="tile tile--free"><p className="x-xs c-muted">Everything starts as a plan. Then we build it.</p></div>
+        <div className="tile tile--free"><p className="x-xs c-muted">We agree on the plan with you, then we build it.</p></div>
       </div>
       <ul className="builds__list">
         {services.map(({ id, name, text, drawing, project: slug }) => {

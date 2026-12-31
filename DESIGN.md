@@ -163,3 +163,7 @@ website, **the brand**, what the site does, the phones, photos or drawings.
 - **What the site does** shows pieces of the interface, large enough to read, on the ground of that website: 2400 by 1550, with the
   piece in the middle 1550, because a phone shows that square. The first stands alone and large, the others in pairs.
 - A logo belongs to the client. The page does not say that we drew it, unless we did.
+
+## Voice
+
+Plain and exact. A heading says what the section holds or what we do, in words a client would use. Every claim is one we can show or keep: prices, dates and who does the work. No slogans, no digs at other studios, no "not this but that", no em dashes.
