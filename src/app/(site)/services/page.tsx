@@ -21,7 +21,7 @@ const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the 
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="We design and build websites, and set up what comes with them: email, contact forms and dashboards." />
+      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="You need one website, not five suppliers. We design it, build it, and set up the email and forms." />
       <nav className="g jump mount-block" aria-label="Jump to a service">
         <ul>{[...services, { id: 'ways', name: 'Ways to work' }].map(({ id, name }) => <li key={id} className={`jump__${id}`}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
       </nav>
@@ -49,7 +49,7 @@ export default function Services() {
 
       <section id="ways" className="g ways" aria-labelledby="ways-title">
         <div className="pair">
-          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Ways to work</Title></div>
+          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Only pay for what you need</Title></div>
           <div className="tile tile--free"><p className="x-xs c-muted">A new website, monthly care, or a single change. You choose.</p></div>
         </div>
         <ul className="ways__cards">

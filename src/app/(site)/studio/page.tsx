@@ -16,16 +16,16 @@ const RULES = [
 export default function Studio() {
   return (
     <>
-      <PageHero title="Studio" drawing={{ src: cat, alt: 'A cat asleep on a keyboard', name: 'cat' }} text="Unfazed is a small team of designers and developers in Larissa. We design and build websites." />
+      <PageHero title="Studio" drawing={{ src: cat, alt: 'A cat asleep on a keyboard', name: 'cat' }} text="Big agencies give you an account manager. We give you the people who do the work." />
       <section className="g manifesto">
-        <div className="tile tile--free"><p className="x-lead" data-lines="">We believe the best websites are <strong>built to move.</strong> A design you recognise at once, pages that open without a wait, and motion that makes every screen feel{'\u00a0'}<strong>alive.</strong></p></div>
+        <div className="tile tile--free"><p className="x-lead" data-lines="">Your website speaks <strong>before you do.</strong> People decide in a moment whether they trust you. We make sure that moment goes{'\u00a0'}<strong>your way.</strong></p></div>
       </section>
       <About founder />
       <section className="g rules" aria-labelledby="rules-title">
         <div className="tile tile--fit"><Title id="rules-title" className="x-l">Three rules we never break</Title></div>
         <ul className="rules__list">{RULES.map(([title, text]) => <li key={title} className="tile" data-rise=""><h3 className="x-s">{title}</h3><p className="x-xs c-muted">{text}</p></li>)}</ul>
       </section>
-      <CallToAction first="Want to work" second="together?" />
+      <CallToAction first="Enough about us." second="Your turn." />
     </>
   );
 }

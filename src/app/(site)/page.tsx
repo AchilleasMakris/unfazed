@@ -15,11 +15,8 @@ import { pageMetadata } from '../RootShell';
 
 export const metadata = pageMetadata('/');
 
-const NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
-
 export default async function Home() {
   const shown = (await getProjects()).slice(0, 5);
-  const number = NUMBERS[shown.length];
   return (
     <>
       <section className="g hero">
@@ -33,7 +30,7 @@ export default async function Home() {
 
       {shown.length > 2 && (
         <section id="work" className="g projects proof" aria-labelledby="work-title">
-          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" data-lines=""><span>{number} brands.</span> <span>{number} sites.</span> <span className="c-blue">No two alike.</span></h2></div>
+          <div className="tile tile--fit proof__head"><h2 id="work-title" className="x-l" data-lines=""><span>Don’t take our word for it.</span> <span className="c-blue">Open them.</span></h2></div>
           <ProjectGrid projects={shown} />
         </section>
       )}
@@ -43,7 +40,7 @@ export default async function Home() {
         <div className="intro__text">
           <div className="tile tile--free">
           <Title id="intro-title" className="x-xs">Studio</Title>
-          <p className="x-lead" data-lines="">An independent studio building <span className="c-blue">{'websites\u00a0that\u00a0move.'}</span> We design them, build them, and set up the email and forms behind them.</p>
+          <p className="x-lead" data-lines="">Anyone can have a website. <span className="c-blue">We build the one people remember.</span> Designed, coded and looked after by the same small team.</p>
           </div>
           <div className="cells"><Button href="/contact">Get in touch</Button></div>
         </div>

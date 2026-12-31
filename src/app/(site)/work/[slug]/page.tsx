@@ -81,7 +81,7 @@ export default async function Case({ params }: Props) {
           </Link>
         </div>
       )}
-      <CallToAction first="Got a brand" second="like this?" />
+      <CallToAction first="The next one" second="is yours." />
       <JsonLd data={{ '@type': 'CreativeWork', name: title, about: client, description: summary, url: `${site.url}/work/${slug}`, creator: { '@type': 'Organization', name: site.name, url: site.url } }} />
     </>
   );
