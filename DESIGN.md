@@ -77,6 +77,7 @@ left: `src/components/hang.ts` takes it away, so the ink of a title starts at th
 | How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `scene-life.ts` (the two hands, the candle, the stork), `still-life.ts` (the others) |
 | How a shape bends without coming apart | `src/sections/bend.ts` |
 | The wind, and when a drawing may move | `src/sections/wind.ts` |
+| The first moment of a visit | `src/engine/opening.ts`, `src/components/Opening.tsx` |
 | The bar and the menu | `src/components/Nav.tsx`, `src/styles/menu.css` |
 | The grid, the buttons and the homepage | `src/styles/grid.css` |
 | The projects, the same on the homepage and on the Work page | `src/components/ProjectCard.tsx` |
@@ -93,6 +94,12 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
 
 ## Motion
 
+- **The opening** (`src/engine/opening.ts`, `src/components/Opening.tsx`, `src/styles/opening.css`), once in a tab: the grid is drawn, the three
+  lanes of the symbol turn their corner, and a row of cells fills up with the loading. Then the symbol goes to its place in the menu,
+  and the cells open from where it stood: the page change, not a second effect. The page can be seen after 1.6 seconds. A key, a tap or the
+  wheel goes on at once. The first part is CSS and a few lines in the head, because the scripts are not there yet, and if they never come it
+  leaves by itself after 7 seconds. It waits for the fonts and for the pictures of the first window, 1.5 seconds at most.
+  To see it again, put `?opening` behind an address.
 - **A page change** (`src/engine/turn.ts`): the cells of the grid close over the old page, one after the other in a wave that
   starts where the visitor clicked, and open over the next one in the same order. The order comes from the distance, never from
   chance. The cells are ink with a thin blue edge, drawn on one canvas (`#curtain`). The screen stays closed until the next page has

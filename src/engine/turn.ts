@@ -168,10 +168,10 @@ export function hold(pathname: string) {
   return change.gate;
 }
 
-/** The pictures that the next page opens with get a moment to be there when it can be seen. */
-export async function nearly() {
+/** The pictures that a page opens with get a moment to be there when it can be seen. */
+export async function nearly(patience = 150) {
   const seen = [...document.querySelectorAll<HTMLImageElement>('#main img')].filter((image) => image.getBoundingClientRect().top + scrollY < innerHeight);
-  if (seen.length) await Promise.race([Promise.allSettled(seen.map((image) => image.decode())), new Promise((done) => setTimeout(done, 150))]);
+  if (seen.length) await Promise.race([Promise.allSettled(seen.map((image) => image.decode())), new Promise((done) => setTimeout(done, patience))]);
 }
 
 /** The next page is in place, and the cells open on it. Ends when all of it can be seen. */
@@ -186,6 +186,19 @@ export async function land() {
   if (now) return;
   hide();
   page().classList.remove('is-turning');
+}
+
+/** The first page of a visit: every cell is closed, around the place where they will open. */
+export function cover(point: Point) {
+  from = point;
+  draw(0, true);
+  gsap.set(curtain(), { autoAlpha: 1 });
+}
+
+/** And they open, a little slower than between two pages: this one is an entrance. */
+export async function uncover() {
+  await move(whole(OPEN) * 1.35, whole(OPEN), 0, true);
+  if (!now) hide();
 }
 
 /** From a page that stands outside the site, the 404 of an unknown address: the cells close and the browser loads the next page. */

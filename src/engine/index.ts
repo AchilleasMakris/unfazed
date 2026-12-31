@@ -11,6 +11,7 @@ import { wholeCells } from './cells';
 import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { measure } from './measure';
+import { opening } from './opening';
 import { initReveals } from './reveal';
 import { endGlide, jumpToHash, resetScroll, startSmooth, stay } from './scroll';
 import { announce, finish, keepGrid, land, nearly, type Point } from './turn';
@@ -79,7 +80,8 @@ export async function boot() {
   if (!prefersReducedMotion()) watchSpeed();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
-  if (!change) initPage(); // a quick click may already have started the next page
+  const start = () => { if (!change) initPage(); }; // someone may already be on the way to the next page
+  await opening(start);
 }
 
 /** Someone goes to another page. The old one stays as it is until the next one is ready to come up. */

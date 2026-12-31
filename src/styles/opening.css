@@ -1,0 +1,30 @@
+/* The first moment of a visit, see engine/opening.ts. `is-opening`: it covers the page, which holds its breath. `is-entering`: the cells open.
+   --row is the last whole row of the window, --n the cell that the loading has reached. Both come from the head (app/RootShell.tsx). */
+.opening { display: none; }
+.is-opening .opening, .is-entering .opening { position: fixed; top: 0; left: 0; z-index: 12; display: block; width: var(--w, 100%); height: 100vh; height: 100lvh; overflow: hidden; touch-action: none; }
+.is-entering .opening { pointer-events: none; }
+.opening__ground { position: absolute; inset: 0; background: var(--ink); }
+.opening__ground::before, .opening__ground::after { content: ''; position: absolute; inset: 0; animation: 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.opening__ground::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); animation-name: draw-down; }
+.opening__ground::after { background: linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); animation-name: draw-across; }
+/* Two cells high, in the middle of the window and on the lines. */
+.opening svg { position: absolute; top: calc(var(--middle, 3) * var(--u)); left: calc(50% - var(--u) * 1.17); width: calc(var(--u) * 2.34); height: calc(var(--u) * 2); }
+.opening mask path { stroke-dasharray: 1 2; animation: lane 0.95s cubic-bezier(0.65, 0, 0.2, 1) both; }
+.opening mask:nth-of-type(1) path { animation-delay: 0.2s; }
+.opening mask:nth-of-type(2) path { animation-delay: 0.3s; }
+.opening mask:nth-of-type(3) path { animation-delay: 0.4s; }
+@keyframes lane { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* The loading: one cell walks along the last row and leaves the others filled. */
+.opening__row { position: absolute; top: calc(var(--row, 7) * var(--u)); left: 0; width: 100%; height: var(--u); animation: row-in 0.3s linear 0.2s both; }
+@keyframes row-in { from { opacity: 0; } }
+.opening__trail, .opening__cell { position: absolute; top: 0; left: 0; height: 100%; }
+.opening__trail { width: calc(var(--n, 0) * var(--u)); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) 100%, var(--panel); }
+.opening__cell { display: flex; align-items: flex-end; width: var(--u); padding: var(--pad); background: var(--blue); color: var(--ink); transform: translateX(calc(var(--n, 0) * var(--u))); }
+.opening__number { font: 500 calc(var(--u) * 0.3)/0.75 var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+
+/* Under it nothing plays yet, and the menu waits above the window. */
+.is-opening #main *, .is-opening #main *::before, .is-opening #main *::after { animation-play-state: paused !important; }
+.is-opening .nav__row > *, .is-opening .nav__row::before { transform: translateY(-101%); }
+.is-entering .nav__symbol svg { visibility: hidden; } /* the large one is on its way here */
+.with-opening:not(.has-opened) .hero::before, .with-opening:not(.has-opened) .hero::after { animation: none; } /* the lines are drawn already */
+@media print { .opening { display: none !important; } }

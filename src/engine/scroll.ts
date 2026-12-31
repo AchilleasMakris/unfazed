@@ -23,7 +23,7 @@ export function startSmooth() {
     autoRaf: true, // it only draws while the page moves
     autoResize: false, naiveDimensions: true, // asks the page how tall it is. What it remembers is wrong for a moment after "back"
     virtualScroll: ({ deltaX, deltaY, event }) => {
-      if (/is-(turning|menu)/.test(document.documentElement.className)) { if (event.cancelable) event.preventDefault(); return false; } // the page is behind the cells
+      if (/is-(turning|menu|opening)/.test(document.documentElement.className)) { if (event.cancelable) event.preventDefault(); return false; } // the page is behind the cells
       return Math.abs(deltaY) > Math.abs(deltaX); // sideways belongs to the browser: the row of steps, and "back" with two fingers
     },
     prevent: (el) => el.matches('textarea, .menu') && el.scrollHeight > el.clientHeight, // they scroll by themselves
