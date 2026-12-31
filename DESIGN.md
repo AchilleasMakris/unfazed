@@ -80,6 +80,7 @@ The website is in English. The Greek texts of the homepage are kept in `src/cont
 |---|---|
 | The drawings. A file shows the first moment of its movement, so nobody sees the change | `src/drawings/*.svg` |
 | A drawing on a page: first the picture, then the living one in its place | `src/components/Living.tsx` |
+| What we build: our drawings as plans (`*-plan.svg`: lines, frame, guides) that become the drawing (`*-built.svg`) under the pointer. Both have the same frame, so they lie on each other. They stand still | `src/sections/Builds.tsx`, `src/drawings/plans/` |
 | A drawing on its base | `src/components/Standing.tsx` |
 | How each one moves | `src/sections/horse-life.ts` (the horse), `sky-life.ts` (Olympus), `scene-life.ts` (the two hands, the candle, the stork), `still-life.ts` (the others) |
 | How a shape bends without coming apart | `src/sections/bend.ts` |

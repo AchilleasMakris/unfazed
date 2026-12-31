@@ -43,7 +43,7 @@ export default async function Home() {
         <div className="intro__text">
           <div className="tile tile--free">
           <Title id="intro-title" className="x-xs">Studio</Title>
-          <p className="x-lead" data-lines="">An independent studio building <span className="c-blue">{'brands\u00a0that\u00a0move.'}</span> We turn sharp strategy into identities, websites and motion that people remember.</p>
+          <p className="x-lead" data-lines="">An independent studio building <span className="c-blue">{'websites\u00a0that\u00a0move.'}</span> We design them, build them, and set up the email and forms behind them.</p>
           </div>
           <div className="cells"><Button href="/contact">Get in touch</Button></div>
         </div>

@@ -9,7 +9,8 @@
   .faq { grid-template-columns: calc(var(--u) * 9) calc(var(--u) * 13); }
   .service { grid-template-columns: calc(var(--u) * 10) calc(var(--u) * 11); }
   .service__image { height: calc(var(--u) * 11); }
-  .ways__cards, .rules__list { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 8) calc(var(--u) * 7); }
+  .build__look { height: calc(var(--u) * 6); }
+  .ways__cards, .rules__list, .builds__list { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 8) calc(var(--u) * 7); }
   .way__look { height: calc(var(--u) * 5); }
   .manifesto .tile { width: calc(var(--u) * 15); margin-left: calc(var(--u) * 7); }
   .jump ul { grid-template-columns: 6fr 5fr 6fr 5fr; }

@@ -43,7 +43,7 @@ export function Form({ sends }: { sends: boolean }) {
   const [state, action, sending] = useActionState(!ready ? sendMessage : sends ? safeSend : handOver, empty, '/contact');
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
-  // A button on the services page brings its choice along: /contact?need=web-design or ?pace=sprint
+  // A button on the services page brings its choice along: /contact?need=web-design or ?pace=care
   const asked = new URLSearchParams(useSyncExternalStore(never, () => location.search, () => ''));
   const need = services.find((s) => s.id === asked.get('need'))?.need;
   const [dropped, setDropped] = useState(false);
@@ -90,8 +90,8 @@ export function Form({ sends }: { sends: boolean }) {
     >
       {way && (
         <div className="form__pace t-label">
-          <span><span className="c-muted">Your pace:</span> {way.name}, {way.time.toLowerCase()}</span>
-          {!sent && <button type="button" onClick={() => { setDropped(true); form.current?.querySelector<HTMLElement>('[name="name"]')?.focus(); }}>Remove<span className="sr-only"> this pace</span></button>}
+          <span><span className="c-muted">Your choice:</span> {way.name}, {way.time.toLowerCase()}</span>
+          {!sent && <button type="button" onClick={() => { setDropped(true); form.current?.querySelector<HTMLElement>('[name="name"]')?.focus(); }}>Remove<span className="sr-only"> this choice</span></button>}
           <input type="hidden" name="pace" value={`${way.name}, ${way.time.toLowerCase()}`} />
         </div>
       )}

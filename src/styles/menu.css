@@ -38,7 +38,7 @@
 @media (min-aspect-ratio: 18/10) { .menu { --air: 0px; } } /* a low window has eight cells, and all of it fits */
 .is-open .menu { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .menu a { position: relative; }
-.menu__list { grid-column: 2 / span 8; box-shadow: 0 1px 0 var(--line); }
+.menu__list { grid-column: 2 / span 9; box-shadow: 0 1px 0 var(--line); }
 .menu__list > li { box-shadow: 0 -1px 0 var(--line); }
 /* No line of the grid runs through a word. The crosses at the corners of the cells stay. */
 .menu__link::after, .menu__service::after, .menu__facts > p::before { content: ''; position: absolute; inset: 5px; z-index: -2; background: var(--ink); opacity: 0; transition: opacity 0.2s; }
@@ -63,7 +63,8 @@
 }
 .menu :focus-visible { outline-offset: -4px; }
 .menu__services { display: flex; box-shadow: 0 -1px 0 var(--line); }
-.menu__services > li { flex: 1; }
+.menu__services > li { flex: none; width: calc(var(--u) * 2); }
+.menu__services > li:nth-child(2) { flex: 1; } /* the longest */
 .menu__services > li + li { box-shadow: -1px 0 0 var(--line); }
 .menu__service { display: flex; align-items: center; height: var(--u); padding: 0 0 0 var(--pad); font: 500 max(1rem, calc(var(--u) * 0.225))/1.25 var(--font-sans), sans-serif; letter-spacing: -0.03em; }
 .menu__services > li:first-child .menu__service { padding-left: 0; }
@@ -101,6 +102,17 @@
   .menu__all { display: none; }
   .menu__facts { margin-top: var(--u); }
   .menu__facts > p:last-child { width: auto; }
+  .menu__services > li { flex: 1; }
+}
+/* a small tablet: two and two */
+@media (min-width: 37.5em) and (max-width: 47.99em) {
+  .menu__services { flex-wrap: wrap; }
+  .menu__services > li:nth-child(n) { flex: none; width: 50%; }
+  .menu__services > li:nth-child(n + 3) { box-shadow: 0 -1px 0 var(--line); }
+  .menu__services > li:nth-child(4) { box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line); }
+  .menu__services > li:nth-child(3) .menu__service { padding-left: 0; }
+  .menu__services > li:nth-child(3) .menu__service > span { transition: transform 0.45s var(--ease); }
+  .menu__services > li:nth-child(3) .menu__service:is(:hover, :focus-visible, .is-going) > span { transform: translateX(var(--pad)); }
 }
 @media (max-width: 37.49em) {
   .menu__list, .menu__work, .menu__facts { grid-column: 1 / -1; }

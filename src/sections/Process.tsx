@@ -6,7 +6,7 @@ export function Process() {
   return (
     <section className="g process" aria-labelledby="process-title">
       <div className="pair">
-        <div className="tile tile--fit"><Title id="process-title" className="x-l">Studio Method</Title></div>
+        <div className="tile tile--fit"><Title id="process-title" className="x-l">How we work</Title></div>
         <div className="tile tile--free"><p className="x-xs c-muted">Five clear stages, one small team. You always know what happens next and why.</p></div>
       </div>
       <ol className="process__list">

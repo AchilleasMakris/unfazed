@@ -1,6 +1,6 @@
 # Adding projects without code
 
-Projects, questions, availability and the "brands launched" number live in Sanity. You edit them at
+Projects, questions, availability and the "websites launched" number live in Sanity. You edit them at
 `/cms` on the website. Everything else (page texts, services, legal text) stays in the code.
 
 ## Connect it, once
@@ -81,7 +81,7 @@ which is used as long as the CMS has none for them.
 | Change the order | **Site settings**, then **Order of the projects**, and drag. The homepage shows the first five |
 | Change a project | Edit it and publish again |
 | Hide a project | Open it, then **Unpublish** in the menu next to Publish |
-| Change availability, questions or "brands launched" | **Site settings** |
+| Change availability, questions or "websites launched" | **Site settings** |
 
 Do not change the page address of a project that is online, or old links to it stop working.
 

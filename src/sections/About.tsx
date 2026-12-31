@@ -10,7 +10,7 @@ export async function About({ founder = false }: { founder?: boolean }) {
     <section className={`g about${founder ? ' about--two' : ''}`} aria-labelledby="about-title">
         <div className="about__head"><div className="tile tile--fit"><Title id="about-title" className="x-l">{founder ? 'Who you’ll\u00a0meet' : 'Small\u00a0team. Big\u00a0footprint'}</Title></div></div>
         <div className="about__cards">
-          {!founder && <div className="about__card about__number" data-rise=""><p className="t-label c-muted">Brands launched</p><p className="about__big">{launched}</p></div>}
+          {!founder && <div className="about__card about__number" data-rise=""><p className="t-label c-muted">Websites launched</p><p className="about__big">{launched}</p></div>}
           <div className="about__card about__photo" data-rise=""><Polaroid turns={!founder} /></div>
           <div className="about__card about__info" data-rise="">
             {founder ? <div className="about__note">{site.note.map((line, i) => <p key={line} className={i ? 'x-s' : 'x-m c-blue'}>{line}</p>)}</div> : <div className="about__facts">

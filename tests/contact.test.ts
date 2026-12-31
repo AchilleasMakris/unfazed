@@ -44,16 +44,16 @@ test('a good message is sent once, with a reply address', async () => {
   assert.match(body.text, /We need a site\.\nBy May\./);
 });
 
-test('the pace from the services page goes along, in one short line', async () => {
-  await sendMessage(empty, filled({ pace: 'Sprint, 2–3 weeks' }));
-  assert.match(JSON.parse(String(calls[0].init.body)).text, /Needs: Website, Motion\nPace: Sprint, 2–3 weeks\n/);
+test('the choice from the services page goes along, in one short line', async () => {
+  await sendMessage(empty, filled({ pace: 'Monthly care, every month' }));
+  assert.match(JSON.parse(String(calls[0].init.body)).text, /Needs: Website, Motion\nChoice: Monthly care, every month\n/);
   await sendMessage(empty, filled({ pace: `a\nb${'x'.repeat(500)}` }));
-  assert.match(JSON.parse(String(calls[1].init.body)).text, /\nPace: a bx{57}\n/);
+  assert.match(JSON.parse(String(calls[1].init.body)).text, /\nChoice: a bx{57}\n/);
   await sendMessage(empty, filled());
-  assert.doesNotMatch(JSON.parse(String(calls[2].init.body)).text, /Pace/);
+  assert.doesNotMatch(JSON.parse(String(calls[2].init.body)).text, /Choice/);
 });
 
-test('every service and every pace has its own address for the form', () => {
+test('every service and every way to work has its own address for the form', () => {
   for (const list of [services.map((s) => s.id), ways.map((w) => w.id), services.map((s) => s.need)]) assert.equal(new Set(list).size, list.length);
 });
 

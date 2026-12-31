@@ -35,7 +35,7 @@ export const toText = (v: Values) => [
   `${v.name} <${v.email}>`,
   v.company ? `Company: ${v.company}` : null,
   v.needs.length ? `Needs: ${v.needs.join(', ')}` : null,
-  v.pace ? `Pace: ${v.pace}` : null,
+  v.pace ? `Choice: ${v.pace}` : null,
   '',
   v.message,
 ].filter((l) => l !== null).join('\n');

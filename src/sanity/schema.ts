@@ -113,7 +113,7 @@ const settings = defineType({
     defineField({ name: 'projects', title: 'Order of the projects', type: 'array', description: 'Drag to change the order. The homepage shows the first five. A new project comes first until you place it here.', of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }], weak: true })], validation: (r) => r.unique() }),
     defineField({ name: 'availability', title: 'Availability on the about card', type: 'string' }),
     defineField({ name: 'slots', title: 'Availability on the contact page', type: 'string' }),
-    defineField({ name: 'launched', title: 'Brands launched', type: 'string', description: 'The number on the homepage, like 5+.' }),
+    defineField({ name: 'launched', title: 'Websites launched', type: 'string', description: 'The number on the homepage, like 5+.' }),
     defineField({
       name: 'questions', title: 'Questions and answers', type: 'array',
       of: [defineArrayMember({

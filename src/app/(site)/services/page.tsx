@@ -9,21 +9,24 @@ import candle from '@/drawings/candle.svg';
 import drawing from '@/drawings/hand-drawing.svg';
 import front from '@/drawings/horse-front.svg';
 import { services, ways } from '@/content/services';
+import { Builds } from '@/sections/Builds';
 import { CallToAction } from '@/sections/CallToAction';
 import { pageMetadata } from '../../RootShell';
 
-export const metadata = pageMetadata('/services', { title: 'Web design, branding and motion services', description: 'Brand strategy, visual identity, web design and development, and motion, by one small team in Larissa, Greece.' });
+export const metadata = pageMetadata('/services', { title: 'Web design and development services', description: 'Web design, web development, email on your own domain, contact forms and dashboards, by one small team in Larissa, Greece.' });
 
-/** What each way of working looks like: an idea on paper, the whole thing put together, and a light that stays on. */
+/** What each way of working looks like: one line that changes, the whole thing put together, and a light that stays on. */
 const LOOKS = [[drawing, 'A hand that draws a line, with sheets of paper in the wind', 'drawing'], [building, 'A hand that puts the squares of a page in their place', 'building'], [candle, 'A candle that keeps burning in the wind', 'candle']] as const;
 
 export default function Services() {
   return (
     <>
-      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="Four disciplines, one small team. Hire us for a single sprint or the whole journey from first workshop to launch day." />
+      <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="We design and build websites, and set up what comes with them: email, contact forms and dashboards." />
       <nav className="g jump mount-block" aria-label="Jump to a service">
-        <ul>{[...services, { id: 'ways', name: 'Pick your pace' }].map(({ id, name }) => <li key={id} className={`jump__${id}`}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
+        <ul>{[...services, { id: 'ways', name: 'Ways to work' }].map(({ id, name }) => <li key={id} className={`jump__${id}`}><a className="x-s" href={`#${id}`}>{name}<svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M7 1.5v11M2.5 8L7 12.5 11.5 8" /></svg></a></li>)}</ul>
       </nav>
+
+      <Builds />
 
       {services.map(({ id, name, image, lead, text, included, timeline, idealFor, button }, i) => (
         <section key={id} id={id} className={`g service${i % 2 ? ' service--right' : ''}`} aria-labelledby={`${id}-title`}>
@@ -46,8 +49,8 @@ export default function Services() {
 
       <section id="ways" className="g ways" aria-labelledby="ways-title">
         <div className="pair">
-          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Pick your pace</Title></div>
-          <div className="tile tile--free"><p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p></div>
+          <div className="tile tile--fit"><Title id="ways-title" className="x-l">Ways to work</Title></div>
+          <div className="tile tile--free"><p className="x-xs c-muted">A new website, monthly care, or a single change. You choose.</p></div>
         </div>
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (
