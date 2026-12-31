@@ -16,10 +16,10 @@ function onScreen({ photo, page, corners }: Laptop, frame: HTMLElement) {
 }
 
 /**
- * The film of a website over its picture. Under a mouse that rests on it, it plays once, and begins with the very picture that is there already.
- * `of`: what the mouse rests on. `reach`: how far down the window that may stand, as a part of its height.
+ * The film of a website on the laptop in its photo. Under a mouse that rests on it, it plays once, and begins with the very picture that is there already.
+ * `of`: what the mouse rests on.
  */
-export function HoverFilm({ src, of, reach = 1, laptop, className = '' }: { src: string; of: string; reach?: number; laptop?: Laptop; className?: string }) {
+export function HoverFilm({ of, laptop }: { of: string; laptop: Laptop }) {
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -36,10 +36,10 @@ export function HoverFilm({ src, of, reach = 1, laptop, className = '' }: { src:
       clearTimeout(wait);
       let last = NaN;
       const look = () => {
-        const { top } = holder.getBoundingClientRect(), still = Math.abs(top - last) < 1 && top < innerHeight * reach;
+        const { top } = holder.getBoundingClientRect(), still = Math.abs(top - last) < 1 && top < innerHeight;
         last = top;
         if (!still) { wait = window.setTimeout(look, REST); return; }
-        if (laptop) film.style.transform = onScreen(laptop, film.parentElement!);
+        film.style.transform = onScreen(laptop, film.parentElement!);
         film.play().catch(() => {}); // a browser that saves power may refuse
       };
       look();
@@ -58,7 +58,7 @@ export function HoverFilm({ src, of, reach = 1, laptop, className = '' }: { src:
       film.removeEventListener('playing', on);
       film.removeEventListener('ended', stop);
     };
-  }, [of, reach, laptop]);
+  }, [of, laptop]);
 
-  return <video ref={video} className={`hover-film ${className}`} src={src} style={laptop && { width: laptop.page[0], height: laptop.page[1] }} preload="none" muted playsInline aria-hidden="true" tabIndex={-1} />;
+  return <video ref={video} className="hover-film" src={laptop.film} style={{ width: laptop.page[0], height: laptop.page[1] }} preload="none" muted playsInline aria-hidden="true" tabIndex={-1} />;
 }

@@ -1,6 +1,6 @@
 /* A project opens with its title, the facts and the cover, tile by tile */
 .case { padding-block: var(--u) 0; }
-.case__line { display: flex; align-items: flex-start; justify-content: space-between; }
+.case__line { display: flex; align-items: flex-end; justify-content: space-between; }
 .case__line dl { display: flex; flex-wrap: wrap; }
 .case__line dl > div { flex: none; gap: max(0.875rem, calc(var(--u) * 0.17)); width: calc(var(--u) * 3); }
 .case__cover { height: calc(var(--u) * 9); }
@@ -25,7 +25,7 @@
 .parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .part--wide { grid-column: 1 / -1; }
 .part { display: flex; flex-direction: column; padding-bottom: var(--u); }
-.part > .tile { flex: 1; margin-left: var(--in); } /* one cell into its picture. At the left that is the line of the titles */
+.part > .tile { flex: 1; margin-inline: var(--in); } /* one cell into its picture. At the left that is the line of the titles */
 .part__view { display: block; height: calc(var(--u) * 6); overflow: hidden; background: var(--panel); }
 .part--wide .part__view { height: calc(var(--u) * 11); }
 .part__view img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
@@ -61,6 +61,7 @@
 @media (max-width: 74.99em) {
   .case__cover { height: calc(var(--u) * 7); }
   .story { grid-template-columns: minmax(0, 1fr); }
+  .part:not(.part--wide) > .tile { margin-right: 0; }
   .part__view { height: calc(var(--u) * 4); }
   .part--wide .part__view { height: calc(var(--u) * 8); }
   .phones__panel { --tall: calc(var(--u) * 6); height: calc(var(--u) * 8); }

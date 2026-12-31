@@ -15,7 +15,7 @@ export default async function Contact() {
   return (
     <section className="g contact">
       <div className="contact__side">
-        <div className="tile">
+        <div className="tile tile--free">
         <OnMount className="x-xl" text="Let’s talk" dot />
         <p className="x-s mount-block">Tell us about your project. We’ll reply within one working day with next steps, timing and a first estimate.{!sends && ' The form opens in your own email app, filled in and ready to send.'}</p>
         </div>

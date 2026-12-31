@@ -54,14 +54,14 @@ export default async function Case({ params }: Props) {
         <div className="tile tile--fit mount-block"><p className="x-xs"><Link className="text-link" href="/work">← All work</Link></p></div>
         <div className="tile tile--fit"><OnMount className="x-xl" text={title} dot /></div>
         <div className="case__line mount-block">
-          <dl>{facts.map(([name, value]) => <div key={name} className="tile"><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
+          <dl>{facts.map(([name, value]) => <div key={name} className="tile tile--free"><dt className="t-label c-muted">{name}</dt><dd className="x-xs">{value}</dd></div>)}</dl>
           {url && <Button href={url} tone="cream" away>Visit site</Button>}
         </div>
       </header>
       <div className="case__cover turned mount-block"><Image src={cover.src} alt={cover.alt} fill preload quality={85} sizes="100vw" /></div>
       <section className="g story" aria-label="Overview">
-        <div className="tile story__label"><h2 className="x-xs c-muted">Overview</h2></div>
-        <div className="tile">
+        <div className="tile tile--free story__label"><h2 className="x-xs c-muted">Overview</h2></div>
+        <div className="tile tile--free">
           <p className="x-lead" data-lines="">{keepHyphens(summary)}</p>
           <div className="prose x-xs"><PortableText value={body} components={prose} /></div>
         </div>

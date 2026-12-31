@@ -8,14 +8,16 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
 
 1. **One unit.** The page is 18 cells wide (24 on very wide windows, 12 on a tablet, 6 on a phone) and nothing is left
    over: the cell (`--u`) changes its size, never the count.
-2. **Every text sits on a tile.** A tile (`.tile`) is a rectangle of whole cells that become one, as cells of a table do.
-   Its ground covers the lines inside, so none runs through a word, and a thin line marks its edge. Never put a text
-   straight on the grid, never put a tile in a tile.
+2. **Every text stands on whole cells** (`.tile`), which become one: no line of the grid runs through a word. There are two kinds.
+   A **free text** (`.tile--fit` for titles, `.tile--free`) has no edge and begins right on a line, where the pictures and boxes under
+   it begin. A frame around one text says nothing. A **box** has an edge, and exists only in a set: the questions, the stages, the
+   facts, the form, the services, the footer. Never put a tile in a tile.
 3. **Every box is whole cells**, its place and its size. Text decides some sizes, so `src/engine/cells.ts` gives a tile
-   the rest of its last cell in height (and in width: `.tile--fit`, for titles) and moves what has an edge down to the
-   next line.
-4. **One inset.** Tiles start one cell in, on a phone at the edge of the screen. What is written starts `--pad` from the
-   edges of its tile, the same at the top as at the left, measured from the capitals. A button is a tile of its own.
+   the rest of its last cell in height (and in width: `.tile--fit`) and moves what has an edge down to the next line.
+4. **The distances.** In a box a text starts `--pad` from the edge, the same at the top as at the left, measured from the capitals.
+   One line in a box stands in its middle. What is said under a title or a picture begins half a cell below it. A title stands one
+   cell over what it names, two parts of a page three cells apart. On a phone a free text has the inset of a box, or it would touch
+   the edge of the screen.
 5. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
 6. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
 7. **One typeface for words, one for small facts.** Inter Tight, and Geist Mono in capitals for labels. The
@@ -27,8 +29,7 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    picture opens its corner, the arrow turns. The box itself stays where it is.
 11. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
     the page comes to rest on a whole cell (`src/engine/scroll.ts`). Phones, slow computers and "reduce motion" keep the scroll of the
-    browser. One section slides: the five websites come up one over the other, by `position: sticky`, in the scroll of the
-    browser and behind the corner of a page change. No other section sticks, zooms or slides over another.
+    browser. No section sticks, zooms or slides over another.
 12. **One page change.** A new effect has to replace one.
 
 13. **One drawing at a time.** Two large moving drawings never share a window. A drawing stands on the blue base, on a
@@ -76,7 +77,7 @@ left: `src/components/hang.ts` takes it away, so the ink of a title starts at th
 | How a shape bends without coming apart | `src/sections/bend.ts` |
 | The wind, and when a drawing may move | `src/sections/wind.ts` |
 | The grid, the menu, the buttons and the homepage | `src/styles/grid.css` |
-| The five websites, one sheet over the other | `src/sections/Sites.tsx`, `src/styles/sites.css` |
+| The projects, the same on the homepage and on the Work page | `src/components/ProjectCard.tsx` |
 | The frame around a word, the cross, the size of a title | `src/engine/measure.ts`, `src/styles/measure.css` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
 | Screens from 2304 px, where the grid has 24 columns | `src/styles/wide.css` |
@@ -99,9 +100,7 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
   scrolls past quickly is simply there.
 - **The drawings** bend point by point, they are not pieces that slide. They move only while they are on the screen,
   the pointer and a click make a little more wind, and a slow computer gets half the frames, then a still picture.
-- **The five websites** (`src/sections/Sites.tsx`): each is a picture of 16 by 10 cells and a row with its name. The browser moves
-  them, a script draws only the corner, which flattens with the way that is left, a light shade on the one below, and its name, which goes before it is covered. Under a
-  mouse the website that stands still plays its film once. The film begins with the picture that is there already, and phones load none.
+- **The laptops** (`src/components/HoverFilm.tsx`): a mouse that rests on a project wakes its laptop up, and the film of the website plays once on its screen. Phones load none.
 - **The movement study** (`src/components/MotionStudy.tsx`) stands for the service Motion Systems: one shape on a quarter turn.
 - **The measuring** (`src/engine/measure.ts`), for a mouse only: a word of a title gets a frame with its real width, the pointer
   is a cross that says where it is, a button gets its corners and its size, and a title is measured once as it scrolls in.
@@ -134,6 +133,6 @@ from a client's website would stand somewhere else.
 - On a phone the contact form comes right after its introduction, and the facts of the studio after the form.
 - An arrow that points up and to the right leaves this website. Every other one points down and to the right, and turns to the right under the pointer.
 - A text that rises line by line breaks where the browser breaks it, after a hyphen too. `keepHyphens` keeps a word like "wood-fired" whole.
-- On the Work page a laptop wakes up under a mouse that rests on it: the film lies on its screen, in the light of the photo. The corners of the screens are in `src/content/laptops.ts`, and they are right for the five photos of today alone. A cover of another size stays a photo.
+- The film on a laptop lies on its screen, in the light of the photo. The corners of the screens are in `src/content/laptops.ts`, and they are right for the five photos of today alone. A cover of another size stays a photo.
 - What is said about a picture of a project begins one cell into that picture, so at the left it stands under the titles.
 - On a phone the film of a website stands on a grey sheet, like the other phones. From edge to edge it looks like a page one can use.

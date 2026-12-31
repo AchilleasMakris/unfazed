@@ -1,9 +1,9 @@
 /* The grid. The window is 18 equal cells wide (24 on a very large screen, 12 on a tablet, 6 on a phone), and one cell, --u, is the
    measure for everything: a button is two cells wide, and a tile and a section are a whole number of them.
    --w and --rows come from a small script in RootShell.tsx. */
-:root { --cols: 18; --u: calc(var(--w, 100vw) / var(--cols)); --hair: rgb(241 242 245 / 0.075); --pad: calc(var(--u) * 0.2); --in: calc(var(--u) * 1); }
+:root { --cols: 18; --u: calc(var(--w, 100vw) / var(--cols)); --hair: rgb(241 242 245 / 0.075); --pad: calc(var(--u) * 0.25); --in: calc(var(--u) * 1); }
 @media (min-width: 144em) { :root { --cols: 24; } }
-@media (max-width: 74.99em) { :root { --cols: 12; } }
+@media (max-width: 74.99em) { :root { --cols: 12; --pad: calc(var(--u) * 0.2); } }
 @media (max-width: 37.49em) { :root { --cols: 6; --pad: calc(var(--u) * 0.25); --in: 0px; } } /* a phone has no margin: its tiles go from edge to edge */
 
 /* A part of the page: the whole width, with its own lines, so what stands in it is always on them. */
@@ -19,12 +19,18 @@
    and the width of --fit too. Never on the text itself, always around it. */
 :root { --seam: rgb(241 242 245 / 0.2); --ground: var(--ink); }
 .tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(var(--u) * 0.3); min-height: var(--u); padding: var(--pad); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
+/* A free text: a title, and what is said about it. It has no edge, because a frame around one text says nothing. It begins right on a line of the
+   grid, where the pictures and the boxes under it begin too. On a phone that would be the edge of the screen, so there it has the inset. */
+.tile:is(.tile--fit, .tile--free) { padding: var(--line-top) 0; box-shadow: none; }
+:root { --line-top: calc(var(--u) * 0.208); } /* the capitals of x-l begin that far down their cell, and end that far above the next one */
 .tile--fit { align-content: center; width: max-content; max-width: calc((var(--cols) - 2) * var(--u)); }
-@media (max-width: 37.49em) { .tile--fit { max-width: 100%; } }
-/* A title at the left and what is said about it at the right, each on its tile */
+@media (max-width: 37.49em) { .tile--fit { max-width: 100%; } .tile:is(.tile--fit, .tile--free) { padding-inline: var(--pad); } }
+/* What is said under a large title or a picture begins half a cell below it, on every page. */
+:is(.hero__text, .page-hero__intro > .tile, .part > .tile, .case__line .tile).tile--free { padding-top: calc(var(--u) * 0.5); }
+/* A title at the left and what is said about it at the right */
 .pair { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: var(--u); }
-.pair > .tile:last-child { flex: none; width: calc(var(--u) * 5); }
-@media (max-width: 74.99em) { .pair { display: block; } .pair > .tile:last-child { width: calc(var(--u) * 6); } }
+.pair > .tile:last-child { flex: none; width: calc(var(--u) * 5); align-content: end; } /* its last line stands on the line of the title */
+@media (max-width: 74.99em) { .pair { display: block; } .pair > .tile:last-child { width: calc(var(--u) * 6); align-content: start; padding-top: calc(var(--u) * 0.3); } } /* the title above it ends 0.2 over the line */
 @media (max-width: 37.49em) { .pair > .tile:last-child { width: 100%; } }
 
 /* The first letter of a title has a little air on its left, which is taken away: see components/hang.ts. */
@@ -46,8 +52,8 @@
 .x-lead { --fs: calc(var(--u) * 0.56); --lh: calc(var(--u) * 2 / 3); letter-spacing: -0.03em; }
 .x-m { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.5); letter-spacing: -0.03em; }
 .tile > :is(.x-xl, .x-l) { margin-block: 0; }
-.tile > :is(.x-xl, .x-l):first-child { margin-top: calc(var(--pad) * -1); } /* its lines fill the cells of the tile */
-.tile > :is(.x-xl, .x-l):last-child { margin-bottom: calc(var(--pad) * -1); }
+.tile > :is(.x-xl, .x-l):first-child { margin-top: calc(var(--line-top) * -1); } /* its lines fill the cells of the tile */
+.tile > :is(.x-xl, .x-l):last-child { margin-bottom: calc(var(--line-top) * -1); }
 .x-s { --fs: max(1.25rem, calc(var(--u) * 0.2875)); --lh: max(1.6625rem, calc(var(--u) * 0.4)); letter-spacing: -0.015em; }
 .x-xs { --fs: max(1.0625rem, calc(var(--u) * 0.2125)); --lh: max(1.5rem, calc(var(--u) / 3)); letter-spacing: -0.005em; font-weight: 400; }
 @media (max-width: 74.99em) { .x-xxl { --fs: calc(var(--u) * 1.7); --lh: calc(var(--u) * 1.9); } }
@@ -119,8 +125,9 @@
 /* The end of a page: an invitation, and a mountain on the base of the footer. See sections/Mountain.tsx */
 .end { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 0; overflow: hidden; }
 @media (max-width: 74.99em) { .end__title > span { display: block; } }
+.end > .tile { margin-bottom: var(--u); }
 .end__foot { z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
-.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--cols) * var(--u) * 0.4242); margin: 0 calc(var(--in) * -1); }
+.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--cols) * var(--u) * 0.4242); margin: var(--u) calc(var(--in) * -1) 0; } /* the first cloud keeps away from the button */
 .mountain img { object-fit: cover; object-position: 0 100%; }
 @media (max-width: 74.99em) { .mountain { height: calc(var(--u) * 6.5); } }
 @media (max-width: 37.49em) { .mountain { height: calc(var(--u) * 5.6); } }
@@ -232,6 +239,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .hero > .hero__title { top: var(--u); width: calc(var(--u) * 6); }
   .hero__title .x-xl { --fs: calc(var(--u) * 0.72); }
   .hero > .hero__text { top: calc(var(--u) * 3); width: calc(var(--u) * 6); height: var(--u); }
+  .hero > .hero__text.tile--free { padding-block: calc(var(--u) * 0.1) 0; } /* one cell is all there is */
   .hero__text .x-s { --fs: 1.0625rem; --lh: 1.4rem; }
 }
 /* The first page of a visit: the lines of the grid are drawn, and then the horse comes up behind its base. */
@@ -252,6 +260,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 /* 3 The studio in one sentence */
 .intro { min-height: calc(var(--u) * 10); }
 .intro__text { width: calc(var(--u) * 9); margin-left: calc(var(--u) * 7); }
+:is(.intro__text, .faq__side) .tile { padding-bottom: calc(var(--u) * 0.5); } /* a button follows */
+.intro__text .tile { gap: calc(var(--u) * 0.5); }
 .intro__text .x-xs { color: var(--muted); }
 .stand--wheat { right: auto; left: 0; width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
 @media (max-width: 74.99em) { .intro { display: flex; flex-direction: column; padding-bottom: 0; } .intro__text { width: calc(var(--u) * 10); margin-left: 0; } .intro > .stand--wheat { position: relative; order: 2; width: calc(var(--cols) * var(--u)); height: calc(var(--u) * 7); margin: var(--u) calc(var(--in) * -1) 0; } }
@@ -261,8 +271,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .services { padding-block: 0 calc(var(--u) * 2); }
 .services__head { padding-top: calc(var(--u) * 2); padding-bottom: var(--u); }
 .services__body { display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 3); }
-.services__list { display: grid; grid-auto-rows: calc(var(--u) * 2); }
-.services__tab { position: relative; display: flex; align-items: flex-start; padding: calc(var(--pad) * 1.5) var(--pad); background: var(--ground); color: var(--muted); white-space: nowrap; box-shadow: inset 1px 1px 0 var(--seam); transition: color 0.25s var(--ease); }
+.services__list { display: grid; grid-auto-rows: calc(var(--u) * 2); box-shadow: 0 1px 0 var(--seam); }
+.services__tab { position: relative; display: flex; align-items: center; padding: 0 var(--pad); background: var(--ground); color: var(--muted); white-space: nowrap; box-shadow: inset 1px 1px 0 var(--seam); transition: color 0.25s var(--ease); }
 .services__name.x-m { --fs: calc(var(--u) * 0.56); --lh: calc(var(--u) * 2 / 3); }
 .services__tab[aria-selected='true'] { color: var(--cream); }
 .services__tab::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease); }
@@ -282,8 +292,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
   .services { overflow-anchor: none; }
   .services__body { grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 4); }
   .services__image { height: calc(var(--u) * 6); }
-  .services__list { grid-column: 1 / -1; grid-auto-rows: var(--u); padding-bottom: var(--u); }
-  .services__tab { align-items: center; padding-block: 0; }
+  .services__list { grid-column: 1 / -1; grid-auto-rows: var(--u); margin-bottom: var(--u); box-shadow: 1px 0 0 var(--seam), 0 1px 0 var(--seam); }
   .services__tab .services__name { --fs: calc(var(--u) * 0.46); }
 }
 @media (max-width: 37.49em) {
@@ -303,7 +312,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 }
 
 /* 5 The studio: a number, the founder, the facts */
-.about { padding-block: var(--u); }
+.about { padding-block: var(--u) calc(var(--u) * 2); }
+.about--two { padding-bottom: var(--u); }
 .about__head { padding-bottom: var(--u); }
 .about__cards { display: grid; grid-template-columns: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 6); grid-auto-rows: calc(var(--u) * 6); }
 .about--two .about__cards { grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 9); }
@@ -312,12 +322,12 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .about__number .c-muted { color: var(--cream); }
 .about__big { margin-left: -0.05em; font-size: calc(var(--u) * 3); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; }
 .about__photo { align-items: center; justify-content: center; gap: calc(var(--u) * 0.2); background: var(--raised); }
-.about__note { display: grid; gap: calc(var(--u) * 0.3); }
-.about__facts { display: grid; justify-items: start; gap: calc(var(--u) * 0.3); }
+.about__note { display: grid; gap: calc(var(--u) * 0.4); }
+.about__facts { display: grid; justify-items: start; gap: calc(var(--u) * 0.4); }
 .about__chip { display: flex; align-items: center; gap: 0.5rem; color: var(--blue); }
 .about__sign { display: grid; gap: calc(var(--u) * 0.15); }
 @media (max-width: 74.99em) { .about__cards, .about--two .about__cards { grid-template-columns: repeat(2, calc(var(--u) * 5)); } .about:not(.about--two) .about__info { grid-column: 1 / -1; } .about__cards { grid-template-rows: minmax(calc(var(--u) * 5), auto); grid-auto-rows: minmax(calc(var(--u) * 3), auto); } }
-@media (max-width: 37.49em) { .about__cards, .about--two .about__cards { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } .about__number { height: calc(var(--u) * 4); } .about__photo { height: calc(var(--u) * 7); } .about__info { gap: var(--u); min-height: calc(var(--u) * 4); } }
+@media (max-width: 37.49em) { .about__cards, .about--two .about__cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; } .about__number { height: calc(var(--u) * 4); } .about__photo { height: calc(var(--u) * 7); } .about__info { gap: var(--u); min-height: calc(var(--u) * 4); } }
 .polaroid { position: relative; display: block; flex: none; width: min(21.25rem, 78%); height: 78%; perspective: 62.5rem; }
 .polaroid span { display: block; }
 .polaroid__turn { padding: 0.75rem; margin-block: -0.75rem; color: var(--muted); transition: color 0.25s var(--ease); }
@@ -337,8 +347,8 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .polaroid__note { font: 400 1rem/1.3 var(--font-hand), cursive; letter-spacing: 0; text-align: center; }
 
 /* 6 The five stages, five tiles in a row */
-.process { --ground: var(--panel); padding-block: var(--u); background-color: var(--panel); }
-.process__list { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 3)) calc(var(--u) * 4); }
+.process { --ground: var(--panel); padding-block: calc(var(--u) * 2); background-color: var(--panel); }
+.process__list { display: grid; grid-template-columns: calc(var(--u) * 3) calc(var(--u) * 4) repeat(3, calc(var(--u) * 3)); } /* the longest name has the widest cell */
 .stage { grid-template-rows: auto 1fr auto; min-height: calc(var(--u) * 4); }
 @media (max-width: 74.99em) {
   .process__list { grid-template-columns: minmax(0, 1fr); }
@@ -349,7 +359,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 /* 7 Questions: every row is a tile, and an answer makes it higher */
 .faq { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 10); }
 .faq__side { width: calc(var(--u) * 5); }
-.faq__side .tile { gap: calc(var(--u) * 0.45); }
+.faq__side .tile { gap: calc(var(--u) * 0.5); }
 .faq__item { background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
 .faq__q button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: var(--u); padding: 0 0 0 var(--pad); text-align: left; transition: color 0.25s var(--ease); }
 @media (hover: hover) { .faq__q button:hover { color: var(--blue); } }
@@ -372,6 +382,7 @@ html.is-turning :is(.nav, .nav *, .nav *::before, .nav *::after) { transition: n
 .yours .end__title > span, .yours .line > span { display: block; margin-block: 0; }
 .end__title .yours__echo { color: var(--muted); }
 .yours__say { flex: 1; }
+.yours .end__foot { align-items: stretch; } /* the sentence and its button are one row, also where the sentence takes two lines */
 .yours__hello.x-m { --fs: calc(var(--u) * 0.46); --lh: calc(var(--u) * 2 / 3); }
 @media (max-width: 37.49em) { .yours .end__foot { display: block; } .yours__hello.x-m { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.62); } }
 .gap { position: relative; display: inline-block; max-width: 100%; vertical-align: bottom; }

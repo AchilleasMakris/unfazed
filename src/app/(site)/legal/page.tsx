@@ -17,9 +17,9 @@ export default function Legal() {
       <PageHero title="Legal" text="How we handle your information, and the terms for using this website. Updated December 2026." />
       {legal.map(({ id, title, intro, blocks }) => (
         <section key={id} id={id} className="g legal" aria-labelledby={`${id}-title`}>
-          <div className="tile"><h2 id={`${id}-title`} className="x-m">{title}</h2></div>
+          <div className="tile tile--free"><h2 id={`${id}-title`} className="x-m">{title}</h2></div>
           <div>
-            <div className="tile"><p className="x-s">{intro}</p></div>
+            <div className="tile tile--free"><p className="x-s">{intro}</p></div>
             {blocks.map((b) => <div key={b.title} className="tile"><h3 className="x-s">{b.title}</h3><p className="x-xs c-muted">{withMail(b.text)}</p></div>)}
           </div>
         </section>

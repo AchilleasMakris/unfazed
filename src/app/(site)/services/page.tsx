@@ -47,7 +47,7 @@ export default function Services() {
       <section id="ways" className="g ways" aria-labelledby="ways-title">
         <div className="pair">
           <div className="tile tile--fit"><Title id="ways-title" className="x-l">Pick your pace</Title></div>
-          <div className="tile"><p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p></div>
+          <div className="tile tile--free"><p className="x-xs c-muted">Hire us for one focused sprint, the full journey or ongoing support after launch.</p></div>
         </div>
         <ul className="ways__cards">
           {ways.map(({ id, name, title, text, time }, i) => (

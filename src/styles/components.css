@@ -14,7 +14,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card__link:active { transform: scale(0.988); transition-duration: 0.12s; }
 
 /* Opening of the inner pages: a title, what it is about, and who stands beside them */
-.page-hero { height: calc(var(--u) * 9); padding-block: calc(var(--u) * 2) 0; }
+.page-hero { height: calc(var(--u) * 9); padding-block: calc(var(--u) * 3) 0; }
 .page-hero__title { align-content: center; height: calc(var(--u) * 3); }
 .page-hero__intro .btn { width: calc(var(--u) * 3); }
 .page-hero--asleep > .page-hero__intro.page-hero__intro { width: calc(var(--u) * 5); } /* clear of its ears */
@@ -22,9 +22,9 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .page-hero > .page-hero__intro { position: absolute; top: calc(var(--u) * 6); left: var(--in); width: calc(var(--u) * 7); }
 @media (min-width: 144em) { .page-hero .stand { width: calc(var(--u) * 11); } }
 @media (max-width: 74.99em) {
-  .page-hero { height: calc(var(--u) * 8); }
+  .page-hero { height: calc(var(--u) * 7); padding-top: calc(var(--u) * 2); }
   .page-hero__title { height: calc(var(--u) * 2); }
-  .page-hero > .page-hero__intro { top: calc(var(--u) * 5); width: calc(var(--u) * 6); }
+  .page-hero > .page-hero__intro { top: calc(var(--u) * 4); width: calc(var(--u) * 6); }
   .page-hero--drawn { height: calc(var(--u) * 10); }
   .page-hero--drawn > .page-hero__intro { width: calc(var(--u) * 4); }
   .page-hero > .stand { width: calc(var(--u) * 7); height: calc(var(--u) * 6); }
@@ -45,8 +45,12 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
   .page-hero.page-hero > .stand { width: calc(var(--u) * 5); height: calc(var(--u) * 4); }
 }
 
-/* Projects: a picture and a row of cells below it */
+/* Projects: a picture and a row of cells below it. The same on the homepage, where the headline of the proof stands above them */
 .projects { padding: 0; }
+.proof { padding-top: calc(var(--u) * 2); }
+.proof__head { margin: 0 var(--in) var(--u); }
+.proof__head span:last-child { display: block; }
+@media (max-width: 37.49em) { .proof__head span { display: block; } }
 .cards { display: flex; flex-wrap: wrap; }
 .card { width: calc((var(--cols) / 2 - 1) * var(--u)); padding-bottom: var(--u); }
 .card--more { width: calc((var(--cols) / 2 + 1) * var(--u)); }
@@ -60,7 +64,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card__tile { position: absolute; right: 0; bottom: 0; z-index: 1; display: grid; place-items: center; width: calc(var(--u) * 0.34); height: calc(var(--u) * 0.34); color: var(--ink); }
 .card__tile svg { width: 56%; height: auto; transition: transform 0.4s var(--ease); }
 .card__text { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: var(--u); padding: var(--pad); background: var(--ground); box-shadow: inset 1px 0 0 var(--seam), 1px 1px 0 var(--seam); }
-.card__names { display: grid; gap: calc(var(--u) * 0.17); }
+.card__names { display: grid; gap: calc(var(--u) * 0.12); }
 .card__text .t-label { flex: none; text-align: right; }
 .turned > img { transition: border-radius 0.5s var(--ease), transform 1.1s var(--ease); }
 @media (hover: hover) { :is(.card__link, .next__card):hover .turned { background-size: calc(var(--turn) * 1.6) calc(var(--turn) * 1.6); } :is(.card__link, .next__card):hover .turned > img { border-bottom-right-radius: calc(var(--turn) * 1.6) !important; } :is(.card__link, .next__card):hover .card__tile svg { transform: rotate(-45deg); } }
@@ -73,10 +77,9 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (max-width: 37.49em) { .card, .card--more { width: 100%; } .card__view, .card--full .card__view { height: calc(var(--u) * 6); } } /* a square: it cuts the room at the sides, and the laptop is larger */
 
 /* A film that plays under a mouse: it cannot be seen until it really plays */
-.hover-film { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.35s linear; }
+.hover-film { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; opacity: 0; transition: opacity 0.35s linear; }
 .hover-film.is-on { opacity: 1; }
-.card__film { max-width: none; transform-origin: 0 0; } /* on the screen of the laptop, see HoverFilm.tsx */
-@media (max-width: 37.49em) { .card__film { display: none; } }
+@media (max-width: 37.49em) { .hover-film { display: none; } }
 
 /* A silent recording of a website */
 .film { height: calc(var(--u) * 11); }
