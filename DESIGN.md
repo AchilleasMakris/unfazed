@@ -1,6 +1,6 @@
 # Unfazed: the design
 
-**The idea.** One visible grid, and calm. The first thing you see is a horse that stands in the wind and is not bothered.
+**The idea.** One visible grid, and calm. The first thing you see is a horse that stands in the wind and is not bothered. It is awake: its eye follows the pointer, or a finger, and its head comes a little after it.
 That is what the name means. Every page has one drawing of that kind: they are alive, in small movements, the wind
 always blows to the right, and most pages end at Mount Olympus, which you can see from Larissa.
 

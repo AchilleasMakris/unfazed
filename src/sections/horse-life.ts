@@ -1,5 +1,5 @@
-// The horse of the opening is alive: wind in its mane, breath, a nod, ears that turn, and an eye that opens for a moment
-// and closes again. Unfazed. Every point of the drawing (drawings/horse.svg, 1152 x 864) knows how much each movement pulls on it.
+// The horse of the opening is alive: wind in its mane, breath, a nod, ears that turn, and an eye that follows the pointer
+// and blinks. Unfazed. Every point of the drawing (drawings/horse.svg, 1152 x 864) knows how much each movement pulls on it.
 import { gsap } from 'gsap';
 import { canHover, isCalm } from '@/engine';
 
@@ -14,7 +14,7 @@ const bell = (x: number, y: number, cx: number, cy: number, rx: number, ry: numb
 /** Where the mane grows, and the lock on the forehead. The wind never reaches past these lines. */
 const ROOT: readonly Point[] = [[446, 40], [452, 140], [482, 190], [560, 212], [628, 252], [700, 322], [752, 388], [800, 456], [850, 520], [905, 556], [1000, 590], [1160, 630]];
 const LOCK: readonly Point[] = [[352, 150], [318, 196], [268, 262], [246, 300], [232, 350]];
-const NECK: Point = [700, 560], EAR: Point = [430, 212], FAR_EAR: Point = [326, 184], NOSE: Point = [208, 614];
+const NECK: Point = [700, 560], EYE: Point = [368, 362], EAR: Point = [430, 212], FAR_EAR: Point = [326, 184], NOSE: Point = [208, 614];
 
 /** How far a point is from a line, and on which side. */
 function side(line: readonly Point[], x: number, y: number) {
@@ -46,7 +46,7 @@ function weigh(x: number, y: number) {
 // The eye: two curves that meet when it is closed.
 type Curve = readonly [Point, Point, Point, Point];
 const STEPS = 14;
-const LOW: Curve = [[342, 367], [351, 374.5], [373, 376], [393, 354]], UP: Curve = [[342, 367], [345, 349], [364, 358], [393, 354]];
+const LOW: Curve = [[342, 367], [351, 374.5], [373, 376], [393, 354]], UP: Curve = [[342, 367], [344, 342.5], [368, 348], [393, 354]];
 const bezier = (a: number, b: number, c: number, d: number, t: number) => { const u = 1 - t; return a * u * u * u + 3 * b * u * u * t + 3 * c * u * t * t + d * t * t * t; };
 const on = (c: Curve, t: number): Point => [bezier(c[0][0], c[1][0], c[2][0], c[3][0], t), bezier(c[0][1], c[1][1], c[2][1], c[3][1], t)];
 const points = (c: Curve) => Array.from({ length: STEPS + 1 }, (_, i) => on(c, i / STEPS));
@@ -78,10 +78,10 @@ export function live(svg: SVGSVGElement) {
   });
 
   // Now
-  let time = 0, alive = 0, wind = 0, chest = 0, nod = 0, nose = 0, ear = 0, farEar = 0, open = 0, lookX = 0, lookY = 0, air = -1;
+  let time = 0, alive = 0, wind = 0, chest = 0, nod = 0, nose = 0, ear = 0, farEar = 0, open = 1, lookX = 0, lookY = 0, tilt = 0, air = -1;
 
   function drawBody() {
-    const gust = 1 + wind * 1.1, turn = cos(nod) - 1, lean = sin(nod);
+    const gust = 1 + wind * 1.1, turn = cos(nod + tilt) - 1, lean = sin(nod + tilt);
     const earX = cos(ear) - 1, earY = sin(ear), farX = cos(farEar) - 1, farY = sin(farEar);
     for (const { shape, commands, all } of shapes) {
       let d = '', j = 0;
@@ -100,7 +100,7 @@ export function live(svg: SVGSVGElement) {
           if (f) { const dx = X - FAR_EAR[0], dy = Y - FAR_EAR[1]; x += f * (dx * farX - dy * farY); y += f * (dx * farY + dy * farX); }
           if (n) { x += n * nose * (X - NOSE[0]) * 0.24; y += n * nose * (Y - NOSE[1]) * 0.16; }
           x -= all[j + 10] * chest * 8;
-          y -= all[j + 11] * chest * 6 + all[j + 12] * open * 4.5;
+          y -= all[j + 11] * chest * 6 + all[j + 12] * (open - 1) * 4.5;
           d += `${(x * 10 | 0) / 10} ${(y * 10 | 0) / 10} `;
         }
       }
@@ -108,15 +108,16 @@ export function live(svg: SVGSVGElement) {
     }
   }
 
-  let drawn = -1;
+  let drawn = 1;
   function drawEye() {
-    eye.eye.setAttribute('transform', `rotate(${(nod * 180 / PI).toFixed(3)} ${NECK.join(' ')})`);
-    if (open === 0 && drawn === 0) return;
+    eye.eye.setAttribute('transform', `rotate(${((nod + tilt) * 180 / PI).toFixed(3)} ${NECK.join(' ')})`);
+    // Along the eye, which slants. It fills its height, so a look up or down is seen in the lid.
+    eye.iris.setAttribute('transform', `translate(${(lookX * 9).toFixed(2)} ${(lookY * 4 - lookX * 2).toFixed(2)})`);
+    if (Math.abs(open - drawn) < 0.002) return;
     drawn = open;
     const up = points(UP.map(([x, y], i) => [mix(LOW[i][0], x, open), mix(LOW[i][1], y, open)] as const) as unknown as Curve), low = points(LOW);
     eye.gap.setAttribute('d', path([...up, ...[...low].reverse()]));
     eye.ball.style.display = open > 0.015 ? '' : 'none';
-    eye.iris.setAttribute('transform', `translate(${(lookX * 3.2).toFixed(2)} ${(lookY * 1.6).toFixed(2)})`);
     eye.low.setAttribute('d', stroke(low, -3.6, 0.4));
     eye.rim.setAttribute('d', stroke(up, -0.4, mix(0.2, 4.8, open)));
     eye.lid1.setAttribute('d', stroke(up, mix(0, 5.2, open), mix(4.2, 7.4, open), mix(0, 0.12, open)));
@@ -142,15 +143,27 @@ export function live(svg: SVGSVGElement) {
   }
 
   // What it does next
-  let want = 0, breath = 0, deep = 1, takes = 5.2, count = 0, blown = false, story = -1, rest = 0, flick = -1, flickFar = false, nextFlick = 3.5, armed = false, toX = -0.6, toY = 0.2;
+  let want = 0, breath = 0, deep = 1, takes = 5.2, count = 0, blown = false, story = -1, rest = 0, flick = -1, flickFar = false, nextFlick = 3.5, armed = false;
+  let at: Point | null = null, hold = 0, aim = 0, glance = 1.5, toX = 0, toY = 0, headY = 0, blink = -1, nextBlink = 2.2;
   const breathe = (big: boolean) => {
     breath = 0; blown = !big; // only a deep breath can be seen
     deep = big ? 2.1 : 0.9 + random() * 0.25;
     takes = big ? 4.2 : 4.7 + random() * 1.1;
     if (big) count = 0;
   };
-  /** One look, one deep breath, and back to rest. */
+  /** Wide eyes, one deep breath, and back to rest. */
   const wake = () => { if (story >= 0) return; story = 0; rest = 14; flick = 0; flickFar = false; nextFlick = 6 + random() * 5; };
+
+  /** It looks at the pointer, wherever that is on the screen. Without one it looks about by itself. */
+  function gaze(dt: number) {
+    if (at && hold > 0 && (hold -= dt) <= 0) { at = null; glance = 0; }
+    if (at) {
+      if ((aim -= dt) > 0) return;
+      aim = 0.1; // the page may have been scrolled under a pointer that rests
+      const box = svg.getBoundingClientRect(), dx = at[0] - box.left - box.width * EYE[0] / 1152, dy = at[1] - box.top - box.height * EYE[1] / 864, far = hypot(dx, dy, box.width * 0.12);
+      toX = dx / far; toY = dy / far;
+    } else if ((glance -= dt) < 0) { glance = 2.2 + random() * 3.2; toX = mix(-1, 0.5, random()); toY = mix(-0.4, 0.5, random()); }
+  }
 
   function act(dt: number) {
     alive = min(1, alive + dt / 1.4); // it begins exactly as it is drawn
@@ -176,12 +189,20 @@ export function live(svg: SVGSVGElement) {
     if (story >= 0) {
       const before = story;
       story += dt;
-      open = story < 3.3 ? 1 - (1 - clamp((story - 0.35) / 0.55)) ** 3 : 1 - smooth((story - 3.3) / 1.05);
-      if (before < 2.2 && story >= 2.2) breathe(true);
-      if (story > 4.5) { story = -1; open = 0; }
+      if (before < 1.4 && story >= 1.4) breathe(true);
+      if (story > 4.5) story = -1;
     }
-    lookX += (toX - lookX) * (1 - exp(-dt * 6));
-    lookY += (toY - lookY) * (1 - exp(-dt * 6));
+    gaze(dt);
+    // The eye goes first and the head comes after it
+    lookX += (toX - lookX) * (1 - exp(-dt * 9));
+    lookY += (toY - lookY) * (1 - exp(-dt * 9));
+    headY += (toY - headY) * (1 - exp(-dt * 1.8));
+    tilt = headY * -0.018;
+    if (blink < 0 && (nextBlink -= dt) < 0) { blink = 0; nextBlink = random() < 0.18 ? 0.12 : 2.6 + random() * 4; }
+    let shut = 0;
+    if (blink >= 0) { blink += dt; shut = blink < 0.09 ? smooth(blink / 0.09) : 1 - smooth((blink - 0.11) / 0.19); if (blink > 0.3) { blink = -1; shut = 0; } }
+    const wide = story < 0 ? 0 : 0.14 * smooth(story / 0.3) * (1 - smooth((story - 1.5) / 0.9));
+    open = (1 + wide - lookY * 0.13) * (1 - shut);
   }
 
   // It runs with everything else on the page, and only while it can be seen. A computer that cannot keep up draws
@@ -207,21 +228,24 @@ export function live(svg: SVGSVGElement) {
   const watch = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(seen); });
   watch.observe(svg);
 
-  const look = (e: MouseEvent) => {
+  const near = (e: MouseEvent) => {
     const box = svg.getBoundingClientRect();
-    toX = max(-1, min(1, (e.clientX - box.left - box.width * 0.32) / (box.width * 0.45)));
-    toY = max(-1, min(1, (e.clientY - box.top - box.height * 0.42) / (box.height * 0.5)));
     return e.clientX > box.left - 60 && e.clientY > box.top - 60 && e.clientY < box.bottom + 60;
   };
   let px = 0, py = 0, pt = 0;
   const move = (e: PointerEvent) => {
+    at = [e.clientX, e.clientY]; hold = 0;
     if (!running) return;
     const now = performance.now(), speed = hypot(e.clientX - px, e.clientY - py) / max(8, now - pt);
-    if (look(e) && pt && now - pt < 120) want = min(1, want + speed * 0.035);
+    if (near(e) && pt && now - pt < 120) want = min(1, want + speed * 0.035);
     px = e.clientX; py = e.clientY; pt = now;
   };
-  const touch = (e: MouseEvent) => { if (!running) return; look(e); want = 1; wake(); };
-  if (canHover()) addEventListener('pointermove', move, { passive: true });
+  const away = () => { at = null; glance = 0.6; };
+  /** A finger is only there for a moment, so it looks at the place a little longer. */
+  const finger = (e: PointerEvent) => { if (e.pointerType === 'touch') { at = [e.clientX, e.clientY]; hold = 2.4; aim = 0; } };
+  const touch = () => { if (!running) return; want = 1; wake(); };
+  if (canHover()) { addEventListener('pointermove', move, { passive: true }); document.documentElement.addEventListener('pointerleave', away); }
+  addEventListener('pointerdown', finger, { passive: true });
   svg.addEventListener('click', touch);
 
   function end() {
@@ -229,7 +253,10 @@ export function live(svg: SVGSVGElement) {
     run(false);
     done = true;
     watch.disconnect();
+    open = 1; drawBody(); drawEye(); // never stopped in the middle of a blink
     removeEventListener('pointermove', move);
+    removeEventListener('pointerdown', finger);
+    document.documentElement.removeEventListener('pointerleave', away);
     svg.removeEventListener('click', touch);
   }
   breathe(false);
