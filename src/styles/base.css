@@ -66,6 +66,13 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 .text-link:not(.t-label) { text-decoration: underline; text-decoration-color: rgb(241 242 245 / 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 .text-link__back { display: inline-block; width: 0.75em; margin-right: 0.4em; vertical-align: -0.02em; fill: none; stroke: currentColor; stroke-width: 1.5; }
 @media (hover: hover) { :is(.footer__link, .text-link):hover { color: var(--blue); } }
+/* On the deep blue a blue link could not be read: it stays cream, and its line is drawn. */
+:is(.footer__base .text-link, .form__pace button) { position: relative; outline-color: var(--cream); }
+.form__pace button { text-decoration: underline; text-decoration-color: rgb(241 242 245 / 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+:is(.footer__base .text-link, .form__pace button)::before { content: ''; position: absolute; bottom: var(--under, -0.1em); left: 0; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 0; transition: transform 0.35s var(--ease); }
+.form__pace button { --under: calc(0.5rem - 0.1em); }
+:is(.footer__base .text-link, .form__pace button):is(:focus-visible, :active)::before { transform: none; transform-origin: 0 0; }
+@media (hover: hover) { :is(.footer__base .text-link, .form__pace button):hover::before { transform: none; transform-origin: 0 0; } .footer__base .text-link:hover { color: var(--cream); } }
 /* A line draws itself under a link, and leaves on the other side. */
 .footer__link { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat; transition: color 0.25s var(--ease), background-size 0.35s var(--ease); }
 .footer__link:focus-visible { background-position: 0 100%; background-size: 100% 1px; }
@@ -78,7 +85,7 @@ main .g[id] { scroll-margin-top: 0; } /* a whole part has room of its own above 
 .motion [data-risen] { clip-path: circle(150% at 0 0); }
 .is-placing [data-rise] { transition: none; }
 /* A picture is never hidden. It only settles into its frame. (A drawing comes up behind its base, see grid.css.) */
-[data-settle] img { transition: transform 1.1s var(--ease); }
+[data-settle] img { transition: transform 1.1s cubic-bezier(0.5, 0, 0.1, 1); }
 .motion [data-settle]:not(.stand):not([data-settled]) img { transform: scale(1.08); } /* not a drawing: it has no frame that cuts it, and would make the page wider than a phone */
 .is-placing [data-settle] img { transition: none; }
 /* The clean edge that the lines of a title come out of, with room for accents and tails, see engine/reveal.ts */

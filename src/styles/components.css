@@ -56,8 +56,9 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card--more { width: calc((var(--cols) / 2 + 1) * var(--u)); }
 .card--full { width: 100%; }
 .card__link, .card__view, .card__title { display: block; }
-.card__link { position: relative; outline: none; }
-.card__link:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; } /* above the pictures, which would hide an outline */
+/* The ring of a link with a picture in it. */
+:is(.card__link, .build__link, .next__card, .menu__project) { position: relative; outline: none; }
+:is(.card__link, .build__link, .next__card, .menu__project):focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 4; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--ink); pointer-events: none; } /* above the pictures, which would hide an outline */
 .card__view { height: calc(var(--u) * 7); }
 .card--full .card__view { height: calc(var(--u) * 9); }
 .card__cover { object-fit: cover; }
@@ -66,8 +67,9 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 .card__text { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: var(--u); padding: var(--pad); background: var(--ground); box-shadow: inset 1px 0 0 var(--seam), 1px 1px 0 var(--seam); }
 .card__names { display: grid; gap: calc(var(--u) * 0.12); }
 .card__text .t-label { flex: none; text-align: right; }
+.turned { transition: background-size 0s 0.5s; } /* the blue under the corner goes when the corner is closed again */
 .turned > img { transition: border-radius 0.5s var(--ease), transform 1.1s var(--ease); }
-@media (hover: hover) { :is(.card__link, .next__card):hover .turned { background-size: calc(var(--turn) * 1.6) calc(var(--turn) * 1.6); } :is(.card__link, .next__card):hover .turned > img { border-bottom-right-radius: calc(var(--turn) * 1.6) !important; } :is(.card__link, .next__card):hover .card__tile svg { transform: rotate(-45deg); } }
+@media (hover: hover) { :is(.card__link, .next__card):hover .turned { background-size: calc(var(--turn) * 1.6) calc(var(--turn) * 1.6); transition-delay: 0s; } :is(.card__link, .next__card):hover .turned > img { border-bottom-right-radius: calc(var(--turn) * 1.6) !important; } :is(.card__link, .next__card):hover .card__tile svg { transform: rotate(-45deg); } }
 :is(.card__link, .next__card):focus-visible .card__tile svg { transform: rotate(-45deg); }
 /* The words answer like a button: the colour grows out of the corner. */
 .card__text::before { content: ''; position: absolute; top: 0; right: 0; z-index: -1; width: 220%; padding-top: 220%; border-radius: 50%; background: var(--blue-deep); transform: translate(50%, -50%) scale(0); transition: transform 0.6s var(--ease); }

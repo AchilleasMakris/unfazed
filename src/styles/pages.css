@@ -30,7 +30,6 @@
 .build__say { display: grid; gap: calc(var(--u) * 0.26); }
 .build__go { display: flex; align-items: center; justify-content: space-between; color: var(--blue); }
 .build__go svg { flex: none; transition: transform 0.4s var(--ease); }
-.build__link:focus-visible { outline-offset: -4px; }
 :is(.build.is-built, .build__link:focus-visible) .plan__built { clip-path: circle(150% at 0 0); }
 .build__link:focus-visible .build__go svg { transform: rotate(-45deg); }
 @media (hover: hover) { .build__link:hover .plan__built { clip-path: circle(150% at 0 0); } .build__link:hover .build__go svg { transform: rotate(-45deg); } }
@@ -95,6 +94,9 @@
 .field:focus-within { z-index: 1; box-shadow: inset 0 0 0 2px var(--blue); }
 .field:has([aria-invalid]) { z-index: 1; box-shadow: inset 0 0 0 2px var(--wrong); }
 .field__error { color: var(--wrong); }
+/* A message under one answer, and both answers of the row stay on one line, each under its name */
+@media (min-width: 37.5em) { .form__pair:has([aria-invalid]) .field { grid-template-rows: auto auto 1fr; } .form__pair:has([aria-invalid]) input { align-self: start; } }
+@media (max-width: 37.49em) { .field:not(.field--tall):has([aria-invalid]) { grid-template-rows: auto auto 1fr; } .field:not(.field--tall):has([aria-invalid]) input { align-self: start; margin-top: 0.875rem; } }
 .need { position: relative; display: flex; align-items: center; gap: 0.625rem; min-height: var(--u); padding: 0 var(--pad); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); cursor: pointer; transition: background-color 0.2s var(--ease); }
 @media (hover: hover) { .need:hover { background: var(--raised); } }
 .need:has(:focus-visible) { z-index: 1; box-shadow: inset 0 0 0 2px var(--blue); }
@@ -119,10 +121,13 @@
   .btn, .nav__logo, .menu a { border: 1px solid ButtonText; }
   .menu__link[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .faq__icon::before, .faq__icon::after { forced-color-adjust: none; background: ButtonText; }
+  .menu__link[aria-current]::before, .menu__link[aria-current]::after { display: none; }
+  :is(.card__link, .build__link, .menu__project, .next__card, .gap input):focus-visible, .field:focus-within, .need:has(:focus-visible) { outline: 3px solid Highlight; outline-offset: -3px; }
+  .field, .need { border: 1px solid CanvasText; }
 }
 .form__pace { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: var(--u); padding: 0 var(--pad); background: var(--blue-deep); }
 .form__pace .c-muted { color: inherit; }
-.form__pace button { padding: 0.5rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.form__pace button { padding: 0.5rem 0; }
 .form__trap { position: absolute; left: -624.9375rem; }
 .form__end { display: flex; align-items: flex-start; }
 .form__end .tile { flex: 1; }
@@ -206,4 +211,13 @@
   .field--tall { min-height: calc(var(--u) * 3); }
   .form__end { display: block; }
   .btn.btn--send { width: 100%; }
+}
+/* a phone on its side: the form comes before the facts, as on one that stands up */
+@media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) {
+  .contact { grid-template-rows: none; }
+  .contact__side { display: contents; }
+  .contact__side > .tile { margin: var(--u) var(--in) 0; }
+  .contact__card { order: 1; }
+  .contact__facts { order: 2; margin: var(--u) var(--in) 0; }
+  .contact > .stand--stork { order: 3; }
 }

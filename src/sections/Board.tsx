@@ -23,7 +23,7 @@ export function Board({ brand: { ground, logo, mark, colours, type, details, ful
           {mark && <div className="board__mark" style={on(mark.ground)}><Show picture={mark.picture} /></div>}
         </div>
         {colours.length > 0 && (
-          <ul className="board__row board__colours" data-settle="" aria-label={`The colours of ${client}`}>
+          <ul className="board__row board__colours" aria-label={`The colours of ${client}`}>
             {colours.map(({ name, hex }) => <li key={name + hex} style={on(hex)}><span>{name}</span><span className="board__hex">{hex.toUpperCase()}</span></li>)}
           </ul>
         )}

@@ -183,7 +183,8 @@
   .hero > .hero__title { top: var(--u); width: calc(var(--u) * 7); height: calc(var(--u) * 2); }
   .hero__title .x-xl { --fs: calc(var(--u) * 0.72); }
   .hero__title h1 > span:last-child .mount__word { margin-left: 0; } /* here it stands in the middle of a line */
-  .hero > .hero__text { top: calc(var(--u) * 3); width: calc(var(--u) * 6); height: var(--u); }
+  .hero > .hero__text { top: calc(var(--u) * 3); width: calc(var(--u) * 7); height: var(--u); }
+  .hero__text .x-s { text-wrap: wrap; } /* two lines and not three, or the buttons lie on the last */
   .hero > .hero__text.tile--free { padding-block: calc(var(--u) * 0.1) 0; } /* one cell is all there is */
   .hero__text .x-s { --fs: 1.0625rem; --lh: 1.4rem; }
 }

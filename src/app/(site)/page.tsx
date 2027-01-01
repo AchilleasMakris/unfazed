@@ -22,10 +22,10 @@ export default async function Home() {
       <section className="g hero">
         <Horse />
         <div className="hero__lines" aria-hidden="true" />
-        <a className="hero__base" href="#work"><span>Larissa, Greece</span><span>Scroll <span aria-hidden="true">↓</span></span></a>
         <div className="tile tile--free hero__title"><OnMount className="x-xl" text={'Every brand deserves\u00a0its own\u00a0site'} dot /></div>
         <div className="tile tile--free hero__text mount-block"><p className="x-s">Unfazed is a web design and development studio. We design and code every website from scratch.</p></div>
         <div className="hero__go cells mount-block"><Button href="/work" tone="cream">See the work</Button><Button href="/studio" tone="line">The studio</Button></div>
+        <a className="hero__base" href="#work"><span>Larissa, Greece</span><span>Scroll <span aria-hidden="true">↓</span></span></a>
       </section>
 
       {shown.length > 2 && (

@@ -75,6 +75,9 @@ export function initReveals(complete = false) {
   }
 
   lines.rest.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => { if (!onScreen(el)) { there([el]); return; } rise(el); dimension(el); } }));
-  if (pictures.rest.length) ScrollTrigger.batch(pictures.rest, { start: 'top 92%', once: true, onEnter: settle });
+  const drawings = pictures.rest.filter((el) => el.matches('.stand')), photos = pictures.rest.filter((el) => !drawings.includes(el));
+  if (drawings.length) ScrollTrigger.batch(drawings, { start: 'top 92%', once: true, onEnter: settle });
+  // Once a third of it can be seen, or it would be over before anybody looks.
+  if (photos.length) ScrollTrigger.batch(photos, { start: (self) => `top+=${Math.round(Math.min((self.trigger as HTMLElement).offsetHeight, innerHeight) * 0.35)} bottom`, once: true, onEnter: settle });
   if (cards.rest.length) ScrollTrigger.batch(cards.rest, { start: 'top 88%', once: true, onEnter: open });
 }

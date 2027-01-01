@@ -77,6 +77,13 @@ export function Form({ sends }: { sends: boolean }) {
     name: f, defaultValue: v[f], required: true, onChange: check(f), readOnly: sent,
     'aria-invalid': wrong(f) || undefined, 'aria-describedby': wrong(f) ? `${f}-error` : undefined,
   });
+  // Enter goes on to the next answer. Only the button sends.
+  const next = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    const order = ['name', 'email', 'company', 'message'];
+    form.current?.querySelector<HTMLElement>(`[name="${order[order.indexOf(e.currentTarget.name) + 1]}"]`)?.focus();
+  };
   const error = (f: Field) => wrong(f) && <span className="field__error t-caption" id={`${f}-error`}>{f === 'email' && v.email ? 'This address looks incomplete. Please check it.' : ERRORS[f]}</span>;
 
   return (
@@ -96,10 +103,10 @@ export function Form({ sends }: { sends: boolean }) {
         </div>
       )}
       <div className="form__pair">
-        <label className="tile field"><span className="t-label c-muted">Your name *</span><input {...props('name')} type="text" autoComplete="name" maxLength={120} placeholder="Jane Doe" />{error('name')}</label>
-        <label className="tile field"><span className="t-label c-muted">Email *</span><input {...props('email')} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="jane@brand.com" />{error('email')}</label>
+        <label className="tile field"><span className="t-label c-muted">Your name *</span><input {...props('name')} enterKeyHint="next" onKeyDown={next} type="text" autoComplete="name" maxLength={120} placeholder="Jane Doe" />{error('name')}</label>
+        <label className="tile field"><span className="t-label c-muted">Email *</span><input {...props('email')} enterKeyHint="next" onKeyDown={next} type="email" autoComplete="email" inputMode="email" maxLength={254} placeholder="jane@brand.com" />{error('email')}</label>
       </div>
-      <label className="tile field"><span className="t-label c-muted">Company / brand</span><input name="company" type="text" autoComplete="organization" maxLength={160} defaultValue={v.company} readOnly={sent} placeholder="Acme Studio" /></label>
+      <label className="tile field"><span className="t-label c-muted">Company / brand</span><input name="company" enterKeyHint="next" onKeyDown={next} type="text" autoComplete="organization" maxLength={160} defaultValue={v.company} readOnly={sent} placeholder="Acme Studio" /></label>
       <div className="needs" role="group" aria-labelledby="needs-title">
         <div className="tile"><p id="needs-title" className="t-label c-muted">What do you need?</p></div>
         {NEEDS.map((n) => <label key={n} className="need t-label"><input type="checkbox" name="need" value={n} defaultChecked={v.needs.includes(n)} /><span>{n}</span></label>)}
@@ -110,7 +117,7 @@ export function Form({ sends }: { sends: boolean }) {
 
       <div className="form__end">
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
-          <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within a day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
+          <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within one working day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
         </button>
         {!sent && <div className="tile"><p className="x-xs c-muted">We reply within one working day. <Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p></div>}
       </div>

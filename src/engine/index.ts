@@ -12,6 +12,7 @@ import { prefersReducedMotion } from './env';
 import { watchHeight } from './grow';
 import { measure } from './measure';
 import { opening } from './opening';
+import { keepPlace } from './place';
 import { initReveals } from './reveal';
 import { endGlide, jumpToHash, resetScroll, startSmooth, stay } from './scroll';
 import { announce, finish, keepGrid, land, nearly, type Point } from './turn';
@@ -63,6 +64,7 @@ function initPage(complete = false) {
   ctx = gsap.context(() => initReveals(complete));
   runPageFn(measure);
   runPageFn(wholeCells);
+  runPageFn(keepPlace);
   runPageFn(() => watchHeight([...document.getElementById('main')!.children] as HTMLElement[]));
   ready = true;
   waiting = false;

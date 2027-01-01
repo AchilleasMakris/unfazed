@@ -61,7 +61,7 @@
   .menu__link:hover { padding-left: var(--pad); color: var(--cream); }
   .menu__link:hover > svg { opacity: 1; transform: rotate(-45deg); }
 }
-.menu :focus-visible { outline-offset: -4px; }
+:is(.menu__link, .menu__service):focus-visible { outline-offset: -4px; }
 .menu__services { display: flex; box-shadow: 0 -1px 0 var(--line); }
 .menu__services > li { flex: none; width: calc(var(--u) * 2); }
 .menu__services > li:nth-child(3) { flex: 1; } /* the longest */
@@ -84,6 +84,7 @@
 .menu__all svg { position: absolute; top: var(--pad); right: var(--pad); width: max(0.75rem, calc(var(--u) * 0.16)); height: auto; transition: transform 0.4s var(--ease); }
 .menu__project:is(:focus-visible, .is-going)::before { clip-path: circle(150% at 100% 0); }
 .menu__project:is(:focus-visible, .is-going) img { filter: none; }
+.menu__all > :focus-visible svg { transform: rotate(-45deg); }
 @media (hover: hover) { .menu__project:hover::before { clip-path: circle(150% at 100% 0); } .menu__project:hover img { filter: none; } .menu__all > :hover svg { transform: rotate(-45deg); } }
 
 .menu__facts { grid-column: 2 / span 16; display: flex; justify-content: space-between; margin-top: var(--air); font: 400 max(1rem, calc(var(--u) * 0.2125))/calc(var(--u) / 3) var(--font-sans), sans-serif; letter-spacing: -0.015em; }
@@ -147,3 +148,9 @@
 .is-menu { overscroll-behavior: none; }
 @media (hover: none) { .is-menu { overflow: hidden; } }
 @media (prefers-reduced-motion: reduce) { .menu, .menu * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }
+/* a phone on its side: the five pages on the first screen */
+@media (min-width: 37.5em) and (max-width: 74.99em) and (max-height: 30em) {
+  .menu__list { margin-top: 0; }
+  .menu__services { display: none; }
+  .menu__link { height: calc(var(--u) * 0.85); font-size: calc(var(--u) * 0.54); }
+}
