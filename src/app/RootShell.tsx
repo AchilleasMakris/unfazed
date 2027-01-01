@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
@@ -82,6 +83,7 @@ export async function RootShell({ children, alone }: { children: React.ReactNode
         <canvas id="curtain" aria-hidden="true" />
         <JsonLd data={studio} />
         <Motion />
+        <Analytics />
       </body>
     </html>
   );
