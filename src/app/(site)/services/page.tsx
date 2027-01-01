@@ -23,7 +23,7 @@ export default function Services() {
       <PageHero title="Services" drawing={{ src: front, alt: 'A horse that looks straight at you', name: 'front' }} text="We design, build and launch your website, and set up the email and contact forms that go with it." />
       <Builds />
 
-      <section className="g service" aria-labelledby="every-title">
+      <section id="every" className="g service" aria-labelledby="every-title">
         <div className="tile tile--fit service__title"><Title id="every-title" className="x-l">In every website</Title></div>
         <div className="service__image turned" data-settle=""><Image src={every.picture.src} alt={every.picture.alt} fill quality={85} sizes="(max-width: 1199px) 96vw, 44vw" /></div>
         <div className="service__text">

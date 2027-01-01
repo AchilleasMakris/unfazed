@@ -15,6 +15,8 @@
 
 /* What we build: the plan of a drawing, and under the pointer the drawing itself */
 .builds { padding-bottom: 0; }
+.builds--more { padding-bottom: calc(var(--u) * 2); }
+.builds__more .btn { width: calc(var(--u) * 4); }
 .builds__list { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 4)); }
 .build { scroll-margin-top: calc(var(--u) * 2); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
 .build__link { display: flex; flex-direction: column; height: 100%; }
@@ -115,7 +117,7 @@
 @media (forced-colors: active) {
   .need input:checked, .nav__toggle { forced-color-adjust: none; }
   .btn, .nav__logo, .menu a { border: 1px solid ButtonText; }
-  .menu__link[aria-current], .services__tab[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .menu__link[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .faq__icon::before, .faq__icon::after { forced-color-adjust: none; background: ButtonText; }
 }
 .form__pace { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: var(--u); padding: 0 var(--pad); background: var(--blue-deep); }

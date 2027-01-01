@@ -3,11 +3,11 @@
 export const cellSize = () => document.documentElement.clientWidth / Number(getComputedStyle(document.documentElement).getPropertyValue('--cols'));
 
 /** Boxes that are as high as their text. */
-const WHOLE = '[data-cells], .tile, .way, .build__text, .about__info, .services__details, .faq__q button, .faq__words, .card__text, .contact__facts > div, .need, .form__pace';
+const WHOLE = '[data-cells], .tile, .way, .build__text, .about__info, .faq__q button, .faq__words, .card__text, .contact__facts > div, .need, .form__pace';
 /** Boxes that are as wide as their text too. */
 const FIT = '.tile--fit';
 /** What has an edge, and is not always the first thing in its part of the page. */
-const EDGES = '.g .btn, .service__image, .ways__cards, .builds__list, .about__cards, .faq__list, .process__list, .part__view, .contact__card, .services__body';
+const EDGES = '.g .btn, .service__image, .ways__cards, .builds__list, .about__cards, .faq__list, .process__list, .part__view, .contact__card';
 
 /** How far down it still is while its page opens. It counts as if it were in its place. */
 const onItsWay = (el: Element) => {

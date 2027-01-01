@@ -92,7 +92,7 @@ The website is in English. The Greek texts of the homepage are kept in `src/cont
 | The frame around a word, the cross, the size of a title | `src/engine/measure.ts`, `src/styles/measure.css` |
 | The sentence at the end that a visitor completes | `src/sections/Yours.tsx` |
 | Screens from 2304 px, where the grid has 24 columns | `src/styles/wide.css` |
-| The other parts of the homepage | `ServicesPanel.tsx`, `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
+| The other parts of the homepage | `Builds.tsx` (also on the services page), `About.tsx`, `Polaroid.tsx`, `Process.tsx`, `Faq.tsx` |
 | The parts of a project | `Board.tsx`, `Parts.tsx`, `Phones.tsx`, `Gallery.tsx` |
 | The brands of the clients: logo, colours, typefaces, icons | `src/content/brands.ts` |
 | The opening and the end of the other pages | `PageHero.tsx`, `CallToAction.tsx` |

@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import { Button } from '@/components/Button';
 import { Title } from '@/components/Title';
 import { getProjects } from '@/content/load';
 import { services } from '@/content/services';
 import { BuildOnTouch } from './BuildOnTouch';
 import { Plan } from './Plan';
 
-/** What we build, each on its plan. Under the pointer the plan becomes the drawing. It leads to a project that shows it, or else to the form. */
-export async function Builds() {
+/** What we build, each on its plan. Under the pointer the plan becomes the drawing. It leads to a project that shows it, or else to the form. `more`: the way from the homepage to what comes with each of them. */
+export async function Builds({ more = false }: { more?: boolean }) {
   const projects = await getProjects();
   return (
-    <section id="builds" className="g builds" aria-labelledby="builds-title">
+    <section id="builds" className={`g builds${more ? ' builds--more' : ''}`} aria-labelledby="builds-title">
       <div className="pair">
         <div className="tile tile--fit"><Title id="builds-title" className="x-l">What we build</Title></div>
         <div className="tile tile--free"><p className="x-xs c-muted">We agree on the plan with you, then we build it.</p></div>
@@ -30,6 +31,7 @@ export async function Builds() {
           );
         })}
       </ul>
+      {more && <div className="builds__more"><Button href="/services#every" tone="cream">What’s included</Button></div>}
       <BuildOnTouch />
     </section>
   );

@@ -6,10 +6,10 @@ import { Title } from '@/components/Title';
 import { getProjects } from '@/content/load';
 import wheat from '@/drawings/wheat.svg';
 import { About } from '@/sections/About';
+import { Builds } from '@/sections/Builds';
 import { Faq } from '@/sections/Faq';
 import { Horse } from '@/sections/Horse';
 import { Process } from '@/sections/Process';
-import { ServicesPanel } from '@/sections/ServicesPanel';
 import { Yours } from '@/sections/Yours';
 import { pageMetadata } from '../RootShell';
 
@@ -46,7 +46,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <ServicesPanel />
+      <Builds more />
       <About />
       <Process />
       <Faq />
