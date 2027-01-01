@@ -80,7 +80,8 @@ export function measure() {
   };
   const mark = (next: Element | null) => {
     button = next;
-    show(corners, !!next);
+    corners.classList.toggle('is-on', !!next);
+    corners.classList.remove('is-pressed');
     if (!next) return;
     const box = next.getBoundingClientRect();
     place(corners, box);
@@ -93,10 +94,12 @@ export function measure() {
     const target = under?.isConnected ? under : null;
     const press = target?.closest('.btn:not(.nav *)') ?? null;
     if (press !== button) mark(press);
-    const title = target && !target.closest(TAKEN) ? target.closest(TITLES) : null;
+    const card = target?.closest('.next__card'); // a link, and its name is measured as long as the pointer is anywhere on it
+    const title = card ? card.querySelector('.x-l') : target && !target.closest(TAKEN) ? target.closest(TITLES) : null;
     const ready = title && !title.querySelector('.line-mask') ? title : null; // its lines still rise
-    const same = !!word && !!ready?.contains(word.startContainer) && holds(word.getBoundingClientRect(), x, y);
-    const next = same ? word : ready ? wordsOf(ready).find((range) => holds(range.getBoundingClientRect(), x, y)) ?? null : null;
+    const same = !!word && !!ready?.contains(word.startContainer) && (!!card || holds(word.getBoundingClientRect(), x, y));
+    const whole = () => { const range = document.createRange(); range.selectNodeContents(ready!); return range; };
+    const next = same ? word : card && ready ? whole() : ready ? wordsOf(ready).find((range) => holds(range.getBoundingClientRect(), x, y)) ?? null : null;
     if (next !== word) pick(next);
     show(where, !!ready && !next); // on a word its frame speaks, and this would lie on the letters
     if (ready && !next) {
@@ -111,16 +114,19 @@ export function measure() {
     x = e.clientX; y = e.clientY; under = e.target as Element;
     soon();
   };
+  const press = (e: PointerEvent) => { corners.classList.toggle('is-pressed', e.type === 'pointerdown' && !!button); };
   const scroll = () => { if (x >= 0) { under = document.elementFromPoint(x, y); soon(); } }; // the page moves under a mouse that rests
   const gone = () => { x = -1; under = null; soon(); };
   const size = () => { pick(null); mark(null); };
 
   document.addEventListener('pointermove', move, { passive: true });
+  ['pointerdown', 'pointerup', 'pointercancel'].forEach((name) => document.addEventListener(name, press as EventListener, { passive: true }));
   document.documentElement.addEventListener('pointerleave', gone);
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('resize', size);
   return () => {
     document.removeEventListener('pointermove', move);
+    ['pointerdown', 'pointerup', 'pointercancel'].forEach((name) => document.removeEventListener(name, press as EventListener));
     document.documentElement.removeEventListener('pointerleave', gone);
     removeEventListener('scroll', scroll);
     removeEventListener('resize', size);

@@ -16,7 +16,7 @@ export function Questions({ items }: { items: readonly Question[] }) {
             <h3 className="faq__q">
               <button type="button" aria-expanded={on} aria-controls={`answer-${i}`} onClick={() => toggle(i)}>
                 <span className="x-s">{q}</span>
-                <span className="faq__icon" aria-hidden="true" />
+                <span className="faq__icon" aria-hidden="true"><span className="faq__fill" /></span>
               </button>
             </h3>
             <div id={`answer-${i}`} className="faq__answer" inert={ready && !on}><div><div className="faq__words"><p className="x-xs c-muted">{a}</p></div></div></div>

@@ -28,7 +28,8 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    its own project page, and the logo in the menu while the pointer is on it. Never on the page itself. Every cover stands in the
    same dark, neutral room: graphite, never tinted blue. The website is the only colour in it.
 10. **Under the pointer something is added, nothing jumps.** A button fills from its corner with a quarter circle, a
-   picture opens its corner, the arrow turns. The box itself stays where it is.
+   picture opens its corner, the arrow turns. The box itself stays where it is. A press takes the ground one step, darker on a colour and lighter on ink, and nothing shrinks.
+   On a phone the press also opens the quarter circle: there it is the only hover. A question shows the first quarter of what a click completes.
 11. **Pages glide, and nothing holds them.** With a mouse or trackpad Lenis softens the scroll, and after a mouse wheel
     the page comes to rest on a whole cell (`src/engine/scroll.ts`). Phones, slow computers and "reduce motion" keep the scroll of the
     browser. No section sticks, zooms or slides over another.
@@ -118,11 +119,15 @@ Widths and heights in it are written as `calc(var(--u) * 3)`.
   scrolls past quickly is simply there.
 - **The drawings** bend point by point, they are not pieces that slide. They move only while they are on the screen,
   the pointer and a click make a little more wind, and a slow computer gets half the frames, then a still picture.
-- **The laptops** (`src/components/HoverFilm.tsx`): a mouse that rests on a project wakes its laptop up, and the film of the website plays once on its screen. Phones load none.
-- **The movement study** (`src/components/MotionStudy.tsx`) stands for the service Motion Systems: one shape on a quarter turn.
+- **The plans of the services** are built under the pointer. On a phone each one is built as it comes to the middle, and stays built. One of them moves, the others stand still as they are.
+- **The rooms** (`src/components/Room.tsx`): the photos of the laptops on the cards, the cover and the next project move 4% of their height behind their frame as the page
+  goes by. CSS alone does it, and only these photos have it. What is read, or stands in a set, stays still. A browser that cannot do it shows a still photo.
+- **The ruler of eight weeks** under each of the five stages is drawn once. It says when a stage is, and that they overlap. A tablet has no room for it.
+- **The laptops** (`src/components/HoverFilm.tsx`): a mouse that rests on a project wakes its laptop up, and the film of the website plays once on its screen, also on the next project at the end of a case, whose name is measured meanwhile. Phones load none. A film begins to move at once: no still second at its start.
 - **The measuring** (`src/engine/measure.ts`), for a mouse only: a word of a title gets a frame with its real width, the pointer
   is a cross that says where it is, a button gets its corners and its size, and a title is measured once as it scrolls in.
-- **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`).
+- **The founder's photo** leans after the pointer, with a spring (`src/engine/follow.ts`), and has the one shadow of this site, because it is the one thing that lies on something.
+- **A new window width** keeps the place of a reader (`src/engine/place.ts`).
 - **The menu** moves away on the way down and comes back on the way up. Only a visitor who scrolls moves it, not an
   answer that opens or a page that is measured again. Open, it is the whole window: the pages in large words on the lines of the
   grid, and the clients by their own logos, in one colour until the pointer is on one. The page behind it stands still. Escape
@@ -144,7 +149,6 @@ from a client's website would stand somewhere else.
 
 ## Small windows and links out
 
-- In a window under 75em the services open under their own row, like the questions, and only by a tap or a click: the rows move, so a pointer that passes over them changes nothing.
 - On a phone the contact form comes right after its introduction, and the facts of the studio after the form.
 - An arrow that points up and to the right leaves this website. Every other one points down and to the right, and turns to the right under the pointer.
 - A text that rises line by line breaks where the browser breaks it, after a hyphen too. `keepHyphens` keeps a word like "wood-fired" whole.

@@ -25,7 +25,9 @@
 .plan { position: absolute; inset: 0; display: block; }
 .build .plan { clip-path: inset(1px 0 0 1px); } /* the lines of the grid stay on top */
 .plan__built, .plan :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.plan__built { clip-path: circle(0 at 0 0); transition: clip-path 0.7s cubic-bezier(0.5, 0, 0.1, 1); }
+.plan__built { clip-path: circle(0 at 0 0); transition: clip-path 0.7s cubic-bezier(0.3, 0.4, 0.2, 1); } /* it begins at once, and the eye can follow it */
+@media (hover: none) { .plan__built { transition-timing-function: cubic-bezier(0.5, 0, 0.1, 1); } }
+@media (hover: none) and (min-width: 37.5em) { .build:nth-child(even) .plan__built { transition-delay: 0.12s; } } /* two in a row: one after the other */
 .build__text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 0.2); min-height: calc(var(--u) * 2); padding: var(--pad); box-shadow: inset 0 1px 0 var(--seam); }
 .build__say { display: grid; gap: calc(var(--u) * 0.26); }
 .build__go { display: flex; align-items: center; justify-content: space-between; color: var(--blue); }
@@ -99,7 +101,16 @@
 @media (max-width: 37.49em) { .field:not(.field--tall):has([aria-invalid]) { grid-template-rows: auto auto 1fr; } .field:not(.field--tall):has([aria-invalid]) input { align-self: start; margin-top: 0.875rem; } }
 .need { position: relative; display: flex; align-items: center; gap: 0.625rem; min-height: var(--u); padding: 0 var(--pad); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); cursor: pointer; transition: background-color 0.2s var(--ease); }
 @media (hover: hover) { .need:hover { background: var(--raised); } }
-.need:has(:focus-visible) { z-index: 1; box-shadow: inset 0 0 0 2px var(--blue); }
+.need:has(:focus-visible) { z-index: 1; outline: 2px solid var(--blue); outline-offset: -2px; }
+/* A choice fills its cell out of the corner. */
+@supports selector(:has(a)) {
+  .need { isolation: isolate; }
+  .need::before { content: ''; position: absolute; inset: 1px 0 0 1px; z-index: -1; background: var(--blue-deep); clip-path: circle(0 at 0 100%); transition: clip-path 0.2s var(--ease); }
+  .need:has(:checked)::before { clip-path: circle(150% at 0 100%); transition-duration: 0.35s; }
+  .is-placing .need::before { transition: none; }
+  .need.need input:checked { border-color: var(--cream); background-color: transparent; }
+  .need:has(:checked):has(:focus-visible) { outline-color: var(--cream); }
+}
 @supports not selector(:has(a)) { .need:focus-within { z-index: 1; box-shadow: inset 0 0 0 2px var(--blue); } .field [aria-invalid] { box-shadow: 0 2px 0 var(--wrong); } }
 .need input {
   flex: none;

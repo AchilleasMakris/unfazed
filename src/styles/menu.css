@@ -3,17 +3,18 @@
 .nav__row { position: relative; z-index: 1; display: flex; justify-content: space-between; height: var(--u); overflow: hidden; }
 .nav__row > * { position: relative; pointer-events: auto; transition: transform 0.45s var(--ease); }
 .nav__row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), var(--ink); transition: transform 0.45s var(--ease); }
-.nav__logo { display: flex; }
-.nav__symbol { display: grid; place-items: center; width: var(--u); background: var(--panel); }
+.nav__logo { display: flex; background: linear-gradient(90deg, var(--panel) var(--u), var(--raised) 0); }
+.nav__symbol { display: grid; place-items: center; width: var(--u); }
 .nav__symbol svg { width: 54%; height: auto; }
-.nav__name { display: flex; align-items: flex-end; width: calc(var(--u) * 2); padding: var(--pad); background: var(--raised); font: 600 max(1.125rem, calc(var(--u) * 0.26))/1 var(--font-sans), sans-serif; letter-spacing: -0.03em; }
-:is(.nav__symbol, .nav__name) { transition: background-color 0.25s var(--ease); }
-@media (hover: hover) { .nav__logo:hover :is(.nav__symbol, .nav__name) { background: var(--blue-deep); } }
+.nav__name { display: flex; align-items: flex-end; width: calc(var(--u) * 2); padding: var(--pad); font: 600 max(1.125rem, calc(var(--u) * 0.26))/1 var(--font-sans), sans-serif; letter-spacing: -0.03em; }
+/* The symbol with its name, and the menu, fill like a button. */
+:is(.nav__logo, .nav__link) { overflow: hidden; isolation: isolate; }
+:is(.nav__logo, .nav__link)::before { content: ''; position: absolute; top: 0; right: 0; z-index: -1; width: 240%; padding-top: 240%; border-radius: 50%; background: var(--blue-deep); transform: translate(50%, -50%) scale(0); transition: transform 0.5s var(--ease); }
+@media (hover: hover) { :is(.nav__logo, .nav__link):hover::before { transform: translate(50%, -50%); } }
 .nav__plain { display: none; margin-left: auto; } /* only without scripts */
 .nav__end { display: flex; }
 .nav .btn { width: calc(var(--u) * 2); }
 .nav__link { position: relative; display: flex; align-items: flex-end; width: calc(var(--u) * 2); height: var(--u); padding: var(--pad); background: var(--panel); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; text-align: left; transition: background-color 0.25s var(--ease); }
-@media (hover: hover) { .nav__link:hover { background: var(--blue-deep); } }
 .nav__word { display: block; height: 1.1em; overflow: hidden; }
 .nav__word > span { display: block; transition: transform 0.45s var(--ease); }
 .is-open .nav__word > span { transform: translateY(-100%); }
@@ -29,7 +30,6 @@
 .nav__row .btn:focus-visible { outline-color: var(--ink); }
 @media (min-width: 75em) { .is-contact:not(.is-open) .nav__row::before { background: linear-gradient(90deg, var(--ink) calc(var(--u) * 5), var(--panel) 0); } } /* in the two colours of the page under it */
 .is-contact .nav__link { background: var(--raised); } /* the form slides under the menu, which has another colour */
-@media (hover: hover) { .is-contact .nav__link:hover { background: var(--blue-deep); } }
 .is-contact:not(.is-open) .btn { display: none; }
 @media (max-width: 37.49em) { .nav__end .btn { display: none; } .nav__name { width: calc(var(--u) * 3); } }
 

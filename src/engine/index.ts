@@ -79,6 +79,7 @@ export async function boot() {
   syncFlags();
   startSmooth();
   addEventListener('resize', keepGrid);
+  document.addEventListener('touchstart', () => {}, { passive: true }); // without a listener an iPhone shows no :active
   if (!prefersReducedMotion()) watchSpeed();
   // Line breaks depend on the real fonts, but a slow font must never hold the page.
   await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);

@@ -18,6 +18,12 @@
 .measure__box :is(.tl, .tr, .bl, .br) { width: 12px; height: 12px; border: 0 solid currentColor; }
 .measure__box .tl { top: -6px; left: -6px; border-width: 1.5px 0 0 1.5px; } .measure__box .tr { top: -6px; right: -6px; border-width: 1.5px 1.5px 0 0; }
 .measure__box .bl { bottom: -6px; left: -6px; border-width: 0 0 1.5px 1.5px; } .measure__box .br { right: -6px; bottom: -6px; border-width: 0 1.5px 1.5px 0; }
+/* A press: the corners touch the button. They fade as the pointer leaves. */
+.measure__box { opacity: 0; transition: opacity 0.15s, visibility 0.15s; }
+.measure__box.is-on { visibility: visible; opacity: 1; transition: none; }
+.measure__box i:not(.say) { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.measure__box.is-pressed i:not(.say) { transition-duration: 0.1s; }
+.is-pressed .tl { transform: translate(5px, 5px); } .is-pressed .tr { transform: translate(-5px, 5px); } .is-pressed .bl { transform: translate(5px, -5px); } .is-pressed .br { transform: translate(-5px, -5px); }
 .measure__box .say { bottom: calc(100% + 0.5rem); left: -6px; }
 
 .measure .measure__size { visibility: visible; }

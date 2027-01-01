@@ -1,4 +1,5 @@
 'use client';
+import { prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
 
 /** The plans are asked for a window and a half ahead, and then the drawings on them: on a slow line a card would otherwise open without its plan. */
@@ -10,7 +11,7 @@ async function load(list: Element) {
   }
 }
 
-/** A finger cannot point. There, the plan in the middle of the window is the one that gets built. */
+/** A finger cannot point. There, a plan is built as it comes to the middle of the window, and stays built. One drawing moves: the one that is in the middle now. */
 export function BuildOnTouch() {
   usePage(() => {
     const list = document.querySelector('.builds__list');
@@ -21,9 +22,18 @@ export function BuildOnTouch() {
   });
   usePage(() => {
     if (matchMedia('(hover: hover)').matches) return;
-    const middle = new IntersectionObserver((all) => all.forEach(({ target, isIntersecting }) => target.classList.toggle('is-built', isIntersecting)), { rootMargin: '-42% 0px -42% 0px' });
-    document.querySelectorAll('.build').forEach((el) => middle.observe(el));
-    return () => middle.disconnect();
+    const cards = [...document.querySelectorAll('.build')];
+    if (prefersReducedMotion()) { cards.forEach((el) => el.classList.add('is-built')); return; }
+    const near = new Set<Element>();
+    // Everything above the middle is built, also what a quick finger jumped over.
+    const passed = new IntersectionObserver((all) => all.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.classList.add('is-built'); }), { rootMargin: '10000px 0px -50% 0px' });
+    const middle = new IntersectionObserver((all) => {
+      all.forEach(({ target, isIntersecting }) => { if (isIntersecting) near.add(target); else near.delete(target); });
+      const first = cards.find((el) => near.has(el));
+      cards.forEach((el) => el.classList.toggle('is-near', el === first));
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    cards.forEach((el) => { passed.observe(el); middle.observe(el); });
+    return () => { passed.disconnect(); middle.disconnect(); };
   });
   return null;
 }

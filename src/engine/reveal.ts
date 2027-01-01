@@ -1,6 +1,7 @@
 // How things come in, once each, as they scroll into view. The attribute says how:
 //   data-lines   a title or a large sentence: its lines rise out of a clean edge
 //   data-settle  a picture: it is there from the start and only settles into its frame (base.css)
+//   data-weeks   the bar on the ruler of a stage: it is drawn from the left (grid.css)
 //   data-rise    a cell or a card: it opens along a quarter circle from its corner, like the symbol turns (base.css)
 // The opening of the first page is CSS (components/OnMount.tsx) and does not wait for this.
 import { gsap } from 'gsap';
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const there = (all: Element[]) => { if (all.length) gsap.set(all, { opacity: 1 }); };
 const open = (all: Element[]) => all.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${i * 0.07}s`; el.setAttribute('data-risen', ''); });
+const shown = (all: Element[]) => all.forEach((el, i) => { (el as HTMLElement).style.transitionDelay = `${i * 0.12}s`; el.setAttribute('data-shown', ''); });
 const settle = (all: Element[]) => all.forEach((el) => el.setAttribute('data-settled', ''));
 
 /** The lines of a text as the browser broke them, at a space or after a hyphen. (SplitText measures every word as a block, and then a balanced text breaks elsewhere.) */
@@ -63,18 +65,20 @@ export function initReveals(complete = false) {
   };
   // After a jump down the page, what was passed is simply there, and holds up nothing that can be seen.
   const onScreen = (el: Element) => el.getBoundingClientRect().bottom > 0;
-  const lines = waiting('lines'), cards = waiting('rise'), pictures = waiting('settle');
+  const lines = waiting('lines'), cards = waiting('rise'), pictures = waiting('settle'), weeks = waiting('weeks');
 
   there(lines.seen);
-  if (pictures.seen.length || cards.seen.length) {
+  if (pictures.seen.length || cards.seen.length || weeks.seen.length) {
     document.documentElement.classList.add('is-placing');
     settle(pictures.seen);
+    weeks.seen.forEach((el) => el.setAttribute('data-shown', ''));
     cards.seen.forEach((el) => el.setAttribute('data-risen', ''));
     void document.body.offsetWidth; // drawn without a movement
     document.documentElement.classList.remove('is-placing');
   }
 
   lines.rest.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => { if (!onScreen(el)) { there([el]); return; } rise(el); dimension(el); } }));
+  if (weeks.rest.length) ScrollTrigger.batch(weeks.rest, { start: 'top 90%', once: true, onEnter: shown });
   const drawings = pictures.rest.filter((el) => el.matches('.stand')), photos = pictures.rest.filter((el) => !drawings.includes(el));
   if (drawings.length) ScrollTrigger.batch(drawings, { start: 'top 92%', once: true, onEnter: settle });
   // Once a third of it can be seen, or it would be over before anybody looks.

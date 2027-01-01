@@ -23,6 +23,7 @@ export function keepAlive(svg: SVGSVGElement, draw: (dt: number, wind: number, a
   let wind = 0, want = 0, alive = 0, running = false, skip = 0, saved = 0, frames = 0, late = 0, done = false;
   const tick = (_: number, ms: number) => {
     if (isCalm()) { end(); return; } // a computer that cannot keep up
+    if (svg.hasAttribute('data-held')) return; // it waits as it is
     saved += min(ms, 50);
     if (skip && frames++ % 2) return;
     if (!skip) frames++;

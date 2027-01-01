@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import type { Laptop } from '@/content/laptops';
 import { isCalm, prefersReducedMotion } from '@/engine';
 
-const REST = 450; // milliseconds a mouse is over a website that stands still, before its film is asked for
+const REST = 250; // milliseconds a mouse is over a website that stands still, before its film is asked for
 const FADE = 400; // a little longer than the film takes to go (components.css)
 
 /** The page on the screen of the laptop: from its own flat size to the four corners in the photo, which fills its frame from the middle. */

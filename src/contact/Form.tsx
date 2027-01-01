@@ -64,7 +64,12 @@ export function Form({ sends }: { sends: boolean }) {
   }, [state]);
 
   useEffect(() => {
+    // The choice is there as the page comes, and does not play.
+    const root = document.documentElement;
+    root.classList.add('is-placing');
     form.current?.querySelectorAll<HTMLInputElement>('[name="need"]').forEach((box) => { if (box.value === need) box.checked = true; });
+    void root.offsetWidth;
+    root.classList.remove('is-placing');
   }, [need]);
 
   const { values: v, status } = state;

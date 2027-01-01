@@ -39,10 +39,11 @@ export const ways: readonly { id: string; name: string; title: string; text: str
   { id: 'care', name: 'Monthly care', title: 'Your website, looked after.', text: 'A fixed monthly fee for changes, updates and small fixes, for as long as you want it.', time: 'Every month' },
 ];
 
+/** `weeks`: the first and the last one of eight. */
 export const steps = [
-  { name: 'Talk', text: 'A first call about what you do, who visits you and what the website has to do for you.', time: 'Week 1' },
-  { name: 'Plan', text: 'We agree on the pages, the features, the date and a fixed price. Then we start.', time: 'Week 2' },
-  { name: 'Design', text: 'You see real pages early, on your own phone and computer, and tell us what to change.', time: 'Weeks 2 to 4' },
-  { name: 'Build & Test', text: 'We build the pages, the motion and the forms, and test them on phones and computers.', time: 'Weeks 3 to 7' },
-  { name: 'Launch & Care', text: 'We put it live on your domain. After that: monthly care, or a change whenever you ask.', time: 'Weeks 4 to 8' },
+  { name: 'Talk', text: 'A first call about what you do, who visits you and what the website has to do for you.', time: 'Week 1', weeks: [1,1] },
+  { name: 'Plan', text: 'We agree on the pages, the features, the date and a fixed price. Then we start.', time: 'Week 2', weeks: [2,2] },
+  { name: 'Design', text: 'You see real pages early, on your own phone and computer, and tell us what to change.', time: 'Weeks 2 to 4', weeks: [2,4] },
+  { name: 'Build & Test', text: 'We build the pages, the motion and the forms, and test them on phones and computers.', time: 'Weeks 3 to 7', weeks: [3,7] },
+  { name: 'Launch & Care', text: 'We put it live on your domain. After that: monthly care, or a change whenever you ask.', time: 'Weeks 4 to 8', weeks: [4,8] },
 ] as const;
