@@ -7,7 +7,7 @@
 // It is one canvas, drawn the same way in every browser. With reduced motion it is a fade.
 import { gsap } from 'gsap';
 import { isCalm } from './calm';
-import { cellSize } from './cells';
+import { cellSize, columns, gutter } from './cells';
 import { prefersReducedMotion } from './env';
 import { holdHeight } from './scroll';
 
@@ -51,16 +51,17 @@ function corner(pen: CanvasRenderingContext2D, { box: [x, y, w, h], right, down,
 function draw(at: number, opening: boolean) {
   const sheet = curtain(), pen = sheet?.getContext('2d');
   if (!sheet || !pen) return;
-  const dots = isCalm() ? 1 : Math.min(2, devicePixelRatio), wide = page().clientWidth, tall = sheet.clientHeight, u = cellSize();
+  const dots = isCalm() ? 1 : Math.min(2, devicePixelRatio), wide = page().clientWidth, tall = sheet.clientHeight, u = cellSize(), side = gutter();
   if (sheet.width !== Math.round(wide * dots) || sheet.height !== Math.round(tall * dots)) { sheet.width = Math.round(wide * dots); sheet.height = Math.round(tall * dots); sheet.style.width = `${wide}px`; }
-  const cols = Math.round(wide / u), rows = Math.ceil(tall / u), of = opening ? OPEN : CLOSE, line = Math.max(1, Math.round(dots)), arm = Math.round(3.5 * dots);
-  const edge = (n: number) => Math.round(n * u * dots); // whole pixels, or a hair of the page shows between two cells
+  const more = side ? 1 : 0, cols = columns(), rows = Math.ceil(tall / u), // where there is a margin, a part of one more cell stands in it
+     of = opening ? OPEN : CLOSE, line = Math.max(1, Math.round(dots)), arm = Math.round(3.5 * dots);
+  const edge = (n: number) => Math.round(n * u * dots), across = (n: number) => edge(n + side / u); // whole pixels, or a hair of the page shows between two cells
   const far = Math.max(...[0, wide].flatMap((x) => [0, tall].map((y) => Math.hypot(x - from.x, y - from.y))));
   const cells: Cell[] = [];
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const x = (c + 0.5) * u, y = (r + 0.5) * u;
+  for (let r = 0; r < rows; r++) for (let c = -more; c < cols + more; c++) {
+    const x = side + (c + 0.5) * u, y = (r + 0.5) * u;
     cells.push({
-      box: [edge(c), edge(r), edge(c + 1) - edge(c), edge(r + 1) - edge(r)], right: x >= from.x, down: y >= from.y,
+      box: [across(c), edge(r), across(c + 1) - across(c), edge(r + 1) - edge(r)], right: x >= from.x, down: y >= from.y,
       part: soft((at - (Math.hypot(x - from.x, y - from.y) / far) * of.spread) / of.cell),
     });
   }

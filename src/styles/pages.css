@@ -174,8 +174,8 @@
   .way:last-child .way__look .living--candle img { object-fit: cover; object-position: 50% 0; } /* the flame matters more than its dish */
   .manifesto .tile { width: auto; margin-left: 0; }
   .rules__list { grid-template-columns: minmax(0, 1fr); }
-  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; padding: 0; }
-  .contact > .stand--stork { position: relative; left: auto; width: auto; height: calc(var(--u) * 6); padding-top: var(--u); }
+  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; padding: 0 var(--gutter); }
+  .contact > .stand--stork { position: relative; left: auto; width: auto; height: calc(var(--u) * 6); margin-inline: calc(var(--gutter) * -1); padding-top: var(--u); }
   .stand--stork img { object-position: 50% 100%; }
   .contact__side { padding-inline: var(--in); }
   .contact__card { padding-top: var(--u); }
@@ -203,7 +203,7 @@
   .builds__list { grid-template-columns: minmax(0, 1fr); }
   .build__link { flex-direction: row; min-height: calc(var(--u) * 3); }
   .build__look { flex: none; width: calc(var(--u) * 3); height: auto; }
-  .build__text { min-height: 0; box-shadow: inset 1px 0 0 var(--seam); }
+  .build__text { min-height: 0; padding-right: calc(var(--pad) * 0.4); box-shadow: inset 1px 0 0 var(--seam); }
   .build__see { display: none; }
   .way { min-height: calc(var(--u) * 9); }
   .way__look { height: calc(var(--u) * 4.5); }
@@ -212,7 +212,8 @@
   /* the form right after what it is for, then the facts */
   .contact { grid-template-rows: none; }
   .contact__side { display: contents; }
-  .contact__side > .tile { margin: calc(var(--u) * 2) 0 var(--u); }
+  .contact__side > .tile { margin: calc(var(--u) * 2) 0 var(--u); padding-bottom: 0; }
+  .form__end .text-link { white-space: nowrap; }
   .contact__card { order: 1; padding: 0; }
   .contact__facts { order: 2; margin-top: var(--u); }
   .contact > .stand--stork { order: 3; }

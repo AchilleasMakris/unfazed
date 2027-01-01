@@ -1,5 +1,5 @@
 /* The board of a brand: from one edge of the window to the other, every tile whole cells, and nothing between them. */
-.board { padding: calc(var(--u) * 2) 0 0; }
+.board { padding: calc(var(--u) * 2) var(--gutter) 0; }
 .board__head { margin: 0 var(--in) var(--u); }
 .board__row { display: grid; }
 .board__row > * { position: relative; overflow: hidden; }

@@ -5,7 +5,7 @@
 .is-entering .opening { pointer-events: none; }
 .opening__ground { position: absolute; inset: 0; background: var(--ink); }
 .opening__ground::before, .opening__ground::after { content: ''; position: absolute; inset: 0; animation: 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
-.opening__ground::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); animation-name: draw-down; }
+.opening__ground::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) var(--gutter) 0 / var(--u) var(--u); animation-name: draw-down; }
 .opening__ground::after { background: linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); animation-name: draw-across; }
 /* Two cells high, in the middle of the window and on the lines. */
 .opening svg { position: absolute; top: calc(var(--middle, 3) * var(--u)); left: calc(50% - var(--u) * 1.17); width: calc(var(--u) * 2.34); height: calc(var(--u) * 2); }
@@ -15,7 +15,7 @@
 .opening mask:nth-of-type(3) path { animation-delay: 0.4s; }
 @keyframes lane { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* The loading: one cell walks along the last row and leaves the others filled. */
-.opening__row { position: absolute; top: calc(var(--row, 7) * var(--u)); left: 0; width: 100%; height: var(--u); animation: row-in 0.3s linear 0.2s both; }
+.opening__row { position: absolute; top: calc(var(--row, 7) * var(--u)); left: var(--gutter); width: calc(var(--cols) * var(--u)); height: var(--u); animation: row-in 0.3s linear 0.2s both; }
 @keyframes row-in { from { opacity: 0; } }
 .opening__trail, .opening__cell { position: absolute; top: 0; left: 0; height: 100%; }
 .opening__trail { width: calc(var(--n, 0) * var(--u)); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) 100%, var(--panel); }

@@ -16,8 +16,10 @@ always blows to the right, and most pages end at Mount Olympus, which you can se
    the rest of its last cell in height (and in width: `.tile--fit`) and moves what has an edge down to the next line.
 4. **The distances.** In a box a text starts `--pad` from the edge, the same at the top as at the left, measured from the capitals.
    One line in a box stands in its middle. What is said under a title or a picture begins half a cell below it. A title stands one
-   cell over what it names, two parts of a page three cells apart. On a phone a free text has the inset of a box, or it would touch
-   the edge of the screen.
+   cell over what it names, two parts of a page three cells apart. **The margin** is one cell (`--in`). On a phone a
+   whole cell is too much: there the six cells stand between two gutters of 16px (`--gutter`), and the lines of the grid begin at the
+   first. Titles, boxes and pictures all begin there. Nothing with an edge touches the edge of a phone, only a ground does: the menu,
+   a blue base, the mountain, the footer.
 5. **The grid is felt, not read.** Its lines are faint and lie behind everything. Strong lines belong to real things.
 6. **One round corner: the quarter turn.** Large pictures have it at the lower right, on blue. Everything else is square.
 7. **One typeface for words, one for small facts.** Geist, and Geist Mono in capitals for labels. Geist has no Greek: Greek

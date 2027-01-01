@@ -4,7 +4,7 @@
 // the same movement as a page change. Whoever clicks, scrolls or presses a key gets the page at once.
 // If this script never comes, the head takes the opening away by itself.
 import { gsap } from 'gsap';
-import { cellSize } from './cells';
+import { columns } from './cells';
 import { cover, nearly, uncover } from './turn';
 
 const AT_LEAST = 1150; // milliseconds until the symbol is nearly drawn
@@ -30,7 +30,7 @@ export async function opening(start: () => void) {
   await Promise.race([Promise.all([wait(AT_LEAST - performance.now() + seen), nearly(PATIENCE)]), asked]);
 
   root().dataset.opening = 'ready'; // the head stops counting
-  const cols = Math.round(root().clientWidth / cellSize()), number = stage.querySelector('.opening__number')!;
+  const cols = columns(), number = stage.querySelector('.opening__number')!;
   const count = { part: Number(number.textContent) / 100 };
   await gsap.to(count, { part: 1, duration: hurried ? 0.1 : 0.35, ease: 'sine.out', onUpdate: () => {
     stage.style.setProperty('--n', String(Math.min(cols - 1, Math.floor(count.part * cols))));

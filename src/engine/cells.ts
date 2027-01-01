@@ -1,6 +1,10 @@
 // Everything on a page is a whole number of cells (--u, see styles/grid.css). Widths are, by themselves. Heights depend on
 // text. So a tile that ends somewhere in a cell gets the rest of that cell, and what has an edge starts on a line.
-export const cellSize = () => document.documentElement.clientWidth / Number(getComputedStyle(document.documentElement).getPropertyValue('--cols'));
+const number = (name: string) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
+/** The cells of a row, and the margin beside them: a phone has one, see grid.css. */
+export const columns = () => number('--cols');
+export const gutter = () => number('--gutter');
+export const cellSize = () => (document.documentElement.clientWidth - 2 * gutter()) / columns();
 
 /** Boxes that are as high as their text. */
 const WHOLE = '[data-cells], .tile, .way, .build__text, .about__info, .faq__q button, .faq__words, .card__text, .contact__facts > div, .need, .form__pace';

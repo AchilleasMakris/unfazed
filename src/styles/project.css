@@ -3,7 +3,7 @@
 .case__line { display: flex; align-items: flex-end; justify-content: space-between; }
 .case__line dl { display: flex; flex-wrap: wrap; }
 .case__line dl > div { flex: none; gap: max(0.875rem, calc(var(--u) * 0.17)); width: calc(var(--u) * 3); }
-.case__cover { height: calc(var(--u) * 9); }
+.case__cover { height: calc(var(--u) * 9); margin-inline: var(--gutter); }
 .case__cover img { object-fit: cover; object-position: 50% 34%; }
 
 .story { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 10); align-items: start; }
@@ -20,13 +20,13 @@
 .prose li::marker { color: var(--blue); }
 
 /* The website on a phone */
-.phones { padding: 0; }
+.phones { padding: 0 var(--gutter); }
 .phones__panel { --tall: calc(var(--u) * 7); display: flex; align-items: center; justify-content: center; gap: var(--u); height: calc(var(--u) * 9); background: var(--raised); }
 .phones li { flex: none; width: calc(var(--tall) * 0.4621); height: var(--tall); overflow: hidden; border-radius: calc(var(--tall) * 0.055); background: var(--ink); box-shadow: 0 0 0 calc(var(--tall) * 0.0135) var(--ink); }
 .phones img { width: 100%; height: auto; }
 
 /* Details and photos */
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: var(--gutter); }
 .gallery__image { position: relative; height: calc(var(--u) * 6); overflow: hidden; background: var(--panel); }
 .gallery__image img { object-fit: cover; }
 @media (min-width: 37.5em) { .gallery:not(.gallery--row) :is(.gallery__image:first-child:not(:nth-last-child(2)), .gallery__image:last-child:nth-child(even):not(:nth-child(2))) { grid-column: 1 / -1; height: calc(var(--u) * 9); } }
@@ -35,7 +35,7 @@
 @media (min-width: 75em) and (max-width: 143.99em) { .gallery--row.gallery--four { grid-template-columns: 5fr 4fr 4fr 5fr; } } /* eighteen columns */
 
 /* The next project */
-.next { padding: calc(var(--u) * 2) 0 0; }
+.next { padding: calc(var(--u) * 2) var(--gutter) 0; }
 .next__card { display: flex; height: calc(var(--u) * 6); padding-left: var(--in); }
 .next__text { flex: 1; gap: 0; }
 .next__text > :last-child { align-self: end; }
@@ -58,7 +58,7 @@
   .case__line .btn { width: calc(var(--u) * 3); }
   .case__line { align-items: stretch; }
   .case__line dl > div { padding-block: calc(var(--u) * 0.2); }
-  .case__cover { height: calc(var(--u) * 5); }
+  .case__cover { height: calc(var(--u) * 6); } /* a square, like the cards */
   .prose h2 { font-size: 1.5rem; line-height: 1.75rem; }
   .phones { display: none; }
   .gallery:not(.gallery--row) { grid-template-columns: minmax(0, 1fr); }
@@ -74,7 +74,7 @@
 
 /* What the website does: pieces of it, large enough to read, each with its sentence. The pictures are 2400 by 1550 and keep that shape on
    whole cells. One alone in its row takes two thirds of it, and its sentence stands beside it, on the last line of the picture. */
-.parts { padding: calc(var(--u) * 2) 0 0; }
+.parts { padding: calc(var(--u) * 2) var(--gutter) 0; }
 .parts__head { margin: 0 var(--in) var(--u); }
 .parts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .part { display: flex; flex-direction: column; padding-bottom: var(--u); }

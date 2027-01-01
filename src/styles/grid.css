@@ -1,16 +1,19 @@
 /* The grid. The window is 18 equal cells wide (24 on a very large screen, 12 on a tablet, 6 on a phone), and one cell, --u, is the
    measure for everything: a button is two cells wide, and a tile and a section are a whole number of them.
    --w and --rows come from a small script in RootShell.tsx. */
-:root { --cols: 18; --u: calc(var(--w, 100vw) / var(--cols)); --hair: rgb(241 242 245 / 0.075); --pad: calc(var(--u) * 0.25); --in: calc(var(--u) * 1); }
+:root { --cols: 18; --gutter: 0px; --u: calc((var(--w, 100vw) - 2 * var(--gutter)) / var(--cols)); --hair: rgb(241 242 245 / 0.075); --pad: calc(var(--u) * 0.25); --in: calc(var(--u) * 1); --side: calc(var(--gutter) + var(--in)); }
 @media (min-width: 144em) { :root { --cols: 24; } }
 @media (max-width: 74.99em) { :root { --cols: 12; --pad: calc(var(--u) * 0.2); } }
-@media (max-width: 37.49em) { :root { --cols: 6; --pad: calc(var(--u) * 0.25); --in: 0px; } } /* a phone has no margin: its tiles go from edge to edge */
+@media (max-width: 37.49em) { :root { --cols: 6; --gutter: 16px; --pad: calc(var(--u) * 0.25); --in: 0px; } }
+/* The margin. On a wide window it is one cell, --in. On a phone a whole cell is too much, so there the six cells stand between two gutters,
+   and the lines begin at the first. --side is the one or the other. What has an edge never touches the edge of a phone: its last line would
+   be outside the screen. Only a ground does: the menu, a base, the mountain. In pixels, because engine/cells.ts reads it. */
 
 /* A part of the page: the whole width, with its own lines, so what stands in it is always on them. */
 .g {
   position: relative;
-  padding: calc(var(--u) * 2) var(--in) var(--u);
-  background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u);
+  padding: calc(var(--u) * 2) var(--side) var(--u);
+  background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) var(--gutter) 0 / var(--u) var(--u), linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u);
 }
 .g > * { position: relative; }
 
@@ -20,11 +23,11 @@
 :root { --seam: rgb(241 242 245 / 0.2); --ground: var(--ink); }
 .tile { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(var(--u) * 0.3); min-height: var(--u); padding: var(--pad); background: var(--ground); box-shadow: inset 1px 1px 0 var(--seam), 1px 1px 0 var(--seam); }
 /* A free text: a title, and what is said about it. It has no edge, because a frame around one text says nothing. It begins right on a line of the
-   grid, where the pictures and the boxes under it begin too. On a phone that would be the edge of the screen, so there it has the inset. */
+   grid, where the pictures and the boxes under it begin too. */
 .tile:is(.tile--fit, .tile--free) { padding: var(--line-top) 0; box-shadow: none; }
 :root { --line-top: calc(var(--u) * 0.216); } /* the capitals of x-l begin that far down their cell, and end that far above the next one */
 .tile--fit { align-content: center; width: max-content; max-width: calc((var(--cols) - 2) * var(--u)); }
-@media (max-width: 37.49em) { .tile--fit { max-width: 100%; } .tile:is(.tile--fit, .tile--free) { padding-inline: var(--pad); } }
+@media (max-width: 37.49em) { .tile--fit { max-width: 100%; } }
 /* What is said under a large title or a picture begins half a cell below it, on every page. */
 :is(.hero__text, .page-hero__intro > .tile, .part > .tile, .case__line .tile).tile--free { padding-top: calc(var(--u) * 0.5); }
 /* A title at the left and what is said about it at the right */
@@ -59,10 +62,10 @@
 .x-xs { --fs: max(1.0625rem, calc(var(--u) * 0.2125)); --lh: max(1.5rem, calc(var(--u) / 3)); letter-spacing: -0.015em; font-weight: 400; }
 @media (max-width: 74.99em) { .x-xxl { --fs: calc(var(--u) * 1.7); --lh: calc(var(--u) * 1.9); } }
 @media (max-width: 37.49em) {
-  .x-xxl { --fs: calc(var(--u) * 1.3746); --lh: calc(var(--u) * 1.5); }
-  .x-xl { --fs: calc(var(--u) * 0.88); top: calc(var(--u) * -0.03); }
-  .x-l { --fs: calc(var(--u) * 0.76); }
-  .x-lead { --fs: calc(var(--u) * 0.42); --lh: calc(var(--u) * 0.5); }
+  .x-xxl { --fs: calc(var(--u) * 1.48); --lh: calc(var(--u) * 1.5); }
+  .x-xl { --fs: calc(var(--u) * 0.92); top: calc(var(--u) * -0.03); }
+  .x-l { --fs: calc(var(--u) * 0.8); }
+  .x-lead { --fs: calc(var(--u) * 0.44); --lh: calc(var(--u) * 0.5); }
 }
 /* Here the size is on a box and not on a text. */
 :is(.service__list, .footer__column):is(.x-s, .x-xs), :is(.btn__label, .skip-link, .form__pace, .need):is(.t-label, .btn__label, .skip-link) { margin-block: 0; }
@@ -114,9 +117,9 @@
 .living.is-alive > img { visibility: hidden; }
 
 /* What stands, stands on the blue base: one cell high, with the lines of the grid running over it. See components/Standing.tsx */
-.stand { position: absolute; right: 0; bottom: 0; width: calc(var(--u) * 9); height: calc(var(--u) * 8); padding: calc(var(--u) * 0.5) 0 var(--u); background: linear-gradient(var(--blue-deep), var(--blue-deep)) 0 100% / 100% var(--u) no-repeat; pointer-events: none; }
+.stand { position: absolute; right: 0; bottom: 0; width: calc(var(--u) * 9); height: calc(var(--u) * 8); padding: calc(var(--u) * 0.5) var(--gutter) var(--u); background: linear-gradient(var(--blue-deep), var(--blue-deep)) 0 100% / 100% var(--u) no-repeat; pointer-events: none; }
 .g > .stand { position: absolute; }
-.stand::after { content: ''; position: absolute; inset: 0; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
+.stand::after { content: ''; position: absolute; inset: 0; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) var(--gutter) 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
 .stand__art { height: 100%; clip-path: inset(-10% -10% 0); }
 .stand img { object-fit: contain; object-position: 100% 100%; }
 .motion .stand[data-settle] .living { transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -129,7 +132,7 @@
 @media (max-width: 74.99em) { .end__title > span { display: block; } }
 .end > .tile { margin-bottom: var(--u); }
 .end__foot { z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
-.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u)); height: calc(var(--u) * 8); margin: var(--u) calc(var(--in) * -1) 0; } /* the first cloud keeps away from the button. Whole cells, or it floats over the footer */
+.mountain { align-self: flex-start; width: calc(var(--cols) * var(--u) + 2 * var(--gutter)); height: calc(var(--u) * 8); margin: var(--u) calc(var(--side) * -1) 0; } /* the first cloud keeps away from the button. Whole cells, or it floats over the footer */
 .mountain img { object-fit: cover; object-position: 0 100%; }
 @media (max-width: 74.99em) { .mountain { height: calc(var(--u) * 7); } }
 @media (max-width: 37.49em) { .mountain { height: calc(var(--u) * 6); } }
@@ -137,15 +140,15 @@
 /* 1 The promise. A horse in the wind stands on a blue base, --base rows down, and what we say stands beside it. */
 .hero { --base: min(8, var(--rows, 10) - 1); --start: calc(var(--rows, 10) - 1 - var(--base)); --tall: calc(var(--u) * (var(--base) - 2)); height: calc(var(--u) * var(--rows, 10)); padding: 0; overflow: var(--clip); }
 .hero > * { position: absolute; }
-.hero > .hero__title { position: absolute; top: calc(var(--u) * (var(--base) - 5 + var(--start))); left: var(--in); width: calc(var(--u) * 6); height: calc(var(--u) * 3); }
+.hero > .hero__title { position: absolute; top: calc(var(--u) * (var(--base) - 5 + var(--start))); left: var(--side); width: calc(var(--u) * 6); height: calc(var(--u) * 3); }
 /* Its three lines begin with an E, a d and an o, and the round ones have half as much air on their left */
 .hero__title h1 > span:nth-last-child(-n + 2) .mount__word { margin-left: 0.044em; }
 .hero__title .x-xl { --fs: calc(var(--u) * 1.06); top: 0; }
-.hero > .hero__text { position: absolute; top: calc(var(--u) * (var(--base) - 2 + var(--start))); left: var(--in); width: calc(var(--u) * 6); height: calc(var(--u) * 2); }
-.hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--in); }
+.hero > .hero__text { position: absolute; top: calc(var(--u) * (var(--base) - 2 + var(--start))); left: var(--side); width: calc(var(--u) * 6); height: calc(var(--u) * 2); }
+.hero__go { top: calc(var(--u) * (var(--base) + var(--start))); left: var(--side); }
 .horse { top: calc(var(--u) * (2 + var(--start))); right: 0; width: calc(var(--tall) * 4 / 3); height: var(--tall); }
 .hero__lines, .hero__base { right: 0; width: calc(var(--u) * 8); } /* the horse is six cells high, and eight wide as its base */
-.hero__lines { top: calc(var(--u) * (1 + var(--start))); height: calc(var(--u) * (var(--base) - 1)); pointer-events: none; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
+.hero__lines { top: calc(var(--u) * (1 + var(--start))); height: calc(var(--u) * (var(--base) - 1)); pointer-events: none; --line: rgb(17 19 24 / 0.16); background: linear-gradient(90deg, var(--line) 1px, transparent 1px) var(--gutter) 0 / var(--u) var(--u), linear-gradient(var(--line) 1px, transparent 1px) 0 0 / var(--u) var(--u); }
 .hero__base { top: calc(var(--u) * (var(--base) + var(--start))); display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; }
 .hero__base:focus-visible { outline-color: var(--cream); outline-offset: -6px; }
 /* a very large screen: a larger horse */
@@ -169,14 +172,15 @@
 /* a phone */
 @media (max-width: 37.49em) {
   .hero { --base: 13; --start: 0; --tall: calc(var(--u) * 5); height: calc(var(--u) * 14); }
-  .hero > .hero__title { top: calc(var(--u) * 2); width: 100%; }
-  .hero__title .x-xl { --fs: var(--u); } /* its longest line ends at the inset */
-  .hero > .hero__text { top: calc(var(--u) * 5); width: 100%; }
+  .hero > .hero__title { top: calc(var(--u) * 2); }
+  .hero__title .x-xl { --fs: var(--u); } /* its longest line ends before the margin */
+  .hero > .hero__text { top: calc(var(--u) * 5); }
   .hero__text .x-s { --fs: min(1.25rem, calc(var(--u) * 0.305)); --lh: calc(var(--u) * 0.42); }
-  .hero__go { top: calc(var(--u) * 7); left: 0; } /* on the first screen */
+  .hero__go { top: calc(var(--u) * 7); } /* on the first screen */
   .hero__go .btn { width: calc(var(--u) * 3); }
   .horse { top: calc(var(--u) * 8); }
   .hero__lines, .hero__base { width: 100%; }
+  .hero__base { padding-inline: var(--gutter); }
   .hero__lines { top: calc(var(--u) * 8); height: calc(var(--u) * 5); }
 }
 /* a phone on its side: all of it in one window */
@@ -193,7 +197,7 @@
 /* The first page of a visit: the lines of the grid are drawn, and then the horse comes up behind its base. */
 .motion:not(.has-opened) .hero { background: none; isolation: isolate; }
 .motion:not(.has-opened) .hero::before, .motion:not(.has-opened) .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; } /* under the tiles, or a line runs through the words */
-.motion:not(.has-opened) .hero::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-down 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.motion:not(.has-opened) .hero::before { background: linear-gradient(90deg, var(--hair) 1px, transparent 1px) var(--gutter) 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-down 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
 .motion:not(.has-opened) .hero::after { background: linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / var(--u) var(--u); transform-origin: 0 0; animation: draw-across 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
 .motion:not(.has-opened) .hero__base { transform-origin: 100% 0; animation: open-left 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both; }
 .motion:not(.has-opened) .horse > .living { animation: horse-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
@@ -212,7 +216,7 @@
 .intro__text .tile { gap: calc(var(--u) * 0.5); }
 .intro__text .x-xs { color: var(--muted); }
 .stand--wheat { right: auto; left: 0; width: calc(var(--u) * 7); height: calc(var(--u) * 7); }
-@media (max-width: 74.99em) { .intro { display: flex; flex-direction: column; padding-bottom: 0; } .intro__text { width: calc(var(--u) * 10); margin-left: 0; } .intro > .stand--wheat { position: relative; order: 2; width: calc(var(--cols) * var(--u)); height: calc(var(--u) * 7); margin: var(--u) calc(var(--in) * -1) 0; } }
+@media (max-width: 74.99em) { .intro { display: flex; flex-direction: column; padding-bottom: 0; } .intro__text { width: calc(var(--u) * 10); margin-left: 0; } .intro > .stand--wheat { position: relative; order: 2; width: calc(var(--cols) * var(--u) + 2 * var(--gutter)); height: calc(var(--u) * 7); margin: var(--u) calc(var(--side) * -1) 0; } }
 @media (max-width: 37.49em) { .intro .btn { width: calc(var(--u) * 3); } .intro { min-height: 0; } .intro__text { width: 100%; } .intro > .stand--wheat { height: calc(var(--u) * 6); } }
 
 /* 4 What we build: pages.css */
@@ -269,7 +273,7 @@
   .stage { grid-template: auto / calc(var(--u) * 2.8) 1fr auto; min-height: var(--u); }
 }
 @media (min-width: 37.5em) and (max-width: 74.99em) { .stage__weeks { display: none; } } /* a row of one cell has no room for it */
-@media (max-width: 37.49em) { .stage__weeks { --high: 7px; position: absolute; right: var(--pad); bottom: 7px; left: var(--pad); } .stage { grid-template: auto auto / 1fr auto; min-height: calc(var(--u) * 2); } .stage > p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 37.49em) { .stage__weeks { --high: 7px; position: absolute; right: var(--pad); bottom: 7px; left: var(--pad); } .stage { grid-template: auto auto / 1fr auto; min-height: calc(var(--u) * 2); } .stage > p:nth-child(2) { --fs: 1rem; grid-column: 1 / -1; grid-row: 2; } }
 
 /* 7 Questions: every row is a tile, and an answer makes it higher */
 .faq { display: grid; grid-template-columns: calc(var(--u) * 6) calc(var(--u) * 10); }
@@ -294,7 +298,7 @@
 .faq__answer > div { min-height: 0; overflow: hidden; }
 .faq__words { display: grid; align-content: start; max-width: calc(var(--u) * 9); min-height: var(--u); padding: calc(var(--pad) * 0.5) var(--pad) var(--pad); }
 @media (max-width: 74.99em) { .faq { grid-template-columns: minmax(0, 1fr); gap: var(--u); } .faq__side { width: calc(var(--u) * 7); } }
-@media (max-width: 37.49em) { .faq__side { width: 100%; } .faq__side .btn { width: calc(var(--u) * 3); } }
+@media (max-width: 37.49em) { .faq__q button { gap: 0; } .faq__side { width: 100%; } .faq__side .btn { width: calc(var(--u) * 3); } }
 
 /* 8 Now yours, see sections/Yours.tsx */
 .yours .end__title { margin-block: calc(var(--pad) * -1); }

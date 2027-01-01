@@ -43,7 +43,7 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 }
 
 /* Projects: a picture and a row of cells below it. The same on the homepage, where the headline of the proof stands above them */
-.projects { padding: 0; }
+.projects { padding: 0 var(--gutter); }
 .proof { padding-top: calc(var(--u) * 2); }
 .proof__head { margin: 0 var(--in) var(--u); }
 .proof__head span:last-child { display: block; }
@@ -91,18 +91,19 @@ html.has-opened :is(.mount__word > span, .mount-block) { animation: none; }
 @media (max-width: 37.49em) { .hover-film { display: none; } }
 
 /* A silent recording of a website */
-.film { height: calc(var(--u) * 11); }
+.film { height: calc(var(--u) * 11); margin-inline: var(--gutter); }
 .film :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0 0 var(--turn) 0; }
 .film__box { position: relative; z-index: 1; }
-.film__button { position: absolute; top: 100%; left: 0; display: grid; place-items: center; width: var(--u); height: var(--u); background: var(--blue); color: var(--ink); transition: background-color 0.25s var(--ease); }
+.film__button { position: absolute; top: 100%; left: var(--gutter); display: grid; place-items: center; width: var(--u); height: var(--u); background: var(--blue); color: var(--ink); transition: background-color 0.25s var(--ease); }
 @media (hover: hover) { .film__button:hover { background: var(--cream); } }
 @media (max-width: 74.99em) { .film { height: calc(var(--u) * 7); } }
 .film__tall { display: none; }
 @media (max-width: 37.49em) { .film { height: calc(var(--u) * 4); } .film--phone { height: calc(var(--u) * 9); background: var(--raised); } .film--phone :is(video, img) { inset: var(--u) calc(var(--u) * 0.9) 0; width: calc(var(--u) * 4.2); height: calc(var(--u) * 8); border-radius: 0; } .film--phone .film__wide { display: none; } .film--phone .film__tall { display: block; } /* on a sheet, like the phones under it: from edge to edge it looks like a page one can use */ }
 
 /* Footer: the title block of a drawing. Tiles from edge to edge, and the name fills the last of them. */
-.footer { --ground: var(--panel); overflow: var(--clip); padding: 0; background-color: var(--panel); }
-.footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; }
+.footer { --ground: var(--panel); overflow: var(--clip); padding: 0 var(--gutter); background-color: var(--panel); }
+.footer__base { display: flex; align-items: flex-end; justify-content: space-between; height: var(--u); margin-inline: calc(var(--gutter) * -1); padding: var(--pad); background: var(--blue-deep); font: 500 max(1rem, calc(var(--u) * 0.225))/1.1 var(--font-sans), sans-serif; letter-spacing: -0.02em; }
+@media (max-width: 37.49em) { .footer__base { padding-inline: var(--gutter); } }
 @media (max-width: 23.49em) { .footer__base span { display: none; } } /* no room for both */
 .footer__top { display: grid; grid-template-columns: calc((var(--cols) - 8) * var(--u)) calc(var(--u) * 4) calc(var(--u) * 4); }
 .footer__column { gap: calc(var(--u) * 0.25); }
