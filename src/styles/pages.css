@@ -58,8 +58,8 @@
 .rules__list li { min-height: calc(var(--u) * 2); }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 10); padding: 0 0 calc(var(--u) * 4) var(--u); }
-.contact > .stand--stork { right: auto; left: var(--u); width: calc(var(--u) * 6); height: calc(var(--u) * 5); padding: 0; background: none; }
+.contact { display: grid; grid-template-columns: calc(var(--u) * 7) calc(var(--u) * 10); min-height: calc(var(--u) * 14); padding: 0 0 0 var(--u); }
+.contact > .stand--stork { right: auto; left: var(--u); width: calc(var(--u) * 6); height: calc(var(--u) * 4); padding: 0; background: none; } /* under the facts and beside the form, on the blue line of the footer */
 .stand--stork img { object-position: 0 100%; }
 .contact__side { padding: calc(var(--u) * 2) var(--u) var(--u) 0; }
 .contact__side > .tile { gap: calc(var(--u) * 0.5); padding-bottom: calc(var(--u) * 0.5); }
@@ -124,6 +124,7 @@
 .form__trap { position: absolute; left: -624.9375rem; }
 .form__end { display: flex; align-items: flex-start; }
 .form__end .tile { flex: 1; }
+@media (min-width: 37.5em) { .form__end .btn { align-self: stretch; height: auto; min-height: var(--u); } } /* as tall as the text beside it */
 :is(.form__end, .needs) > .tile { align-content: center; } /* one line beside a button or a choice */
 .form__failed a { text-decoration: underline; text-underline-offset: 0.2em; }
 .form [role='status']:empty { display: none; }
@@ -155,7 +156,7 @@
   .way:last-child .way__look .living--candle img { object-fit: cover; object-position: 50% 0; } /* the flame matters more than its dish */
   .manifesto .tile { width: auto; margin-left: 0; }
   .rules__list { grid-template-columns: minmax(0, 1fr); }
-  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 0; }
+  .contact { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; padding: 0; }
   .contact > .stand--stork { position: relative; left: auto; width: auto; height: calc(var(--u) * 6); padding-top: var(--u); }
   .stand--stork img { object-position: 50% 100%; }
   .contact__side { padding-inline: var(--in); }
