@@ -20,9 +20,6 @@ const measure = `(function(h){var w=0,q=function(s){return matchMedia(s).matches
 const opening = `try{if('alone' in h.dataset||sessionStorage.opened&&!/[?&]opening/.test(location.search))return;sessionStorage.opened=1}catch(e){return}var t=performance.now(),q=function(m){return matchMedia('(min-width: '+m+'em)').matches},c=q(144)?24:q(75)?18:q(37.5)?12:6,r=Math.max(4,Math.floor(innerHeight/((h.clientWidth-(c===6?32:0))/c)));h.classList.add('is-opening','with-opening');h.style.setProperty('--row',r-1);h.style.setProperty('--middle',Math.floor((r-2)/2));h.dataset.opening=setTimeout(function(){h.classList.remove('is-opening')},7000);(function go(){var o=document.getElementById('opening');if(isNaN(h.dataset.opening)||!h.classList.contains('is-opening'))return;if(o){var p=0.9*(1-Math.exp((t-performance.now())/750));o.style.setProperty('--n',Math.floor(p*c));o.querySelector('.opening__number').textContent=Math.round(p*100)}requestAnimationFrame(go)})()`;
 const flags = `${measure}(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!CSS.supports('height','100lvh'))return;h.classList.add('motion');addEventListener('error',function(e){if(e.target.tagName==='SCRIPT'&&!('ready' in h.dataset))h.classList.remove('motion')},true);${opening}})(document.documentElement)`;
 
-// Counts visits without cookies. See README, "Visits".
-const counter = process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS;
-
 export const viewport: Viewport = { themeColor: '#111318', colorScheme: 'dark' };
 
 // Without scripts everything that a button would open is open.
@@ -85,7 +82,6 @@ export async function RootShell({ children, alone }: { children: React.ReactNode
         <canvas id="curtain" aria-hidden="true" />
         <JsonLd data={studio} />
         <Motion />
-        {counter && <script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: counter })} />}
       </body>
     </html>
   );

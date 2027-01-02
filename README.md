@@ -54,8 +54,8 @@ written in it. `npm run dev` has no Worker, so there the form cannot send. `npm 
 
 ## Visits
 
-Cloudflare Web Analytics counts them, without cookies. The token of the site is
-`NEXT_PUBLIC_CLOUDFLARE_ANALYTICS` in `.env.production`.
+Cloudflare Web Analytics counts them, without cookies. Cloudflare adds its script to the pages by itself, so there is
+nothing in the code. The numbers are under Web Analytics in the dashboard.
 
 ## Check it
 
