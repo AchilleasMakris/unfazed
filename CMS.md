@@ -89,7 +89,7 @@ Do not change the page address of a project that is online, or old links to it s
 
 Without a project ID the address `/cms` does not exist on the public website.
 
-1. Build with the values from `.env`, on your computer or as build variables in Cloudflare (README, "Put it online").
+1. Put the ID of the Sanity project in `.env.production`.
 2. Allow the editor there too:
    ```bash
    npx sanity cors add https://www.unfazed.studio --credentials

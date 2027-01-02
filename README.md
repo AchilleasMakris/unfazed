@@ -40,8 +40,8 @@ npx wrangler deploy --secrets-file .dev.vars
 ```
 
 After that `npm run deploy` is enough. Every push to `main` is also built and published by Cloudflare: the Worker,
-then Settings, Builds. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The `NEXT_PUBLIC_`
-values of `.env` are build variables there.
+then Settings, Builds. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The public
+values are in `.env.production`.
 
 `public/_headers` and `public/_redirects` hold the headers and the addresses of the editor.
 
@@ -54,8 +54,8 @@ written in it. `npm run dev` has no Worker, so there the form cannot send. `npm 
 
 ## Visits
 
-Cloudflare Web Analytics counts them, without cookies. Create a site there and build with its token as
-`NEXT_PUBLIC_CLOUDFLARE_ANALYTICS`. Without it nothing is counted.
+Cloudflare Web Analytics counts them, without cookies. The token of the site is
+`NEXT_PUBLIC_CLOUDFLARE_ANALYTICS` in `.env.production`.
 
 ## Check it
 
