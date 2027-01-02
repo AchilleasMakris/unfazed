@@ -10,14 +10,13 @@ export const metadata = pageMetadata('/contact', { title: 'Contact us in Larissa
 
 export default async function Contact() {
   const { slots } = await getSettings();
-  const sends = process.env.NEXT_PUBLIC_CONTACT !== 'email-app'; // see README, "Contact form"
   const email = <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>;
   return (
     <section className="g contact">
       <div className="contact__side">
         <div className="tile tile--free">
         <OnMount className="x-xl" text="Let’s talk" dot />
-        <p className="x-s mount-block">Tell us what you need. We reply within one working day with next steps, timing and a first estimate.{!sends && ' The form opens in your own email app, filled in and ready to send.'}</p>
+        <p className="x-s mount-block">Tell us what you need. We reply within one working day with next steps, timing and a first estimate.</p>
         </div>
         <dl className="contact__facts mount-block">
           {([['Email', email], ['Studio', site.place], ['Languages', <><span lang="el">Ελληνικά</span>, English</>], ['Availability', slots]] as const).map(([name, value]) => (
@@ -25,7 +24,7 @@ export default async function Contact() {
           ))}
         </dl>
       </div>
-      <div className="contact__card mount-block"><Form sends={sends} /></div>
+      <div className="contact__card mount-block"><Form /></div>
       <Standing src={stork} alt="A stork with a letter in its beak" name="stork" />
     </section>
   );

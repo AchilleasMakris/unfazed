@@ -6,8 +6,8 @@ import { Opening } from '@/components/Opening';
 import { site, type Meta } from '@/content';
 import { brandOf } from '@/content/brands';
 import { getProjects } from '@/content/load';
+import { Engine } from '@/engine/next';
 import { fonts } from '@/fonts';
-import { Motion } from '@/motion/Motion';
 import '@/styles/index.css';
 
 // Runs before first paint. Styles that hide text until it reveals apply only when JS and motion are on.
@@ -81,7 +81,7 @@ export async function RootShell({ children, alone }: { children: React.ReactNode
         <Footer />
         <canvas id="curtain" aria-hidden="true" />
         <JsonLd data={studio} />
-        <Motion />
+        <Engine />
       </body>
     </html>
   );

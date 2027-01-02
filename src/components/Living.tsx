@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { useRef } from 'react';
 import { isCalm, prefersReducedMotion } from '@/engine';
 import { usePage } from '@/engine/next';
+import { readDrawing } from './drawing';
 
 /** What makes a drawing move, by its name. It is only read when it is needed. */
 const LIFE: Record<string, () => Promise<(svg: SVGSVGElement) => () => void>> = {
@@ -28,12 +29,10 @@ export function Living({ src, alt, name, first = false }: { src: StaticImageData
     const start = async () => {
       if (isCalm()) return;
       const life = LIFE[name] ?? (() => import('@/sections/still-life').then((m) => (svg: SVGSVGElement) => m.still(svg, name)));
-      const [live, text] = await Promise.all([life(), fetch(src.src).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))]);
-      const svg = document.importNode(new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, true) as unknown as SVGSVGElement;
-      if (gone || svg.nodeName !== 'svg') return;
+      const [live, svg] = await Promise.all([life(), readDrawing(src.src)]);
+      if (gone) return;
       const again = () => place(svg, el.firstElementChild!);
       again();
-      svg.setAttribute('aria-hidden', 'true'); // the picture has the words
       el.append(svg);
       el.classList.add('is-alive');
       addEventListener('resize', again);

@@ -1,6 +1,7 @@
 'use client';
 import Image, { type StaticImageData } from 'next/image';
 import { useEffect, useRef } from 'react';
+import { readDrawing } from '@/components/drawing';
 import { isCalm, prefersReducedMotion } from '@/engine';
 import { focusRing } from '@/engine/env';
 
@@ -16,12 +17,9 @@ export function Built({ src, name }: { src: StaticImageData; name: string }) {
     const end = () => { stop?.(); stop = undefined; };
     const rest = () => { if (card.classList.contains('is-built')) el.querySelector('svg')?.setAttribute('data-held', ''); else end(); };
     const start = async () => {
-      const [{ live }, text] = await Promise.all([import('./plan-life'), fetch(src.src).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))]);
+      const [{ live }, svg] = await Promise.all([import('./plan-life'), readDrawing(src.src)]);
       if (!wanted || stop || isCalm()) return;
-      const svg = document.importNode(new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, true) as unknown as SVGSVGElement;
-      if (svg.nodeName !== 'svg') return;
       const picture = el.firstElementChild as HTMLElement;
-      svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('preserveAspectRatio', `xMidYMid ${getComputedStyle(picture).objectFit === 'cover' ? 'slice' : 'meet'}`);
       el.append(svg);
       picture.style.visibility = 'hidden';

@@ -40,17 +40,16 @@ npx wrangler deploy --secrets-file .dev.vars
 ```
 
 After that `npm run deploy` is enough. Every push to `main` is also built and published by Cloudflare: the Worker,
-then Settings, Builds. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The public
-values are in `.env.production`.
+then Settings, Builds. Build command: `npm run build && npm test && npm run typecheck`, so nothing
+goes online when a check fails. Deploy command: `npx wrangler deploy`. The public values are in `.env.production`.
 
 `public/_headers` and `public/_redirects` hold the headers and the addresses of the editor.
 
 ## Contact form
 
 Messages go out through [Resend](https://resend.com). The Worker needs `RESEND_API_KEY` and `CONTACT_FROM` as secrets.
-It takes 5 messages a minute from one visitor (`ratelimits` in `wrangler.jsonc`). Build with
-`NEXT_PUBLIC_CONTACT=email-app` to let the button open the visitor's own email app instead, with the whole brief
-written in it. `npm run dev` has no Worker, so there the form cannot send. `npm run build` and `npm start` has.
+It takes 5 messages a minute from one visitor (`ratelimits` in `wrangler.jsonc`).
+`npm run dev` has no Worker, so there the form cannot send. `npm run build` and `npm start` has.
 
 ## Visits
 
@@ -77,6 +76,6 @@ npm start
 | `src/sections` | The sections of the pages. DESIGN.md says which file is which |
 | `src/components` | Menu, footer, buttons, page openings, project cards |
 | `src/contact`, `worker` | The contact form and how it is sent |
-| `src/engine`, `src/motion` | Smooth scroll, reveals and page changes |
+| `src/engine` | Smooth scroll, reveals and page changes |
 | `src/styles` | Colours, type and layout |
 | `DESIGN.md` | The design in short |

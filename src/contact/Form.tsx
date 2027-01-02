@@ -28,20 +28,12 @@ async function safeSend(_: FormState, data: FormData): Promise<FormState> {
   }
 }
 
-/** As long as the website cannot send email itself, the visitor's email app opens with everything in it. */
-async function handOver(_: FormState, data: FormData): Promise<FormState> {
-  const values = readValues(data), invalid = findInvalid(values);
-  if (invalid.length) return { status: 'invalid', invalid, values };
-  location.href = toMailto(site.email, 'New project', values);
-  return { status: 'handed', invalid: [], values };
-}
-
 const never = () => () => {};
 
-export function Form({ sends }: { sends: boolean }) {
+export function Form() {
   // Without scripts the browser sends the form to the Worker by itself (worker/index.ts).
   const ready = useScripts();
-  const [state, action, sending] = useActionState(sends ? safeSend : handOver, empty);
+  const [state, action, sending] = useActionState(safeSend, empty);
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
   // A button on the services page brings its choice along: /contact?need=web-apps or ?pace=care
@@ -123,15 +115,12 @@ export function Form({ sends }: { sends: boolean }) {
 
       <div className="form__end">
         <button type="submit" className={`btn btn--blue btn--send${sending ? ' is-sending' : ''}${sent ? ' is-sent' : ''}${status === 'failed' && !sending ? ' is-failed' : ''}`} aria-disabled={sending || sent || undefined}>
-          <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within one working day' : status === 'failed' ? 'Try again' : sends || !ready ? 'Send brief' : 'Open in your email app'}</ButtonFace>
+          <ButtonFace>{sending ? 'Sending…' : sent ? 'Sent. We’ll reply within one working day' : status === 'failed' ? 'Try again' : 'Send brief'}</ButtonFace>
         </button>
         {!sent && <div className="tile"><p className="x-xs c-muted">We reply within one working day. <Link className="text-link" href="/legal#privacy" target="_blank" rel="noopener">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p></div>}
       </div>
       <div role="status">
         {sent && <span className="sr-only">Your brief is sent.</span>}
-        {status === 'handed' && (
-          <div className="tile"><p className="form__failed x-xs">Your email app opens with your brief. Press send there. Nothing opened? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
-        )}
         {status === 'failed' && !sending && (
           <div className="tile"><p className="form__failed x-xs">Your brief was not sent. Press the button to try again, or <a href={toMailto(site.email, 'New project', v)}>open it in your email app</a>.</p></div>
         )}
