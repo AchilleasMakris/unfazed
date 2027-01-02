@@ -10,7 +10,7 @@ export const metadata = pageMetadata('/contact', { title: 'Contact us in Larissa
 
 export default async function Contact() {
   const { slots } = await getSettings();
-  const sends = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM); // see README, "The contact form"
+  const sends = process.env.NEXT_PUBLIC_CONTACT !== 'email-app'; // see README, "Contact form"
   const email = <a className="text-link" href={`mailto:${site.email}`}>{site.email}</a>;
   return (
     <section className="g contact">

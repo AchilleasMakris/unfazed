@@ -7,7 +7,6 @@ import { site } from '@/content/site';
 import { useScripts } from '@/engine/next';
 import { takeHello } from './hello';
 import { empty, findInvalid, readValues, toMailto, type Field, type FormState } from './message';
-import { sendMessage } from './send';
 
 const NEEDS = [...services.map((s) => s.need), 'Not sure yet'];
 const ERRORS: Record<Field, string> = {
@@ -17,11 +16,13 @@ const ERRORS: Record<Field, string> = {
 };
 
 /** When the network drops, the form says so and keeps what was written. */
-async function safeSend(state: FormState, data: FormData): Promise<FormState> {
+async function safeSend(_: FormState, data: FormData): Promise<FormState> {
   const values = readValues(data), invalid = findInvalid(values);
   if (invalid.length) return { status: 'invalid', invalid, values }; // no need to ask the server
   try {
-    return await sendMessage(state, data);
+    const response = await fetch('/api/contact', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    const answer = (await response.json()) as Pick<FormState, 'status' | 'invalid'>;
+    return { status: answer.status, invalid: answer.invalid, values };
   } catch {
     return { status: 'failed', invalid: [], values };
   }
@@ -38,9 +39,9 @@ async function handOver(_: FormState, data: FormData): Promise<FormState> {
 const never = () => () => {};
 
 export function Form({ sends }: { sends: boolean }) {
-  // The page is sent with the server action itself, so the form also works without scripts.
+  // Without scripts the browser sends the form to the Worker by itself (worker/index.ts).
   const ready = useScripts();
-  const [state, action, sending] = useActionState(!ready ? sendMessage : sends ? safeSend : handOver, empty, '/contact');
+  const [state, action, sending] = useActionState(sends ? safeSend : handOver, empty);
   const [fixed, setFixed] = useState<Field[]>([]); // fields corrected since the last try
   const form = useRef<HTMLFormElement>(null);
   // A button on the services page brings its choice along: /contact?need=web-apps or ?pace=care
@@ -93,7 +94,7 @@ export function Form({ sends }: { sends: boolean }) {
 
   return (
     <form
-      ref={form} action={action} noValidate className="form" aria-label="Project brief"
+      ref={form} {...(ready ? { action } : { action: '/api/contact', method: 'post' })} noValidate className="form" aria-label="Project brief"
       onSubmit={(e) => {
         if (sending || sent) { e.preventDefault(); return; }
         setFixed([]);

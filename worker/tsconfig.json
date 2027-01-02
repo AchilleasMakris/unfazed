@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["esnext"],
+    "types": ["./worker-configuration.d.ts", "node"],
+    "incremental": false,
+    "plugins": []
+  },
+  "include": ["index.ts", "worker-configuration.d.ts"],
+  "exclude": []
+}

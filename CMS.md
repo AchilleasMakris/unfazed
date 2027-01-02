@@ -5,7 +5,7 @@ Projects, questions, availability and the "websites launched" number live in San
 
 ## Connect it, once
 
-**The Sanity project of Unfazed exists already**, and Vercel knows its ID. This part is for a new computer,
+**The Sanity project of Unfazed exists already.** Its ID is in `.env`. This part is for a new computer,
 or if you ever start again with an empty one. Then skip step 2. Run these in the project folder.
 
 1. Sign in. A browser window opens.
@@ -43,7 +43,7 @@ or if you ever start again with an empty one. Then skip step 2. Run these in the
    of the website, not from a screenshot. See "The brand" below.
 7. Press **Publish**.
 
-About a minute later the website has it everywhere: first on the homepage and the Work page, on a page
+A few minutes later, after a new build, the website has it everywhere: first on the homepage and the Work page, on a page
 of its own, and in the list that Google reads. What you leave out is not shown.
 
 | Picture | What it does | How to make it |
@@ -89,12 +89,12 @@ Do not change the page address of a project that is online, or old links to it s
 
 Without a project ID the address `/cms` does not exist on the public website.
 
-1. Add the values from `.env` at your host as environment variables. On Vercel the project ID is there already.
+1. Build with the values from `.env`, on your computer or as build variables in Cloudflare (README, "Put it online").
 2. Allow the editor there too:
    ```bash
    npx sanity cors add https://www.unfazed.studio --credentials
    ```
-3. Optional, to show changes within seconds instead of a minute: make up a long random text and add it
-   at the host as `SANITY_REVALIDATE_SECRET`. Then create a webhook at
-   [sanity.io/manage](https://www.sanity.io/manage) under API, for create, update and delete, that posts
-   to `https://www.unfazed.studio/api/revalidate` with the same text as its secret.
+3. Let a published change start a build. In Cloudflare, open the Worker, then Settings, Builds, and create a Deploy
+   Hook for the main branch. Whoever has its address can start a build, so keep it out of the code. Then create a
+   webhook at [sanity.io/manage](https://www.sanity.io/manage) under API, for create, update and delete, without drafts,
+   that posts to that address.

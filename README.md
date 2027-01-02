@@ -19,25 +19,52 @@ to connect it and how to add a project.
 
 Copy `.env.example` to `.env` for the settings. The site runs without any of them.
 
-A published change shows within about a minute: the first visit after that minute fetches it, the next
-one sees it. With the webhook in CMS.md the first visit already sees it. Everything else, such as page
-copy and legal text, stays in the code.
+The pages are plain files, made when the site is built, and so is the content from Sanity in them. A published
+change shows after the next build. The webhook in CMS.md starts one by itself. Everything else, such as page
+copy and legal text, stays in the code. If Sanity does not answer, the build stops and the site keeps its last version.
+
+Always build with `npm run build`, not `next build`: it also clears the content of the last build, and makes the
+sizes of the pictures (`scripts/images.mjs`).
+
+## Put it online
+
+Cloudflare serves the files in `out/`, and a small Worker (`worker/index.ts`) sends the contact form and the films.
+
+The first time, from a computer with the values in `.env`:
+
+```bash
+npx wrangler login
+grep -E '^(RESEND_API_KEY|CONTACT_FROM)=' .env > .dev.vars
+npm run build
+npx wrangler deploy --secrets-file .dev.vars
+```
+
+After that `npm run deploy` is enough. Every push to `main` is also built and published by Cloudflare: the Worker,
+then Settings, Builds. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The `NEXT_PUBLIC_`
+values of `.env` are build variables there.
+
+`public/_headers` and `public/_redirects` hold the headers and the addresses of the editor.
 
 ## Contact form
 
-Messages go out through [Resend](https://resend.com). Set `RESEND_API_KEY` and `CONTACT_FROM` (see
-`.env.example`). Without them the button opens the visitor's own email app with the whole brief written in it.
-After adding them, publish again: the page looks for them when it is built.
-At the host, limit how often one visitor can send it, to about 5 times in 10 minutes. Next.js accepts the
-form on every address, so the rule has to cover each `POST` with a `Next-Action` header as well as
-`POST /contact`.
+Messages go out through [Resend](https://resend.com). The Worker needs `RESEND_API_KEY` and `CONTACT_FROM` as secrets.
+It takes 5 messages a minute from one visitor (`ratelimits` in `wrangler.jsonc`). Build with
+`NEXT_PUBLIC_CONTACT=email-app` to let the button open the visitor's own email app instead, with the whole brief
+written in it. `npm run dev` has no Worker, so there the form cannot send. `npm run build` and `npm start` has.
+
+## Visits
+
+Cloudflare Web Analytics counts them, without cookies. Create a site there and build with its token as
+`NEXT_PUBLIC_CLOUDFLARE_ANALYTICS`. Without it nothing is counted.
 
 ## Check it
 
 ```bash
 npm test
 npm run lint
+npm run typecheck
 npm run build
+npm start
 ```
 
 ## Where things are
@@ -49,7 +76,7 @@ npm run build
 | `src/app/(site)` | The pages |
 | `src/sections` | The sections of the pages. DESIGN.md says which file is which |
 | `src/components` | Menu, footer, buttons, page openings, project cards |
-| `src/contact` | The contact form and how it is sent |
+| `src/contact`, `worker` | The contact form and how it is sent |
 | `src/engine`, `src/motion` | Smooth scroll, reveals and page changes |
 | `src/styles` | Colours, type and layout |
 | `DESIGN.md` | The design in short |

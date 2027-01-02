@@ -1,12 +1,15 @@
-'use server';
-import { createHash } from 'node:crypto';
 import { site } from '@/content/site';
 import { findInvalid, readValues, toText, type FormState } from './message';
 
 const MIN_SECONDS = 2; // nobody fills this in faster than that
 
-/** Sends the message through Resend. Anything that goes wrong is reported as not sent. */
-export async function sendMessage(_: FormState, data: FormData): Promise<FormState> {
+/** The secrets of the Worker. See README, "Contact form". */
+export type Mail = { RESEND_API_KEY?: string; CONTACT_FROM?: string };
+
+const sha256 = async (text: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+/** Sends the message through Resend. Anything that goes wrong is reported as not sent. Runs in the Worker. */
+export async function sendMessage(data: FormData, { RESEND_API_KEY: key, CONTACT_FROM: from }: Mail): Promise<FormState> {
   const values = readValues(data);
   const invalid = findInvalid(values);
   if (invalid.length) return { status: 'invalid', invalid, values };
@@ -16,8 +19,6 @@ export async function sendMessage(_: FormState, data: FormData): Promise<FormSta
   const seconds = Number(data.get('seconds') || MIN_SECONDS);
   if (data.get('website') || seconds < MIN_SECONDS) return failed;
 
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM;
   if (!key || !from) {
     console.error('The contact form is not set up: add RESEND_API_KEY and CONTACT_FROM.');
     return failed;
@@ -30,7 +31,7 @@ export async function sendMessage(_: FormState, data: FormData): Promise<FormSta
         'Content-Type': 'application/json',
         'User-Agent': 'website-contact-form',
         // Trying again after a slow answer must not deliver the same message twice.
-        'Idempotency-Key': createHash('sha256').update(JSON.stringify(values)).digest('hex'),
+        'Idempotency-Key': await sha256(JSON.stringify(values)),
       },
       body: JSON.stringify({ from, to: [site.email], reply_to: [values.email], subject: `New project: ${values.company || values.name}`, text: toText(values) }),
       signal: AbortSignal.timeout(9000),

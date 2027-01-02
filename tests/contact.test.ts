@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import test, { afterEach, beforeEach } from 'node:test';
-import { empty, findInvalid, readValues, toMailto } from '../src/contact/message';
+import { findInvalid, readValues, toMailto } from '../src/contact/message';
 import { services, ways } from '../src/content/services';
-import { sendMessage } from '../src/contact/send';
+import { sendMessage, type Mail } from '../src/contact/send';
 
 const realFetch = globalThis.fetch;
 const realError = console.error;
 let calls: { url: string; init: RequestInit }[] = [];
 let logged: unknown[] = [];
+let mail: Mail = {};
 const reply = (answer: () => Promise<Response>) => {
   globalThis.fetch = ((url: string, init: RequestInit) => { calls.push({ url, init }); return answer(); }) as typeof fetch;
 };
@@ -17,8 +18,7 @@ beforeEach(() => {
   calls = [];
   logged = [];
   console.error = (...args: unknown[]) => { logged.push(...args); };
-  process.env.RESEND_API_KEY = 'test-key';
-  process.env.CONTACT_FROM = 'Site <site@example.com>';
+  mail = { RESEND_API_KEY: 'test-key', CONTACT_FROM: 'Site <site@example.com>' };
   reply(async () => Response.json({ id: '1' }));
 });
 afterEach(() => { globalThis.fetch = realFetch; console.error = realError; });
@@ -32,7 +32,7 @@ const filled = (extra: Record<string, string> = {}) => {
 };
 
 test('a good message is sent once, with a reply address', async () => {
-  const state = await sendMessage(empty, filled());
+  const state = await sendMessage(filled(), mail);
   assert.equal(state.status, 'sent');
   assert.equal(calls.length, 1);
   const body = JSON.parse(String(calls[0].init.body));
@@ -45,11 +45,11 @@ test('a good message is sent once, with a reply address', async () => {
 });
 
 test('the choice from the services page goes along, in one short line', async () => {
-  await sendMessage(empty, filled({ pace: 'Monthly care, every month' }));
+  await sendMessage(filled({ pace: 'Monthly care, every month' }), mail);
   assert.match(JSON.parse(String(calls[0].init.body)).text, /Needs: Website, Motion\nChoice: Monthly care, every month\n/);
-  await sendMessage(empty, filled({ pace: `a\nb${'x'.repeat(500)}` }));
+  await sendMessage(filled({ pace: `a\nb${'x'.repeat(500)}` }), mail);
   assert.match(JSON.parse(String(calls[1].init.body)).text, /\nChoice: a bx{57}\n/);
-  await sendMessage(empty, filled());
+  await sendMessage(filled(), mail);
   assert.doesNotMatch(JSON.parse(String(calls[2].init.body)).text, /Choice/);
 });
 
@@ -59,19 +59,19 @@ test('every service and every way to work has its own address for the form', () 
 
 test('it never says sent when the email service refuses, fails or is not set up', async () => {
   reply(async () => new Response('no', { status: 422 }));
-  assert.equal((await sendMessage(empty, filled())).status, 'failed');
+  assert.equal((await sendMessage(filled(), mail)).status, 'failed');
   reply(async () => { throw new TypeError('offline'); });
-  assert.equal((await sendMessage(empty, filled())).status, 'failed');
-  delete process.env.RESEND_API_KEY;
-  const state = await sendMessage(empty, filled());
+  assert.equal((await sendMessage(filled(), mail)).status, 'failed');
+  mail = {};
+  const state = await sendMessage(filled(), mail);
   assert.equal(state.status, 'failed');
   assert.equal(state.values.message, 'We need a site.\nBy May.', 'what was written comes back');
 });
 
 test('trying again cannot deliver the same message twice', async () => {
-  await sendMessage(empty, filled());
-  await sendMessage(empty, filled({ seconds: '95' }));
-  await sendMessage(empty, filled({ message: 'We need a site.\nBy June.' }));
+  await sendMessage(filled(), mail);
+  await sendMessage(filled({ seconds: '95' }), mail);
+  await sendMessage(filled({ message: 'We need a site.\nBy June.' }), mail);
   const [first, again, other] = [0, 1, 2].map((i) => sentHeader(i, 'Idempotency-Key'));
   assert.match(first ?? '', /^[0-9a-f]{64}$/);
   assert.equal(again, first);
@@ -84,10 +84,10 @@ test('the key goes to the email service only, never back to the visitor or into 
     refused: async () => Response.json({ message: 'test-key is not valid' }, { status: 401 }),
     offline: async () => { throw new TypeError('Bearer test-key could not be sent'); },
   };
-  const states = [await sendMessage(empty, filled({ email: '' })), await sendMessage(empty, filled({ seconds: '0' }))];
+  const states = [await sendMessage(filled({ email: '' }), mail), await sendMessage(filled({ seconds: '0' }), mail)];
   for (const answer of Object.values(answers)) {
     reply(answer);
-    states.push(await sendMessage(empty, filled()));
+    states.push(await sendMessage(filled(), mail));
   }
   assert.deepEqual(states.map((s) => s.status), ['invalid', 'failed', 'sent', 'failed', 'failed']);
   assert.equal(sentHeader(0, 'Authorization'), 'Bearer test-key');
@@ -96,17 +96,17 @@ test('the key goes to the email service only, never back to the visitor or into 
 });
 
 test('bots are not sent, and are not told that they were', async () => {
-  assert.equal((await sendMessage(empty, filled({ website: 'https://spam.example' }))).status, 'failed');
-  assert.equal((await sendMessage(empty, filled({ seconds: '0' }))).status, 'failed');
+  assert.equal((await sendMessage(filled({ website: 'https://spam.example' }), mail)).status, 'failed');
+  assert.equal((await sendMessage(filled({ seconds: '0' }), mail)).status, 'failed');
   assert.equal(calls.length, 0);
 });
 
 test('a visitor without JavaScript can still send', async () => {
-  assert.equal((await sendMessage(empty, filled({ seconds: '' }))).status, 'sent');
+  assert.equal((await sendMessage(filled({ seconds: '' }), mail)).status, 'sent');
 });
 
 test('missing and wrong fields are named, and nothing is sent', async () => {
-  const state = await sendMessage(empty, filled({ name: '  ', email: 'maria@', message: '' }));
+  const state = await sendMessage(filled({ name: '  ', email: 'maria@', message: '' }), mail);
   assert.equal(state.status, 'invalid');
   assert.deepEqual(state.invalid, ['name', 'email', 'message']);
   assert.equal(calls.length, 0);

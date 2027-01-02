@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The name changes with the content.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A picture or film replaced under the same name reaches returning visitors the next day.
+/_img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/work/:project/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/laptops/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The test address stays out of search engines.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

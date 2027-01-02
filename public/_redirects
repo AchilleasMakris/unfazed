@@ -1,0 +1,2 @@
+# The editor is one page. Its own addresses, such as /cms/structure, lead to it.
+/cms/* /cms 200

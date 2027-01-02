@@ -1,18 +1,18 @@
 import 'server-only';
 import { createClient } from 'next-sanity';
-import { apiVersion, CMS_TAG, cmsReady, dataset, projectId } from './env';
+import { apiVersion, cmsReady, dataset, projectId } from './env';
 
 export { cmsReady };
 
-const client = cmsReady ? createClient({ projectId, dataset, apiVersion, useCdn: true, perspective: 'published' }) : null;
+const client = cmsReady ? createClient({ projectId, dataset, apiVersion, useCdn: false, perspective: 'published' }) : null;
 
-/** Published content, cached. It refreshes every minute, or at once when the webhook is set up. */
+/** Published content, as it is when the site is built. Sanity starts a new build after each change (CMS.md). */
 export async function fetchCms<T>(query: string): Promise<T | null> {
   if (!client) return null;
   try {
-    return await client.fetch<T>(query, {}, { next: { revalidate: 60, tags: [CMS_TAG] } });
+    return await client.fetch<T>(query, {}, { cache: 'force-cache' });
   } catch (error) {
-    // While building, a broken connection should be seen. On the live site, the last good page stays up.
+    // The build stops, and the site keeps its last version.
     console.error('Sanity could not be reached:', error);
     throw error;
   }
